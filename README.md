@@ -39,7 +39,9 @@
 | Surface map and fights in pixel art | ✅ Done (22 Dec 2026) |
 | Our own art, batch 1: cottage, trees, Emberlight | ✅ In the game, **preliminary** ([report](art/emberfall-batch1-integration.md)) |
 | Emberlight base, front-facing redraw | 🟡 Open ([Q4](notes/QUESTIONS_AND_DECISIONS.md)) |
-| More buildings, tree shapes, props | ⏳ Next art batch |
+| Weapons shown on the hero (layer system) | ✅ In the game with stand-in weapons ([weapon art spec](docs/weapon-art-spec.md)) |
+| Class special attacks (Warrior heavy, Ranger skills, Mage area spells) | ⏳ Decided, being built by the daily run |
+| More buildings, tree shapes, props, weapon art | ⏳ Next art batch |
 | People and monsters in our own art | ⏳ Later (still free stand-in art) |
 | The underground and boss arenas in pixel art | ⏳ Later (still the older 3D view) |
 

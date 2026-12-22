@@ -11,6 +11,7 @@ accepted.
 | Q1 | Replace the CC-BY-SA/GPL-only art pieces (axe, mage robe and long hair, graves, statues, campfire) with OGA-BY ones and add an in-game credits screen? Claude recommends yes, before any app-store release. | Claude, 2026-12-22 | Before an app-store release | **Open** |
 | Q2 | Which visual direction from ChatGPT's mockups? | Director | Before asset production | **Answered 2026-12-22: Lantern Gothic** (see decisions) |
 | Q4 | Emberlight base: redraw it front-facing to match the straight-on cottages? (ChatGPT's open check; Claude agrees) | ChatGPT / Claude, 2026-12-22 | Next art batch | **Open** |
+| Q5 | Hero looks: which of ChatGPT's three concept looks per class (A, B or C) become the production heroes, and are they shown in character creation? | Director | Before hero sprite production | **Open** |
 | Q3 | Ground tiles and walking characters: keep the free animated LPC art for these for now (Claude's proposal, because image generators struggle with exact tiles and matching frames), or have ChatGPT produce them too? | Claude, 2026-12-22 | First asset batch | **Open** |
 
 ## Answered questions and decisions
@@ -59,6 +60,18 @@ Link to related work where useful.
 - **Answer / decision:** The director made the repository private and keeps the full game here: code, art, design docs and notes.
 - **Rationale:** An unfinished game shouldn't be open to copying; both assistants can still use a private repository.
 - **Impact / follow-up:** Visibility notes updated. No credentials in the repository.
+
+### 2026-12-22: Class special attacks
+
+- **Answer / decision:** Each class gets its own special: Warriors a heavy attack, Rangers special archer skills, Mages area spells that hit the target and every foe on the tiles around it. A special belongs to the class whatever weapon it holds, and works on a cooldown like the demigod skills (no new bar). Elemental damage stays for every class.
+- **Rationale:** Make the three classes play distinctly.
+- **Impact / follow-up:** Built by Claude's daily development run, one class a run, with balance tests. The Ranger's exact skills are the run's first pick plus proposals.
+
+### 2026-12-22: Weapons show on the hero; designer draws weapons and icons
+
+- **Answer / decision:** The weapon the hero carries shows on the hero. ChatGPT designs the weapons (icon and held weapon per weapon, see `docs/weapon-art-spec.md`); item icons for gear later.
+- **Rationale:** Loot should be visible.
+- **Impact / follow-up:** Layer system built and in the game with stand-in weapons.
 
 ### YYYY-MM-DD — Question or decision
 

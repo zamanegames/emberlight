@@ -12,6 +12,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | [`processed/`](processed/) | The same assets cut to game size, plus variants made from them (day/night, colour shifts, animation frames). | Claude |
 | [`tools/`](tools/) | [`cut_sprites.py`](tools/cut_sprites.py): removes magenta, crops, shrinks on a pixel grid, limits colours, adds an outline. | Claude |
 | [`screenshots/`](screenshots/) | Gameplay screenshots at phone size (390 × 800, ×2), named `<what>-<date>.png`. | Claude |
+| [`concepts/`](concepts/) | ChatGPT's concept boards (not production art), e.g. the hero starting concepts. | ChatGPT (committed by Claude) |
 | [`showcase/`](showcase/) | Images for the READMEs (banner, gallery, before/after). | Claude |
 
 ## Batches

@@ -48,3 +48,4 @@
 ## Visuals live (22 Dec 2026, on top of v0.39): new look on the surface
 - The surface map and its fights are drawn in real pixel art (LPC Revised), top-down, 32 px tiles: blended grass, paths, ponds and the lake, autumn trees, hedgerow walls, cottages in Emberfall, a windmill, graves and statues; dusk gold, night blue, lantern and Emberlight light pools; fog of war; the hero is an animated archer, axe fighter or staff mage by path. No rules, numbers or saves changed.
 - Visuals live (22 Dec, later): the first art drawn for Oruun Sleeps (by ChatGPT, Lantern Gothic): new cottages with windows that light up at dusk, four autumn trees, and Emberlights with a living flame. Rules unchanged.
+- Visuals live (22 Dec, later): the weapon you hold now shows on the hero (axe, bow or staff for now, our own weapon art to come), and each class looks like itself, as a woman or a man, whatever weapon it carries. Rules unchanged.

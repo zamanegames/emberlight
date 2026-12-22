@@ -35,8 +35,8 @@ Use `TBD` where the team has not decided yet.
 
 ## Current state
 
-- **Recently completed:** The pixel-art "new look" on the surface map and surface fights; the art brief and technical spec; ChatGPT's first art batch (cottage, trees, Emberlight) cut and built into the game for review (all 22 Dec 2026).
-- **In progress:** Review of batch 1 in the game; the next art batch (front-facing Emberlight base, more tree shapes, more buildings and props).
+- **Recently completed:** The pixel-art "new look" on the surface map and surface fights; the art brief and technical spec; ChatGPT's first art batch (cottage, trees, Emberlight) built into the game for review; weapons shown on the hero, with a body per class and per man/woman (all 22 Dec 2026).
+- **In progress:** Review of batch 1 in the game; the next art batch (front-facing Emberlight base, more tree shapes, more buildings and props); weapon art (icons and held weapons); class special attacks (daily development run).
 - **Blocked:** None.
 - **Next milestone:** First ChatGPT assets in the game (buildings, trees, props), then people and monsters in the new art.
 
