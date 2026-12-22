@@ -140,6 +140,13 @@ const heroName=(style,cls,lk)=>{const b=(style==='ranged'?'herob':style==='magic
   const n=n0+'_'+lookKey(lk);if(!SPR[n]){const sk=LOOK.skin[lk.skin|0]||LOOK.skin[1],hr=LOOK.hair[lk.hair|0]||LOOK.hair[1];
     SPR[n]={rows:HROWS[lk.sex==='f'?'f':'m'],pal:{...SPR[n0].pal,f:sk[0],A:hr[0],a:hr[1],O:lk.sex==='f'?(SPR[n0].pal.C||PAL.C):hr[0]}};DETAIL[n]=DETAIL[n0];}
   return n;};
+/* v0.52: a painted hero (art list, or the male Warrior's own sheet) is shown standing, facing you, wherever the hero's picture is: the create
+   screen, the path cards and the fight intro. A hero without painted sheets keeps the drawn sprite. Painted sheets have their own skin and hair. */
+const heroPic=(style,cls,attrs,lk)=>{lk=lk||(typeof S!=='undefined'&&S&&S.look)||null;const sex=lk&&lk.sex==='f'?'f':'m';
+  const e=typeof window!=='undefined'&&window.ART_SLOT&&window.ART_SLOT('hero/'+cls+'/'+sex+'/walk');
+  const f=e?'px/slots/'+e.file:cls==='warrior'&&sex==='m'&&typeof window!=='undefined'&&window.ART_SRC?window.ART_SRC('b6/warrior-m-walk','px/b6/warrior-m-walk-v06.png'):'';
+  return f?`<svg ${attrs} viewBox="8 134 48 54" role="img" aria-label="${cls}" style="image-rendering:pixelated"><image href="${f}" width="576" height="256"/></svg>`
+    :`<img ${attrs} alt="${cls}" src="${url(heroName(style,cls,lk),attrs.includes('me')?undefined:'#221d2a')}">`;};
 ['warrior','ranger','mage'].forEach(cls=>{
   const pal={warrior:{C:'#a84a32',O:'#d8782a'},ranger:{C:'#3a6a2a',O:'#8a6a3a',H:'#6a5a3a',h:'#4a3a22'},mage:{C:'#5a3a8a',O:'#d8d8d0',H:'#4a2a70',h:'#341c52'}}[cls];
   const mark={warrior:p=>{p(K,14,0,4,4);p('#e04a3a',15,0,2,4);},

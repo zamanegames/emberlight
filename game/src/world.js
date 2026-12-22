@@ -121,7 +121,7 @@ function fightIntro(c){
   const bg=introBg(t,Math.round(w*1.6),Math.round(h*1.6));bg.className='ibg '+t.pat;
   el.innerHTML=`<div class="bars">${bars}</div><div class="stage" style="--c0:${t.c[0]};--c1:${t.c[1]};--c2:${t.c[2]}">
     <div class="band top"><img class="foe" alt="" src="${url(e.spr)}"></div>
-    <div class="band bot"><img class="me" alt="" src="${url(heroName(S.style,S.cls))}"></div>
+    <div class="band bot">${heroPic(S.style,S.cls,'class="me"')}</div>
     <div class="vs">VS</div>
     <div class="plate"><small>${sub}</small><b>${c.name}</b><span>${e.kind}</span></div>
     <div class="plate mine"><small style="color:${REGION[titleOf()].col}">${titleName()}</small><b>${S.name||'You'}</b><span>Level ${S.lvl}</span></div>

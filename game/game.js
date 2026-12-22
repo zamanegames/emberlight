@@ -744,6 +744,13 @@ const heroName=(style,cls,lk)=>{const b=(style==='ranged'?'herob':style==='magic
   const n=n0+'_'+lookKey(lk);if(!SPR[n]){const sk=LOOK.skin[lk.skin|0]||LOOK.skin[1],hr=LOOK.hair[lk.hair|0]||LOOK.hair[1];
     SPR[n]={rows:HROWS[lk.sex==='f'?'f':'m'],pal:{...SPR[n0].pal,f:sk[0],A:hr[0],a:hr[1],O:lk.sex==='f'?(SPR[n0].pal.C||PAL.C):hr[0]}};DETAIL[n]=DETAIL[n0];}
   return n;};
+/* v0.52: a painted hero (art list, or the male Warrior's own sheet) is shown standing, facing you, wherever the hero's picture is: the create
+   screen, the path cards and the fight intro. A hero without painted sheets keeps the drawn sprite. Painted sheets have their own skin and hair. */
+const heroPic=(style,cls,attrs,lk)=>{lk=lk||(typeof S!=='undefined'&&S&&S.look)||null;const sex=lk&&lk.sex==='f'?'f':'m';
+  const e=typeof window!=='undefined'&&window.ART_SLOT&&window.ART_SLOT('hero/'+cls+'/'+sex+'/walk');
+  const f=e?'px/slots/'+e.file:cls==='warrior'&&sex==='m'&&typeof window!=='undefined'&&window.ART_SRC?window.ART_SRC('b6/warrior-m-walk','px/b6/warrior-m-walk-v06.png'):'';
+  return f?`<svg ${attrs} viewBox="8 134 48 54" role="img" aria-label="${cls}" style="image-rendering:pixelated"><image href="${f}" width="576" height="256"/></svg>`
+    :`<img ${attrs} alt="${cls}" src="${url(heroName(style,cls,lk),attrs.includes('me')?undefined:'#221d2a')}">`;};
 ['warrior','ranger','mage'].forEach(cls=>{
   const pal={warrior:{C:'#a84a32',O:'#d8782a'},ranger:{C:'#3a6a2a',O:'#8a6a3a',H:'#6a5a3a',h:'#4a3a22'},mage:{C:'#5a3a8a',O:'#d8d8d0',H:'#4a2a70',h:'#341c52'}}[cls];
   const mark={warrior:p=>{p(K,14,0,4,4);p('#e04a3a',15,0,2,4);},
@@ -2807,12 +2814,12 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.50: the Ranger's pinning shot. Prototype version 0.51.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.50: the Ranger's pinning shot. Prototype version 0.52.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
   return `<div class="panel"><h2>Who are you?</h2><p class="dim">How Emberfall will know you. Your path comes next.</p></div>
-  <div class="panel looks"><div class="lkpre">${Object.keys(CLASS).map(k=>`<img alt="${CLASS[k].name}" src="${url(heroName(CLASS[k].style,k),'#221d2a')}">`).join('')}</div>
+  <div class="panel looks"><div class="lkpre">${Object.keys(CLASS).map(k=>`${heroPic(CLASS[k].style,k,'class="hp"',lk)}`).join('')}</div>
   <label class="lkname">Name <input id="hname" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your name" value="${S.name||''}"></label>
   <div class="lkrow"><span>Body</span>${Object.keys(LOOK.sex).map(k=>`<button data-a="look" data-v="sex:${k}" class="lks${lk.sex===k?' on':''}" aria-pressed="${lk.sex===k}">${LOOK.sex[k]}</button>`).join('')}</div>
   <div class="lkrow"><span>Skin</span>${LOOK.skin.map((c,i)=>sw('skin',i,c[0],c[1])).join('')}</div>
@@ -2822,7 +2829,7 @@ const V={
   return `<div class="panel"><h2>${S.name?S.name+', what':'What'} are you best at?</h2><p class="dim">Emberfall has three kinds of stubborn. Pick one. You start with its one weapon and earn the other two.</p></div>
   <div class="diffs" role="radiogroup" aria-label="Difficulty">${Object.keys(DIFF).map(k=>{const D=DIFF[k],on=(S.diff||'standard')===k;return `<button data-a="diff" data-v="${k}" role="radio" aria-checked="${on}" class="df df-${k}${on?' on':''}"><img alt="" src="${url(D.icon)}"><b>${D.name}</b></button>`;}).join('')}</div>
   <p class="dblurb"><b>${dif().name}:</b> ${dif().blurb}</p>
-  <div class="stack">${Object.keys(CLASS).map(k=>{const C=CLASS[k];return `<button data-a="pick" data-v="${k}" class="cls cls-${k}"><img class="cp" alt="" src="${url(heroName(C.style,k),'#221d2a')}"><span class="tx"><b>${C.name}</b><small class="st">${STYLE[C.style].name} · ${PATHS[TALENT[C.talent].path].name} talents</small><small>${C.blurb}</small><small class="gold">${C.start}</small>${wayRow(k)}</span></button>`;}).join('')}</div>`;}, // v0.32: the class's own way with its kit, instead of the first talent's line
+  <div class="stack">${Object.keys(CLASS).map(k=>{const C=CLASS[k];return `<button data-a="pick" data-v="${k}" class="cls cls-${k}">${heroPic(C.style,k,'class="cp"')}<span class="tx"><b>${C.name}</b><small class="st">${STYLE[C.style].name} · ${PATHS[TALENT[C.talent].path].name} talents</small><small>${C.blurb}</small><small class="gold">${C.start}</small>${wayRow(k)}</span></button>`;}).join('')}</div>`;}, // v0.32: the class's own way with its kit, instead of the first talent's line
  talents(){ // v0.20: the talent web (talent-tree.md). One board, three corners, three bridges, the heart. Tap a node to see it, tap again to learn
   const pts=S.tp||0,sel=TALENT[S.tsel]?S.tsel:null,ks=Object.keys(TALENT),R=k=>REGION[TALENT[k].path].col,drawn={};
   const lines=ks.map(k=>TALENT[k].links.map(j=>{const id=[k,j].sort().join();if(drawn[id]||!TALENT[j])return '';drawn[id]=1;const [x1,y1]=TALENT[k].at,[x2,y2]=TALENT[j].at,on=hasT(k)&&hasT(j),half=hasT(k)||hasT(j);
@@ -3735,7 +3742,7 @@ function fightIntro(c){
   const bg=introBg(t,Math.round(w*1.6),Math.round(h*1.6));bg.className='ibg '+t.pat;
   el.innerHTML=`<div class="bars">${bars}</div><div class="stage" style="--c0:${t.c[0]};--c1:${t.c[1]};--c2:${t.c[2]}">
     <div class="band top"><img class="foe" alt="" src="${url(e.spr)}"></div>
-    <div class="band bot"><img class="me" alt="" src="${url(heroName(S.style,S.cls))}"></div>
+    <div class="band bot">${heroPic(S.style,S.cls,'class="me"')}</div>
     <div class="vs">VS</div>
     <div class="plate"><small>${sub}</small><b>${c.name}</b><span>${e.kind}</span></div>
     <div class="plate mine"><small style="color:${REGION[titleOf()].col}">${titleName()}</small><b>${S.name||'You'}</b><span>Level ${S.lvl}</span></div>

@@ -1,6 +1,6 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v051-walnut.png" alt="Version 0.51: the walnut and brass interface on the map, in a fight and in the village" width="100%"></p>
-<p align="center"><sub>Versions 0.47 and 0.51, captured from the game.</sub></p>
+<p align="center"><img src="art/showcase/game-v052-warrior-woman.png" alt="Version 0.52: the painted Warrior woman on the create screen, the fight intro, the map and in a fight, and the new Pinning shot icon" width="100%"></p>
+<p align="center"><sub>Version 0.52, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.51** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.52** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.51)
+## Where we are now (22 December 2026, v0.52)
 
 | Area | Status |
 |---|---|
@@ -53,10 +53,11 @@
 | Title screen "Emberfall at Dusk" (v0.49) | 🟡 In the game, both button states captured; not checked on a phone |
 | The Ranger's Pinning shot (v0.50) | ✅ Full test passed |
 | Dark Walnut and Antique Brass interface (v0.51) | 🟡 In the game, quick test passed; not checked on a phone |
+| Painted Warrior woman and Pinning shot icon (v0.52) | 🟡 In the game, quick test passed; not checked on a phone |
 | Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
 
-**Next art:** the interface (batch 11), then the other heroes, then the character and class screens. Corve (batch 10) is on hold.
+**Next art:** the Ranger and Mage heroes (both Warriors are in), then the character and class screens. Corve (batch 10) is on hold.
 
 **Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
 

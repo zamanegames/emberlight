@@ -21,7 +21,7 @@ arena/<boss>/<thing>  a strip of 32 px wide frames, 32, 48 or 64 px high:
    twin/pillar  corve/reeds  brakka/hedge  aldous/rope  skarn/cairn  silk/shaft  gorm/flag  rust/colours  nhal/pane
    (silk/shaft and gorm/flag must come with their den, or that arena stays in the old view)
 hero/<ranger|mage|warrior>/<m|f>/walk 576x256, slash 384x256, shoot 832x256, spellcast 448x256, hurt 384x64
-   64x64 frames, rows up, left, down, right, feet at (32,58), empty hands. Still needed: all but the male warrior
+   64x64 frames, rows up, left, down, right, feet at (32,58), empty hands. Still needed: both Rangers and both Mages
 npc/<bram|hild|pell|orrin|benna|watch|basket|farmhand>/stand 64x256, idle 256x256, walk 576x256
 weapon/<id>  one upright drawing, at most 32x48      weapon-icon/<id>  32x32
 To redraw something already in the game: its folder and name without the version, same size, for example b8/gate or art/coins.

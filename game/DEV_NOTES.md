@@ -270,3 +270,6 @@ index.html loads art-load.js, which loads px/art/*.png and then game.js. Keep bo
 - ui11.js runs inside render() before anything is measured; it sets #app[data-ui11] (map, fight, story, shop, journal) and only labels and reorders what render() drew. The title and character creation have no data-ui11 and keep their own look.
 - px/b11/walnut.css is ChatGPT's file, unchanged, loaded after the page's first style block; our fitting rules are in shell.html, style#ui11fit.
 - The older batch 04 button frames (art-ui.js) skip data-ui11 screens.
+
+## Batch 12, part 1 (v0.52)
+First delivery through the art list (`tools/dropart.py --apply`): `art-list.js`, `px/slots/`. `heroPic()` in `art2.js` draws a painted hero's standing frame in the menus and fight intro (an inline SVG crop of the walk sheet). Report: `art/batch-12-integration.md`.
