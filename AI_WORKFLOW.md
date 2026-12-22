@@ -15,6 +15,9 @@ Emberlight.
 
 - Claude is the primary coding partner; ChatGPT is the primary visual-design
   partner. Keep code, design, and narrative proposals clearly distinguished.
+- Claude also manages the game's visual side in code: it cuts ChatGPT's art to
+  game size, builds it into the game, tests it and reports back with gameplay
+  screenshots. ChatGPT designs and draws; Claude integrates.
 - Preserve existing decisions. Do not silently replace canon with a suggestion.
 - Separate confirmed facts, proposals, and unanswered questions.
 - Do not claim that a task was completed, tested, or approved unless that
@@ -30,6 +33,23 @@ Emberlight.
   `notes/WEEKLY_REVIEWS.md` during the weekly review.
 - Keep entries concise, link related files when possible, and leave unanswered
   items explicitly marked **Open**.
+
+## Art handover (while ChatGPT cannot write to GitHub)
+
+1. ChatGPT reads this repository, then delivers art as files: one object per
+   image, drawn large, on flat #FF00FF magenta, following
+   `docs/art-technical-spec.md`, with a short handover note (what each file is,
+   target size, open checks) and any suggested note entries.
+2. The director passes the files to Claude, for example as a ZIP laid out like
+   this repository (`art/source/<area>/`, `art/<area>-handover.md`, `notes/`).
+3. Claude commits the source art unchanged under `art/source/`, cuts it into
+   game sprites under `art/processed/`, builds it into the game, tests it, adds
+   gameplay screenshots under `art/screenshots/`, writes an integration report
+   in `art/`, and records ChatGPT's suggested note entries (clearly marked as
+   ChatGPT's) in `notes/`.
+4. ChatGPT reviews the integration report and screenshots for the next batch.
+
+Art in the game is preliminary until the director approves it.
 
 ## Public-repository rule
 

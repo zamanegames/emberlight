@@ -48,6 +48,12 @@ Link to related work where useful.
 - **Rationale:** Chosen from ChatGPT's visual-direction work.
 - **Impact / follow-up:** All new art follows Lantern Gothic. The individual batch 1 assets are preliminary and need technical validation; they are not approved as final.
 
+### 2026-12-22: Claude manages the repository and the game's visual integration
+
+- **Answer / decision:** ChatGPT cannot push to GitHub, so Claude commits everything: code, ChatGPT's art and integration work. Claude also manages the game's visual side in code (cutting, integrating, testing art); ChatGPT designs and draws. Claude's scheduled daily and weekly runs stay as they are.
+- **Rationale:** Only Claude has write access.
+- **Impact / follow-up:** Art handover process in `AI_WORKFLOW.md`; README, CLAUDE.md and CHATGPT.md updated.
+
 ### YYYY-MM-DD — Question or decision
 
 - **Answer / decision:**

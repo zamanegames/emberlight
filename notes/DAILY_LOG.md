@@ -33,3 +33,4 @@ assets, code, or other relevant files.
 - **Claude (integration):**
   - Cut batch 1 to game size, made day and night cottages, red and gold tree variants and 4 flame frames, and built them into the game's pixel-art surface. Tests passed; rules unchanged. Report and screenshots: [`art/emberfall-batch1-integration.md`](../art/emberfall-batch1-integration.md).
   - Status of the open checks: windows handled in code (day and night versions); tree variety partly handled (colours and mirroring, new shapes wanted); Emberlight base perspective still open.
+- **Claude, repository:** README rewritten (what's where, who does what, licences); art handover process added to `AI_WORKFLOW.md`, `CLAUDE.md` and `CHATGPT.md`; decision recorded that Claude commits for both assistants while ChatGPT cannot write.
