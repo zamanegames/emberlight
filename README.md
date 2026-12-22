@@ -65,7 +65,7 @@ flowchart TB
     G -. "reads" .-> R
 ```
 
-ChatGPT can read this repository but cannot write to it yet, so Claude commits for both. Claude's scheduled **daily** run improves the game and pushes a public copy here; the **weekly** run reviews the week and records the plan.
+ChatGPT can read this repository but cannot write to it yet, so Claude commits for both. Claude's scheduled **daily** run improves the game and pushes a copy here; the **weekly** run reviews the week and records the plan.
 
 ## How new art gets into the game
 
@@ -114,4 +114,4 @@ emberlight/
 
 The game's art is our own (ChatGPT's batches) plus free third-party pixel art (LPC) used as a stand-in until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game.
 
-**Visibility:** this repository is public. Do not put credentials, personal information, or confidential material here.
+**Visibility:** this repository is **private** (since 2026-12-22): only the director and the assistants he connects can see it. Still never put passwords, keys or other credentials here.

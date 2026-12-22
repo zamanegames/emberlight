@@ -54,6 +54,12 @@ Link to related work where useful.
 - **Rationale:** Only Claude has write access.
 - **Impact / follow-up:** Art handover process in `AI_WORKFLOW.md`; README, CLAUDE.md and CHATGPT.md updated.
 
+### 2026-12-22: The repository is private and holds everything
+
+- **Answer / decision:** The director made the repository private and keeps the full game here: code, art, design docs and notes.
+- **Rationale:** An unfinished game shouldn't be open to copying; both assistants can still use a private repository.
+- **Impact / follow-up:** Visibility notes updated. No credentials in the repository.
+
 ### YYYY-MM-DD — Question or decision
 
 - **Answer / decision:**

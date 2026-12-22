@@ -51,7 +51,9 @@ Emberlight.
 
 Art in the game is preliminary until the director approves it.
 
-## Public-repository rule
+## Repository visibility
 
-This repository is public. Do not write secrets, private personal data, or
-confidential material into files, commit messages, or issue text.
+This repository is private (since 2026-12-22). Only the director and the
+assistants he connects can read it. Do not write passwords, API keys or other
+credentials into files, commit messages, or issue text. If the repository is
+ever made public again, its whole history becomes public too, so check it first.
