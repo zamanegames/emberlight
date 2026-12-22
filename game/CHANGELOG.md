@@ -45,6 +45,12 @@
 - v0.39 + visuals, live session 3 (21 Dec 2026): Oruun's fight is drawn in 2D pixel art (V2): the god's night-sky head looms over the arena and fights from his eyes, a dream rift marks his place on the board, star-glass floor, the lake, lit idols, the hero's lantern, projectiles, slash arcs, bursts, numbers, stage banners, a red edge when you are hit. Same rules, same taps.
 
 
+## v0.41 (22 Dec 2026, live session): ChatGPT's art goes in
+- Linas approved art batches 02 and 03. New monsters, champions, quest bosses, village buildings, birch and rowan, the Emberlight basin, the deep's floor and walls, the way down, several icons and the title picture.
+- The Mothling flutters (4 frames) on the surface map and in fights there.
+- Champions stand larger in their arenas.
+- New files: art-load.js (loads px/art/, then game.js) and px/art/. Rules, numbers and saves unchanged.
+
 ## Visuals live (22 Dec 2026, on top of v0.39): new look on the surface
 - The surface map and its fights are drawn in real pixel art (LPC Revised), top-down, 32 px tiles: blended grass, paths, ponds and the lake, autumn trees, hedgerow walls, cottages in Emberfall, a windmill, graves and statues; dusk gold, night blue, lantern and Emberlight light pools; fog of war; the hero is an animated archer, axe fighter or staff mage by path. No rules, numbers or saves changed.
 - Visuals live (22 Dec, later): the first art drawn for Oruun Sleeps (by ChatGPT, Lantern Gothic): new cottages with windows that light up at dusk, four autumn trees, and Emberlights with a living flame. Rules unchanged.

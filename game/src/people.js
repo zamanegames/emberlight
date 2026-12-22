@@ -113,11 +113,11 @@ V.person=()=>{const id=S.person,P=PEOPLE[id],m=(S.folk||{})[id],lend=canLend(id)
    the dream came (the hero's story: why you, why now). Step 3: a small boss waits nearby, one the class's own weapon answers.
    The villager who gave it (Bram, Hild, or, since v0.37, Master Orrin at his kiln) talks you through it. q.st: 1 kill, 2 find, 3 boss, 9 done. '#' = the hero's name. */
 Object.assign(EN,{
- stumpfather:{name:'The Stump-father',kind:'What grew out of the tree Bram spared',spr:'thornling',style:'ranged',body:'plant',hp:46,atk:6,def:1,pat:['hit','heavy','hit','heavy'],xp:20,gold:20,mob:true,qb:'bram',spd:2,sense:3,leash:1,
+ stumpfather:{name:'The Stump-father',kind:'What grew out of the tree Bram spared',spr:(typeof window!=='undefined'&&window.ART&&ART.img['stump-father'])?'art_stump':'thornling',style:'ranged',body:'plant',hp:46,atk:6,def:1,pat:['hit','heavy','hit','heavy'],xp:20,gold:20,mob:true,qb:'bram',spd:2,sense:3,leash:1,
   tell:'A walking stump as tall as a door, rooted where it stands. It flings thorns from a distance and hates anything that comes close.'},
- lampeater:{name:'The Lamp-eater',kind:'The moth that ate Aske\'s lamp',spr:'mothling',style:'magic',body:'wing',hp:42,atk:6,def:0,pat:['hit','veil','heavy','hit'],xp:20,gold:20,mob:true,qb:'hild',spd:3,sense:3,leash:1,
+ lampeater:{name:'The Lamp-eater',kind:'The moth that ate Aske\'s lamp',spr:(typeof window!=='undefined'&&window.ART&&ART.img['lamp-eater'])?'art_lamp':'mothling',style:'magic',body:'wing',hp:42,atk:6,def:0,pat:['hit','veil','heavy','hit'],xp:20,gold:20,mob:true,qb:'hild',spd:3,sense:3,leash:1,
   tell:'A moth as wide as a cart, still glowing with somebody else\'s lamplight. It hides in its own dust, then comes in with its light.'},
- drainmouth:{name:'The Drain-mouth',kind:'What pushes the marsh up the kiln drain',spr:'bogspawn',style:'melee',body:'fluid',hp:50,atk:6,def:1,pat:['hit','undertow','heavy','hit'],xp:20,gold:20,mob:true,qb:'orrin',spd:2,sense:3,leash:1,
+ drainmouth:{name:'The Drain-mouth',kind:'What pushes the marsh up the kiln drain',spr:(typeof window!=='undefined'&&window.ART&&ART.img['drain-mouth'])?'art_drain':'bogspawn',style:'melee',body:'fluid',hp:50,atk:6,def:1,pat:['hit','undertow','heavy','hit'],xp:20,gold:20,mob:true,qb:'orrin',spd:2,sense:3,leash:1,
   tell:'A mouth in the reeds the size of a well, with an arm of black water. It grabs what stands beside it and pulls.'}
 });
 const CHAIN={

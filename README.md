@@ -27,7 +27,7 @@
 | **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Damage types against monster bodies; read the enemy and choose |
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
-| **Stage** | Prototype v0.39 with the new pixel-art surface (December 2026). No deadline |
+| **Stage** | Prototype v0.41 with ChatGPT's art in the game (December 2026). No deadline |
 
 ## Where we are now
 
@@ -41,10 +41,11 @@
 | Emberlight base, front-facing redraw | 🟡 Open ([Q4](notes/QUESTIONS_AND_DECISIONS.md)) |
 | Weapons on the hero | ✅ Posed in every direction, with swing trails and staff glows ([weapon art spec](docs/weapon-art-spec.md)) |
 | Weapon art (all 12, ChatGPT batch 1) | ✅ In the game: each weapon's own look in the hand and its own icon ([report](art/weapons-batch1-integration.md)) |
+| ChatGPT art batches 02 and 03: monsters, champions, quest bosses, village buildings, deep floor and walls, icons, title, Mothling flutter | ✅ In the game, approved 22 Dec ([02](art/batch-02-integration.md), [03](art/batch-03-integration.md)) |
 | Class special attacks (Warrior heavy, Ranger skills, Mage area spells) | ⏳ Decided, being built by the daily run |
-| More buildings, tree shapes, props | ⏳ Next art batch |
-| People and monsters in our own art | ⏳ Later (still free stand-in art) |
-| The underground and boss arenas in pixel art | ⏳ Later (still the older 3D view) |
+| Way-up stairs, more animations, deep props | ⏳ Next art batch |
+| People and demigods in our own art | ⏳ Later (heroes are still free stand-in art) |
+| The underground and boss arenas | 🟡 New deep tiles in; still the older 3D view |
 
 ## The art so far
 

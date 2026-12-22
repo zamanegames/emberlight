@@ -8,6 +8,6 @@ assert js.count('/*@PX*/\n')==1
 js=js.replace('/*@PX*/\n',px)
 open(d+'game.js','w').write(js)
 shell=open(d+'shell.html').read()
-assert 'src="game.js"' in shell
+assert 'src="art-load.js"' in shell
 open(d+'index.html','w').write(shell)
 print('built',len(js),'bytes of game code; index.html',len(shell),'bytes')

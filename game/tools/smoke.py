@@ -8,7 +8,7 @@ open(D+'/_local.html','w').write(html);os.makedirs(D+'/shots',exist_ok=True)
 CHROME=next((p for p in ['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'] if os.path.exists(p)),None)
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path=CHROME,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
+        b=await p.chromium.launch(executable_path=CHROME,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files'])
         cx=await b.new_context(viewport={'width':390,'height':800},device_scale_factor=2,has_touch=True,is_mobile=True)
         pg=await cx.new_page();errs=[]
         pg.on('pageerror',lambda e: errs.append('PAGEERR '+str(e.stack)[:600]))

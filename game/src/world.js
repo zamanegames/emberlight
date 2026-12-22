@@ -1,3 +1,10 @@
+if(typeof window!=='undefined'&&window.ART&&ART.img.jerkin)ITEM.jerkin.icon='i_jerkin'; // ChatGPT art
+if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // ChatGPT art: ChatGPT's cave floor, wall face, wall top and stairs
+  tileCanvas=function(type,v,nb,f){const im=type==='cave'?I[v===1?'slate-b':v===4?'fracture':'slate']:type==='cavewall'?I.wall:type==='cavetop'?I['wall-top']:type==='down'?I.descent:null; // the way up keeps its light steps: the batch has no 'up' stairs
+    if(!im)return old(type,v,nb,f);const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(im,0,0);
+    if(type==='cavetop'){x.fillStyle='rgba(6,5,8,.66)';x.fillRect(0,0,32,32);} // cap drawn dark, so walls and floor stay apart
+    if(type==='cave'&&v===3)for(const [i,j] of [[4,6],[19,21],[24,8]]){x.fillStyle='#2a6a5a';x.fillRect(i-1,j,6,3);x.fillStyle='#4ab89a';x.fillRect(i,j,4,2);x.fillStyle='#b8fff0';x.fillRect(i+1,j,2,1);} // the glow-moss stays
+    return c;};}
 function render(){
   if(S.end==='fallen'&&S.screen==='map'){S.c=null;S.screen='ending';} // v0.20: at 100 Stir Emberfall falls asleep
   head();
@@ -114,6 +121,7 @@ function look(L,t,c,r){
   if(isArenaL(L))return arenaLook(arenaOfL(L),t,c,r,h,d);
   if(L==='d'){
     const F={top:'cave',v:h%2};
+    if(typeof window!=='undefined'&&window.ART&&ART.img.slate){const q=(Math.imul(c*374761+r*668265+1,2246822519)>>>13)%100;F.v=q<8?4:q<36?1:0;} // mixed floor by cell, no checkerboard
     switch(t){
       case '#':return {top:'cavetop',v:0,side:'cavewall'};
       case '~':return {top:'water',v:h%2,anim:3};
@@ -287,8 +295,8 @@ function buildWorld(){
   const chests=CHESTS.map(([L,c,r])=>{const m=card('chest',1);m.userData.base.copy(at(L,c,r));m.userData.kind='house';m.userData.L=L;return m;});
   const frags=FRAGS.map(([L,c,r])=>{const m=card('frag',1);m.userData.base.copy(at(L,c,r));m.userData.kind='wisp';m.userData.L=L;return m;});
   const mobs=[];
-  function ensureMobs(){while(mobs.length<S.mobs.length){const k=S.mobs[mobs.length].k,m=card(EN[k].spr,k==='nightmare'?1.3:EN[k].champ?1.6:EN[k].qb?1.75:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);}} // v0.28: a class quest's small boss stands tall
-  if(S.mobs)ensureMobs();else SPAWN.forEach(([k])=>{const m=card(EN[k].spr,EN[k].champ?1.6:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);});
+  function ensureMobs(){while(mobs.length<S.mobs.length){const k=S.mobs[mobs.length].k,m=card(EN[k].spr,k==='nightmare'?1.3:EN[k].champ?2.3:EN[k].qb?1.75:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);}} // v0.28: a class quest's small boss stands tall
+  if(S.mobs)ensureMobs();else SPAWN.forEach(([k])=>{const m=card(EN[k].spr,EN[k].champ?2.3:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);});
   // v0.14: a small badge over every monster with a temper, so you can read a fight before you take it
   const badgeTex={};
   function badgeOf(tr){if(badgeTex[tr])return badgeTex[tr];const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');

@@ -1,6 +1,6 @@
 # Art batch 03 and Mothling flutter (ChatGPT): integration report, 22 December 2026
 
-**Status: private preview only. Nothing approved, nothing released.** The live game is unchanged (v0.40). The preview is now built on v0.40.
+**Status: approved by the director on 22 Dec 2026 and in the game since v0.41.** The text below is the preview report.
 Preview (director only): https://claude.ai/artifact/71Zt1syod9Xh9kc6LTNucf
 **Rollback:** the button at the top right cycles batch 03 > batch 02 > current art.
 

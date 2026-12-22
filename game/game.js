@@ -519,6 +519,8 @@ const mul=(h,f)=>{const c=hex(h).map(v=>Math.max(0,Math.min(255,Math.round(v*f))
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const sprCache={};
 function spr(name,frame){ // 32x32 canvas
+  const B=window.ART;if(B&&B.map[name]){const k='art|'+name;if(sprCache[k])return sprCache[k];const i=B.img[B.map[name]];
+    if(i){const s=Math.max(i.width,i.height),c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(i,(s-i.width)/2,s-i.height);c.art=B.size[name]||0;if(name==='mothling')c.frames=B.img['mothling-flutter']||null;return sprCache[k]=c;}}
   const key=name+'|'+(frame||0);if(sprCache[key])return sprCache[key];
   const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');
   const p=(c,i,j,w=1,h=1)=>{x.fillStyle=c;x.fillRect(i,j,w,h);};
@@ -553,7 +555,7 @@ function spr(name,frame){ // 32x32 canvas
 }
 const urls={};
 function url(name,bg){if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
- const k=name+(bg||'');if(urls[k])return urls[k];try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,32,32);}x.drawImage(spr(name),0,0);return urls[k]=cv.toDataURL();}catch(e){return '';}}
+ const k=name+(bg||'');if(urls[k])return urls[k];try{const src=spr(name),n=window.ART&&ART.map[name]?Math.max(32,src.width):32,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n);}x.drawImage(src,0,0,n,n);return urls[k]=cv.toDataURL();}catch(e){return '';}}
 const portrait=name=>url(name,'#221d2a');
 
 /* ---------- ground textures, 32x32, with ragged borders where two kinds of ground meet ---------- */
@@ -2809,7 +2811,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.40.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.41.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3116,11 +3118,11 @@ V.person=()=>{const id=S.person,P=PEOPLE[id],m=(S.folk||{})[id],lend=canLend(id)
    the dream came (the hero's story: why you, why now). Step 3: a small boss waits nearby, one the class's own weapon answers.
    The villager who gave it (Bram, Hild, or, since v0.37, Master Orrin at his kiln) talks you through it. q.st: 1 kill, 2 find, 3 boss, 9 done. '#' = the hero's name. */
 Object.assign(EN,{
- stumpfather:{name:'The Stump-father',kind:'What grew out of the tree Bram spared',spr:'thornling',style:'ranged',body:'plant',hp:46,atk:6,def:1,pat:['hit','heavy','hit','heavy'],xp:20,gold:20,mob:true,qb:'bram',spd:2,sense:3,leash:1,
+ stumpfather:{name:'The Stump-father',kind:'What grew out of the tree Bram spared',spr:(typeof window!=='undefined'&&window.ART&&ART.img['stump-father'])?'art_stump':'thornling',style:'ranged',body:'plant',hp:46,atk:6,def:1,pat:['hit','heavy','hit','heavy'],xp:20,gold:20,mob:true,qb:'bram',spd:2,sense:3,leash:1,
   tell:'A walking stump as tall as a door, rooted where it stands. It flings thorns from a distance and hates anything that comes close.'},
- lampeater:{name:'The Lamp-eater',kind:'The moth that ate Aske\'s lamp',spr:'mothling',style:'magic',body:'wing',hp:42,atk:6,def:0,pat:['hit','veil','heavy','hit'],xp:20,gold:20,mob:true,qb:'hild',spd:3,sense:3,leash:1,
+ lampeater:{name:'The Lamp-eater',kind:'The moth that ate Aske\'s lamp',spr:(typeof window!=='undefined'&&window.ART&&ART.img['lamp-eater'])?'art_lamp':'mothling',style:'magic',body:'wing',hp:42,atk:6,def:0,pat:['hit','veil','heavy','hit'],xp:20,gold:20,mob:true,qb:'hild',spd:3,sense:3,leash:1,
   tell:'A moth as wide as a cart, still glowing with somebody else\'s lamplight. It hides in its own dust, then comes in with its light.'},
- drainmouth:{name:'The Drain-mouth',kind:'What pushes the marsh up the kiln drain',spr:'bogspawn',style:'melee',body:'fluid',hp:50,atk:6,def:1,pat:['hit','undertow','heavy','hit'],xp:20,gold:20,mob:true,qb:'orrin',spd:2,sense:3,leash:1,
+ drainmouth:{name:'The Drain-mouth',kind:'What pushes the marsh up the kiln drain',spr:(typeof window!=='undefined'&&window.ART&&ART.img['drain-mouth'])?'art_drain':'bogspawn',style:'melee',body:'fluid',hp:50,atk:6,def:1,pat:['hit','undertow','heavy','hit'],xp:20,gold:20,mob:true,qb:'orrin',spd:2,sense:3,leash:1,
   tell:'A mouth in the reeds the size of a well, with an arm of black water. It grabs what stands beside it and pulls.'}
 });
 const CHAIN={
@@ -3563,6 +3565,13 @@ function journalView(){const inVillage=S.back==='village',ids=Object.keys(QUESTS
   ${sec?jSection(sec[0]):''}
   ${btn('back','','Done','','go')}`;}
 
+if(typeof window!=='undefined'&&window.ART&&ART.img.jerkin)ITEM.jerkin.icon='i_jerkin'; // ChatGPT art
+if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // ChatGPT art: ChatGPT's cave floor, wall face, wall top and stairs
+  tileCanvas=function(type,v,nb,f){const im=type==='cave'?I[v===1?'slate-b':v===4?'fracture':'slate']:type==='cavewall'?I.wall:type==='cavetop'?I['wall-top']:type==='down'?I.descent:null; // the way up keeps its light steps: the batch has no 'up' stairs
+    if(!im)return old(type,v,nb,f);const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(im,0,0);
+    if(type==='cavetop'){x.fillStyle='rgba(6,5,8,.66)';x.fillRect(0,0,32,32);} // cap drawn dark, so walls and floor stay apart
+    if(type==='cave'&&v===3)for(const [i,j] of [[4,6],[19,21],[24,8]]){x.fillStyle='#2a6a5a';x.fillRect(i-1,j,6,3);x.fillStyle='#4ab89a';x.fillRect(i,j,4,2);x.fillStyle='#b8fff0';x.fillRect(i+1,j,2,1);} // the glow-moss stays
+    return c;};}
 function render(){
   if(S.end==='fallen'&&S.screen==='map'){S.c=null;S.screen='ending';} // v0.20: at 100 Stir Emberfall falls asleep
   head();
@@ -3679,6 +3688,7 @@ function look(L,t,c,r){
   if(isArenaL(L))return arenaLook(arenaOfL(L),t,c,r,h,d);
   if(L==='d'){
     const F={top:'cave',v:h%2};
+    if(typeof window!=='undefined'&&window.ART&&ART.img.slate){const q=(Math.imul(c*374761+r*668265+1,2246822519)>>>13)%100;F.v=q<8?4:q<36?1:0;} // mixed floor by cell, no checkerboard
     switch(t){
       case '#':return {top:'cavetop',v:0,side:'cavewall'};
       case '~':return {top:'water',v:h%2,anim:3};
@@ -3852,8 +3862,8 @@ function buildWorld(){
   const chests=CHESTS.map(([L,c,r])=>{const m=card('chest',1);m.userData.base.copy(at(L,c,r));m.userData.kind='house';m.userData.L=L;return m;});
   const frags=FRAGS.map(([L,c,r])=>{const m=card('frag',1);m.userData.base.copy(at(L,c,r));m.userData.kind='wisp';m.userData.L=L;return m;});
   const mobs=[];
-  function ensureMobs(){while(mobs.length<S.mobs.length){const k=S.mobs[mobs.length].k,m=card(EN[k].spr,k==='nightmare'?1.3:EN[k].champ?1.6:EN[k].qb?1.75:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);}} // v0.28: a class quest's small boss stands tall
-  if(S.mobs)ensureMobs();else SPAWN.forEach(([k])=>{const m=card(EN[k].spr,EN[k].champ?1.6:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);});
+  function ensureMobs(){while(mobs.length<S.mobs.length){const k=S.mobs[mobs.length].k,m=card(EN[k].spr,k==='nightmare'?1.3:EN[k].champ?2.3:EN[k].qb?1.75:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);}} // v0.28: a class quest's small boss stands tall
+  if(S.mobs)ensureMobs();else SPAWN.forEach(([k])=>{const m=card(EN[k].spr,EN[k].champ?2.3:1.2);m.userData.kind=EN[k].champ||k;mobs.push(m);});
   // v0.14: a small badge over every monster with a temper, so you can read a fight before you take it
   const badgeTex={};
   function badgeOf(tr){if(badgeTex[tr])return badgeTex[tr];const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');
@@ -4542,7 +4552,7 @@ function buildWorld(){
     function buildGround(){const [c,x]=mk(W*TS,HH*TS);
       for(let r=0;r<HH;r++)for(let cc=0;cc<W;cc++){const t=T(cc,r),f=(t==='q'?SAND:DIRT)[Math.floor(hsh(cc,r,1)*6)];x.drawImage(IMG.terrain,f[0],f[1],32,32,cc*TS,r*TS,32,32);
         if(t==='"'){x.fillStyle='rgba(60,34,16,.35)';for(let j=4;j<32;j+=7)x.fillRect(cc*TS,r*TS+j,32,2);}
-        if(t==='v'){x.fillStyle='#120c0a';x.fillRect(cc*TS+4,r*TS+4,24,24);for(let j=0;j<4;j++){x.fillStyle=['#8a8276','#6e675d','#4e4840','#2e2a26'][j];x.fillRect(cc*TS+5,r*TS+6+j*5,22,4);}x.strokeStyle='#3a342c';x.strokeRect(cc*TS+4.5,r*TS+4.5,23,23);}
+        if(t==='v'&&window.ART&&ART.img.descent)x.drawImage(ART.img.descent,cc*TS,r*TS);else if(t==='v'){x.fillStyle='#120c0a';x.fillRect(cc*TS+4,r*TS+4,24,24);for(let j=0;j<4;j++){x.fillStyle=['#8a8276','#6e675d','#4e4840','#2e2a26'][j];x.fillRect(cc*TS+5,r*TS+6+j*5,22,4);}x.strokeStyle='#3a342c';x.strokeRect(cc*TS+4.5,r*TS+4.5,23,23);}
         if(t==='s'){for(let j=0;j<4;j++){x.fillStyle=['#a89e8e','#8a8276','#6e675d','#56504a'][j];x.fillRect(cc*TS+2,r*TS+4+j*7,28,6);}}}
       autotile(x,(a,b)=>kind(T(a,b))==='G',0,0,0,192,2,GRASS);
       autotile(x,(a,b)=>kind(T(a,b))==='W',0,320,0,416,2,null);
@@ -4559,7 +4569,7 @@ function buildWorld(){
     function buildProps(){const P=[];const add=(c,r,y,f,o)=>P.push(Object.assign({c,r,y,f},o||{}));
       for(let r=0;r<HH;r++)for(let c=0;c<W;c++){const t=T(c,r),h=hsh(c,r,7),X0=c*TS,Y0=r*TS;
         switch(t){
-          case 't':add(c,r,Y0+28,'tree',{k:['ta','tar','tb','tbg'][Math.floor(h*4)],fl:hsh(c,r,11)<.5});break;
+          case 't':add(c,r,Y0+28,'tree',{k:['ta','tar','tb','tbg'][Math.floor(h*4)],fl:hsh(c,r,11)<.5,art:window.ART&&hsh(c,r,19)<.3?(hsh(c,r,20)<.5?'birch':'rowan'):null});break;
           case 'a':add(c,r,Y0+28,'tree',{k:h<.5?'tb':'ta',fl:hsh(c,r,11)<.5,apple:1});break;
           case 'p':add(c,r,Y0+28,'tree',{k:h<.5?'pine':'pine2'});break;
           case 'o':add(c,r,Y0+26,'img',{im:'rocks',s:h<.4?[128,0,64,64]:h<.7?[64,64,64,32]:[128,64,32,32]});break;
@@ -4585,7 +4595,7 @@ function buildWorld(){
     function gateGone(c,r){const lay=LAY.s;return !!(lay&&lay.gated.find(q=>q.c===c&&q.r===r&&q.gone));}
     function drawProp(p,t){const sx=p.c*TS-camX,sy=p.y-camY;
       switch(p.f){
-        case 'tree':{const sw=Math.sin(t*1.2+p.c*.7)*.6;if(EF[p.k]){const e=EF[p.k];efDraw(e,sx+16+sw,sy+4,p.fl);}else{const s=TR[p.k];g.drawImage(IMG.trees,s[0],s[1],s[2],s[3],Math.round(sx+16-48+sw),Math.round(sy-s[3]+6),s[2],s[3]);}
+        case 'tree':{const sw=Math.sin(t*1.2+p.c*.7)*.6;const ni=p.art&&window.ART&&ART.img[p.art];if(ni){g.drawImage(ni,Math.round(sx+16-48+sw),Math.round(sy+4-112));break;}if(EF[p.k]){const e=EF[p.k];efDraw(e,sx+16+sw,sy+4,p.fl);}else{const s=TR[p.k];g.drawImage(IMG.trees,s[0],s[1],s[2],s[3],Math.round(sx+16-48+sw),Math.round(sy-s[3]+6),s[2],s[3]);}
           if(p.apple){g.fillStyle='#d8301c';for(let n=0;n<5;n++)g.fillRect(Math.round(sx+16-28+hsh(p.c,p.r,n)*56),Math.round(sy-90+hsh(p.r,p.c,n)*50),2,2);}break;}
         case 'img':{const s=p.s,sw=p.sway?Math.round(Math.sin(t*1.6+p.c)*1):0;g.drawImage(IMG[p.im],s[0],s[1],s[2],s[3],Math.round(sx+16-s[2]/2)+sw,Math.round(sy-s[3]+4),s[2],s[3]);break;}
         case 'bush':{if(p.gate&&gateGone(p.c,p.r))break;for(let n=0;n<p.n;n++){const b=p.wall?BUSH[Math.floor(hsh(p.c,p.r,20+n)*10)]:p.b;g.drawImage(IMG.plants,b[0],b[1],32,32,Math.round(sx-6+n*(p.n>2?10:14)+hsh(p.c,p.r,n)*4),Math.round(sy-30+(n%2)*3),32,32);}break;}
@@ -4663,17 +4673,18 @@ function buildWorld(){
     function tint(img,sx,sy,sz,col){tx.clearRect(0,0,192,192);tx.globalCompositeOperation='source-over';tx.drawImage(img,sx,sy,sz,sz,0,0,sz,sz);tx.globalCompositeOperation='source-in';tx.fillStyle=col;tx.fillRect(0,0,sz,sz);tx.globalCompositeOperation='source-over';}
     /* ---- every other figure: the 3D view's cards, drawn flat at their place ---- */
     function cardDraw(m,yRef,ghost){const u=m.userData,im=m.material.map&&m.material.map.image;if(!im)return;const ga=g.globalAlpha;
-      const sz=u.size,k=sz>=2.2?2:sz>=1.45?1.5:1,w=32*k,h=32*k*Math.max(.04,m.scale.y),flip=m.scale.x<0;
+      const sz=u.size,k=sz>=2.2?2:sz>=1.45?1.5:1,w=im.art||32*k,h=w*Math.max(.04,m.scale.y),flip=m.scale.x<0; // im.art: ChatGPT art
       const x=m.position.x*TS-camX,y=(u.base.z+.1)*TS-camY,lift=Math.max(0,(m.position.y-u.base.y))*TS;
       if(!ghost&&m.userData.sh&&m.userData.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(u.base.x*TS-camX,y,w*.32,3.5,0,0,7);g.fill();}
       g.save();g.translate(Math.round(x),Math.round(y-lift));if(flip)g.scale(-1,1);if(m.rotation.z)g.rotate(-m.rotation.z*(flip?-1:1));
       if(m.material.transparent&&m.material.opacity<1)g.globalAlpha=ga*m.material.opacity;
-      g.drawImage(im,0,0,im.width,im.height,-w/2,-h,w,h);
-      const c=m.material.color;if(!ghost&&(c.g<.95||u.white>0)){tint(im,0,0,im.width,u.white>0?'#ffffff':'#ff3020');g.globalAlpha=u.white>0?.9:Math.min(.8,1-c.g);g.drawImage(tc,0,0,im.width,im.height,-w/2,-h,w,h);}
+      const strip=im.frames,src=strip||im,sw=strip?64:im.width,sh=strip?64:im.height,sx=strip?(Math.floor(clock/.12+m.id%4)%4)*64:0; // 120 ms a frame, each moth on its own beat
+      g.drawImage(src,sx,0,sw,sh,-w/2,-h,w,h);
+      const c=m.material.color;if(!ghost&&(c.g<.95||u.white>0)){tint(src,sx,0,sw,u.white>0?'#ffffff':'#ff3020');g.globalAlpha=u.white>0?.9:Math.min(.8,1-c.g);g.drawImage(tc,0,0,sw,sh,-w/2,-h,w,h);}
       g.restore();g.globalAlpha=ga;}
     function beaconDraw(i,m,t){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY,lit=!!(S.lit&&S.lit[i]);
-      efDraw(EF.eb,x,y+2,false);
-      if(lit){const f=Math.floor(t*9+i)%4,e=EF.ef;g.drawImage(IMG.emberfall,e[0]+f*24,e[1],24,36,Math.round(x-12),Math.round(y-36-26),24,36);}}
+      const basin=window.ART&&ART.img.basin;if(basin)g.drawImage(basin,Math.round(x-20),Math.round(y+2-46));else efDraw(EF.eb,x,y+2,false);
+      if(lit){const f=Math.floor(t*9+i)%4,e=EF.ef;g.drawImage(IMG.emberfall,e[0]+f*24,e[1],24,36,Math.round(x-12),Math.round(y-36-26-(basin?12:0)),24,36);}} // ChatGPT art: foot 38 px above the base, in the bowl
     function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;cottage(x,y+4,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5);}
     /* ---- fight effects (same events as the 3D view: run(f)) ---- */
     let ps=[],projs=[],arcs=[],shake=0,flash=0,rings=[],charge=0; // v0.40: rings = shock rings on the ground (the Warrior's Heavy), charge = its wind-up glow
@@ -4700,8 +4711,8 @@ function buildWorld(){
       if(tapTile(c,r)){tapFx={c,r,t:0};sfx('ui');}else status();});
     let tapFx=null;
     /* ---- the frame ---- */
-    let lastHX=null,lastHY=null;
-    function draw(ms,dt,hu,F,fight){const t=ms/1000,vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
+    let lastHX=null,lastHY=null,clock=0;
+    function draw(ms,dt,hu,F,fight){const t=ms/1000;clock=t;const vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
       if(!ground){ground=buildGround();props=buildProps();}
       const nh=Math.round(BW*vh/vw);if(nh!==BH){BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}

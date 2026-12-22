@@ -36,3 +36,6 @@ The game loads them from one packed sheet: [`../game/px/emberfall.png`](../game/
 ## Next
 
 The next batch is proposed at the end of the [latest integration report](emberfall-batch1-integration.md): a front-facing Emberlight base, different tree shapes and a pine, more buildings, and props.
+
+## Batches 02 and 03 (approved 22 Dec 2026)
+Originals: `source/batch-02/`, `source/batch-03/`. In game: `../game/px/art/` (current versions; the title picture saved as JPEG for phones). Reports: `batch-02-integration.md`, `batch-03-integration.md`. `batch-02-preview/` is the old preview loader, kept for history.

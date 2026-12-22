@@ -1,12 +1,13 @@
 # Oruun Sleeps: Emberlight, the game code
 
-A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.39 plus the "new look" pixel-art surface).
+A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.41, with ChatGPT's art batches 1 to 3).
 
 | Path | What |
 |---|---|
-| `index.html`, `game.js` | The built game. Open `index.html` in a browser; it needs `px/` beside it. |
+| `index.html`, `art-load.js`, `game.js` | The built game. `art-load.js` loads `px/art/`, then `game.js`. Serve the folder over a local web server (`python3 -m http.server`): opening the file directly can block the art. |
+| `px/art/` | ChatGPT's approved drawings, batches 02 and 03. |
 | `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) the weapon drawings (`h_*`, `wi_*`) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
-| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, finds, classes, journal, world. `px.js` is a readable copy of the PX module that lives inside `world.js`. |
+| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, finds, classes, journal, world. `build.py` slots `px.js` into `world.js`. |
 | `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `pxshot.py` (screenshots of the pixel-art view). |
 | `DEV_NOTES.md`, `CHANGELOG.md` | The developer notes and the change history. |
 
@@ -31,6 +32,6 @@ python3 pxshot.py shots/px
 
 ## Art licence status
 
-Our own art (`px/emberfall.png`, from ChatGPT, see `../art/`) is ours to use.
+Our own art (`px/emberfall.png`, `px/art/`, the weapon drawings; from ChatGPT, see `../art/`) is ours to use.
 
 All scenery (ground, trees, plants, rocks, mushrooms, houses) and the archer hero are usable commercially, including on app stores, with credit (OGA-BY 3.0). The axe, the mage's robe and long hair, and the graves, statues and campfire are CC-BY-SA 3.0 / GPL 3.0 only, and are marked to be replaced before an app-store release (see Open questions in `notes/QUESTIONS_AND_DECISIONS.md`).

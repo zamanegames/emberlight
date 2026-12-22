@@ -1,6 +1,6 @@
 # Art batch 02 (ChatGPT): preview report, 22 December 2026
 
-**Status: preview only. Nothing approved, nothing released.** Built on v0.39; the live game has since moved to v0.40, so approved art must be wired onto v0.40 or newer.
+**Status: approved by the director on 22 Dec 2026 and in the game since v0.41.** The text below is the preview report.
 
 - Art, unchanged PNGs: `art/source/batch-02/` (53 files)
 - Preview loader: `art/batch-02-preview/b2.js` (its hooks are in `art/batch-02-preview/preview-hooks.patch`, not merged)

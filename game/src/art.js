@@ -73,6 +73,8 @@ const mul=(h,f)=>{const c=hex(h).map(v=>Math.max(0,Math.min(255,Math.round(v*f))
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const sprCache={};
 function spr(name,frame){ // 32x32 canvas
+  const B=window.ART;if(B&&B.map[name]){const k='art|'+name;if(sprCache[k])return sprCache[k];const i=B.img[B.map[name]];
+    if(i){const s=Math.max(i.width,i.height),c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(i,(s-i.width)/2,s-i.height);c.art=B.size[name]||0;if(name==='mothling')c.frames=B.img['mothling-flutter']||null;return sprCache[k]=c;}}
   const key=name+'|'+(frame||0);if(sprCache[key])return sprCache[key];
   const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');
   const p=(c,i,j,w=1,h=1)=>{x.fillStyle=c;x.fillRect(i,j,w,h);};
@@ -107,7 +109,7 @@ function spr(name,frame){ // 32x32 canvas
 }
 const urls={};
 function url(name,bg){if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
- const k=name+(bg||'');if(urls[k])return urls[k];try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,32,32);}x.drawImage(spr(name),0,0);return urls[k]=cv.toDataURL();}catch(e){return '';}}
+ const k=name+(bg||'');if(urls[k])return urls[k];try{const src=spr(name),n=window.ART&&ART.map[name]?Math.max(32,src.width):32,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n);}x.drawImage(src,0,0,n,n);return urls[k]=cv.toDataURL();}catch(e){return '';}}
 const portrait=name=>url(name,'#221d2a');
 
 /* ---------- ground textures, 32x32, with ragged borders where two kinds of ground meet ---------- */

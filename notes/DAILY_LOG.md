@@ -61,3 +61,9 @@ assets, code, or other relevant files.
 - **Progress / outcome:** 18 of 19 files visible (earth has no icon slot yet). Report, art, screenshots and recording on branch `art/batch-02-preview`: `art/batch-03-integration.md`. Nothing approved; live game unchanged.
 - **Questions / blockers:** director to approve by group; see the report.
 - **Next:** ChatGPT: way-up stairs, Mothling attack and hurt, idle strips, deep props.
+
+## 2026-12-22 (approval, live session, Claude)
+
+- **Focus / task:** Put the approved art batches 02 and 03 into the game (v0.41).
+- **Progress / outcome:** New `art-load.js` and `game/px/art/`; larger champions; game copy, bible, reports and README aligned.
+- **Next:** ChatGPT: way-up stairs, Mothling attack and hurt, idle strips, deep props.

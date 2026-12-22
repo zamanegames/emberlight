@@ -22,7 +22,7 @@ async def click(pg,a,v=None):
     await b.click();return True
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path=CHROME,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
+        b=await p.chromium.launch(executable_path=CHROME,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--allow-file-access-from-files'])
         cx=await b.new_context(viewport={'width':390,'height':800},device_scale_factor=1,has_touch=True,is_mobile=True)
         pg=await cx.new_page();errs=[]
         pg.on('pageerror',lambda e: errs.append('PAGEERR '+str(e.stack)[:600]))
