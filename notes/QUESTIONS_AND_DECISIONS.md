@@ -73,6 +73,18 @@ Link to related work where useful.
 - **Rationale:** Loot should be visible.
 - **Impact / follow-up:** Layer system built and in the game with stand-in weapons.
 
+### 2026-12-22: Every weapon gets its own art slot
+
+- **Answer / decision:** The director asked for the code to hold all the weapons that need designing, so their looks can be drawn. All 12 weapons now have their own art slot (`px/h_<id>.png`, or full layer sheets), and a single held-weapon drawing attaches to the hero's hand automatically.
+- **Rationale:** ChatGPT can design any weapon and it shows in the game as soon as Claude drops the file in.
+- **Impact / follow-up:** List of slots in `docs/weapon-art-spec.md`. Weapons added later get a slot the same way; the daily run lists them there.
+
+### 2026-12-22: Scheduled tasks updated
+
+- **Answer / decision:** The director asked to update both scheduled runs (daily development, weekly review) with tonight's changes.
+- **Rationale:** Keep the runs in step with the art pipeline.
+- **Impact / follow-up:** Both runs now know: Lantern Gothic art from ChatGPT; hero layers at 0.8 size; per-weapon slots; the repository is private and Claude commits for both; scheduled runs never touch `art/` or `game/px/`; class special attacks are the daily run's top priority, Warrior first.
+
 ### YYYY-MM-DD — Question or decision
 
 - **Answer / decision:**

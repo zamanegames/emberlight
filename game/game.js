@@ -245,7 +245,7 @@ const ARENAS={
    ' #=...,H,...=# ',
    '  #o.......o#  ',
    '   #########   ']},
-// v0.26 (answer 4, ROADMAP D): Corve's isle. Open ground, deep water all round, and four stands of reed. He shoots from the far bank, and starts 6 tiles off, not 4: he is a bow, and the whole idea of him is that he is out of reach (see the report, 7 Dec: asked the director to confirm):
+// v0.26 (answer 4, ROADMAP D): Corve's isle. Open ground, deep water all round, and four stands of reed. He shoots from the far bank, and starts 6 tiles off, not 4: he is a bow, and the whole idea of him is that he is out of reach (see the report, 7 Dec: asked Linas to confirm):
  // step into a reed bed and his shot loses you (no pin, and it lands 40% softer), but he poles round for the angle and that bed is trodden after.
  corve:{name:"The Huntsman's Isle",line:'A low island in black water, four stands of reed, and a hooded man on the far bank who has already seen you.',
   lt:.62,sky:[.1,.13,.14],lamp:0,floor:{'.':'marsh',',':'grass',':':'planks'},side:'earth',
@@ -1193,7 +1193,7 @@ const DIFF={
 /* v0.27 (review 2, plan item 6): grow: the attack bonus starts at 0 and rises by 1 with each of the first seals, up to atk. */
 const dif=()=>DIFF[S.diff]||DIFF.standard;
 const PATHS={might:{name:'Might',style:'melee',icon:'i_sword'},craft:{name:'Craft',style:'ranged',icon:'i_bow'},arcana:{name:'Arcana',style:'magic',icon:'i_wand'}};
-/* v0.20 (the director, 28 Nov): ONE talent web, no separate hybrid board. Three corners (Might, Craft, Arcana) bleed into each other like the
+/* v0.20 (Linas, 28 Nov): ONE talent web, no separate hybrid board. Three corners (Might, Craft, Arcana) bleed into each other like the
    Path of Exile passive tree. Where two corners meet the mix is its own class: Rogue (Might+Craft), Battlemage (Might+Arcana), Sentinel
    (Craft+Arcana, the arcane archer), and the Lamplighter heart in the middle. Design: project doc oruun-sleeps/talent-tree.md.
    Every node: region, size (small, notable, keystone), at [x,y] on the 360x420 web, links (the nodes it joins). You may learn a node
@@ -1510,7 +1510,7 @@ function fixSave(d){if(d&&d.hp!==undefined){if(!d.cls){d.cls='warrior';d.tal=['m
   if(!d.look)d.look={sex:'m',skin:1,hair:1};if(d.name===undefined)d.name=''; // v0.19: heroes from older saves get a default look
   if(d.flags)delete d.flags.scar; // v0.19: bosses always start fresh
   if(!d.c&&(d.aret||isArenaL(d.L))){const a=d.aret||{L:'s',px:NODES[0].c,pz:NODES[0].r};if(d.seen)for(const k in d.seen)if(isArenaL(k))delete d.seen[k];d.L=a.L;d.px=a.px;d.pz=a.pz;d.prev=[a.px,a.pz];d.aret=null;}}return d;}
-/* ---------- v0.20 (the director, 28 Nov, answer 40): ONE clock, the Stir. How far the Nightmare has come, how close Oruun is to waking.
+/* ---------- v0.20 (Linas, 28 Nov, answer 40): ONE clock, the Stir. How far the Nightmare has come, how close Oruun is to waking.
    0 to 100 in five named steps. Broken seals, every night, Nightmares at Emberfall's fences and unlit Emberlights raise it; Emberfall's
    Hearth pushes it back every dawn. At 100 Emberfall falls asleep. The old dream tide and the ward are gone: the dream on the map is
    simply where the Stir has reached (dreamReach), and every other effect hangs off the steps (STEPS). Design: emberfall-hearth.md. */
@@ -1786,7 +1786,7 @@ function startFight(key,node,mob,charge){
   const fed=m&&m.L==='s'&&dreamAt(m.c,m.r)&&m.k!=='nightmare';if(fed)atk+=2;
   const over=e.champ&&e.lvl?Math.max(0,S.lvl-e.lvl-1):0;if(over){hp=Math.round(hp*(1+.12*over));atk+=Math.round(over*.8);} // v0.16: a crowned champion rises to meet a hero who comes late
   const T=tempOf(m);if(T){hp=Math.round(hp*T.hp);atk+=T.atk;} // v0.13: tempers
-  if(key==='hob'&&(S.cls==='ranger'||S.cls==='mage')){hp=Math.round(hp*.85);atk-=1;} // v0.19 (the director, 28 Nov): Hob is softer on Rangers and Mages, whose arrows and fire he shrugs off
+  if(key==='hob'&&(S.cls==='ranger'||S.cls==='mage')){hp=Math.round(hp*.85);atk-=1;} // v0.19 (Linas, 28 Nov): Hob is softer on Rangers and Mages, whose arrows and fire he shrugs off
   {const D=dif();hp=Math.max(1,Math.round(hp*(e.mob&&D.mobHp?D.mobHp:D.hp))); /* v0.35 (review 3 cut 6, answer 51): monsters and champions x1.35 now that they run and call; v0.36: x1.3 now that they also shield a hurt friend; v0.38: x1.25 (the targets held two runs); demigods keep x1.4 (answer 50) */atk=Math.max(1,atk+(D.grow?Math.min(D.atk,sealsDone()):D.atk));} /* v0.27 (review 2): Standard's +3 starts at 0 and grows 1 with each broken seal */ // v0.14: difficulty
   S.c={hx:m?S.px:S.prev[0],hz:m?S.pz:S.prev[1],fx:m?m.c:site.c,fz:m?m.r:site.r,key,node,mob:m?mob:-1,name:m?mobName(m):e.name,tr:m?m.tr:'',hp,maxHp:hp,atk,def:e.def+(T&&T.def||0),shell:T&&T.def||0,pat:T&&T.pat,i:0,phase:1,thorn:6,
     brace:0,veil:false,briar:0,soaked:0,snared:0,burn:0,burnDmg:0,stun:false,lastT:null,riposte:false,prism:0,
@@ -3229,7 +3229,7 @@ function barkLine(last){
    1. Runs for its brood: a brood monster (not a champion, a story boss or a Nightmare) that drops to 30% health turns and runs for home,
       once a fight, instead of striking, two tiles at most. Never your very first monster (S.kills 0): the first fight teaches the basics. If you have not caught it by its next turn (beside it, or a net or snare on it), it gets away:
       the fight ends with nothing won and it is back with its brood, whole. A Frenzied one never runs; it turns savage instead.
-   2. Aldous's falling bell (answer 79, picked by the director): in his belfry, after a plain blow, he hacks at the bell rope nearest you (within 2).
+   2. Aldous's falling bell (answer 79, picked by Linas): in his belfry, after a plain blow, he hacks at the bell rope nearest you (within 2).
       The tiles round that rope glow red and the rope shudders; on his next turn its bell comes down there, so move out. It takes that rope
       away for good. This is on top of what he did already (once rung, he holds the rope beside you). */
 const FLEE=.3;
@@ -4476,7 +4476,7 @@ function buildWorld(){
     }
     return {ev,draw,num,set(v){if(v===on)return;on=v;cv.style.display=v?'block':'none';$('fxl').style.visibility=v?'hidden':'visible';if(v)key='';},get on(){return on;}};
   })();
-  /* ---------- visuals live (22 Dec): the pixel-art view of the surface. the director picked the "new look" prototype: real hand-drawn pixel art
+  /* ---------- visuals live (22 Dec): the pixel-art view of the surface. Linas picked the "new look" prototype: real hand-drawn pixel art
      (LPC Revised by Eliza Wyatt and the LPC character generator, credits in px/CREDITS.txt) drawn flat, top-down, 32 px a tile.
      It covers the surface map and fights on the surface; the deep and the boss arenas keep the 3D view for now. It draws the same
      game: tiles from MAPS.s, every card the 3D view keeps (monsters, people, chests, buildings) at its place, the 3D particles, the
@@ -4567,14 +4567,22 @@ function buildWorld(){
     /* ---- the hero: LPC sheets, 64 px frames, rows up/left/down/right ---- */
     const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};
     const ACT={ranged:{n:13,d:.62,sz:64},melee:{n:6,d:.34,sz:192},magic:{n:7,d:.5,sz:64}};
-    /* the hero in layers (22 Dec, the director: the weapon you carry shows on the hero): a body per class and sex (px/b_<class>_<sex>_<anim>.png)
+    /* the hero in layers (22 Dec, Linas: the weapon you carry shows on the hero): a body per class and sex (px/b_<class>_<sex>_<anim>.png)
        between a weapon's back and front layers (px/w_<look>_<anim>_<bg|fg>.png). A weapon gets its own look as soon as files named after
        its WPN id exist (px/w_maul_walk_fg.png ...); until then it borrows its style's: axe, bow, staff. Frames are 64 px, or bigger
        (frame size = sheet height / 4, or / 1 for hurt) for wide swings, centred on the body. */
     const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false,bad:false};o.img.onload=()=>{o.ok=true;};o.img.onerror=()=>{o.bad=true;};o.img.src='px/'+n+'.png';}return o.ok?o.img:null;}
-    let HERO_SCALE=.8; // visuals live (22 Dec, the director: the hero looked too big): 0.8 matches the villagers and the cottage doors
+    let HERO_SCALE=.8; // visuals live (22 Dec, Linas: the hero looked too big): 0.8 matches the villagers and the cottage doors
     const WDEF={melee:'axe',ranged:'bow',magic:'staff'},ACTA={melee:'slash',ranged:'shoot',magic:'spellcast'},CLS={melee:'warrior',ranged:'ranger',magic:'mage'};
+    /* Every weapon has its own art slot, by its WPN id (22 Dec). In order: full layer sheets px/w_<id>_<anim>_<bg|fg>.png; else ONE drawing
+       px/h_<id>.png (the weapon alone, pointing straight up, handle at the bottom) laid over each frame of its style's stand-in pose, using
+       px/wrig.json (where the stand-in sits in every frame: centre, angle handle->head, length, in front of or behind the body); else the stand-in. */
+    let RIG=null;if(!window.NOFX&&location.protocol!=='file:')fetch('px/wrig.json').then(r=>r.ok?r.json():null).then(j=>{RIG=j;}).catch(()=>{});
     function wlook(st){const id=S.wield&&S.wield[st];if(id&&WPN[id]&&WPN[id].style===st){lz('w_'+id+'_walk_fg');if(LZ['w_'+id+'_walk_fg'].ok)return id;}return WDEF[st];}
+    function wheld(st){const id=S.wield&&S.wield[st];if(!id||!WPN[id]||WPN[id].style!==st||!RIG)return null;const im=lz('h_'+id);return im;}
+    function heldDraw(im,look,anim,fr,row,fx,fy,front){const R0=RIG[look]&&RIG[look][anim];if(!R0)return false;const one=anim==='hurt',rr=R0[one?0:row];if(!rr)return true;const e=rr[Math.min(rr.length-1,Math.max(0,fr|0))];if(!e)return true;
+      if(!!e[4]!==front)return true;const k=HS(),h=Math.min(e[3],im.height)*k,w=im.width*h/im.height; // drawn at its own size, never stretched past the stand-in's reach
+      g.save();g.translate(Math.round(fx-32*k+e[0]*k),Math.round(fy-58*k+e[1]*k));g.rotate((e[2]+90)*Math.PI/180);g.drawImage(im,0,0,im.width,im.height,-w/2,-h/2,w,h);g.restore();return true;}
     function layer(img,anim,fr,row,fx,fy){const k=HS(),one=anim==='hurt',sz=one?img.height:img.height/4,n=Math.max(1,Math.floor(img.width/sz)),f=Math.min(n-1,Math.max(0,fr|0)),r=one?0:row,o=(sz-64)/2;
       g.drawImage(img,f*sz,r*sz,sz,sz,Math.round(fx-(32+o)*k),Math.round(fy-(58+o)*k),Math.round(sz*k),Math.round(sz*k));return [sz,f,r];}
     const HS=()=>window.__HS||HERO_SCALE;
@@ -4588,10 +4596,10 @@ function buildWorld(){
       const body=lz('b_'+cls+'_'+sex+'_'+anim),dx=sx-32,dy=sy-58,k=HS();
       if(!body){ // still loading: the older one-piece sheets
         const img=IMG['hero_'+st+'_'+(anim==='walk'?'walk':anim==='hurt'?'hurt':'act')],sz=anim==='slash'?192:64,o=(sz-64)/2;if(img)g.drawImage(img,Math.max(0,fr|0)*sz,(anim==='hurt'?0:row)*sz,sz,sz,Math.round(dx-o),Math.round(dy-o),sz,sz);return;}
-      const look=wlook(st),bg=lz('w_'+look+'_'+anim+'_bg'),fg=lz('w_'+look+'_'+anim+'_fg');
-      if(bg)layer(bg,anim,fr,row,sx,sy);
+      const look=wlook(st),held=look===WDEF[st]?wheld(st):null;
+      if(held){heldDraw(held,look,anim,fr,row,sx,sy,false);}else{const bg=lz('w_'+look+'_'+anim+'_bg');if(bg)layer(bg,anim,fr,row,sx,sy);}
       const [bz,bf,br]=layer(body,anim,fr,row,sx,sy);
-      if(fg)layer(fg,anim,fr,row,sx,sy);
+      if(held){heldDraw(held,look,anim,fr,row,sx,sy,true);}else{const fg=lz('w_'+look+'_'+anim+'_fg');if(fg)layer(fg,anim,fr,row,sx,sy);}
       if(ghost)return;
       if(hu.white>0||H.hurt>0){tint(body,bf*bz,br*bz,bz,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,bz,bz,Math.round(sx-32*k),Math.round(sy-58*k),Math.round(bz*k),Math.round(bz*k));g.globalAlpha=1;}
       H.hurt=Math.max(0,H.hurt-dt);}

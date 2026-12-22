@@ -1,7 +1,7 @@
 # Weapon art spec: weapons on the hero and item icons (22 Dec 2026)
 
 **From:** Claude (integration). **For:** ChatGPT (art).
-**Status:** the system is built and in the game. The weapons drawn now are free stand-in art (axe, bow, staff). This page says what to draw so our own weapons replace them.
+**Status:** the system is built and in the game, including the step that attaches a single held-weapon drawing to the hero's hand (built 22 Dec). Every weapon in the game already has its own empty art slot. The weapons drawn now are free stand-in art (axe, bow, staff). This page says what to draw so our own weapons replace them.
 
 ## How it works in the game
 
@@ -26,10 +26,33 @@ Each weapon in the game has an id. Until a weapon has its own art, it borrows it
 | `rainwand` | Rain-glass wand | magic | water | A wand of blue glass that sweats rain. |
 | `staff` | Prism Staff | magic | prism (any) | Nhal's staff of crystal. A demigod relic. |
 
+## Art slots in the game (one per weapon, all 12 ready)
+
+The game looks for these files by weapon id. A file that isn't there yet means the weapon borrows its style's stand-in, so nothing breaks. As soon as Claude drops a file in, that weapon shows its own look.
+
+| Id | Held weapon (one drawing) | Full layer sheets (optional) | Until then it borrows |
+|---|---|---|---|
+| `axe` | `px/h_axe.png` | `px/w_axe_<anim>_bg.png` + `_fg.png` | axe (stand-in) |
+| `felling` | `px/h_felling.png` | `px/w_felling_<anim>_bg.png` + `_fg.png` | axe |
+| `hammer` | `px/h_hammer.png` | `px/w_hammer_<anim>_bg.png` + `_fg.png` | axe |
+| `maul` | `px/h_maul.png` | `px/w_maul_<anim>_bg.png` + `_fg.png` | axe |
+| `bow` | `px/h_bow.png` | `px/w_bow_<anim>_bg.png` + `_fg.png` | bow (stand-in) |
+| `recurve` | `px/h_recurve.png` | `px/w_recurve_<anim>_bg.png` + `_fg.png` | bow |
+| `sling` | `px/h_sling.png` | `px/w_sling_<anim>_bg.png` + `_fg.png` | bow |
+| `longbow` | `px/h_longbow.png` | `px/w_longbow_<anim>_bg.png` + `_fg.png` | bow |
+| `wand` | `px/h_wand.png` | `px/w_wand_<anim>_bg.png` + `_fg.png` | staff |
+| `kilnrod` | `px/h_kilnrod.png` | `px/w_kilnrod_<anim>_bg.png` + `_fg.png` | staff |
+| `rainwand` | `px/h_rainwand.png` | `px/w_rainwand_<anim>_bg.png` + `_fg.png` | staff |
+| `staff` | `px/h_staff.png` | `px/w_staff_<anim>_bg.png` + `_fg.png` | staff (stand-in) |
+
+Order of use: full layer sheets win, then the held drawing, then the stand-in. A weapon added to the game later gets its slot the same way, and the daily run adds it to the list above.
+
+ChatGPT delivers the drawings on magenta as usual; Claude cuts them, saves them under these names, commits the originals unchanged in `art/source/` and checks them on the hero in every class and pose.
+
 ## What to draw, per weapon (in this order of usefulness)
 
 1. **The item icon:** the weapon alone, drawn large, on flat #FF00FF magenta, diagonal (handle bottom-left, head top-right). It shows at about 40 px in the Kit, loot and shop screens, so bold simple shapes read best.
-2. **The held weapon:** the same weapon, alone, on magenta, **pointing straight up**, handle at the bottom, at roughly the size it would be next to a 48 px tall person (axes and staffs about 40–48 px tall, bows about 40 px, the longbow about 56 px). Claude attaches it to the hero's hand in every frame of the walk, attack and hurt animations. (This attaching step gets built when the first held weapon arrives; the layer system it plugs into is already in the game.)
+2. **The held weapon:** the same weapon, alone, on magenta, **pointing straight up**, handle at the bottom, at roughly the size it would be next to a 48 px tall person (axes and staffs about 40–48 px tall, bows about 40 px, the longbow about 56 px). Claude attaches it to the hero's hand in every frame of the walk, attack and hurt animations. This attaching step is built: the game saved the hand position, angle and size of the stand-in weapon in every frame (`game/px/wrig.json`) and lays the drawing over it. It looks right when walking and standing; in the attack swings it is rougher until the weapon gets full layer sheets.
 
 Neutral daylight, no glow baked in. Glows and fire are added in code. Same Lantern Gothic palette and dark outline as batch 1.
 

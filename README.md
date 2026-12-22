@@ -40,6 +40,7 @@
 | Our own art, batch 1: cottage, trees, Emberlight | ✅ In the game, **preliminary** ([report](art/emberfall-batch1-integration.md)) |
 | Emberlight base, front-facing redraw | 🟡 Open ([Q4](notes/QUESTIONS_AND_DECISIONS.md)) |
 | Weapons shown on the hero (layer system) | ✅ In the game with stand-in weapons ([weapon art spec](docs/weapon-art-spec.md)) |
+| Art slots for all 12 weapons | ✅ Ready: a drawing per weapon attaches to the hero's hand automatically |
 | Class special attacks (Warrior heavy, Ranger skills, Mage area spells) | ⏳ Decided, being built by the daily run |
 | More buildings, tree shapes, props, weapon art | ⏳ Next art batch |
 | People and monsters in our own art | ⏳ Later (still free stand-in art) |

@@ -1,4 +1,4 @@
-  /* ---------- visuals live (22 Dec): the pixel-art view of the surface. the director picked the "new look" prototype: real hand-drawn pixel art
+  /* ---------- visuals live (22 Dec): the pixel-art view of the surface. Linas picked the "new look" prototype: real hand-drawn pixel art
      (LPC Revised by Eliza Wyatt and the LPC character generator, credits in px/CREDITS.txt) drawn flat, top-down, 32 px a tile.
      It covers the surface map and fights on the surface; the deep and the boss arenas keep the 3D view for now. It draws the same
      game: tiles from MAPS.s, every card the 3D view keeps (monsters, people, chests, buildings) at its place, the 3D particles, the
@@ -89,14 +89,22 @@
     /* ---- the hero: LPC sheets, 64 px frames, rows up/left/down/right ---- */
     const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};
     const ACT={ranged:{n:13,d:.62,sz:64},melee:{n:6,d:.34,sz:192},magic:{n:7,d:.5,sz:64}};
-    /* the hero in layers (22 Dec, the director: the weapon you carry shows on the hero): a body per class and sex (px/b_<class>_<sex>_<anim>.png)
+    /* the hero in layers (22 Dec, Linas: the weapon you carry shows on the hero): a body per class and sex (px/b_<class>_<sex>_<anim>.png)
        between a weapon's back and front layers (px/w_<look>_<anim>_<bg|fg>.png). A weapon gets its own look as soon as files named after
        its WPN id exist (px/w_maul_walk_fg.png ...); until then it borrows its style's: axe, bow, staff. Frames are 64 px, or bigger
        (frame size = sheet height / 4, or / 1 for hurt) for wide swings, centred on the body. */
     const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false,bad:false};o.img.onload=()=>{o.ok=true;};o.img.onerror=()=>{o.bad=true;};o.img.src='px/'+n+'.png';}return o.ok?o.img:null;}
-    let HERO_SCALE=.8; // visuals live (22 Dec, the director: the hero looked too big): 0.8 matches the villagers and the cottage doors
+    let HERO_SCALE=.8; // visuals live (22 Dec, Linas: the hero looked too big): 0.8 matches the villagers and the cottage doors
     const WDEF={melee:'axe',ranged:'bow',magic:'staff'},ACTA={melee:'slash',ranged:'shoot',magic:'spellcast'},CLS={melee:'warrior',ranged:'ranger',magic:'mage'};
+    /* Every weapon has its own art slot, by its WPN id (22 Dec). In order: full layer sheets px/w_<id>_<anim>_<bg|fg>.png; else ONE drawing
+       px/h_<id>.png (the weapon alone, pointing straight up, handle at the bottom) laid over each frame of its style's stand-in pose, using
+       px/wrig.json (where the stand-in sits in every frame: centre, angle handle->head, length, in front of or behind the body); else the stand-in. */
+    let RIG=null;if(!window.NOFX&&location.protocol!=='file:')fetch('px/wrig.json').then(r=>r.ok?r.json():null).then(j=>{RIG=j;}).catch(()=>{});
     function wlook(st){const id=S.wield&&S.wield[st];if(id&&WPN[id]&&WPN[id].style===st){lz('w_'+id+'_walk_fg');if(LZ['w_'+id+'_walk_fg'].ok)return id;}return WDEF[st];}
+    function wheld(st){const id=S.wield&&S.wield[st];if(!id||!WPN[id]||WPN[id].style!==st||!RIG)return null;const im=lz('h_'+id);return im;}
+    function heldDraw(im,look,anim,fr,row,fx,fy,front){const R0=RIG[look]&&RIG[look][anim];if(!R0)return false;const one=anim==='hurt',rr=R0[one?0:row];if(!rr)return true;const e=rr[Math.min(rr.length-1,Math.max(0,fr|0))];if(!e)return true;
+      if(!!e[4]!==front)return true;const k=HS(),h=Math.min(e[3],im.height)*k,w=im.width*h/im.height; // drawn at its own size, never stretched past the stand-in's reach
+      g.save();g.translate(Math.round(fx-32*k+e[0]*k),Math.round(fy-58*k+e[1]*k));g.rotate((e[2]+90)*Math.PI/180);g.drawImage(im,0,0,im.width,im.height,-w/2,-h/2,w,h);g.restore();return true;}
     function layer(img,anim,fr,row,fx,fy){const k=HS(),one=anim==='hurt',sz=one?img.height:img.height/4,n=Math.max(1,Math.floor(img.width/sz)),f=Math.min(n-1,Math.max(0,fr|0)),r=one?0:row,o=(sz-64)/2;
       g.drawImage(img,f*sz,r*sz,sz,sz,Math.round(fx-(32+o)*k),Math.round(fy-(58+o)*k),Math.round(sz*k),Math.round(sz*k));return [sz,f,r];}
     const HS=()=>window.__HS||HERO_SCALE;
@@ -110,10 +118,10 @@
       const body=lz('b_'+cls+'_'+sex+'_'+anim),dx=sx-32,dy=sy-58,k=HS();
       if(!body){ // still loading: the older one-piece sheets
         const img=IMG['hero_'+st+'_'+(anim==='walk'?'walk':anim==='hurt'?'hurt':'act')],sz=anim==='slash'?192:64,o=(sz-64)/2;if(img)g.drawImage(img,Math.max(0,fr|0)*sz,(anim==='hurt'?0:row)*sz,sz,sz,Math.round(dx-o),Math.round(dy-o),sz,sz);return;}
-      const look=wlook(st),bg=lz('w_'+look+'_'+anim+'_bg'),fg=lz('w_'+look+'_'+anim+'_fg');
-      if(bg)layer(bg,anim,fr,row,sx,sy);
+      const look=wlook(st),held=look===WDEF[st]?wheld(st):null;
+      if(held){heldDraw(held,look,anim,fr,row,sx,sy,false);}else{const bg=lz('w_'+look+'_'+anim+'_bg');if(bg)layer(bg,anim,fr,row,sx,sy);}
       const [bz,bf,br]=layer(body,anim,fr,row,sx,sy);
-      if(fg)layer(fg,anim,fr,row,sx,sy);
+      if(held){heldDraw(held,look,anim,fr,row,sx,sy,true);}else{const fg=lz('w_'+look+'_'+anim+'_fg');if(fg)layer(fg,anim,fr,row,sx,sy);}
       if(ghost)return;
       if(hu.white>0||H.hurt>0){tint(body,bf*bz,br*bz,bz,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,bz,bz,Math.round(sx-32*k),Math.round(sy-58*k),Math.round(bz*k),Math.round(bz*k));g.globalAlpha=1;}
       H.hurt=Math.max(0,H.hurt-dt);}
