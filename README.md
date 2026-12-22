@@ -29,9 +29,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.43** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.44** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.43)
+## Where we are now (22 December 2026, v0.44)
 
 | Area | Status |
 |---|---|
@@ -41,15 +41,16 @@
 | Our own art: monsters, champions, quest bosses, village buildings, deep floor and walls, icons, title, Mothling flutter (batches 02 and 03) | ✅ Approved and in the game ([02](art/batch-02-integration.md), [03](art/batch-03-integration.md)) |
 | Our own art: villagers, interface frames, meters, icons, cave floor edges (batch 04) | ✅ In the game ([04](art/batch-04-integration.md)) |
 | Movement and Deep scenery (batch 05): villager and monster idles, Mothling attack and hurt, deep props, stairs, moss, wall corners | 🟡 In the game, not yet play-tested ([05](art/batch-05-integration.md)) |
+| Male Warrior, ground, water, bridge, shore details, villager walks (batch 06) | 🟡 In the game, not yet play-tested ([06](art/batch-06-integration.md)) |
 | Class special attacks | 🟡 Warrior's Heavy done; Ranger skills and Mage area spells next |
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
 | Deep and boss arenas in flat pixel art | 🟡 New deep tiles in; still the older 3D view (Oruun's Bed has its own pixel view) |
-| Hero, ground and remaining scenery in our own art | ⏳ Hero and ground next, in batch 06 (free stand-in art for now) |
+| Other five heroes and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | Demigods in our own art | ⏳ Not started |
 
-**Next art (batch 06):** male Warrior hero, ground tiles and villager walking, added to what ChatGPT is already making ([request](art/batch-06-request.md)).
+**Next art:** feedback on the male Warrior, then the other five heroes ([details](art/batch-06-integration.md)).
 
-**Not verified:** v0.43 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
+**Not verified:** v0.44 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
 
 <p align="center"><img src="art/screenshots/batch-04-in-game.png" alt="Version 0.42: the village, the deep and a fight with the new art" width="100%"></p>
 
@@ -123,6 +124,6 @@ emberlight/
 
 ## Licences
 
-The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for the hero, ground and scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins (the mage's robe and long hair, graves, statues, campfire) are CC-BY-SA / GPL only and are marked to be replaced before any app-store release.
+The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for the other five heroes and some scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins (the mage's robe and long hair, graves, statues, campfire) are CC-BY-SA / GPL only and are marked to be replaced before any app-store release.
 
 **Visibility:** this repository is **public** (checked 2026-12-22): anyone can read it. Never put passwords, keys, other credentials or anything personal here.

@@ -82,3 +82,8 @@ assets, code, or other relevant files.
 - **Claude (integration):** built batch 05 into the game, live artifact and repository. Build and file checks only, no gameplay runs. Report: `art/batch-05-integration.md`.
 - **Next:** daily run should open the village, a Mothling fight and the Deep on v0.43 and fix what is broken.
 
+## 2026-12-22: art batch 06 (v0.44)
+
+- **Claude (integration):** built batch 06 into the game, live artifact and repository. Build and file checks only, no gameplay runs. Report: `art/batch-06-integration.md`.
+- **Next:** daily run should open the surface map as a male Warrior (walk, fight, cross the bridge) on v0.44 and fix what is broken.
+

@@ -1,11 +1,12 @@
 # Oruun Sleeps: Emberlight, the game code
 
-A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.43, with ChatGPT's art batches 1 to 3).
+A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.44, with ChatGPT's art batches 1 to 3).
 
 | Path | What |
 |---|---|
 | `index.html`, `art-load.js`, `game.js` | The built game. `art-load.js` loads `px/art/`, then `game.js`. Serve the folder over a local web server (`python3 -m http.server`): opening the file directly can block the art. |
 | `px/art/` | ChatGPT's approved drawings, batches 02 and 03. |
+| `px/b6/` | ChatGPT's batch 06 (male Warrior, ground, water, bridge, shore details, villager walks). |
 | `px/b5/` | ChatGPT's batch 05 (movement, deep scenery, mobile title). |
 | `px/b4/`, `art-ui.js` | ChatGPT's batch 04 and the code that puts it on screen. |
 | `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) the weapon drawings (`h_*`, `wi_*`) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |

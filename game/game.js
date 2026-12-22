@@ -2812,7 +2812,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.43.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.44.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4579,28 +4579,89 @@ function buildWorld(){
     let ground=null,camX=0,camY=0,camOk=false,props=null;
     const T=(c,r)=>(c<0||r<0||c>=W||r>=HH)?'#':MAPS.s[r][c];
     const kind=t=>'~Fb'.includes(t)?'W':':hisvq"G'.includes(t)?'D':'G';
+    /* ---- batch 06 (ChatGPT, 22 Dec): male Warrior, ground, water, bridge and shore dressing, px/b6/. Anything that fails to load keeps the older drawing. ---- */
+    const B6={},B6_HAND={"walk":[[[43,41,1],[43,38,1],[43,38,1],[43,40,1],[43,42,1],[43,44,1],[43,42,1],[43,40,1],[43,38,1]],[[32,41,0],[26,38,0],[28,38,0],[32,40,0],[36,42,0],[38,44,0],[36,42,0],[32,40,0],[28,38,0]],[[21,41,0],[21,38,0],[21,38,0],[21,40,0],[21,42,0],[21,44,0],[21,42,0],[21,40,0],[21,38,0]],[[32,41,0],[38,38,0],[36,38,0],[32,40,0],[28,42,0],[26,44,0],[28,42,0],[32,40,0],[36,38,0]]],"slash":[[[44,35,1],[47,23,1],[43,14,1],[32,10,1],[19,23,1],[19,34,1]],[[25,35,0],[34,19,0],[21,16,0],[8,33,0],[15,44,0],[23,40,0]],[[21,34,0],[17,21,0],[22,16,0],[36,30,0],[44,40,0],[36,40,0]],[[39,35,0],[30,19,0],[43,16,0],[56,33,0],[49,44,0],[41,40,0]]],"shoot":[[[43,40,1],[44,37,1],[45,33,1],[46,29,1],[46,26,1],[46,23,1],[45,21,1],[45,20,1],[45,20,1],[46,18,1],[47,24,1],[46,30,1],[44,36,1]],[[28,40,0],[25,37,0],[22,34,0],[18,31,0],[15,29,0],[14,28,0],[13,27,0],[13,27,0],[13,27,0],[16,26,0],[16,30,0],[20,34,0],[24,38,0]],[[22,46,0],[23,43,0],[24,40,0],[25,37,0],[26,35,0],[26,34,0],[26,33,0],[26,33,0],[26,33,0],[26,32,0],[26,36,0],[24,40,0],[23,44,0]],[[36,40,0],[39,37,0],[42,34,0],[46,31,0],[49,29,0],[50,28,0],[51,27,0],[51,27,0],[51,27,0],[48,26,0],[48,30,0],[44,34,0],[40,38,0]]],"spellcast":[[[40,39,1],[45,33,1],[46,22,1],[44,12,1],[47,16,1],[50,26,1],[42,37,1]],[[24,39,0],[19,33,0],[18,22,0],[24,12,0],[17,16,0],[14,26,0],[22,37,0]],[[24,39,0],[19,33,0],[18,22,0],[24,12,0],[17,16,0],[14,26,0],[22,37,0]],[[40,39,0],[45,33,0],[46,22,0],[40,12,0],[47,16,0],[50,26,0],[42,37,0]]]};
+    if(!window.NOFX)["dirt-1","dirt-2","dirt-3","dirt-4","dirt-5","dirt-6","sand-1","sand-2","sand-3","sand-4","sand-5","sand-6","grass-1","grass-2","grass-3","grass-4","grass-outer","grass-inner","river-47","lake-47","marsh-47","timber-bridge","river-current-1","river-current-2","river-current-3","lake-current-1","lake-current-2","lake-current-3","marsh-current-1","marsh-current-2","marsh-current-3","bollard","driftwood","lantern","stones","leaves","leaves-motion","lily","lily-motion","reeds","reeds-motion","sedge","sedge-motion","falling-leaf","fireflies","fish-rise","fish-shadow","foam-wake","mist-thread","star-glints","lantern-reflection","warrior-m-walk","warrior-m-slash","warrior-m-shoot","warrior-m-spellcast","warrior-m-hurt"].forEach(n=>{const i=new Image();i.onload=()=>{B6[n]=i;ground=null;};i.src='px/b6/'+n+'-v06.png';});
+    const have=(...n)=>n.every(k=>B6[k]);
+    const MASKS=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,23,27,31,38,39,46,47,55,63,76,77,78,79,95,110,111,127,137,139,141,143,155,159,175,191,205,207,223,239,255];
+    const STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const isW=(c,r)=>kind(T(c,r))==='W';
+    let waters=[],shore=[],flats=[];
+    function buildWater(){waters=[];shore=[];flats=[];const body={};
+      for(let r=0;r<HH;r++)for(let c=0;c<W;c++){if(!isW(c,r)||body[r*W+c])continue;const q=[[c,r]],all=[];body[r*W+c]=1;
+        while(q.length){const[x,y]=q.pop();all.push([x,y]);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy;if(isW(a,b)&&!body[b*W+a]){body[b*W+a]=1;q.push([a,b]);}}}
+        const name=all.some(([x,y])=>y<=6)?'lake':all.some(([x,y])=>y>=27)?'marsh':'river';
+        for(const[x,y]of all){const N=isW(x,y-1),E=isW(x+1,y),Sd=isW(x,y+1),Wt=isW(x-1,y);let m=(N?1:0)|(E?2:0)|(Sd?4:0)|(Wt?8:0);
+          if(N&&E&&isW(x+1,y-1))m|=16;if(Sd&&E&&isW(x+1,y+1))m|=32;if(Sd&&Wt&&isW(x-1,y+1))m|=64;if(N&&Wt&&isW(x-1,y-1))m|=128;
+          waters.push({c:x,r:y,body:name,i:Math.max(0,MASKS.indexOf(m)),m,br:T(x,y)==='b',ford:T(x,y)==='F'});}}
+      const at={};for(const w of waters)at[w.r*W+w.c]=w;
+      // what floats on the water
+      for(const w of waters){if(w.br||w.ford)continue;const h=hsh(w.c,w.r,61),open=(w.m&15)===15;
+        if(open&&w.body!=='river'&&h<.07)flats.push({c:w.c,r:w.r,n:'lily'});else if(open&&h>.95)flats.push({c:w.c,r:w.r,n:'leaves'});
+        if(w.body==='marsh'&&!open&&h<.22)shore.push({c:w.c,r:w.r,n:'reeds',ax:16,ay:32,y:w.r*TS+28});}
+      // what stands on the bank: only plain grass tiles that have no bush or mushroom of their own
+      const bridges=waters.filter(w=>w.br),used={};
+      const free=(c,r)=>T(c,r)==='.'&&hsh(c,r,7)>=.09;
+      bridges.forEach((b,i)=>{const spots=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([dx,dy])=>[b.c+dx,b.r+dy]).filter(([c,r])=>T(c,r)!==':'&&!isW(c,r)&&T(c,r)!=='#');
+        spots.slice(0,2).forEach(([c,r],j)=>{used[r*W+c]=1;const n=i===0&&j===0?'lantern':'bollard';shore.push({c,r,n,ax:n==='lantern'?24:12,ay:n==='lantern'?48:24,y:r*TS+28,below:at[(r+1)*W+c]});});});
+      for(let r=1;r<HH-1;r++)for(let c=1;c<W-1;c++){if(used[r*W+c]||!free(c,r))continue;const near=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>at[(r+dy)*W+c+dx]).filter(Boolean);if(!near.length)continue;
+        const h=hsh(c,r,62),body=near[0].body,n=h<.14?'sedge':h<.2&&body==='river'?'stones':h<.24&&body==='river'&&near.length>1?'driftwood':null;
+        if(n)shore.push({c,r,n,ax:16,ay:32,y:r*TS+28});}}
+    const cellOf=(img,i,w,h,dx,dy)=>g.drawImage(img,i*w,0,w,h,Math.round(dx),Math.round(dy),w,h);
+    const onScreen=(c,r)=>{const x=c*TS-camX,y=r*TS-camY;return x>-64&&y>-64&&x<BW+32&&y<BH+32;};
+    /* an event at a site: plays its eight frames once, then waits. -1 while waiting. */
+    const once=(t,c,r,min,spread)=>{const u=(t+hsh(c,r,70)*60)%(min+hsh(c,r,71)*spread);return !STILL&&u<1.44?Math.floor(u/.18):-1;};
+    function drawWater(t){const ph=STILL?0:Math.floor(t/.18)%8,h=hour();
+      for(const w of waters){if(!onScreen(w.c,w.r))continue;const x=w.c*TS-camX,y=w.r*TS-camY,sheet=B6[w.body+'-47'];if(!sheet)continue;
+        g.drawImage(sheet,(w.i%8)*TS,ph*192+Math.floor(w.i/8)*TS,TS,TS,x,y,TS,TS);
+        if(w.br||w.ford)continue;
+        const open=w.m===255,q=hsh(w.c,w.r,63);
+        if(open&&B6['fish-shadow']){const f=once(t,w.c,w.r,26,40);if(f>=0&&q<.12)cellOf(B6['fish-shadow'],f,64,32,x-16,y);}
+        if(open&&q<.16){const cur=B6[w.body+'-current-'+(1+Math.floor(hsh(w.c,w.r,64)*3))];if(cur)cellOf(cur,(ph+Math.floor(q*50))%8,32,32,x,y);}
+        if(open&&q>.9&&B6['fish-rise']){const f=once(t,w.c,w.r,18,30);if(f>=0)cellOf(B6['fish-rise'],f,32,32,x,y);}
+        if(w.body==='lake'&&q>.75&&q<.9&&B6['star-glints']&&(h>=19||h<=5))cellOf(B6['star-glints'],(ph+Math.floor(q*90))%8,64,64,x-16,y-16);
+        if(B6['mist-thread']&&h>=5&&h<=7&&q>.55&&q<.64)cellOf(B6['mist-thread'],ph,64,32,x-16,y);}
+      for(const f of flats){if(!onScreen(f.c,f.r))continue;const n=STILL?f.n:f.n+'-motion',img=B6[n];if(!img)continue;const s=f.n==='lily'?32:24;
+        cellOf(img,STILL?0:(ph+f.c)%8,s,s,f.c*TS+16-s/2-camX,f.r*TS+16-s/2-camY);}
+      if(B6['timber-bridge'])for(const w of waters){if(!w.br||!onScreen(w.c,w.r))continue;const x=w.c*TS-camX,y=w.r*TS-camY,I=B6['timber-bridge'];
+        // row 0 horizontal, row 1 vertical; a one-tile bridge is half a start and half an end
+        const vert=isW(w.c-1,w.r)||isW(w.c+1,w.r);
+        if(vert){g.drawImage(I,0,32,32,16,x,y,32,16);g.drawImage(I,64,48,32,16,x,y+16,32,16);}else{g.drawImage(I,0,0,16,32,x,y,16,32);g.drawImage(I,80,0,16,32,x+16,y,16,32);}
+        const fw=B6['foam-wake'],fr=once(t,w.c,w.r,5,3);if(fw&&fr>=0){cellOf(fw,fr,32,32,x-30,y);cellOf(fw,(fr+3)%8,32,32,x+30,y);}}
+      // the lantern's light on the water below it
+      const lr=B6['lantern-reflection'];if(lr&&NK>0)for(const s of shore)if(s.n==='lantern'&&s.below)cellOf(lr,ph,32,48,s.c*TS-camX,(s.r+1)*TS-camY);}
+    function drawDress(s,t){const moving=!STILL&&B6[s.n+'-motion'],img=moving||B6[s.n];if(!img)return;const w=s.ax*2,h=s.ay,x=s.c*TS+16-s.ax-camX,y=s.y-s.ay-camY;
+      if(moving)cellOf(img,(Math.floor(t/.18)+s.c)%8,w,h,x,y);else g.drawImage(img,Math.round(x),Math.round(y));}
+    /* over the lighting: fireflies on grassy banks at night, leaves dropping from trees by the water */
+    function drawAir(t){const ph=STILL?0:Math.floor(t/.18);
+      const ff=B6.fireflies;if(ff&&NK>0){g.globalAlpha=Math.min(1,NK);for(const s of shore)if(s.n==='sedge'&&onScreen(s.c,s.r)&&hsh(s.c,s.r,66)<.45)cellOf(ff,(ph+s.r)%8,64,64,s.c*TS-16-camX,s.r*TS-24-camY);g.globalAlpha=1;}
+      const lf=B6['falling-leaf'];if(lf)for(const p of props)if(p.f==='tree'&&onScreen(p.c,p.r)&&(isW(p.c+1,p.r)||isW(p.c-1,p.r)||isW(p.c,p.r+1))){const f=once(t,p.c,p.r,9,14);if(f>=0)cellOf(lf,f,32,32,p.c*TS-camX,p.r*TS-28+f*4-camY);}}
     /* ---- ground: dirt everywhere, sand in the quarry, grass and water blended over it (LPC 3x3 + inner corners) ---- */
-    function autotile(c,same,ox,oy,ix,iy,isz,fills){const I=IMG.terrain;
+    function autotile(c,same,ox,oy,ix,iy,isz,fills,I,J){I=I||IMG.terrain;J=J||I;
       for(let y=0;y<HH;y++)for(let x=0;x<W;x++){if(!same(x,y))continue;
         const L=same(x-1,y),Rr=same(x+1,y),U=same(x,y-1),D=same(x,y+1),X0=x*TS,Y0=y*TS;
         if(L&&Rr&&U&&D){const miss=[];for(const[dx,dy]of[[-1,-1],[1,-1],[-1,1],[1,1]])if(!same(x+dx,y+dy))miss.push([dx,dy]);
           if(!miss.length){const f=fills?fills[Math.floor(hsh(x,y,3)*fills.length)]:[ox+32,oy+32];c.drawImage(I,f[0],f[1],32,32,X0,Y0,32,32);continue;}
-          if(miss.length===1){const[dx,dy]=miss[0];c.drawImage(I,ix+(dx<0?isz-1:0)*32,iy+(dy<0?isz-1:0)*32,32,32,X0,Y0,32,32);continue;}
-          for(let qy=0;qy<2;qy++)for(let qx=0;qx<2;qx++){const dx=qx?1:-1,dy=qy?1:-1;let sx,sy;if(!same(x+dx,y+dy)){sx=ix+(dx<0?isz-1:0)*32;sy=iy+(dy<0?isz-1:0)*32;}else{sx=ox+32;sy=oy+32;}c.drawImage(I,sx+qx*16,sy+qy*16,16,16,X0+qx*16,Y0+qy*16,16,16);}
+          if(miss.length===1){const[dx,dy]=miss[0];c.drawImage(J,ix+(dx<0?isz-1:0)*32,iy+(dy<0?isz-1:0)*32,32,32,X0,Y0,32,32);continue;}
+          for(let qy=0;qy<2;qy++)for(let qx=0;qx<2;qx++){const dx=qx?1:-1,dy=qy?1:-1;let sx,sy,V=I;if(!same(x+dx,y+dy)){V=J;sx=ix+(dx<0?isz-1:0)*32;sy=iy+(dy<0?isz-1:0)*32;}else{sx=ox+32;sy=oy+32;}c.drawImage(V,sx+qx*16,sy+qy*16,16,16,X0+qx*16,Y0+qy*16,16,16);}
           continue;}
         for(let qy=0;qy<2;qy++)for(let qx=0;qx<2;qx++){const tx_=qx?(!Rr?2:!L?0:1):(!L?0:!Rr?2:1),ty_=qy?(!D?2:!U?0:1):(!U?0:!D?2:1);c.drawImage(I,ox+tx_*32+qx*16,oy+ty_*32+qy*16,16,16,X0+qx*16,Y0+qy*16,16,16);}}}
     const DIRT=[[96,96],[128,96],[160,96],[96,128],[128,128],[160,128]],SAND=[[96,160],[128,160],[160,160],[96,192],[128,192],[160,192]],GRASS=[[32,32],[32,32],[32,32],[96,32],[128,32],[160,32],[96,64],[128,64],[160,64]];
     function buildGround(){const [c,x]=mk(W*TS,HH*TS);
       for(let r=0;r<HH;r++)for(let cc=0;cc<W;cc++){const t=T(cc,r),f=(t==='q'?SAND:DIRT)[Math.floor(hsh(cc,r,1)*6)];x.drawImage(IMG.terrain,f[0],f[1],32,32,cc*TS,r*TS,32,32);
+        const own=B6[(t==='q'?'sand-':'dirt-')+(1+Math.floor(hsh(cc,r,1)*6))];if(own)x.drawImage(own,cc*TS,r*TS);
         if(t==='"'){x.fillStyle='rgba(60,34,16,.35)';for(let j=4;j<32;j+=7)x.fillRect(cc*TS,r*TS+j,32,2);}
         if(t==='v'&&window.ART&&ART.img.descent)x.drawImage(ART.img.descent,cc*TS,r*TS);else if(t==='v'){x.fillStyle='#120c0a';x.fillRect(cc*TS+4,r*TS+4,24,24);for(let j=0;j<4;j++){x.fillStyle=['#8a8276','#6e675d','#4e4840','#2e2a26'][j];x.fillRect(cc*TS+5,r*TS+6+j*5,22,4);}x.strokeStyle='#3a342c';x.strokeRect(cc*TS+4.5,r*TS+4.5,23,23);}
         if(t==='s'){for(let j=0;j<4;j++){x.fillStyle=['#a89e8e','#8a8276','#6e675d','#56504a'][j];x.fillRect(cc*TS+2,r*TS+4+j*7,28,6);}}}
-      autotile(x,(a,b)=>kind(T(a,b))==='G',0,0,0,192,2,GRASS);
-      autotile(x,(a,b)=>kind(T(a,b))==='W',0,320,0,416,2,null);
+      const G_=(a,b)=>kind(T(a,b))==='G';
+      if(have('grass-outer','grass-inner','grass-1','grass-2','grass-3','grass-4')){autotile(x,G_,0,0,0,0,2,null,B6['grass-outer'],B6['grass-inner']);
+        for(let r=0;r<HH;r++)for(let cc=0;cc<W;cc++){let all=G_(cc,r);for(let dy=-1;dy<2&&all;dy++)for(let dx=-1;dx<2;dx++)if(!G_(cc+dx,r+dy))all=false;if(all)x.drawImage(B6['grass-'+(1+Math.floor(hsh(cc,r,3)*4))],cc*TS,r*TS);}}
+      else autotile(x,G_,0,0,0,192,2,GRASS);
+      const ownWater=have('river-47','lake-47','marsh-47');if(!ownWater)autotile(x,(a,b)=>kind(T(a,b))==='W',0,320,0,416,2,null);
       // the walls between the valley's rooms: a darker, overgrown strip
       for(let r=0;r<HH;r++)for(let cc=0;cc<W;cc++)if(T(cc,r)==='#'){x.fillStyle='rgba(40,30,12,.38)';x.fillRect(cc*TS,r*TS,TS,TS);}
       // bridge planks
-      for(let r=0;r<HH;r++)for(let cc=0;cc<W;cc++)if(T(cc,r)==='b'){x.fillStyle='#3a2414';x.fillRect(cc*TS+3,r*TS-4,26,40);for(let j=-4;j<36;j+=5){x.fillStyle=j%10?'#8a5a32':'#7a4c2a';x.fillRect(cc*TS+4,r*TS+j,24,4);x.fillStyle='#a8743e';x.fillRect(cc*TS+4,r*TS+j,24,1);}x.fillStyle='#5a3a20';x.fillRect(cc*TS+2,r*TS-4,2,40);x.fillRect(cc*TS+28,r*TS-4,2,40);}
+      for(let r=0;r<HH;r++)for(let cc=0;cc<W;cc++)if(T(cc,r)==='b'&&!(ownWater&&B6['timber-bridge'])){x.fillStyle='#3a2414';x.fillRect(cc*TS+3,r*TS-4,26,40);for(let j=-4;j<36;j+=5){x.fillStyle=j%10?'#8a5a32':'#7a4c2a';x.fillRect(cc*TS+4,r*TS+j,24,4);x.fillStyle='#a8743e';x.fillRect(cc*TS+4,r*TS+j,24,1);}x.fillStyle='#5a3a20';x.fillRect(cc*TS+2,r*TS-4,2,40);x.fillRect(cc*TS+28,r*TS-4,2,40);}
       return c;}
     /* ---- things standing on tiles ---- */
     const TR={orange:[128,0,96,112],orange2:[224,0,96,118],red:[128,128,96,112],red2:[224,128,96,118],yellow:[128,256,96,112],yellow2:[224,256,96,118],pine:[128,384,96,112],pine2:[224,384,96,118]};
@@ -4678,7 +4739,7 @@ function buildWorld(){
     function weapon(st){const id=S.wield&&S.wield[st],own=id&&WPN[id]&&WPN[id].style===st?id:WDEF[st],im=lz('h_'+own);
       return im?{id:own,im}:{id:WDEF[st],im:lz('h_'+WDEF[st])};}
     /* hand and angle at animation position p (whole frames; the fraction turns the weapon smoothly between them) */
-    function pose(st,anim,row,p){const hands=HAND[anim][row],i=Math.max(0,Math.min(hands.length-1,p|0)),j=Math.min(hands.length-1,i+1),u=Math.max(0,Math.min(1,p-i));
+    function pose(st,anim,row,p){const hands=(S.cls==='warrior'&&!(S.look&&S.look.sex==='f')&&B6['warrior-m-'+anim]&&B6_HAND[anim]||HAND[anim])[row],i=Math.max(0,Math.min(hands.length-1,p|0)),j=Math.min(hands.length-1,i+1),u=Math.max(0,Math.min(1,p-i));
       const A=anim==='walk'?null:SWING[st][row];return {x:hands[i][0],y:hands[i][1],a:A?turn(A[i],A[j],u):REST[st][row]};}
     function held(W,P,ox,oy,flip,k){const g_=GRIP[W.id]||.7,len=W.im.height,a=P.a*Math.PI/180,x=ox+P.x*k,y=oy+P.y*k;
       g.save();g.translate(x,y);g.rotate(a);g.scale(flip?-k:k,k);g.drawImage(W.im,-W.im.width/2,-len*g_);g.restore();
@@ -4697,9 +4758,11 @@ function buildWorld(){
         H.act+=dt;if(H.act>=A.d&&!ghost)H.act=-1;}
       else{fr=H.walkT>0?1+Math.floor(t*11)%8:0;p=fr;
         if(!ghost&&H.walkT>0&&(H.dust-=dt)<=0){H.dust=.16;ps.push({x:H.x+(Math.random()-.5)*8,y:H.y,vx:(Math.random()-.5)*14,vy:-12,c:'#c8ac84',life:.35,age:0,s:2});}}
-      const body=lz('b_'+cls+'_'+sex+'_'+anim);if(!body)return;
-      const k=HERO_SCALE,ox=sx-32*k,oy=sy-58*k,W=anim==='hurt'?null:weapon(st),P=W&&W.im&&pose(st,anim,row,p),
-        flip=W&&(st==='ranged'?row===3:row===1),behind=row===0;let tip=null;
+      const own=cls==='warrior'&&sex==='m'&&B6['warrior-m-'+anim];
+      const body=own||lz('b_'+cls+'_'+sex+'_'+anim);if(!body)return;
+      const k=HERO_SCALE,ox=sx-32*k,oy=sy-58*k,W=anim==='hurt'?null:weapon(st),P=W&&W.im&&pose(st,anim,row,p);
+      let behind_=row===0;if(P&&own&&B6_HAND[anim]){const h=B6_HAND[anim][row],a=h[Math.max(0,Math.min(h.length-1,p|0))];P.x=a[0];P.y=a[1];behind_=!!a[2];}
+      const flip=W&&(st==='ranged'?row===3:row===1),behind=behind_;let tip=null;
       if(P&&behind)tip=held(W,P,ox,oy,flip,k);
       g.drawImage(body,fr*64,(anim==='hurt'?0:row)*64,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));
       if(!ghost&&(hu.white>0||H.hurt>0)){tint(body,fr*64,(anim==='hurt'?0:row)*64,64,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));g.globalAlpha=1;}
@@ -4723,9 +4786,9 @@ function buildWorld(){
         if(Math.hypot(mx,mz)>.004){d.dir=Math.abs(mx)>Math.abs(mz)?(mx<0?1:3):(mz<0?0:2);d.mv=now+.18;}
         else if(!(d.mv>now)){const dx=H.x-u.base.x*TS,dy=H.y-(u.base.z+.1)*TS;d.dir=Math.hypot(dx,dy)<TS*1.7&&Math.hypot(dx,dy)>4?(Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2)):2;}
         const bob=d.mv>now&&Math.floor(now*7)%2?1:0;if(flip)g.scale(-1,1);
-        const still_=!(d.mv>now)&&im.idle,sheet=still_?im.idle:im.npc,sx=still_?idleCol(now+(m.id*.377)%2.88)*64:0,sy=(d.dir??2)*64; // batch 05: each on their own beat
-        g.drawImage(sheet,sx,sy,64,64,-32,-60-bob,64,64);
-        if(!ghost&&u.white>0){tint(sheet,sx,sy,64,'#ffffff');g.globalAlpha=.9;g.drawImage(tc,0,0,64,64,-32,-60-bob,64,64);}
+        const still_=!(d.mv>now)&&im.idle,walk_=d.mv>now&&im.walk,sheet=still_?im.idle:walk_?im.walk:im.npc,sx=still_?idleCol(now+(m.id*.377)%2.88)*64:walk_?(1+Math.floor(now/.125+m.id)%8)*64:0,sy=(d.dir??2)*64; // batch 05: each on their own beat
+        g.drawImage(sheet,sx,sy,64,64,-32,-60-(walk_?0:bob),64,64);
+        if(!ghost&&u.white>0){tint(sheet,sx,sy,64,'#ffffff');g.globalAlpha=.9;g.drawImage(tc,0,0,64,64,-32,-60-(walk_?0:bob),64,64);}
         g.restore();g.globalAlpha=ga;return;}
       const af=animFrame(m),strip=im.frames,src=af?af.img:strip||im,sw=af?af.cell:strip?64:im.width,sh=af?af.cell:strip?64:im.height,sx=af?af.i*af.cell:strip?(Math.floor(clock/.12+m.id%4)%4)*64:0; // 120 ms a frame, each moth on its own beat
       g.drawImage(src,sx,0,sw,sh,-w/2,-h,w,h);
@@ -4762,7 +4825,7 @@ function buildWorld(){
     /* ---- the frame ---- */
     let lastHX=null,lastHY=null,clock=0;
     function draw(ms,dt,hu,F,fight){const t=ms/1000;clock=t;const vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
-      if(!ground){ground=buildGround();props=buildProps();}
+      if(!ground){ground=buildGround();props=buildProps();buildWater();}
       const nh=Math.round(BW*vh/vw);if(nh!==BH){BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
       // where things are
@@ -4779,7 +4842,9 @@ function buildWorld(){
       // ground
       g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,BW,BH);
       g.drawImage(ground,camX,camY,BW,BH,0,0,BW,BH);
-      for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const tt=T(c,r);if(tt!=='~'&&tt!=='F')continue;const x0=c*TS-camX,y0=r*TS-camY;
+      NK=Math.max(0,Math.min(1,(.95-light())/.5));
+      if(have('river-47','lake-47','marsh-47'))drawWater(t);
+      else for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const tt=T(c,r);if(tt!=='~'&&tt!=='F')continue;const x0=c*TS-camX,y0=r*TS-camY;
         const god=tt==='~'&&((c-16)/5.5)**2+((r-3)/2)**2<1;
         for(let n=0;n<2;n++){if(Math.sin(t*2.6+c*1.3+r*2.1+n*2)>.55){g.fillStyle=god?'rgba(230,200,255,.8)':'rgba(200,235,240,.55)';g.fillRect(x0+4+Math.floor(hsh(c,r,n)*20),y0+6+n*12,4+n*2,1);}}
         if(god&&hsh(c,r,Math.floor(t*2))>.8){g.fillStyle='#fff';g.fillRect(x0+Math.floor(hsh(c,r,40)*30),y0+Math.floor(hsh(c,r,41)*30),1,1);}}
@@ -4801,9 +4866,10 @@ function buildWorld(){
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
         if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
         L.push([y,1,m]);}
+      for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1)cardDraw(e[2]);else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1)cardDraw(e[2]);else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else heroDraw(t,dt,hu);}
       g.globalAlpha=.38;heroDraw(t,dt,hu,true);if(fight&&F&&F.visible)cardDraw(F,0,true);g.globalAlpha=1; // seen through roofs and trees
       // temper badges and "has news" marks over heads
       for(let i=0;i<badges.length;i++){const b=badges[i],m=mobs[i];if(!b.visible||!m||!b.material.map)continue;const im=b.material.map.image,x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-m.userData.size*32*1.1-12;g.drawImage(im,0,0,im.width,im.height,Math.round(x-8),Math.round(y),16,16);}
@@ -4841,6 +4907,7 @@ function buildWorld(){
         if(H.tip)glow(lg,H.tip.x-camX,H.tip.y-camY,34*fl,H.tip.col,.7*Math.min(1,nk));
         BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(lg,c*TS+16-camX,r*TS+8-camY,110*fl,'255,150,70',.9*Math.min(1,nk));});
         if(homesLit())for(const p of props)if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk));
+        for(const s of shore)if(s.n==='lantern'&&B6.lantern)glow(lg,s.c*TS+16-camX,s.r*TS-4-camY,60*fl,'255,180,90',.7*Math.min(1,nk));
         for(const p of props)if(p.f==='kiln'||p.f==='img'&&p.glow)glow(lg,p.c*TS+16-camX,p.y-20-camY,p.f==='kiln'?90:40,p.f==='kiln'?'255,150,70':'200,160,255',.7*Math.min(1,nk));
         for(const m of pCards)if(m.userData.kc&&m.userData.kc.visible)glow(lg,m.userData.kc.userData.base.x*TS-camX,(m.userData.kc.userData.base.z)*TS-camY,90*fl,'255,150,70',.8*Math.min(1,nk));
         if(S.dream)for(let r=r0;r<=r1;r+=2)for(let c=c0;c<=c1;c+=2)if(dreamAt(c,r))glow(lg,c*TS+16-camX,r*TS+16-camY,40,'170,80,220',.25);}
@@ -4850,6 +4917,7 @@ function buildWorld(){
       for(const p of ps){p.age+=dt;p.vx*=.95;p.vy=p.vy*.95+40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}ps=ps.filter(p=>p.age<p.life);
       for(const p of ps){g.globalAlpha=Math.max(0,1-p.age/p.life);g.fillStyle=p.c;g.fillRect(Math.round(p.x-camX),Math.round(p.y-camY),p.s,p.s);}g.globalAlpha=1;
       g.globalCompositeOperation='source-over';
+      drawAir(t);
       // fog of war: what you haven't seen is dark, with soft edges
       const seen=S.seen&&S.seen.s;if(seen){const id=fogx.createImageData(W,HH);for(let i=0;i<W*HH;i++){id.data[i*4+3]=seen[i]==='1'?0:255;}fogx.putImageData(id,0,0);
         g.save();g.imageSmoothingEnabled=true;g.drawImage(fogc,0,0,W,HH,-camX-TS/2,-camY-TS/2,W*TS,HH*TS);g.drawImage(fogc,0,0,W,HH,-camX+TS/2,-camY+TS/2,W*TS,HH*TS);g.restore();g.imageSmoothingEnabled=false;}
