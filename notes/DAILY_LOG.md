@@ -117,3 +117,6 @@ assets, code, or other relevant files.
 - **ChatGPT (art):** picture, logo, styles and title layout.
 - **Claude (integration):** built in on top of v0.48; button frames from batch 04 now skip the title. Title captured in both states; no gameplay testing.
 - **Next:** scheduled checks should look at the title on a phone and tap Continue, New Game and Sound.
+
+## 2026-12-22 (Claude): one main chat
+The "Emberlight Game Master" chat now builds requested changes and art, and copies the daily builds to this repository (scheduled runs can read it but not push). Both scheduled tasks were updated to match. Added docs/ART_SLOTS.md. No game change; live game and repository are both v0.49.
