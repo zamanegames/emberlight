@@ -1033,7 +1033,7 @@ function buildWorld(){
     function cottage(cx,by,flip){efDraw(EF.cd,cx,by,flip);const lit=homesLit()?NK:0;if(lit>0){const a=g.globalAlpha;g.globalAlpha=a*Math.min(1,lit*1.4);efDraw(EF.cn,cx,by,flip);g.globalAlpha=a;}}
     function fire(x,y,t){const f=Math.floor(t*10+x)%5;g.drawImage(IMG.props,f*32,296,32,60,Math.round(x-16),Math.round(y-52),32,60);}
     /* ---- the hero: LPC sheets, 64 px frames, rows up/left/down/right ---- */
-    const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};
+    const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};window.__PXH=H; // test hook: screenshot scripts turn the hero
     const ACT={ranged:{n:13,d:.62,sz:64},melee:{n:6,d:.34,sz:192},magic:{n:7,d:.5,sz:64}};
     /* the hero in layers (22 Dec, Linas: the weapon you carry shows on the hero): a body per class and sex (px/b_<class>_<sex>_<anim>.png)
        between a weapon's back and front layers (px/w_<look>_<anim>_<bg|fg>.png). A weapon gets its own look as soon as files named after

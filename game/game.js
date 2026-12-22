@@ -548,7 +548,8 @@ function spr(name,frame){ // 32x32 canvas
   return sprCache[key]=cv;
 }
 const urls={};
-function url(name,bg){const k=name+(bg||'');if(urls[k])return urls[k];try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,32,32);}x.drawImage(spr(name),0,0);return urls[k]=cv.toDataURL();}catch(e){return '';}}
+function url(name,bg){if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
+ const k=name+(bg||'');if(urls[k])return urls[k];try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,32,32);}x.drawImage(spr(name),0,0);return urls[k]=cv.toDataURL();}catch(e){return '';}}
 const portrait=name=>url(name,'#221d2a');
 
 /* ---------- ground textures, 32x32, with ragged borders where two kinds of ground meet ---------- */
@@ -1082,6 +1083,9 @@ const WPN={
  rainwand:{name:'Rain-glass wand',style:'magic',type:'water',pow:0,soak:true,price:35,icon:'i_rwand',desc:'Water. Every hit soaks the foe: lightning on it does double, and fire on it goes out.'}
 };
 const WSMITH=['hammer','sling','rainwand']; // v0.18
+// visuals live (22 Dec): ChatGPT's weapon art. A weapon listed here shows its own icon (px/wi_<id>.png) in the Kit, loot, smith and fight buttons; its old code-drawn icon stays as .ic0. A weapon added later without art keeps its code-drawn icon until its file arrives and it is added here (a live look session's job).
+const WART=['axe','felling','hammer','maul','bow','recurve','sling','longbow','wand','kilnrod','rainwand','staff'];
+for(const k of WART)if(WPN[k]){WPN[k].ic0=WPN[k].icon;WPN[k].icon='wi_'+k;}
 /* ---------- equipment: armour, talisman, back and two rings ---------- */
 const GSLOT={armour:{name:'Armour',icon:'i_shield'},talisman:{name:'Talisman',icon:'i_tali'},back:{name:'Back',icon:'i_cloak'},ring1:{name:'Ring',icon:'i_ring'},ring2:{name:'Ring',icon:'i_ring'}};
 const ITEM={
@@ -4565,7 +4569,7 @@ function buildWorld(){
     function cottage(cx,by,flip){efDraw(EF.cd,cx,by,flip);const lit=homesLit()?NK:0;if(lit>0){const a=g.globalAlpha;g.globalAlpha=a*Math.min(1,lit*1.4);efDraw(EF.cn,cx,by,flip);g.globalAlpha=a;}}
     function fire(x,y,t){const f=Math.floor(t*10+x)%5;g.drawImage(IMG.props,f*32,296,32,60,Math.round(x-16),Math.round(y-52),32,60);}
     /* ---- the hero: LPC sheets, 64 px frames, rows up/left/down/right ---- */
-    const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};
+    const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};window.__PXH=H; // test hook: screenshot scripts turn the hero
     const ACT={ranged:{n:13,d:.62,sz:64},melee:{n:6,d:.34,sz:192},magic:{n:7,d:.5,sz:64}};
     /* the hero in layers (22 Dec, Linas: the weapon you carry shows on the hero): a body per class and sex (px/b_<class>_<sex>_<anim>.png)
        between a weapon's back and front layers (px/w_<look>_<anim>_<bg|fg>.png). A weapon gets its own look as soon as files named after

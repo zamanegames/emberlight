@@ -85,6 +85,11 @@ Link to related work where useful.
 - **Rationale:** Keep the runs in step with the art pipeline.
 - **Impact / follow-up:** Both runs now know: Lantern Gothic art from ChatGPT; hero layers at 0.8 size; per-weapon slots; the repository is private and Claude commits for both; scheduled runs never touch `art/` or `game/px/`; class special attacks are the daily run's top priority, Warrior first.
 
+### 2026-12-22: Q6 Hand poses for weapons (Open)
+
+- **Question:** Weapons now use ChatGPT's art but still the free stand-in's hand poses (warrior carries everything low across the body; ranger walks with the bow raised). Should ChatGPT draw frame-by-frame weapon sheets, or new hand poses per weapon style?
+- **Status:** Open (proposal in `art/weapons-batch1-integration.md`).
+
 ### YYYY-MM-DD — Question or decision
 
 - **Answer / decision:**

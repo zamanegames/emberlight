@@ -106,7 +106,8 @@ function spr(name,frame){ // 32x32 canvas
   return sprCache[key]=cv;
 }
 const urls={};
-function url(name,bg){const k=name+(bg||'');if(urls[k])return urls[k];try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,32,32);}x.drawImage(spr(name),0,0);return urls[k]=cv.toDataURL();}catch(e){return '';}}
+function url(name,bg){if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
+ const k=name+(bg||'');if(urls[k])return urls[k];try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,32,32);}x.drawImage(spr(name),0,0);return urls[k]=cv.toDataURL();}catch(e){return '';}}
 const portrait=name=>url(name,'#221d2a');
 
 /* ---------- ground textures, 32x32, with ragged borders where two kinds of ground meet ---------- */
