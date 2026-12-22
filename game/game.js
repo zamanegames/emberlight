@@ -147,6 +147,8 @@ const audio=(()=>{
     secret(t){[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.09,.4,'sine',.06));noise(t,.3,.06,5000,7000,1.5,'highpass');}, // v0.34: a secret found (an effect, not music)
     heavyup(t){tone(70,t,.42,'sawtooth',.16,140,null,.3);noise(t,.4,.18,180,900,1.2,'lowpass');tone(140,t+.28,.12,'triangle',.08,180);}, // v0.40: the Warrior's Heavy winds up: a rising growl
     heavy(t){noise(t,.05,.7,5000,1800,1);tone(62,t,.6,'sine',.9,24);noise(t+.02,.5,.5,900,50,.7,'lowpass');tone(110,t+.05,.35,'square',.08,40);}, // v0.40: Heavy lands: a deep crack and a ground thump
+    pinup(t){tone(520,t,.22,'triangle',.05,760);noise(t,.2,.06,2400,4200,3,'bandpass');}, // v0.50: the Ranger draws for a pinning shot: a creaking string
+    pinned(t){noise(t,.03,.5,3800,1200,2);tone(180,t+.01,.16,'square',.1,90);tone(660,t+.03,.25,'triangle',.05,640);}, // v0.50: the pin bites: a hard thunk into the ground and a twang
     reels(t){tone(240,t,.14,'triangle',.08,170);tone(200,t+.12,.18,'triangle',.07,140);},
     offbal(t){tone(330,t,.18,'square',.05,200);tone(220,t+.08,.2,'triangle',.07,150);noise(t,.12,.1,600,250,1.2);},
     warden(t){tone(1318,t,.35,'triangle',.07);tone(988,t+.06,.45,'sine',.06);noise(t,.02,.25,5200,3000,4);}, // v0.39: the warden's ring wakes: a small iron chime
@@ -2104,7 +2106,7 @@ function gift(g){
   else if(g==='quake'){const d=quakeDmg();c.brace=0;c.briar=0;strikeFoe(d,'The ground comes up under it for #.',{sure:true,ranged:true,magic:true,fx:'boom'});}
 }
 function playerAct(a,v){
-  const c=S.c;if(!c)return;fxT=0;if(a==='heavy'){if(!heavyOk())return;c.hv=1;a='strike';} // v0.40: the Warrior's Heavy (classes.js)
+  const c=S.c;if(!c)return;fxT=0;if(a==='heavy'){if(!heavyOk())return;c.hv=1;a='strike';}else if(a==='pin'){if(!pinOk())return;c.pn=1;a='strike';} // v0.40: the Warrior's Heavy (classes.js)
   if(a==='retreat'){
     if(S.woke||EN[c.key].boss)return;
     const it=intent(),hit=it.dmg&&foeCanHit(it.style,c.fx,c.fz)?it.dmg:0;S.hp-=hit;S.c=null;
@@ -2126,7 +2128,7 @@ function playerAct(a,v){
     if(c.snared>0&&c.hp>0){c.stun=true;c.log.push('Snared, it cannot get clear. It is stunned.');fx('stun','foe');}
     if(c.hp<=0)return win();fxT+=420;}
   if(a==='strike'){const w=weapon(),ty=strikeType(w),m=mult(w.style,ty),braced=c.brace>0,ce=comboEff(w.style),wm=webMult(w.style),bs=w.style==='melee'&&wm>1,sg=w.style!=='melee'&&c.sigil,sb=w.style==='ranged'&&hasT('s4')&&ty!==wtype(w,fbody()),fg=w.style==='melee'&&c.forge;
-    if(c.hv)heavyUp();fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
+    if(c.hv)heavyUp();if(c.pn)pinUp();fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
     { // v0.26: a reed bed on Corve's isle hides you once, either way round: his shot loses you, or you shoot out of it and he never saw you coming
       const rb=c.key==='corve'?reedsIn():null;
       if(rb&&!c.ambush){rb.k='trodden';c.ambush=true;c.log.push('<span class="gold">Out of the reeds.</span> He is watching the water; you come at him from somewhere else.');fx('mark','hero','opening');} }
@@ -2139,7 +2141,7 @@ function playerAct(a,v){
       learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
       if(fg){c.forge=false;const h=Math.min(2,S.maxHp-S.hp);S.hp+=h;}
       const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(cm>1?' <span class="gold">'+(comboKey(w.style)?TALENT[comboKey(w.style)].name:'Lamplighter')+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
-      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.poise=false;heavyAfter();
+      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.poise=false;heavyAfter();pinAfter();
       if(w.snare&&c.hp>0)c.snared=Math.max(c.snared,2);
       if(!c.veilMiss&&c.hp>0){wpnRule(w,braced);if(c.waim)wardAim();}c.waim=0; // v0.39: the warden's bow-ring
       if(!c.veilMiss&&c.hp>0&&ty==='fire')burnHedge();
@@ -2188,7 +2190,7 @@ function enemyAct(again){
   foeMove(it);
   const far=t==='toll'&&tollFar()&&dist()<=2; // v0.28: his toll carries in the belfry
   if(needsRange(t)&&!far&&!foeCanHit(it.style,c.fx,c.fz)&&hunts()&&c.rooted<=0&&(c.hunt||0)<3){c.hunt=(c.hunt||0)+1;c.log.push('<span class="bad">'+c.name+' will not be kept at arm\'s length. It comes on faster and harder: +'+c.hunt+' move, next blow +'+(20*c.hunt)+'%.</span>');fx('frenzy','foe');fxT+=300;c.i--;return endTurn();}
-  if(needsRange(t)&&!far&&!foeCanHit(it.style,c.fx,c.fz)){c.log.push(c.name+(c.rooted>0?' strains against the net. It cannot reach you.':dist()>1?' moves to reach you. Its attack is still coming.':' circles you.'));c.i--;return endTurn();}
+  if(needsRange(t)&&!far&&!foeCanHit(it.style,c.fx,c.fz)){c.log.push(c.name+(c.rooted>0?(c.pinF?' tears at the pin in its foot and stays where it is. Its attack is still coming.':' strains against the net. It cannot reach you.'):dist()>1?' moves to reach you. Its attack is still coming.':' circles you.'));c.i--;return endTurn();}
   if(it.raw==='echo')fx('echo','foe');
   if(t==='brace'){c.brace=4;c.log.push(c.name+' braces.');fx('guard','foe');}
   else if(t==='veil'){c.veil=true;c.log.push(e.boss?'He breathes out dust, the way she did.':'She beats her wings and vanishes in dust.');fx('dust','foe');}
@@ -2265,9 +2267,9 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
 }
 function endTurn(){
   const c=S.c;
-  c.guard=false;c.stand=false;c.hv=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
+  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
-  if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0)c.rooted--;
+  if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
   if(c.pburn>0&&S.hp>0){const b=burnOnYou();c.pburn--;S.hp-=b;c.log.push('You burn for '+b+'.');fxT+=200;fx('burn','hero',b);}
   if(S.hp<=0){defeat();if(!S.c)return;}
@@ -2659,7 +2661,7 @@ function act(a,v){
   else if(a==='mark'){const [k,m]=String(v).split(':');if(!(k==='armour'?setAMark(m):setWMark(k,m)))return;sfx('forge');setTimeout(()=>sfx('build'),260);}
   else if(a==='buy'){if(S.gold<12)return;S.gold-=12;S.potions++;}
   else if(a==='title'){S={screen:'title'};}
-  else if(was){if((a==='strike'||a==='heavy')&&!stepIn()){render();return;}playerAct(a,v);}
+  else if(was){if((a==='strike'||a==='heavy'||a==='pin')&&!stepIn()){render();return;}playerAct(a,v);}
   if(was&&FXQ.length&&!window.NOFX){
     const q=FXQ;
     if(world)world.play(q);else q.forEach(f=>setTimeout(()=>applyFx(f),f.t));
@@ -2805,7 +2807,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). Prototype version 0.49.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.50: the Ranger's pinning shot. Prototype version 0.50.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -2952,8 +2954,8 @@ const r=rarOf(k);
   // v0.28 (review 2 cleanup 2): the old "Best" glow is gone; tabs show only what you have found out
   const ownW=st=>S.weapons.filter(k=>WPN[k].style===st),wsc=k=>{const v=known(c.key,wtype(WPN[k],body));return v==='w'?1.5:v==='r'?.5:1;}, // v0.19: only what you have found out
   bestW=st=>ownW(st).reduce((b,k)=>wsc(k)>wsc(b)+.01?k:b,S.wield[st]); // v0.18: the best weapon you own counts
-  if(!c.tip){const t=nextTip('combat');c.tip=t?t.text:'';}
-  const akey=c.arena&&FEATKEY[c.key]?FEATKEY[c.key].all:'',tx=c.tip&&(c.rounds||0)<2?c.tip:akey; // v0.30: a first-time tip shows for two turns (the Journal keeps it); a boss arena keeps its own one-line key all fight
+  if(!c.tip){const t=nextTip('combat');c.tip=t?t.text:'';c.tipk=t?t.k:'';}
+  const akey=c.arena&&FEATKEY[c.key]?FEATKEY[c.key].all:'',tx=c.tip&&(c.rounds||0)<(c.tipk==='read'?1:2)?c.tip:akey; // v0.30: a first-time tip shows for two turns (the Journal keeps it); v0.50 (review 5 cut 1): "Read it" for the first turn only, like the body line; a boss arena keeps its own one-line key all fight
   const tip=tx?`<p class="tip${tx===akey?' key':''}">${tx}</p>`:'';
   const mine=ownW(S.style),bw=bestW(S.style); // v0.18: swap weapons in a fight, free
   const swapTip=mine.length>1&&bw!==S.wield[S.style]&&wsc(bw)>wsc(S.wield[S.style])?`<p class="tip">Tip: tap <b>${STYLE[S.style].name}</b> again to swap to the <b>${WPN[bw].name}</b>: ${wtype(WPN[bw],body)} finds its weak spot. Free, it does not use your turn.</p>`:'';
@@ -2964,7 +2966,7 @@ const r=rarOf(k);
     const why=canHit(p);return btn(p,'',P.name,(c.webbed>0?'Bound by silk. ':cd?'Ready in '+c.cd[p]+'. ':why?why+'. ':'')+what+'.','k',cd||up||noecho||c.webbed>0||!!why,P.icon);}).join('');
   const other=S.equip.filter(p=>POW[p].style&&POW[p].style!==S.style).map(p=>POW[p].name+' ('+STYLE[POW[p].style].name.toLowerCase()+')');
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
-  const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&['Netted','g'],c.blind&&['Blinded','g'],
+  const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],
     c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],thenMove()&&!c.stun&&['Then: '+(THENN[thenMove()]||thenMove()),'m'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
     c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
@@ -2974,7 +2976,7 @@ const r=rarOf(k);
       return `<button data-a="brew" data-v="${b}" class="w"${why?' disabled':''}><img class="ic" alt="" src="${url(B.icon)}"><span class="tx"><b>${B.name} ×${S.brews[b]}</b><small>${why?why+'. ':''}${b==='flask'?flaskDmg()+' fire damage, burns 2 turns':b==='net'?'Holds it still 2 turns, hits +3':b==='grit'?'Its next attack misses':''}</small></span></button>`;}).join('')
      +btn('potion','','Potion',S.potions+' left. Heals '+potHeal()+', puts out fire','',S.potions<1||S.hp>=S.maxHp&&!(c.pburn>0||c.webbed>0||c.pinned>0),'i_potion')+btn('bag','','Close satchel','','go',false,'i_back')
     :`${nm}${sw&&ap>=0?btn('strike','',(w.style==='ranged'?'Step in, shoot':w.style==='magic'?'Step in, cast':'Step in, strike'),'Walk '+apd+' tile'+(apd===1?'':'s')+', then about '+strikeEst()+' damage','',false,w.icon):btn('strike','',w.style==='melee'?'Strike':w.style==='ranged'?'Shoot':'Cast',sw?sw+'.':'About '+strikeEst()+' damage'+(c.bell?'. Bell falls first':'')+(c.poise?'. From guard, +4':''),'',!!sw,w.icon)}
-   ${btn('guard','',guardWay()==='aim'?'Aim':guardWay()==='stand'?'Stand fast':'Guard',guardWay()==='aim'?'Guard. Next shot: Opening':guardWay()==='stand'?'Guard. Answer up close':'Block 60%. Next strike +4','',false,guardWay()==='aim'?'b4:ranged:i_bow':'b4:guard:i_shield')}${heavyBtn()}
+   ${btn('guard','',guardWay()==='aim'?'Aim':guardWay()==='stand'?'Stand fast':'Guard',guardWay()==='aim'?'Guard. Next shot: Opening':guardWay()==='stand'?'Guard. Answer up close':'Block 60%. Next strike +4','',false,guardWay()==='aim'?'b4:ranged:i_bow':'b4:guard:i_shield')}${specialBtn()}
    ${pw}
    ${btn('bag','','Satchel',S.potions+' potion'+(S.potions===1?'':'s')+(nb?', '+nb+' brew'+(nb===1?'':'s'):'')+'. Using one takes your turn','',S.potions<1&&!nb,'i_potion')}
    ${e.boss?'':btn('retreat','','Retreat',foeCanHit(it.style,c.fx,c.fz)&&it.dmg?'It gets one free hit':'Out of its reach: you get clear','',false,'i_back')}`;
@@ -3508,7 +3510,7 @@ const suitPill=o=>{const s=suitOf(o);if(!s)return ' <i class="suit any">Any clas
    The Ranger's archer skills and the Mage's area spells come in the next runs (one class a run). */
 const HEAVY={cls:'warrior',cd:3,mult:1.6,open:1.25};
 const heavyOk=()=>{const c=S.c;return !!c&&S.cls===HEAVY.cls&&!(c.cd.heavy>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
-const heavyM=()=>S.c&&S.c.hv?HEAVY.mult:1;
+const heavyM=()=>S.c&&S.c.hv?HEAVY.mult:S.c&&S.c.pn?PIN.mult:1; // v0.50: the Ranger's pinning shot is lighter
 const heavyEst=()=>{const c=S.c;if(!c)return 0;const b=c.brace;c.brace=0;const e=Math.round(strikeEst()*HEAVY.mult);c.brace=b;return e;};
 function heavyUp(){const c=S.c;c.cd.heavy=HEAVY.cd+1;c.offb=1;fx('mark','hero','heavyup');fxT+=380;
   if(c.brace>0){c.brace=0;c.log.push('<span class="gold">Heavy:</span> it goes straight through its guard.');}}
@@ -3517,6 +3519,36 @@ function heavyAfter(){const c=S.c;if(!c||!c.hv)return;c.hv=0;
 function offbHit(d){const c=S.c;if(!c||!c.offb||d<=0)return d;c.offb=0;const n=Math.ceil(d*HEAVY.open);fx('mark','hero','offbal');fxT+=160;c.log.push('<span class="bad">Off balance:</span> +'+(n-d)+'.');return n;}
 function heavyBtn(){const c=S.c;if(!c||S.cls!==HEAVY.cls||!S.wield[S.style])return '';const cd=c.cd.heavy>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1; // out of reach, it steps in first, like Strike
   return btn('heavy','',ap>=0?'Step in, Heavy':'Heavy',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.heavy:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+heavyEst()+', it reels. You: off balance','k hv',cd||(!!why&&ap<0)||c.webbed>0,'i_hammer');}
+
+/* ---------- v0.50 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Ranger: PINNING SHOT ----------
+   The Ranger's way is distance: Aim, Deadeye from 4 tiles, stepping back. Its special keeps that distance: a shot (or a hooked cut, or a
+   binding bolt, with whatever weapon is in hand) at its feet. A short draw (a green "pin…" tag and a creak of the string), then a lighter
+   blow at ×0.8 in that weapon's damage type, and the foe is PINNED: it cannot take a single step on its next move. If it can already reach
+   you it still swings, so the skill is in the timing: pin it while it still has to walk to you, then step back or shoot again.
+   An Opening (Aim, Deadeye) adds to it as to any shot. Ready again 3 turns later. No new bar; the "Pinned" chip and the arrow in the
+   ground show it in every view. */
+const PIN={cls:'ranger',cd:3,mult:.8};
+const pinOk=()=>{const c=S.c;return !!c&&S.cls===PIN.cls&&!(c.cd.pin>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
+const pinEst=()=>Math.max(1,Math.round(strikeEst()*PIN.mult));
+function pinUp(){const c=S.c;c.cd.pin=PIN.cd+1;fx('mark','hero','pinup');fxT+=300;}
+function pinAfter(){const c=S.c;if(!c||!c.pn)return;c.pn=0;
+  if(c.veilMiss||c.hp<=0)return;c.rooted=Math.max(c.rooted||0,1);c.pinF=1;c.hunt=0;fxT+=220;fx('mark','foe','pinned');
+  c.log.push('<span class="gold">Pinned:</span> it cannot take a step on its next move.');}
+/* art slot icon/i_pin (32x32 or 64x64): the button shows the old snare drawing until it is in the art list */
+function pinBtn(){const c=S.c;if(!c||S.cls!==PIN.cls||!S.wield[S.style])return '';const cd=c.cd.pin>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,w=weapon();
+  const t=w.style==='ranged'?'Pinning shot':w.style==='magic'?'Binding bolt':'Hamstring';
+  return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins it 1 turn','k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
+/* One hook for every class's special, so logic.js calls one function per place (the Mage's area spell joins here next). */
+function specialBtn(){return heavyBtn()+pinBtn();}
+/* v0.50: THE FIGHT PANEL ALWAYS FITS (hard rule: every fight button on a 390x800 screen). A class special, a demigod gift or two and
+   Retreat can make a fourth row of buttons; then the fight picture gives way, just enough, never below 150 px, and stays that size
+   for the rest of the fight so it does not jump from turn to turn. Called by render() before the view is sized. */
+function fitFight(){const v=document.getElementById('view'),m=document.getElementById('main');if(!v||!m)return;
+  if(S.screen!=='combat'||v.className!=='arena'||!S.c){v.style.flexBasis='';v.style.minHeight='';return;}
+  const c=S.c;if(c.fitH){v.style.flexBasis=v.style.minHeight=c.fitH+'px';}
+  const bs=[...m.querySelectorAll('.grid button')];if(!bs.length)return;
+  const over=Math.max(...bs.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6;if(over<=0)return;
+  const n=Math.max(150,Math.round(v.getBoundingClientRect().height-over));c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}
 
 /* ---------- v0.37 (weekly review 3, Remove or merge 4): the Journal folds from about five phone screens to two.
    Each quest is ONE line: an icon, its name and its next step. Tap a line to open it (who asked, what they said, every step); tap again
@@ -3615,6 +3647,7 @@ function render(){
   if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings
   if(S.screen==='combat'&&lastScr!=='combat'&&S.c)fightIntro(S.c);lastScr=S.screen; // v0.11: every fight opens with a wipe; bosses with their own intro
   audio.setMode(S.screen==='combat'?'fight':'calm');audio.setStir((S.stir||0)/100);
+  fitFight(); // v0.50: the picture gives way so every fight button stays on screen (classes.js)
   if(world)world.sync();
   try{
     if(S.screen==='ending'||S.screen==='title'){if(S.screen==='ending')localStorage.removeItem(SAVE);}
@@ -4267,11 +4300,11 @@ function buildWorld(){
     el.style.left=x+'px';el.style.top=((1-v.y)/2*$('view').clientHeight+(dy||0)-(cls==='big'?18:0))+'px';
     $('fxl').appendChild(el);setTimeout(()=>el.remove(),cls==='big'?1300:1000);
   }
-  const TAG={heavy:['heavy!','#ffc050'],heavyup:['heavy…','#ffd070'],reels:['it reels!','#ffc070'],offbal:['off balance!','#ff6a5a'],deadeye:['deadeye!','#c8f0a0'],opening:['opening!','#ffe070'],high:['high ground!','#9ad8ff'],weak:['weak spot!','#8ad86a'],resist:['resisted','#a8a49c'],charge:['charge!','#ff9a5a'], // v0.23: the four bonuses: opening, high ground, charge, combo
+  const TAG={pinup:['pin…','#c8f0a0'],pinned:['pinned!','#9ae070'],heavy:['heavy!','#ffc050'],heavyup:['heavy…','#ffd070'],reels:['it reels!','#ffc070'],offbal:['off balance!','#ff6a5a'],deadeye:['deadeye!','#c8f0a0'],opening:['opening!','#ffe070'],high:['high ground!','#9ad8ff'],weak:['weak spot!','#8ad86a'],resist:['resisted','#a8a49c'],charge:['charge!','#ff9a5a'], // v0.23: the four bonuses: opening, high ground, charge, combo
     combo:['combo!','#e0a0ff'],lamplight:['lamplight!','#ffd890'],rally:['unbroken!','#ff9a5a'],
     backstab:['backstab!','#f0c050'],sigil:['sigil!','#7ac8ff'],spellbound:['spellbound!','#8ad0ff'],forge:['living forge!','#ff9a50'],shadowstep:['shadowstep!','#d8c8ff'],bare:['no thorns!','#c8f0a0'],held:['he holds the rope!','#e07a6a'],perch:['he takes the ledge!','#9ad0ff'],woven:['she spins it shut!','#d8d0e8'],
     aim:['aim!','#c8f0a0'],warden:["warden's ring!",'#e8d8a0'],plant:['stand fast','#ffc070'],stand:['stand fast!','#ffb050'],foresee:['you hear it coming','#d0a8f0'],colours:['his colours!','#f0d070'],cut:['he cuts it down!','#e07a6a'],shield:['shield up','#b8bcc4'],mirror:['she throws it back!','#c8e0ff'],glass:['the glass takes it!','#e0d0ff'],darts:['darts off!','#9ad8ff'],flees:['runs for its brood!','#f0c070'],calls:['it calls its brood!','#ff8a6a'],arrives:['its brood-mate is here!','#ff6a5a'],cornered:['cornered!','#ff9a5a'],shields:['steps in front!','#ffb070'],clear:['clear of it!','#c8f0a0']}; // v0.34: smarter monsters, the falling bell // v0.33: Nhal's cathedral, Swift tempers // v0.32: the class ways and the last watch // v0.20: the talent web's rules // v0.17: combos and capstones get their own tag
-  const TAGFX={heavy:['#ffc050','#fff0b0','#a86a2a','#ffffff'],heavyup:['#ffd070','#ffb040','#fff6c0'],reels:['#ffc070','#c89a3a','#fff0c0'],offbal:['#ff6a5a','#a8282c','#ffd0b0'],warden:['#e8d8a0','#b8a070','#ffffff'],deadeye:['#c8f0a0','#7ac25a','#ffffff'],combo:['#b868dc','#e0a0ff','#ffffff','#f0d060'],opening:['#fff6c0','#ffe070','#ffffff'],high:['#9ad8ff','#e8f4ff','#ffffff'],charge:['#ff9a5a','#ffd060','#ffffff'],rally:['#ff6a3a','#ffb040','#fff0b0'],lamplight:['#ffd890','#fff6c0'],
+  const TAGFX={pinup:['#c8f0a0','#7ac25a','#ffffff'],pinned:['#9ae070','#e8e0d0','#8a5a2a'],heavy:['#ffc050','#fff0b0','#a86a2a','#ffffff'],heavyup:['#ffd070','#ffb040','#fff6c0'],reels:['#ffc070','#c89a3a','#fff0c0'],offbal:['#ff6a5a','#a8282c','#ffd0b0'],warden:['#e8d8a0','#b8a070','#ffffff'],deadeye:['#c8f0a0','#7ac25a','#ffffff'],combo:['#b868dc','#e0a0ff','#ffffff','#f0d060'],opening:['#fff6c0','#ffe070','#ffffff'],high:['#9ad8ff','#e8f4ff','#ffffff'],charge:['#ff9a5a','#ffd060','#ffffff'],rally:['#ff6a3a','#ffb040','#fff0b0'],lamplight:['#ffd890','#fff6c0'],
     backstab:['#e8b040','#fff0b0','#5a3a1e'],sigil:['#5ab0f0','#c0e8ff','#ffffff'],spellbound:['#5ab0f0','#c07ae6','#ffffff'],forge:['#f08a4a','#ffd070','#ffffff'],shadowstep:['#3a2a4a','#d8c8ff','#ffffff'],bare:['#6a4a2a','#c8f0a0','#8a6a3a'],held:['#b89a62','#e07a6a','#f0e8d8'],perch:['#dfe8f0','#9ad0ff','#ffffff'],woven:['#e8e4f0','#c8c0d8','#ffffff'],
     aim:['#c8f0a0','#7ac25a','#ffffff'],plant:['#ffc070','#b8bcc4'],stand:['#ff9a50','#ffd070','#ffffff'],foresee:['#c07ae6','#e8d0ff','#5a3a8a'],colours:['#c8a050','#f0d890','#a8382c'],cut:['#a8382c','#6a5a44','#e07a6a'],shield:['#8a8e98','#c0c4cc','#ffffff'],mirror:['#c8e0ff','#e0c0e8','#ffffff','#b8ecdc'],glass:['#a8d0f0','#c8b8f0','#f0c8dc','#ffffff'],darts:['#9ad8ff','#e8f4ff','#ffffff'],flees:['#f0c070','#c89a3a','#fff0c0'],calls:['#ff8a6a','#c8382c','#ffd0b0'],arrives:['#ff6a5a','#a8282c','#ffffff'],cornered:['#ff9a5a','#ffd060','#ffffff'],shields:['#c8ccd4','#ff9a5a','#ffffff','#8a8e98'],clear:['#c8f0a0','#7ac25a','#ffffff']};
   function impact(tgt,oth,frac,big){ // v0.08: every hit has weight: white flash, a freeze frame, knockback, squash, shake
@@ -4899,6 +4932,8 @@ function buildWorld(){
         if(Math.random()<dt*(cast?30:3))ps.push({x:H.tip.x,y:H.tip.y,vx:(Math.random()-.5)*26,vy:-22,c:'rgb('+col+')',life:.45,age:0,s:1});}}
     function tint(img,sx,sy,sz,col){tx.clearRect(0,0,192,192);tx.globalCompositeOperation='source-over';tx.drawImage(img,sx,sy,sz,sz,0,0,sz,sz);tx.globalCompositeOperation='source-in';tx.fillStyle=col;tx.fillRect(0,0,sz,sz);tx.globalCompositeOperation='source-over';}
     /* ---- every other figure: the 3D view's cards, drawn flat at their place ---- */
+    // v0.50 (readable play): in a fight on the map, any other figure standing over the foe (Vessa's tall figure by Emberfall hid the monster you fight) is drawn faint
+    function near(m,F){const a=m.userData.base,b=F.userData.base;return Math.abs(a.x-b.x)<1.6&&a.z-b.z>-.5&&a.z-b.z<2.6;}
     function cardDraw(m,yRef,ghost){const u=m.userData,im=m.material.map&&m.material.map.image;if(!im)return;const ga=g.globalAlpha;
       if(u.mk&&LANDMARK[u.mk]&&stand(LANDMARK[u.mk],u.base.x*TS-camX,(u.base.z+.1)*TS-camY))return;
       const sz=u.size,k=sz>=2.2?2:sz>=1.45?1.5:1,w=im.art||32*k,h=w*Math.max(.04,m.scale.y),flip=m.scale.x<0; // im.art: ChatGPT art
@@ -4923,9 +4958,15 @@ function buildWorld(){
       if(lit){const f=Math.floor(t*9+i)%4,e=EF.ef;g.drawImage(IMG.emberfall,e[0]+f*24,e[1],24,36,Math.round(x-12),Math.round(y-36-26-(basin?12:0)),24,36);}} // ChatGPT art: foot 38 px above the base, in the bowl
     function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;cottage(x,y+4,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5);}
     /* ---- fight effects (same events as the 3D view: run(f)) ---- */
-    let ps=[],projs=[],arcs=[],shake=0,flash=0,rings=[],charge=0; // v0.40: rings = shock rings on the ground (the Warrior's Heavy), charge = its wind-up glow
+    let ps=[],projs=[],arcs=[],shake=0,flash=0,rings=[],charge=0,pinT=0; // v0.40: rings = shock rings on the ground (the Warrior's Heavy), charge = its wind-up glow
     const COL={arrow:['#e8e0d0','#8a5a2a'],stone:['#8a8680','#c8c4bc'],fire:['#fff0a0','#ffb040','#ff6a20','#c02a10'],water:['#7fc8d8','#cfe4f0','#5a96cc'],air:['#ffffff','#c8e8ff','#fff6c0'],earth:['#a89878','#7a6a52'],silk:['#f0f0e8','#d8d8d0'],dream:['#dc84e6','#ff8af0','#ffffff'],prism:['#8ad0f0','#dc84e6','#ffffff'],magic:['#fff0a0','#ffb040','#ff6a20']};
     function burst(x,y,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=sp*(.4+Math.random()*.8);ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,c:cols[i%cols.length],life:.3+Math.random()*.4,age:0,s:Math.random()<.3?2:1});}}
+    function pinMark(a){g.globalAlpha=a;const F=fpos(),x=Math.round(F[0]-camX+9),y=Math.round(F[1]-camY+2),im=window.ART&&ART.img['slot:fx/pin']; // art slot fx/pin (at most 32x32, foot of the shaft at the bottom middle)
+      if(im){g.drawImage(im,x-(im.width>>1),y-im.height);g.globalAlpha=1;return;}
+      const cx=x-9,pu=.5+.5*Math.sin(clock*8);g.strokeStyle=`rgba(154,224,112,${(.55+.45*pu).toFixed(2)})`;g.lineWidth=2;g.beginPath();g.ellipse(cx,y-1,15+pu*2,6+pu,0,0,7);g.stroke(); // a green ring round its feet: it cannot step
+      g.fillStyle='rgba(20,14,8,.6)';g.beginPath();g.ellipse(x,y,7,3,0,0,7);g.fill();
+      g.strokeStyle='#2a1c10';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();g.strokeStyle='#d8b878';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();
+      g.fillStyle='#f0e8d8';g.fillRect(x+7,y-27,3,6);g.fillRect(x+11,y-26,3,6);g.fillStyle='#9ae070';g.fillRect(x+9,y-22,2,3);g.lineWidth=1;g.globalAlpha=1;}
     function fpos(){const F=foeMesh();return F?[F.userData.base.x*TS,(F.userData.base.z+.1)*TS,F.userData.size]:[H.x,H.y,1];}
     function ev(f){if(!on)return;const F=fpos();
       if(f.who==='hero'&&(f.type==='windup'||f.type==='lunge')&&H.act<0){H.act=0;const dx=F[0]-H.x,dy=F[1]-H.y;H.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2);}
@@ -4934,6 +4975,8 @@ function buildWorld(){
       if(f.type==='hit'){const me=f.who==='hero';if(me){H.hurt=.35;shake=Math.max(shake,5);if(!FX8.has('hit-sparks'))burst(H.x,H.y-26,16,['#ff6a50','#ffffff','#ffb0a0'],70);}else{const big=f.val/Math.max(1,f.fmax||1)>=.18||!!f.tag;shake=Math.max(shake,big?6:3);if(!FX8.has('hit-sparks'))burst(F[0],F[1]-F[2]*16,big?34:20,COL[S.style==='magic'?'fire':S.style==='ranged'?'arrow':'air'],big?110:80);}}
       if(f.type==='mark'){const me=f.who==='hero',x=me?H.x:F[0],y=me?H.y:F[1]; // v0.40: the Warrior's Heavy, read on the pixel map
         if(f.val==='heavyup'){charge=.6;for(let i=0;i<22;i++){const a=i/22*6.28;ps.push({x:x+Math.cos(a)*26,y:y-14+Math.sin(a)*12,vx:-Math.cos(a)*40,vy:-Math.sin(a)*20,c:['#ffd070','#ffb040','#fff6c0'][i%3],life:.5,age:0,s:2});}}
+        else if(f.val==='pinup'){for(let i=0;i<12;i++){const a=i/12*6.28;ps.push({x:x+Math.cos(a)*18,y:y-24+Math.sin(a)*10,vx:-Math.cos(a)*30,vy:-Math.sin(a)*16,c:['#c8f0a0','#7ac25a','#ffffff'][i%3],life:.4,age:0,s:2});}}
+        else if(f.val==='pinned'){pinT=2.6;rings.push({x,y,t:0,d:.4,r:22,col:'154,224,112'});burst(x+6,y-2,14,['#a89878','#7a6a52','#9ae070'],70);}
         else if(f.val==='offbal'){burst(x,y-28,14,['#ff6a5a','#ffd0b0'],60);rings.push({x,y,t:0,d:.35,r:16,col:'255,90,80'});}
         else if(f.val==='reels'){for(let i=0;i<3;i++)ps.push({x:x-8+i*8,y:y-F[2]*32-6,vx:(i-1)*16,vy:-18,c:'#ffe070',life:.7,age:0,s:2});}}
       if(f.type==='hit'&&f.tag==='heavy'&&f.who!=='hero'){shake=Math.max(shake,12);flash=Math.max(flash,.25);rings.push({x:F[0],y:F[1],t:0,d:.5,r:46,col:'255,200,90'});rings.push({x:F[0],y:F[1],t:-.12,d:.5,r:30,col:'255,240,200'});burst(F[0],F[1]-4,30,['#a89878','#7a6a52','#d8c8a0'],120);}
@@ -5003,7 +5046,7 @@ function buildWorld(){
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1)cardDraw(e[2]);else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2],o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
         const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;
@@ -5036,6 +5079,7 @@ function buildWorld(){
       arcs=arcs.filter(a=>a.t<1);
       for(const r of rings){r.t+=dt/r.d;if(r.t<0)continue;const k=Math.min(1,r.t),x=r.x-camX,y=r.y-camY;g.strokeStyle=`rgba(${r.col},${(1-k).toFixed(2)})`;g.lineWidth=3*(1-k)+1;g.beginPath();g.ellipse(x,y,4+k*r.r,2+k*r.r*.45,0,0,7);g.stroke();}
       rings=rings.filter(r=>r.t<1);g.lineWidth=1;
+      if(pinT>0&&S.screen==='combat'){pinT-=dt;pinMark(Math.min(1,pinT/.4));} // v0.50: the Ranger's pin stands in the ground at its feet through its turn
       if(charge>0){charge=Math.max(0,charge-dt);const k=charge/.6,x=H.x-camX,y=H.y-camY;g.globalCompositeOperation='lighter';glow(g,x,y-22,26+18*(1-k),'255,190,80',.75*k+.2);g.globalCompositeOperation='source-over';g.strokeStyle=`rgba(255,214,120,${(.4+.6*k).toFixed(2)})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,8+18*k,3+8*k,0,0,7);g.stroke();g.lineWidth=1;}
       const night=surf?light()<.9:!den;
       if(surf){

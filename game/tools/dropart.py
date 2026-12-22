@@ -47,6 +47,7 @@ def known(slot,S):
         for suf in ('','-v0'+m[1][-1]):
             f=f'{D}px/{m[1]}/{m[2]}{suf}.png'
             if os.path.exists(f):z=Image.open(f).size;return ('replaces '+f[len(D):],lambda w,h:(w,h)==z,f'{z[0]}x{z[1]}, the same as now')
+    if slot=='fx/pin':return ('the Ranger\'s pin in the ground at a pinned foe\'s feet (px.js pinMark)',lambda w,h:w<=32 and h<=32,'at most 32x32, the foot of the shaft at the bottom middle')
     if re.fullmatch(r'icon/[a-z0-9_]+',slot):return ('icon',lambda w,h:w==h and w in(32,64),'32x32 or 64x64')
 def load(p):
     if os.path.isdir(p):

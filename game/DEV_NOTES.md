@@ -234,6 +234,10 @@ The director works on the look of the game live with a separate visuals agent; t
 25. (v0.40) In a shell, `cmd && nohup x & ls` runs the whole `cmd && nohup x` part in the background, so `ls` (and any cd) happen in the old folder; put the cd in its own line.
 26. (v0.40) Since the pixel view (PX), a map mark the 3D view draws outside card() (a THREE.Sprite or Mesh added to the scene, like the quest beams, Greta's glints and the found-secret stars) is not drawn on the surface unless px.js draws it: search world.js for new THREE.Sprite when adding a mark, and check it on a pxshot.
 
+27. (v0.50) A class special, a gift or Retreat can add a fourth row of fight buttons: fitFight() (classes.js, called by render) shrinks the fight picture so the lowest button ends 6 px above the screen. Do not fight the fold by trimming text alone; check every turn of a played fight (scripts like arena50 in the run's notes), not only turn 1.
+28. (v0.50) A fight log line that ends in "cannot reach you" or "moves to reach you" stops the bot guarding a big blow (sim.js reads it as a foe that never arrives). Word a new holding rule differently ("stays where it is"), or the bot stops guarding and the numbers move for the wrong reason.
+29. (v0.50) The bot's falls swing mostly with the Twin: a lost Twin fight repeats, so one game can add 4 or 5 falls. Judge a class change on two or more 24-game runs against a control copy with the new rule switched off in sim.js.
+30. (v0.50) In smoke and capture steps, read a button's state after the turn's animation (wait about 2 s): act() renders the panel only when the effects have played.
 
 ## Visuals live, 22 Dec 2026: the pixel-art view (PX in world.js)
 The director chose the "new look" prototype. The surface map and fights on the surface are now drawn by PX, a flat 2D pixel-art renderer, instead of the 3D view. The deep and the boss arenas still use the 3D view (Oruun's Bed keeps V2). Art files are in px/ (credits in px/CREDITS.txt: they must ship with the game and be shown on a credits screen).

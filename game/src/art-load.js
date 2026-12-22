@@ -27,7 +27,7 @@
   const DEMI=['vessa','hob','cinder'],FOES={bogspawn:'bog-spawn',stonekin:'stone-kin',thornling:'thornling',ghoul:'crypt-ghoul',silkling:'silkling',stray:'nightmare'};
   const b8=[...DEMI.flatMap(n=>[n+'-idle',n+'-attack',n+'-hurt']),...Object.values(FOES).flatMap(n=>[n+'-attack',n+'-hurt'])];
   Promise.all([...files.map(f=>get(f,ART_SRC('art/'+f,'px/art/'+f+'.png'))),...b5.map(f=>get('b5:'+f,ART_SRC('b5/'+f,'px/b5/'+f+'-v05.png'))),...b8.map(f=>get('b8:'+f,'px/b8/'+f+'-v08.png')),
-    ...(window.ART_LIST||[]).filter(e=>/^(foe|icon)\//.test(e.slot)).map(e=>get('slot:'+e.slot,'px/slots/'+e.file))]).then(()=>{
+    ...(window.ART_LIST||[]).filter(e=>/^(foe|icon|fx)\//.test(e.slot)).map(e=>get('slot:'+e.slot,'px/slots/'+e.file))]).then(()=>{
     const sh8=(key,act,file,cell,ms)=>{const i=A.img['b8:'+file];if(i)(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms};};
     for(const k in FOES){sh8(k,'attack',FOES[k]+'-attack',64,110);sh8(k,'hurt',FOES[k]+'-hurt',64,85);}
     for(const n of DEMI){const i=A.img['b8:'+n+'-idle'];if(!i)continue; // a demigod's still picture is the first idle frame

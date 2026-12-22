@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.41 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.50 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -614,7 +614,8 @@ A secret in the deep's long west walk ([12,9]): A door in the corridor wall. An 
 ## Class specials (v0.40, the director 22 Dec, answers 98 to 101)
 Each class has its own special whatever weapon it holds, on a cooldown like the demigod skills, with no new bar. Built one class a run, Warrior first.
 - Warrior: Heavy. A longer wind-up (a gold "heavy" tag and a rising growl), then a strike with the weapon in hand at x1.6, in that weapon's damage type (answer 101). It goes straight through bracing and makes the foe reel (1 tile less on its next move). The price: you are off balance, and the foe's next blow on you lands x1.25 (tag "off balance!"). Ready again 3 turns later. Tag "heavy!", a deep crack; on the pixel map a gold glow while it winds up and a shock ring where it lands.
-- Ranger (archer skills) and Mage (area spells, the target and every foe on the tiles around it): to come.
+- Ranger: Pinning shot (v0.50; Binding bolt with a magic weapon, Hamstring with a melee one). A short draw (a green "pin" tag and a creaking string), then a blow at x0.8 in the held weapon's damage type. The foe is pinned: on its next move it cannot take a single step; if it can already reach you it still swings. Openings (Aim, Deadeye) add to it as to any shot. Ready again 3 turns later. Tag "pinned!", a thunk; on the pixel map an arrow and a green ring at its feet through its turn.
+- Mage (area spells, the target and every foe on the tiles around it): to come.
 ## The children's wall (v0.40, story and lore)
 A secret in the deep's long south walk ([17,25]): Chalk on the wall. The lamp-miners' children drew the god asleep in the lake and the twelve who sang him down; three redrawn with teeth; a thirteenth with a lamp and no face, "whoever comes". Finding it lowers the Stir by 3, once; the square starts humming the old lamp song.
 ## Badly hurt (v0.38, looks)
