@@ -74,9 +74,8 @@ const WPN={
  rainwand:{name:'Rain-glass wand',style:'magic',type:'water',pow:0,soak:true,price:35,icon:'i_rwand',desc:'Water. Every hit soaks the foe: lightning on it does double, and fire on it goes out.'}
 };
 const WSMITH=['hammer','sling','rainwand']; // v0.18
-// visuals live (22 Dec): ChatGPT's weapon art. A weapon listed here shows its own icon (px/wi_<id>.png) in the Kit, loot, smith and fight buttons; its old code-drawn icon stays as .ic0. A weapon added later without art keeps its code-drawn icon until its file arrives and it is added here (a live look session's job).
-const WART=['axe','felling','hammer','maul','bow','recurve','sling','longbow','wand','kilnrod','rainwand','staff'];
-for(const k of WART)if(WPN[k]){WPN[k].ic0=WPN[k].icon;WPN[k].icon='wi_'+k;}
+// ChatGPT's weapon art: a weapon listed here uses its own icon (px/wi_<id>.png) everywhere. One added later keeps its code-drawn icon until its art arrives.
+for(const k of ['axe','felling','hammer','maul','bow','recurve','sling','longbow','wand','kilnrod','rainwand','staff'])if(WPN[k])WPN[k].icon='wi_'+k;
 /* ---------- equipment: armour, talisman, back and two rings ---------- */
 const GSLOT={armour:{name:'Armour',icon:'i_shield'},talisman:{name:'Talisman',icon:'i_tali'},back:{name:'Back',icon:'i_cloak'},ring1:{name:'Ring',icon:'i_ring'},ring2:{name:'Ring',icon:'i_ring'}};
 const ITEM={
@@ -1278,9 +1277,9 @@ function win(){
   if(e.fall)lines.push('<i>'+e.fall+'</i><br>');
   const cards=[],card=(ic,tag,name,desc,foot,cl,sh)=>cards.push(giftCard(ic,tag,name,desc,foot,cl,sh)); // v0.14: a demigod's gifts as cards; v0.38: folded (foes.js giftCard)
   if(e.gift&&!has(e.gift)){S.powers.push(e.gift);const eq=S.equip.length<SLOTS,P=POW[e.gift];if(eq)S.equip.push(e.gift);
-    card(P.icon,'New skill · '+(P.style?STYLE[P.style].name:'any style'),P.name,P.desc,eq?'Ready in your fight panel.':'Skill slots full: swap it in from your Kit.');if(0)lines.push('<img class="ic" alt="" style="width:40px;height:40px;float:left;margin:0 10px 4px 0" src="'+url(P.icon)+'"><span class="gold">You take '+P.name+'</span>, a '+(P.style?STYLE[P.style].name.toLowerCase():'any-style')+' skill. '+P.desc+' <span class="calm">'+P.combo+'</span> '+(eq?'It is ready to use.':'Your skill slots are full. Swap it in from your Kit.')+'<br>');}
+    card(P.icon,'New skill · '+(P.style?STYLE[P.style].name:'any style'),P.name,P.desc,eq?'Ready in your fight panel.':'Skill slots full: swap it in from your Kit.');}
   if(e.weapon&&!S.weapons.includes(e.weapon)){const w=WPN[e.weapon];S.weapons.push(e.weapon);S.wield[w.style]=e.weapon;
-    card(w.icon,'New weapon · '+STYLE[w.style].name,w.name,w.desc,'In your hands now.');} // v0.30 cleanup: the dead text line behind if(0) is gone
+    card(w.icon,'New weapon · '+STYLE[w.style].name,w.name,w.desc,'In your hands now.');}
   if(MARK[c.key]&&!(S.relics||{})[c.key]){(S.relics=S.relics||{})[c.key]=true;const M=MARK[c.key];card(M.spr,'Seal relic · for Emberfall',M.relic,(M.job?M.job+' ':'')+'Every two landmarks add 1 to the Hearth.','Raise it in the Hearth panel: '+MARKCOST[0]+' Salvage, '+MARKCOST[1]+' Provisions.','','Raise it in Emberfall as the '+M.name+'.');} // v0.24: seal relics
   if(GEARDROP[c.key]){const k=GEARDROP[c.key],had=ownItem(k);gainItem(k);if(!had&&ITEM[k]){const I=ITEM[k];card(I.icon,'New gear · '+GSLOT[slotFor(k)].name,rarTag(rarOf(k))+I.name,I.desc,worn(k)?'You put it on.':'In your Kit.','relic');}}
   if(e.champ){const mk=MATOF(e.champ);S.mats[mk]=(S.mats[mk]||0)+3;lines.push('<span class="gold">A crowned champion is gone for good.</span> <span class="calm">You take 3 pieces of '+MAT[mk].name.toLowerCase()+'</span> ('+S.mats[mk]+' carried).<br>');if(e.loot&&!ownItem(e.loot)){gainItem(e.loot);const I=ITEM[e.loot],r=rarOf(e.loot);card(I.icon,rarTag(r)+'Trophy · '+GSLOT[slotFor(e.loot)].name,I.name,I.desc,worn(e.loot)?'You put it on.':'In your Kit.','r-'+r);}} // v0.24: a champion's trophy is an Epic card

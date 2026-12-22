@@ -5,7 +5,7 @@
      move and danger tiles (read from the overlay mesh), fog of war, time of day. The 3D camera is set so that its projection lands on
      this picture, so numbers, barks and bubbles in #fxl stay in place. Taps go to tapTile() and act('cmove') as before. ---------- */
   const PX=(()=>{
-    const TS=32,IMG={},NAMES=['terrain','trees','plants','rocks','mush','props','houses','hero_ranged_walk','hero_ranged_act','hero_ranged_hurt','hero_melee_walk','hero_melee_act','hero_melee_hurt','hero_magic_walk','hero_magic_act','hero_magic_hurt','emberfall'];
+    const TS=32,IMG={},NAMES=['terrain','trees','plants','rocks','mush','props','houses','emberfall'];
     let ready=false,on=false,nLoaded=0;
     if(!window.NOFX)NAMES.forEach(n=>{const i=new Image();i.onload=()=>{if(++nLoaded===NAMES.length)ready=true;};i.onerror=()=>{};i.src='px/'+n+'.png';IMG[n]=i;});
     const cv=document.createElement('canvas');cv.id='px';cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;display:none;touch-action:none';
@@ -87,44 +87,67 @@
     function cottage(cx,by,flip){efDraw(EF.cd,cx,by,flip);const lit=homesLit()?NK:0;if(lit>0){const a=g.globalAlpha;g.globalAlpha=a*Math.min(1,lit*1.4);efDraw(EF.cn,cx,by,flip);g.globalAlpha=a;}}
     function fire(x,y,t){const f=Math.floor(t*10+x)%5;g.drawImage(IMG.props,f*32,296,32,60,Math.round(x-16),Math.round(y-52),32,60);}
     /* ---- the hero: LPC sheets, 64 px frames, rows up/left/down/right ---- */
-    const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};window.__PXH=H; // test hook: screenshot scripts turn the hero
-    const ACT={ranged:{n:13,d:.62,sz:64},melee:{n:6,d:.34,sz:192},magic:{n:7,d:.5,sz:64}};
-    /* the hero in layers (22 Dec, Linas: the weapon you carry shows on the hero): a body per class and sex (px/b_<class>_<sex>_<anim>.png)
-       between a weapon's back and front layers (px/w_<look>_<anim>_<bg|fg>.png). A weapon gets its own look as soon as files named after
-       its WPN id exist (px/w_maul_walk_fg.png ...); until then it borrows its style's: axe, bow, staff. Frames are 64 px, or bigger
-       (frame size = sheet height / 4, or / 1 for hurt) for wide swings, centred on the body. */
-    const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false,bad:false};o.img.onload=()=>{o.ok=true;};o.img.onerror=()=>{o.bad=true;};o.img.src='px/'+n+'.png';}return o.ok?o.img:null;}
-    let HERO_SCALE=.8; // visuals live (22 Dec, Linas: the hero looked too big): 0.8 matches the villagers and the cottage doors
-    const WDEF={melee:'axe',ranged:'bow',magic:'staff'},ACTA={melee:'slash',ranged:'shoot',magic:'spellcast'},CLS={melee:'warrior',ranged:'ranger',magic:'mage'};
-    /* Every weapon has its own art slot, by its WPN id (22 Dec). In order: full layer sheets px/w_<id>_<anim>_<bg|fg>.png; else ONE drawing
-       px/h_<id>.png (the weapon alone, pointing straight up, handle at the bottom) laid over each frame of its style's stand-in pose, using
-       px/wrig.json (where the stand-in sits in every frame: centre, angle handle->head, length, in front of or behind the body); else the stand-in. */
-    let RIG=null;if(!window.NOFX&&location.protocol!=='file:')fetch('px/wrig.json').then(r=>r.ok?r.json():null).then(j=>{RIG=j;}).catch(()=>{});
-    function wlook(st){const id=S.wield&&S.wield[st];if(id&&WPN[id]&&WPN[id].style===st){lz('w_'+id+'_walk_fg');if(LZ['w_'+id+'_walk_fg'].ok)return id;}return WDEF[st];}
-    function wheld(st){const id=S.wield&&S.wield[st];if(!id||!WPN[id]||WPN[id].style!==st||!RIG)return null;const im=lz('h_'+id);return im;}
-    function heldDraw(im,look,anim,fr,row,fx,fy,front){const R0=RIG[look]&&RIG[look][anim];if(!R0)return false;const one=anim==='hurt',rr=R0[one?0:row];if(!rr)return true;const e=rr[Math.min(rr.length-1,Math.max(0,fr|0))];if(!e)return true;
-      if(!!e[4]!==front)return true;const k=HS(),h=Math.min(e[3],im.height)*k,w=im.width*h/im.height; // drawn at its own size, never stretched past the stand-in's reach
-      g.save();g.translate(Math.round(fx-32*k+e[0]*k),Math.round(fy-58*k+e[1]*k));g.rotate((e[2]+90)*Math.PI/180);g.drawImage(im,0,0,im.width,im.height,-w/2,-h/2,w,h);g.restore();return true;}
-    function layer(img,anim,fr,row,fx,fy){const k=HS(),one=anim==='hurt',sz=one?img.height:img.height/4,n=Math.max(1,Math.floor(img.width/sz)),f=Math.min(n-1,Math.max(0,fr|0)),r=one?0:row,o=(sz-64)/2;
-      g.drawImage(img,f*sz,r*sz,sz,sz,Math.round(fx-(32+o)*k),Math.round(fy-(58+o)*k),Math.round(sz*k),Math.round(sz*k));return [sz,f,r];}
-    const HS=()=>window.__HS||HERO_SCALE;
-    function heroDraw(t,dt,hu,ghost){const st=S.style||'melee',sx=H.x-camX,sy=H.y-camY;if(ghost)dt=0;
+    const H={x:0,y:0,dir:2,walkT:0,act:-1,hurt:0,tip:null,dust:0};window.__PXH=H; // window hook: screenshot scripts turn the hero
+    const ACT={ranged:{anim:'shoot',n:13,d:.62},melee:{anim:'slash',n:6,d:.36},magic:{anim:'spellcast',n:7,d:.5}};
+    const CLS={melee:'warrior',ranged:'ranger',magic:'mage'},WDEF={melee:'axe',ranged:'bow',magic:'staff'};
+    const HERO_SCALE=.8; // Linas: at 1.0 the hero looked too big beside the villagers and cottage doors
+    const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false};o.img.onload=()=>{o.ok=true;};o.img.src='px/'+n+'.png';}return o.ok?o.img:null;}
+    /* The hero is a body sheet (px/b_<class>_<sex>_<anim>.png, 64 px frames, rows up/left/down/right) plus ONE drawing of the weapon in
+       hand (px/h_<WPN id>.png, pointing straight up). The weapon is posed here in code: where the hand is in each frame, and the angle
+       (degrees clockwise from straight up). A new weapon needs only its drawing; until then it borrows its style's: axe, bow, staff. */
+    const mir=a=>a.map(([x,y])=>[64-x,y]);
+    const SIDE=[[38,47],[34,47],[35,47],[38,47],[41,47],[44,47],[43,47],[40,47],[38,47]],
+          FRONT=[[43,46],[43,46],[43,45],[43,44],[43,45],[43,46],[43,47],[43,48],[43,47]];
+    const BOWL=[[39,46],[31,44],[23,43],[17,42],[15,35],[15,35],[15,35],[15,35],[15,35],[15,35],[15,35],[15,35],[17,37]],
+          CASTL=[[38,46],[25,43],[23,42],[25,43],[20,40],[18,32],[24,42]],
+          CASTF=[[43,46],[38,44],[36,43],[44,43],[51,36],[51,30],[44,43]];
+    const HAND={walk:[FRONT,SIDE,FRONT,mir(SIDE)],
+      slash:[[[43,46],[45,42],[43,42],[42,40],[51,32],[53,36]],[[38,46],[18,46],[19,45],[16,43],[12,34],[13,34]],[[43,46],[39,45],[32,45],[42,45],[51,42],[53,39]],[[26,46],[46,46],[45,45],[48,43],[52,34],[51,34]]],
+      shoot:[[[43,46],[40,42],[34,36],...Array(10).fill([32,34])],BOWL,[[43,46],[38,44],[32,43],...Array(10).fill([30,43])],mir(BOWL)],
+      spellcast:[CASTF,CASTL,CASTF,mir(CASTL)]};
+    const REST={melee:[28,38,28,-38],ranged:[14,18,14,-18],magic:[6,14,6,-14]};
+    const SWING={melee:[[10,-55,-40,0,55,85],[-10,-135,-112,-85,-38,-12],[20,-115,-155,160,112,62],[10,135,112,85,38,12]],
+      ranged:[[14,60,90,90,90,90,90,90,90,90,90,90,90],Array(13).fill(0),[14,-50,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90],Array(13).fill(0)],
+      magic:[[6,0,-8,14,28,14,6],[14,-8,-16,-22,-48,-12,-10],[6,-10,-14,16,34,16,6],[-14,8,16,22,48,12,10]]};
+    const GRIP={axe:.8,felling:.8,hammer:.8,maul:.78,bow:.5,recurve:.5,longbow:.5,sling:.1,wand:.72,kilnrod:.72,rainwand:.72,staff:.66};
+    const GLOW={wand:'255,150,60',kilnrod:'255,110,40',rainwand:'110,185,255',staff:'prism'};
+    const turn=(a,b,u)=>a+(((b-a+540)%360)-180)*u;
+    function weapon(st){const id=S.wield&&S.wield[st],own=id&&WPN[id]&&WPN[id].style===st?id:WDEF[st],im=lz('h_'+own);
+      return im?{id:own,im}:{id:WDEF[st],im:lz('h_'+WDEF[st])};}
+    /* hand and angle at animation position p (whole frames; the fraction turns the weapon smoothly between them) */
+    function pose(st,anim,row,p){const hands=HAND[anim][row],i=Math.max(0,Math.min(hands.length-1,p|0)),j=Math.min(hands.length-1,i+1),u=Math.max(0,Math.min(1,p-i));
+      const A=anim==='walk'?null:SWING[st][row];return {x:hands[i][0],y:hands[i][1],a:A?turn(A[i],A[j],u):REST[st][row]};}
+    function held(W,P,ox,oy,flip,k){const g_=GRIP[W.id]||.7,len=W.im.height,a=P.a*Math.PI/180,x=ox+P.x*k,y=oy+P.y*k;
+      g.save();g.translate(x,y);g.rotate(a);g.scale(flip?-k:k,k);g.drawImage(W.im,-W.im.width/2,-len*g_);g.restore();
+      return {x:x+Math.sin(a)*len*g_*k,y:y-Math.cos(a)*len*g_*k};}
+    function trail(st,row,p,ox,oy,k,len){const pts=[];for(let q=Math.max(1,p-1.6);q<=p;q+=.2){const P=pose(st,'slash',row,q),a=P.a*Math.PI/180;pts.push([ox+(P.x+Math.sin(a)*len)*k,oy+(P.y-Math.cos(a)*len)*k]);}
+      g.lineCap='round';for(let i=1;i<pts.length;i++){const u=i/pts.length;g.strokeStyle=`rgba(255,244,214,${(u*.7).toFixed(2)})`;g.lineWidth=1+u*3;g.beginPath();g.moveTo(pts[i-1][0],pts[i-1][1]);g.lineTo(pts[i][0],pts[i][1]);g.stroke();}g.lineWidth=1;g.lineCap='butt';}
+    function nock(x,y,row){const v=[[0,-1],[-1,0],[0,1],[1,0]][row];g.fillStyle='#6b4a2a';for(let i=-4;i<9;i++)g.fillRect(Math.round(x+v[0]*i),Math.round(y+v[1]*i),1,1);
+      g.fillStyle='#e8e8f0';g.fillRect(Math.round(x+v[0]*9-1),Math.round(y+v[1]*9-1),3,3);}
+    function heroDraw(t,dt,hu,ghost){const st=S.style||'melee';let sx=H.x-camX,sy=H.y-camY;if(ghost)dt=0;
       if(!ghost){g.fillStyle='rgba(16,8,12,.4)';g.beginPath();g.ellipse(sx,sy,11,4,0,0,7);g.fill();}
-      const cls=(S.cls&&['warrior','ranger','mage'].includes(S.cls))?S.cls:CLS[st],sex=S.look&&S.look.sex==='f'?'f':'m';
-      let anim='walk',fr=0,row=H.dir;
+      const cls=['warrior','ranger','mage'].includes(S.cls)?S.cls:CLS[st],sex=S.look&&S.look.sex==='f'?'f':'m';
+      let anim='walk',fr=0,p=0,row=H.dir;
       if(hu.die>0){anim='hurt';fr=Math.min(5,Math.floor(hu.die*8));row=0;}
-      else if(H.act>=0){const A=ACT[st];anim=ACTA[st];fr=Math.min(A.n-1,Math.floor(H.act/A.d*A.n));H.act+=dt;if(H.act>=A.d&&!ghost)H.act=-1;}
-      else fr=H.walkT>0?1+Math.floor(t*11)%8:0;
-      const body=lz('b_'+cls+'_'+sex+'_'+anim),dx=sx-32,dy=sy-58,k=HS();
-      if(!body){ // still loading: the older one-piece sheets
-        const img=IMG['hero_'+st+'_'+(anim==='walk'?'walk':anim==='hurt'?'hurt':'act')],sz=anim==='slash'?192:64,o=(sz-64)/2;if(img)g.drawImage(img,Math.max(0,fr|0)*sz,(anim==='hurt'?0:row)*sz,sz,sz,Math.round(dx-o),Math.round(dy-o),sz,sz);return;}
-      const look=wlook(st),held=look===WDEF[st]?wheld(st):null;
-      if(held){heldDraw(held,look,anim,fr,row,sx,sy,false);}else{const bg=lz('w_'+look+'_'+anim+'_bg');if(bg)layer(bg,anim,fr,row,sx,sy);}
-      const [bz,bf,br]=layer(body,anim,fr,row,sx,sy);
-      if(held){heldDraw(held,look,anim,fr,row,sx,sy,true);}else{const fg=lz('w_'+look+'_'+anim+'_fg');if(fg)layer(fg,anim,fr,row,sx,sy);}
+      else if(H.act>=0){const A=ACT[st];anim=A.anim;p=Math.min(A.n-.01,H.act/A.d*A.n);fr=p|0;
+        if(st==='melee'){const lunge=Math.sin(Math.PI*Math.min(1,H.act/A.d))*5,v=[[0,-1],[-1,0],[0,1],[1,0]][row];sx+=v[0]*lunge;sy+=v[1]*lunge;}
+        H.act+=dt;if(H.act>=A.d&&!ghost)H.act=-1;}
+      else{fr=H.walkT>0?1+Math.floor(t*11)%8:0;p=fr;
+        if(!ghost&&H.walkT>0&&(H.dust-=dt)<=0){H.dust=.16;ps.push({x:H.x+(Math.random()-.5)*8,y:H.y,vx:(Math.random()-.5)*14,vy:-12,c:'#c8ac84',life:.35,age:0,s:2});}}
+      const body=lz('b_'+cls+'_'+sex+'_'+anim);if(!body)return;
+      const k=HERO_SCALE,ox=sx-32*k,oy=sy-58*k,W=anim==='hurt'?null:weapon(st),P=W&&W.im&&pose(st,anim,row,p),
+        flip=W&&(st==='ranged'?row===3:row===1),behind=row===0;let tip=null;
+      if(P&&behind)tip=held(W,P,ox,oy,flip,k);
+      g.drawImage(body,fr*64,(anim==='hurt'?0:row)*64,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));
+      if(!ghost&&(hu.white>0||H.hurt>0)){tint(body,fr*64,(anim==='hurt'?0:row)*64,64,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));g.globalAlpha=1;}
+      if(P&&!behind)tip=held(W,P,ox,oy,flip,k);
       if(ghost)return;
-      if(hu.white>0||H.hurt>0){tint(body,bf*bz,br*bz,bz,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,bz,bz,Math.round(sx-32*k),Math.round(sy-58*k),Math.round(bz*k),Math.round(bz*k));g.globalAlpha=1;}
-      H.hurt=Math.max(0,H.hurt-dt);}
+      H.hurt=Math.max(0,H.hurt-dt);H.tip=null;
+      if(anim==='slash'&&p>=1&&W.im)trail(st,row,p,ox,oy,k,W.im.height*(GRIP[W.id]||.7));
+      if(anim==='shoot'&&P&&W.id!=='sling'&&fr>=4&&fr<=8)nock(ox+P.x*k,oy+P.y*k,row);
+      const c=tip&&GLOW[W.id];if(c){const col=c==='prism'?['140,210,240','220,132,230','255,255,255'][Math.floor(t*3)%3]:c,cast=anim==='spellcast';
+        H.tip={x:tip.x+camX,y:tip.y+camY,col};g.globalCompositeOperation='lighter';glow(g,tip.x,tip.y,(cast?16:7)+Math.sin(t*9),col,cast?.9:.55);g.globalCompositeOperation='source-over';
+        if(Math.random()<dt*(cast?30:3))ps.push({x:H.tip.x,y:H.tip.y,vx:(Math.random()-.5)*26,vy:-22,c:'rgb('+col+')',life:.45,age:0,s:1});}}
     function tint(img,sx,sy,sz,col){tx.clearRect(0,0,192,192);tx.globalCompositeOperation='source-over';tx.drawImage(img,sx,sy,sz,sz,0,0,sz,sz);tx.globalCompositeOperation='source-in';tx.fillStyle=col;tx.fillRect(0,0,sz,sz);tx.globalCompositeOperation='source-over';}
     /* ---- every other figure: the 3D view's cards, drawn flat at their place ---- */
     function cardDraw(m,yRef,ghost){const u=m.userData,im=m.material.map&&m.material.map.image;if(!im)return;const ga=g.globalAlpha;
@@ -225,6 +248,7 @@
       lg.globalCompositeOperation='source-over';lg.fillStyle=amb;lg.fillRect(0,0,BW,BH);lg.globalCompositeOperation='lighter';
       const fl=1+Math.sin(t*13)*.05+Math.sin(t*7.3)*.05,nk=Math.max(0,(.95-lt)/.5);
       if(nk>0){glow(lg,H.x-camX,H.y-20-camY,70*fl,'255,190,120',.75*Math.min(1,nk));
+        if(H.tip)glow(lg,H.tip.x-camX,H.tip.y-camY,34*fl,H.tip.col,.7*Math.min(1,nk));
         BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(lg,c*TS+16-camX,r*TS+8-camY,110*fl,'255,150,70',.9*Math.min(1,nk));});
         if(homesLit())for(const p of props)if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk));
         for(const p of props)if(p.f==='kiln'||p.f==='img'&&p.glow)glow(lg,p.c*TS+16-camX,p.y-20-camY,p.f==='kiln'?90:40,p.f==='kiln'?'255,150,70':'200,160,255',.7*Math.min(1,nk));

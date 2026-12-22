@@ -14,7 +14,7 @@ def string(im,diag):
   if diag: t=np.argmax(xs-ys);b=np.argmin(xs-ys)
   else: t=np.argmin(ys);b=np.argmax(ys)
   d=ImageDraw.Draw(im);d.line([(xs[t],ys[t]),(xs[b],ys[b])],fill=(214,182,104,255));return im
-H={'axe':44,'felling':46,'hammer':44,'maul':46,'bow':46,'recurve':46,'longbow':50,'sling':36,'wand':34,'kilnrod':34,'rainwand':34,'staff':36}
+H={'axe':30,'felling':33,'hammer':30,'maul':32,'bow':30,'recurve':31,'longbow':40,'sling':22,'wand':28,'kilnrod':30,'rainwand':30,'staff':38}
 for k,h in H.items():
   im=Image.open(f'/home/claude/wout/{k}_cut.png').convert('RGBA')
   a=np.array(im)[...,3]>0;ys,xs=np.nonzero(a)

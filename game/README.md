@@ -5,7 +5,7 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | Path | What |
 |---|---|
 | `index.html`, `game.js` | The built game. Open `index.html` in a browser; it needs `px/` beside it. |
-| `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
+| `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) the weapon drawings (`h_*`, `wi_*`) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
 | `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, finds, classes, journal, world. `px.js` is a readable copy of the PX module that lives inside `world.js`. |
 | `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `pxshot.py` (screenshots of the pixel-art view). |
 | `DEV_NOTES.md`, `CHANGELOG.md` | The developer notes and the change history. |

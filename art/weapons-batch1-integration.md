@@ -35,3 +35,7 @@ Rows: facing down, right, left, up. ![kit](screenshots/weapon-icons-kit-2026-12-
 3. **Fire, water and prism glows** are cut away at this size; they can come back as code effects later.
 4. The **sling** has no natural "pointing up" pose; it hangs from the hand for now.
 5. Sheet 01's labelled set and sheet 04's painted set were not used directly; sheet 03 had the selected variants.
+
+## Update, later on 22 Dec: poses redone in code
+
+Open points 1, 2 and 3 above are fixed, without new art. The held drawings were resized (22 to 40 px tall), hand positions and angles are set by hand in `game/src/px.js`, swings turn smoothly and leave a trail, magic weapons glow, and a nocked arrow shows while drawing the bow. The stand-in weapon sheets, `wrig.json` and the old one-piece hero sheets are removed.
