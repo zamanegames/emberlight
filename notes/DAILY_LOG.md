@@ -132,3 +132,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** art batch 12, part 1 (Warrior woman, Pinning shot icon) built in as v0.52.
 - **Progress / outcome:** in the game; quick check passes. Art by ChatGPT, integration by Claude. Report: [`art/batch-12-integration.md`](../art/batch-12-integration.md).
 - **Next:** the Ranger and Mage heroes (art), after the director has seen her; Corve's fire arrow (development).
+
+## 2026-12-23, night
+
+- **Focus / task:** ChatGPT's walk fix for the Warrior woman, built in as v0.53.
+- **Progress / outcome:** in the game; quick check passes. Art by ChatGPT, integration by Claude.
+- **Next:** the Ranger woman (art); Corve's fire arrow (development).

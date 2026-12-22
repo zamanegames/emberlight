@@ -18,3 +18,6 @@ Screenshots of create, path, map, fight, fight intro; every frame laid out with 
 
 ## Open for the director
 Painted heroes have one skin and hair colour. The skin and hair buttons on the create screen still change the Ranger and Mage, not the Warrior.
+
+## Walk fix (v0.53, 23 Dec 2026)
+Source, unchanged: `art/source/batch-12/walk-fix/`. Only `hero/warrior/f/walk` changed: down row grip moved from x21 to x18; side rows frames 1, 2, 8 redrawn with the free hand behind the body. The side hand problem is gone and most down-row frames leave the face clear. Still left: down row, frames 1, 2 and 8 (counted from 0), the axe head touches the left side of the mouth; about 2 px lower (y 38 to 40) should clear it. Checked with one axe overlay sheet and `check.sh quick` (PASS).
