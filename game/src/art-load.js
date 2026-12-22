@@ -1,4 +1,4 @@
-/* Loads ChatGPT's Lantern Gothic art (batches 02 and 03, approved by Linas on 22 Dec 2026), then the game.
+/* Loads ChatGPT's Lantern Gothic art (batches 02 and 03, approved by the director on 22 Dec 2026), then the game.
    The game asks window.ART for a drawing and keeps its own wherever there is none, so a missing file never breaks it.
    Files: px/art/. Untouched originals: art/source/ in the GitHub repository. */
 (function(){

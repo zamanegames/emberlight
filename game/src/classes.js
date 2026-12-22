@@ -12,7 +12,7 @@ function suitOf(o){if(!o)return null;
 const suitMine=s=>!!s&&!!S.cls&&(s.k===S.cls||(!!s.pair&&s.pair.includes(CLSREG[S.cls])));
 const suitPill=o=>{const s=suitOf(o);if(!s)return ' <i class="suit any">Any class</i>';const m=suitMine(s);return ` <i class="suit${m?' mine':''}" style="--sc:${s.col}">${m?'★ ':''}${s.name}</i>`;};
 
-/* ---------- v0.40 (Linas, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Warrior first: HEAVY ----------
+/* ---------- v0.40 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Warrior first: HEAVY ----------
    Each class gets its own special whatever weapon it holds, on a cooldown like the demigod skills (no new bar). The Warrior's is a heavy
    blow: a longer wind-up (a gold "heavy" tag and a rising rumble on the hero), then a strike with the weapon in hand at ×1.6 that goes
    straight through bracing and makes the foe reel (1 tile less on its next move). It carries the damage type of that weapon (answer 101).

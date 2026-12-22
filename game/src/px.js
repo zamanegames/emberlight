@@ -1,4 +1,4 @@
-  /* ---------- visuals live (22 Dec): the pixel-art view of the surface. Linas picked the "new look" prototype: real hand-drawn pixel art
+  /* ---------- visuals live (22 Dec): the pixel-art view of the surface. The director picked the "new look" prototype: real hand-drawn pixel art
      (LPC Revised by Eliza Wyatt and the LPC character generator, credits in px/CREDITS.txt) drawn flat, top-down, 32 px a tile.
      It covers the surface map and fights on the surface; the deep and the boss arenas keep the 3D view for now. It draws the same
      game: tiles from MAPS.s, every card the 3D view keeps (monsters, people, chests, buildings) at its place, the 3D particles, the
@@ -195,7 +195,7 @@
     const H={x:0,y:0,dir:2,walkT:0,act:-1,hurt:0,tip:null,dust:0};window.__PXH=H; // window hook: screenshot scripts turn the hero
     const ACT={ranged:{anim:'shoot',n:13,d:.62},melee:{anim:'slash',n:6,d:.36},magic:{anim:'spellcast',n:7,d:.5}};
     const CLS={melee:'warrior',ranged:'ranger',magic:'mage'},WDEF={melee:'axe',ranged:'bow',magic:'staff'};
-    const HERO_SCALE=.8; // Linas: at 1.0 the hero looked too big beside the villagers and cottage doors
+    const HERO_SCALE=.8; // the director: at 1.0 the hero looked too big beside the villagers and cottage doors
     const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false};o.img.onload=()=>{o.ok=true;};o.img.src='px/'+n+'.png';}return o.ok?o.img:null;}
     /* The hero is a body sheet (px/b_<class>_<sex>_<anim>.png, 64 px frames, rows up/left/down/right) plus ONE drawing of the weapon in
        hand (px/h_<WPN id>.png, pointing straight up). The weapon is posed here in code: where the hand is in each frame, and the angle

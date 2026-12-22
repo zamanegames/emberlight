@@ -58,3 +58,5 @@ Art handed over by the director counts as approved; polishing continues afterwar
 This repository is public (checked 2026-12-22): anyone can read it and its whole
 history. Do not write passwords, API keys, other credentials or personal details
 into files, commit messages, or issue text.
+
+Refer to the person in charge as "the director", never by name, in files and commit messages.

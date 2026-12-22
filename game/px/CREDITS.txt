@@ -22,4 +22,4 @@ Emberfall art (px/emberfall.png: cottage, two autumn trees and their colour vari
 
 Lighting, weather, effects, the autotiling and the scenes: Oruun Sleeps.
 
-px/art/: Lantern Gothic drawings made for Oruun Sleeps by ChatGPT (art batches 02 and 03), directed and approved by Linas.
+px/art/: Lantern Gothic drawings made for Oruun Sleeps by ChatGPT (art batches 02 and 03), directed and approved by the director.
