@@ -1,0 +1,34 @@
+# Oruun Sleeps: Emberlight, the game code
+
+A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.39 plus the "new look" pixel-art surface).
+
+| Path | What |
+|---|---|
+| `index.html`, `game.js` | The built game. Open `index.html` in a browser; it needs `px/` beside it. |
+| `px/` | Pixel art used by the surface view, with `px/CREDITS.txt` (credits must ship with the game). |
+| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, finds, classes, journal, world. `px.js` is a readable copy of the PX module that lives inside `world.js`. |
+| `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `pxshot.py` (screenshots of the pixel-art view). |
+| `DEV_NOTES.md`, `CHANGELOG.md` | The developer notes and the change history. |
+
+## Build and test
+
+Put `src/*`, `tools/*` and `px/` in one folder, then:
+
+```
+npm i three@0.128.0
+pip install playwright --break-system-packages
+python3 build.py
+node --check game.js
+node sim.js 2 && node fights.js 2 && python3 smoke.py
+python3 pxshot.py shots/px
+```
+
+## How it draws (22 Dec 2026)
+
+- The **surface map** and **fights on the surface** are drawn by **PX**, a flat top-down 2D pixel-art view (32 px tiles, 64 px character frames, light and fog in code).
+- The **deep** and the **boss arenas** still use the older 3D view; Oruun's Bed has its own flat pixel view (V2).
+- `window.NOPX=1` shows the old 3D surface for comparison.
+
+## Art licence status
+
+All scenery (ground, trees, plants, rocks, mushrooms, houses) and the archer hero are usable commercially, including on app stores, with credit (OGA-BY 3.0). The axe, the mage's robe and long hair, and the graves, statues and campfire are CC-BY-SA 3.0 / GPL 3.0 only, and are marked to be replaced before an app-store release (see Open questions in `notes/QUESTIONS_AND_DECISIONS.md`).

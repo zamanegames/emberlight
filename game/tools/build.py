@@ -1,0 +1,10 @@
+# Builds game.js and index.html from the source modules in this folder.
+# v0.34 (answer 78): the game code goes into game.js; index.html is the short page shell that loads it.
+import os
+d=os.path.dirname(os.path.abspath(__file__))+'/'
+js=''.join(open(d+f).read()+'\n' for f in ['head.js','mapdata.js','arenas.js','art.js','art2.js','logic.js','people.js','foes.js','finds.js','classes.js','journal.js','world.js'])
+open(d+'game.js','w').write(js)
+shell=open(d+'shell.html').read()
+assert 'src="game.js"' in shell
+open(d+'index.html','w').write(shell)
+print('built',len(js),'bytes of game code; index.html',len(shell),'bytes')

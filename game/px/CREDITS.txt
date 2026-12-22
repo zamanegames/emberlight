@@ -1,0 +1,19 @@
+Oruun Sleeps - pixel art credits (visuals live, 22 Dec 2026)
+
+Terrain, trees, plants, rocks, mushrooms, houses:
+  "LPC Revised" by Eliza Wyatt (ElizaWy) and contributors, https://github.com/ElizaWy/LPC
+  License: CC-BY 3.0 / OGA-BY 3.0 (credit required; commercial use allowed, including app stores under OGA-BY). Houses are drawn at half size.
+
+Hero sprites (ranged, melee, magic): composited and recoloured from the
+  Universal LPC Spritesheet Character Generator, https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+  Artists include Stephen Challener (Redshrike), Johannes Sjolund (wulax), bluecarrot16, Benjamin K. Smith (BenCreating),
+  Manuel Riecke (MrBeast), Daniel Eddeland (daneeklu), JaidynReiman, Lanea Zimmerman (Sharm), Matthew Krohn (makrohn) and others.
+  License: CC-BY-SA 3.0 / GPL 3.0 (credit required; edited sprites stay under the same license).
+  Full per-file credits: CREDITS.csv in that repository.
+  Note: the archer's parts are all offered under OGA-BY 3.0. The axe (waraxe), the mage's robe and long hair are CC-BY-SA 3.0 / GPL 3.0 only,
+  and so are the graves, statues and campfire below: to be replaced before an app-store release.
+
+Graves, statues, campfire: "LPC medieval decorations" (Lanea Zimmerman and others), via DrJamgo/love2d-lpc-tiles.
+  License: CC-BY-SA 3.0 / GPL 3.0.
+
+Lighting, weather, effects, the autotiling and the scenes: Oruun Sleeps.

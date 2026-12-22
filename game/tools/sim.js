@@ -1,0 +1,235 @@
+const fs=require('fs');
+const el=()=>({innerHTML:'',style:{},scrollTop:0,textContent:'',className:'',classList:{add(){},remove(){},toggle(){}},firstElementChild:{textContent:''},appendChild(){},getContext(){return {}}});
+const els={};
+global.document={getElementById:id=>els[id]||(els[id]=el()),addEventListener(){},createElement(){throw new Error('no dom')}};
+global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
+const src=fs.readFileSync(require('path').join(__dirname,'game.js'),'utf8');
+const G=new Function(src+';return {canWorn,wornKills,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,comboMult,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
+process.argv.filter(a=>/^\w+=[\d.]+$/.test(a)).forEach(a=>{const [k,v]=a.split('=');G.STIRR[k]=+v;}); // v0.21: try Stir numbers from the command line, e.g. seal=6 night=4
+const PREF={armour:['runemail','mail','cairnplate','glass','lampcoat','brigandine','boghide','barkhide','leathers','silkvest','jerkin','robe'],talisman:['gravelamp','lantern','lullaby','focus','wardstone','emberheart'],back:['warcloak','dustcloak','weavershawl','stormmantle','quiver','ashmantle','bogwrap','travcloak','huntcloak'],
+ ring:['r_root','r_bramble','r_stone','r_grey','r_tide','r_bone','r_flint','r_coal','r_feather','r_iron','r_grit','r_moth','r_salt','r_thorn']};
+// v0.12: the bot picks a path (cycling Warrior, Ranger, Mage unless told) and spends talent points: its own path first
+// v0.15: the Warrior plays a spell-blade: one Arcana talent opens the Spell-blade combo (melee after magic and back)
+// v0.17: capstones (m5/r5/a5) as soon as the path is full; the Ranger plays a battle-ranger (one Might talent opens melee <-> ranged combos)
+// v0.20: the talent web. Each class alternates a bridge build and a pure corner build (by run), so bridge classes are measured against pure ones
+const TORDER={ // each class's bridge covers the style its own beats lose to: Warrior and Ranger to Rogue, Mage to Battlemage. The Sentinel is the weakest bridge in the bot's hands (v0.20: 4 to 10 deaths a run), see REPORTS
+ warrior:{bridge:['m2','g1','x2','g4','g3','m4','m5','m3','h1','g2','r2','r1','b1','x1'],pure:['m4','m5','m2','m3','b1','x1','g1','x2','b3','b4','g3','g4','h1','h2','h3']}, // Rogue
+ ranger:{bridge:['r2','g2','g3','x2','g4','g1','r4','r5','r3','m2','h1','s1','x3','s3','s4'],pure:['r2','r4','r5','r3','g2','g3','x2','g4','s1','x3','s3','s4','h1']}, // Rogue
+ mage:{bridge:['a4','b2','b3','x1','b4','b1','a2','a5','a3','m3','h2','m1','m4'],pure:['a2','a5','a4','a3','b2','b3','x1','b1','s2','s3','x3','s4','h2']}}; // Battlemage
+// v0.21: `node sim.js 12 ranger sentinel` (or mage) walks the Sentinel bridge, to keep it as strong as the others
+const SENT={ranger:['r3','s1','x3','s3','s4','r2','s2','r4','r5','a3','h1','a1'],mage:['a3','s2','s3','x3','s4','s1','a2','a5','a4','r3','h2','r1'],warrior:['m3','b1','x1','b3','h2','s3','x3','s4','s1','m2','m4','m5']};
+const build=cls=>opts0.build||(Math.floor((runI-1)/3)%2?'pure':'bridge');
+let runN=0,runI=0,opts0={};
+/* v0.26: Benna's forge. Once it stands, the bot marks every weapon it carries and (at the Great forge) its armour, keeping enough
+   Salvage back for the next building. Keen on its own style's weapon, Weighted on the others; the armour mark fits the class. */
+function forgeWork(){
+  const S=G.S;if(opts0.nobuild&&!G.bld('forge'))return false;if(!G.bld('forge'))return false;
+  const cost=G.MARKGOLD();if(S.gold<cost+12)return false; // v0.29 (answer 54): marks cost gold; keep a potion's price back
+  const mine=G.CLASS[S.cls].style,wield=Object.values(S.wield).filter(Boolean); // only the three it actually carries into a fight, keen on its own style
+  const want=k=>G.WPN[k].style===mine?'keen':'weighted';
+  if(!S.amark){G.act('bforge');G.act('mark','armour:riveted');G.act('smith');G.act('village');return true;} // the armour first: +3 defense answers every blow, whatever the class
+  const k=wield.find(k=>!G.wmarkOf(k)||(G.WPN[k].style===mine&&G.wmarkOf(k)!=='keen'));
+  if(k){G.act('bforge');G.act('mark',k+':'+want(k));G.act('smith');G.act('village');return true;}
+  return false;}
+function spend(){const S=G.S;while(S.tp>0){const k=(build(S.cls)==='sentinel'?SENT[S.cls]:TORDER[S.cls][build(S.cls)]).find(G.canLearn)||Object.keys(G.TALENT).find(G.canLearn);if(!k)break;G.act('learn',k);}}
+function dress(){ // wear the best gear we own
+  const S=G.S;
+  const hunt=!process.argv.includes('nohunt')&&S.cls==='ranger'&&G.SETS.hunt.pieces.every(G.ownItem); // v0.33: a Ranger who owns the whole Huntsman's set wears it
+  for(const s of ['armour','talisman','back']){const k=(hunt&&G.SETS.hunt.pieces.find(x=>G.ITEM[x].slot===s))||PREF[s].find(G.ownItem);if(k&&!G.worn(k))G.act('wear',k);}
+  const want=(hunt?['r_grey']:[]).concat(PREF.ring.filter(k=>G.ownItem(k)&&!(hunt&&k==='r_grey'))).slice(0,2);
+  for(const s of ['ring1','ring2']){const k=S.gear[s];if(k&&!want.includes(k))G.act('wear',k);}
+  for(const k of want)if(!G.worn(k))G.act('wear',k);
+}
+function shop(){ // buy smith gear with spare gold; true if something was bought
+  const S=G.S;
+  {const w={warrior:'hammer',ranger:'sling',mage:'rainwand'}[S.cls];if(opts0.weapons!==false&&w&&!S.weapons.includes(w)&&S.gold>=G.WPN[w].price+12&&S.lvl>=2){G.act('buyw',w);return true;}} // v0.18: one smith weapon of its own style
+  for(const k of {warrior:['jerkin','brigandine','travcloak','r_flint','runemail','r_iron'],ranger:['leathers','quiver','travcloak','r_feather','warcloak','r_iron'],mage:['focus','robe','ashmantle','r_coal','r_iron']}[S.cls]||['jerkin','travcloak','wardstone','r_flint','r_coal']){const I=G.ITEM[k];if(!G.ownItem(k)&&S.gold>=I.price+12){G.act('forge',k);dress();return true;}}return false;
+}
+const {S}=G;
+function bestStyle(){
+  const S=G.S,c=S.c,it=G.intent();let best=S.style,bv=-1;
+  for(const s of ['melee','ranged','magic'].filter(s=>S.wield[s])){
+    if(c.pinned>0&&s!==S.style)continue;
+    if(s==='melee'&&(c.riposte||(c.briar>0&&S.hp<20)))continue;
+    if(G.prismHits(s)&&!G.paneBy())continue; // v0.33: in her cathedral Nhal's prism catches any style
+    const old=S.style;S.style=s;let v=G.strikeEst();
+    for(const p of S.equip){const P=G.POW[p];if(P.style!==s||c.cd[p]>0||c.webbed>0)continue;
+      v=Math.max(v,p==='quake'?G.quakeDmg():p==='storm'?G.stormDmg():p==='undertow'?G.tideDmg()*1.3:p==='toll'?G.bellDmg()/2:0);}
+    v*= G.tri(s,it.style)>1?1.15:1; // being strong in stance also cuts what you take
+    S.style=old;if(v>bv){bv=v;best=s;}
+  }
+  return best;
+}
+function arm(){ // v0.18: hold the weapon of each style that hits this body hardest (a free swap)
+  const S=G.S,b=G.fbody();for(const st of ['melee','ranged','magic'].filter(s=>S.wield[s])){const own=S.weapons.filter(k=>G.WPN[k].style===st);let best=S.wield[st],bv=-1;
+    for(const k of own){const w=G.WPN[k],v=(S.atk+w.pow+(w.breaker&&S.c.brace?4:0))*G.bodyMult(G.wtype(w,b),b);if(v>bv+.01){bv=v;best=k;}}if(best!==S.wield[st])G.act('wield',best);}
+}
+function tactical(){
+  if(opts0.weapons!==false)arm();
+  const S=G.S,c=S.c,it=G.intent(),R=G.cReach();
+  const tiles=[[c.hz*G.W+c.hx]].concat(Object.keys(R.d).map(k=>[+k]));
+  let best=null,bv=-1e9;
+  const styles=c.pinned>0?[S.style]:['melee','ranged','magic'].filter(s=>S.wield[s]); /* v0.27: one weapon at the start */
+  const fool=(x,z)=>c.key==='rust'&&c.riposte&&!c.colourwise&&(c.feat||[]).some(f=>f.k==='colours'&&f.c===x&&f.r===z); // v0.32: under his colours a blade goes in, once
+  for(const s of styles){
+    if(s==='melee'&&(c.briar>0&&S.hp<20))continue;
+    if(G.prismHits(s)&&!G.prismReads())continue;
+    const oldS=S.style;S.style=s;
+    for(const [k] of tiles){const x=k%G.W,z=(k/G.W)|0,ox=c.hx,oz=c.hz;if(s==='melee'&&c.riposte&&!fool(x,z))continue;if(G.prismHits(s)&&!G.paneBy(x,z))continue; /* v0.33: a caught style only from beside a pane */c.hx=x;c.hz=z;
+      let v=-1;if(!G.canHit('strike'))v=G.strikeEst();
+      for(const p of S.equip){const P=G.POW[p];if(!P||P.style!==s||c.cd[p]>0||c.webbed>0||G.canHit(p))continue;
+        v=Math.max(v,p==='quake'?G.quakeDmg():p==='storm'?G.stormDmg():p==='undertow'?G.tideDmg()*1.3:p==='toll'?G.bellDmg()/2:0);}
+      const dF=Math.abs(x-c.fx)+Math.abs(z-c.fz),exposed=G.needsRange(it.t)&&dF<=G.foeReach(it.style)+(it.t==='toll'&&G.tollFar()?1:0)+G.foeSpd();
+      const opp=G.dist()===1&&(x!==ox||z!==oz)&&it.style==='melee'&&!c.opp&&!c.stun;
+      if(v>0){v-=exposed?it.dmg*.3:0;if(opp)v-=c.atk*.6;v*=G.tri(s,it.style)>1?1.15:1;v=Math.max(.1,v);} /* v0.27: a weak blow still beats hiding behind a wall for ever */
+      else v=-dF; // cannot hit from here: at least get closer
+      {const fk=G.featAt(x,z);if(fk==='coals')v-=8;else if(fk==='shard')v+=4;if(fk==='pool'&&c.key==='hob')v+=3;if(c.key==='twin'&&it.raw==='echo'&&(c.feat||[]).some(f=>f.k==='pillar'&&Math.max(Math.abs(f.c-x),Math.abs(f.r-z))<=1))v+=v>0?it.dmg*.5:3; /* v0.25: stand by an echo pillar when the Twin echoes */if(c.key==='brakka'&&it.raw==='heavy'&&G.hedgeBy(x,z)&&v>0)v+=it.dmg*.35; if(c.key==='aldous'&&it.t==='toll'&&G.ropeAt(x,z))v+=v>0?it.dmg*.6:it.dmg*.4; /* v0.28: stand by a bell rope when he tolls */ /* v0.27: let Brakka's heavy blow hit his own hedge */if(c.key==='silk'&&it.t==='web'&&(c.feat||[]).some(f=>f.k==='shaft'&&f.c===x&&f.r===z))v+=v>0?it.dmg*.5:3; /* v0.30: stand in daylight when Mother Silk throws her web */if(c.key==='gorm'&&it.t==='quake'&&c.arena&&!c.rootwise&&(c.feat||[]).some(f=>f.k==='flag'&&f.c===x&&f.r===z))v+=v>0?it.dmg*.5:3; /* v0.31: stand on old stone when Gorm quakes, until he learns */if(c.key==='corve'&&(c.feat||[]).some(f=>f.k==='reeds'&&f.c===x&&f.r===z))v+=v>0?Math.max(v*.5,it.dmg*.5):4; /* v0.26: a reed bed hides you once, either way */ /* v0.26: stand in a reed bed when Corve shoots */if(c.veil&&(c.feat||[]).some(f=>f.k==='lamp'&&Math.max(Math.abs(f.c-x),Math.abs(f.r-z))<=1)&&v>0)v+=6;} // v0.16: stand in Hob's pool, strike Vessa from lamplight // v0.15: keep off the coals, pick up shards
+      if(c.bellAt&&G.bellZone(x,z))v-=100; /* v0.34: get clear of Aldous's cut rope */
+      if(v>bv){bv=v;best=[s,x,z];}
+      c.hx=ox;c.hz=oz;}
+    S.style=oldS;}
+  if(best){if(best[0]!==S.style)G.act('style',best[0]);if(best[1]!==c.hx||best[2]!==c.hz)G.act('cmove',best[1]+','+best[2]);}
+}
+function policy(){
+  tactical();
+  if(!G.S.c||G.S.screen!=='combat')return 'noop';
+  const S=G.S,c=S.c,it=G.intent(),rdy=p=>S.equip.includes(p)&&!(c.cd[p]>0)&&c.webbed<=0&&(!G.POW[p].style||G.POW[p].style===S.style)&&!G.canHit(p);
+  const big=(it.dmg>=Math.max(10,S.maxHp*.22)||it.t==='undertow')&&!c.stun&&!(c.key==='twin'&&it.raw==='echo'&&G.pillarBy())&&!(c.key==='corve'&&it.t==='pin'&&G.reedsIn())&&!(c.key==='aldous'&&it.t==='toll'&&G.ropeBy()); // v0.25: a pillar takes the echo; v0.26: the reeds take Corve's shot
+  const B=k=>G.S.brews[k]>0&&(!G.BREW[k].range||!G.canHit(k));
+  if(S.potions>0&&(c.pburn>1&&S.hp<S.maxHp-10||c.webbed>1))return 'potion'; // v0.21: the tonic is a potion now
+  if(S.hp<=Math.max(it.dmg+4,S.maxHp*.3)&&S.potions>0&&S.hp<S.maxHp)return 'potion';
+  if(B('grit')&&big&&it.t!=='quake'&&!c.pveil&&!c.blind&&!c.pripo)return ['brew','grit'];
+  if(B('net')&&!G.EN[c.key].mob&&it.style==='melee'&&S.style!=='melee'&&G.dist()>=2&&c.rooted<=0)return ['brew','net'];
+  if(B('flask')&&(G.bodyMult('fire',G.fbody())>1&&!G.EN[c.key].mob||c.hp<=G.flaskDmg()&&G.canHit('strike')))return ['brew','flask'];
+  if(G.EN[c.key].boss&&G.fragsFound()===6&&!c.named&&c.hp<c.maxHp*.7)return 'name';
+  if((big||it.t==='sleep'||it.t==='web'||it.t==='pin')&&!c.pveil&&!c.pripo){
+    if(rdy('riposte'))return 'riposte';
+    if(rdy('veil')&&it.t!=='quake')return 'veil';
+    if(it.t!=='storm'&&big&&!/moves to reach you|cannot reach you/.test(c.log[c.log.length-1]||''))return 'guard'; // v0.13: a slow Hulking foe may never arrive: do not guard forever
+  }
+  if(rdy('snare')&&c.snared<=0&&(c.veil||c.brace))return 'snare';
+  if(rdy('quake')&&(c.brace||c.hp>15))return 'quake';
+  if(rdy('storm')&&(c.soaked>0||c.hp>12))return 'storm';
+  if(rdy('toll')&&!c.bell&&c.hp>20)return 'toll';
+  if(rdy('undertow')&&S.hp<S.maxHp-8)return 'undertow';
+  if(rdy('kindle')&&c.burn<=0&&c.hp>15&&!c.prism)return 'kindle';
+  if(rdy('echo')&&c.last&&['quake','storm','undertow'].includes(c.last))return 'echo';
+  if(c.veil&&rdy('storm'))return 'storm';
+  if(S.style==='melee'&&c.riposte&&!(c.key==='rust'&&!c.colourwise&&G.colourIn()))return 'guard';
+  if(G.prismHits(S.style)&&!G.paneBy())return 'guard'; // v0.33: any caught style in Nhal's cathedral
+  return G.canHit('strike')?'guard':'strike';
+}
+// route across both layers, through stairs, using the game's own passable()
+function route(tL,tc,tr){
+  const S=G.S,key=(L,c,r)=>L+','+c+','+r,start=key(S.L,S.px,S.pz),prev={},q=[[S.L,S.px,S.pz]];prev[start]=null;
+  while(q.length){const [L,c,r]=q.shift();
+    if(L===tL&&c===tc&&r===tr){let k=key(L,c,r),out=[];while(k){out.unshift(k);k=prev[k];}return out.map(x=>{const a=x.split(',');return [a[0],+a[1],+a[2]];});}
+    const t=G.tileAt(L,c,r);
+    if((t==='v'||t==='^')&&!(L===S.L&&c===S.px&&r===S.pz)){const n=[t==='v'?'d':'s',c,r],k=key(...n);if(!(k in prev)){prev[k]=key(L,c,r);q.push(n);}}
+    for(const [a,b] of [[0,-1],[1,0],[0,1],[-1,0]]){const n=[L,c+a,r+b],k=key(...n);if(k in prev||!G.passable(L,c+a,r+b)||L==='s'&&Object.values(G.PEOPLE).some(p=>p.at[0]===c+a&&p.at[1]===r+b))continue;
+      const id=G.SITE[L][(r+b)*G.W+c+a];if(id!==undefined&&id>0&&!S.cleared[id]&&!(L===tL&&c+a===tc&&r+b===tr))continue;prev[k]=key(L,c,r);q.push(n);}}
+  return null;
+}
+const LOADOUT={vessa:['veil'],hob:['veil','undertow','kindle'],cinder:['undertow','veil','storm'],brakka:['kindle','undertow','storm','veil'],aldous:['storm','veil','undertow','toll'],skarn:['veil','undertow','kindle'],
+ rust:['storm','undertow','veil','toll'],corve:['riposte','toll','veil','undertow'],twin:['undertow','quake','toll','riposte'],silk:['kindle','riposte','toll','veil'],gorm:['kindle','riposte','veil','storm'],nhal:['quake','riposte','toll','snare'],
+ oruun:['riposte','veil','quake','storm','undertow','snare','toll']};
+function kitFor(key){const S=G.S;S.equip=(LOADOUT[key]||[]).filter(p=>G.has(p)).slice(0,4);for(const p of S.powers)if(S.equip.length<4&&!S.equip.includes(p)&&p!=='dream')S.equip.push(p);}
+const ORDER=[1,2,6,3,10,4,5,11,8,9,12,7,13];
+function run(opts){
+  opts=opts||{};opts0=opts;runI++;const cls=opts.cls||['warrior','ranger','mage'][runN++%3];G.act('new');if(opts.diff)G.act('diff',opts.diff);G.act('pick',cls);G.act('ok');
+  const log={built:0,used:0,brewed:0,deaths:0,fights:0,mobFights:0,charges:0,stuck:0,turns:0,events:[]};
+  ['moths','bog','thorn','ghoul','silk','quarry','champ'].forEach(q=>{G.S.quests[q].st=1;});
+  let n=0,lastPos='',same=0;
+  let maxD=0,maxS=0;
+  while(G.S.screen!=='ending'&&n++<20000){
+    const S=G.S;if(S.tp>0&&S.screen!=='combat')spend();maxD=Math.max(maxD,G.dreamCount());maxS=Math.max(maxS,S.stir);
+    if(S.screen==='notice'){if(S.notice.title==='You fall'){log.deaths++;if(process.argv.includes('deaths'))console.log('DEATH',S.cls,log.foe,log.fst); /* v0.36 (answer 68): `node sim.js 12 ranger deaths` lists every fall and how that fight began */log.killers=log.killers||{};log.killers[log.foe]=(log.killers[log.foe]||0)+1;if(log.foe&&!G.EN[log.foe].mob&&log.killers[log.foe]>=2){log.defer=log.defer||{};log.defer[log.foe]=G.S.lvl+(log.killers[log.foe]>=3?3:1);}/* v0.16: beaten twice, go and grow first, as a player would. v0.26: beaten three times, grow three levels, and do not walk back in on the second pass either */if(log.foe&&G.EN[log.foe].champ){log.champFail=log.champFail||{};log.champFail[log.foe]=(log.champFail[log.foe]||0)+1;}if(log.deaths>25)break;}G.act('ok');continue;}
+    if(S.screen==='event'){G.act('choose',opts.stir?1:0);continue;}
+    if(S.screen==='scene'){kitFor(G.NODES[S.scene].enemy);if(opts.gear!==false)dress();log.fights++;G.act('fight');continue;}
+    if(S.screen==='person'){if(S.person==='hild'&&S.flags.bounty&&S.flags.bounty.done){G.act('pbounty');log.bounty=(log.bounty||0)+1;}else if(G.canWorn(S.person)){G.act('pworn');log.worn=(log.worn||0)+1;}else if(G.canLend(S.person))G.act('plend');else if(!(S.folk||{})[S.person])G.act('pchoose',S.turn%2);else G.act('map');continue;} // v0.27: the people of Emberfall
+    if(S.screen==='seals'||S.screen==='gifts'||S.screen==='quests'){G.act('back');continue;}
+    if(S.screen==='combat'){log.foe=S.c.key;if(!S.c._d){S.c._d=1;log.fst=[Math.round(100*S.hp/S.maxHp)+'%','lvl '+S.lvl,S.style,S.c.foeCharge?'it charged':'',(S.weapons||[]).join('+')].filter(Boolean).join(' ');} /* v0.36: how each fight began, for the deaths list */if(S.c.mob>=0&&S.c.i===0&&!S.c._c){S.c._c=1;log.mobFights++;if(S.c.foeCharge)log.charges++;}S.c._n=(S.c._n||0)+1;if(S.c._n>150&&!G.EN[S.c.key].boss){log.walkaway=(log.walkaway||0)+1;G.act('retreat');continue;}/* v0.27: neither can reach the other: walk away, as a player would */const pa=policy();if(Array.isArray(pa))log.used++;G.act(...[].concat(pa));continue;}
+    if(S.screen==='village'){
+      if(S.hp<S.maxHp*.95)G.act('rest');else if(forgeWork()){} // v0.26: the flat whetstone, coat and boots are gone; the bot takes its marks at Benna's forge instead
+      else if(S.gold>=12&&S.potions<4)G.act('buy');else if(S.gold>=G.shrineCost()&&(S.stir>=55||(!opts.stir&&S.stir>45&&S.gold>=G.shrineCost()+40)))G.act('shrine');else if(!opts.nobuild&&G.canRecruit()){G.act('recruit');log.recruits=(log.recruits||0)+1;} /* v0.31: fill a fallen guard's post */else if(!opts.nobuild&&Object.keys(G.BUILD).some(G.canBuild)){const k=['tower','wall','granary','forge','hall'].filter(G.canBuild).sort((a,b)=>G.bld(a)-G.bld(b))[0];G.act('build',k);log.built++;} // v0.21: the bot builds, lowest level first
+      else if(!opts.nobuild&&G.bld('hall')&&(S.posts||[]).filter(i=>S.lit[i]).length<G.postCap()&&G.BEACONS.some((b,i)=>S.lit[i]&&!(S.posts||[]).includes(i))){const i=G.BEACONS.map((b,i)=>[b,i]).filter(([b,i])=>S.lit[i]&&!(S.posts||[]).includes(i)).sort((a,b)=>a[0][1]-b[0][1])[0][1];G.act('post',i);} // v0.25: post lamplighters at the lit Emberlights nearest the lake
+      else if(!opts.nobuild&&Object.keys(G.MARK).some(G.canRaise)){G.act('raise',Object.keys(G.MARK).find(G.canRaise));log.built++;} // v0.24: then raises landmarks from seal relics
+      else if(opts.gear!==false&&shop()){}else if(opts.brew!==false&&['net','flask','potion','grit','candle'].some(b=>G.canBrew(b)&&(b!=='potion'||S.potions<5))){G.act('still');for(const b of ['net','flask','potion','grit','candle'])while(G.canBrew(b)&&(b!=='potion'||G.S.potions<5)){G.act('brewmake',b);log.brewed++;}G.act('village');}else{if(opts.gear!==false)dress();G.act('map');}continue;}
+    if(S.screen==='map'){
+      if(S.brews.candle>0&&S.stir>=35){log.used++;G.act('gifts');G.act('candle');if(G.S.screen==='notice')G.act('ok');G.act('back');continue;}
+      // pick the next goal: heal if low, else the next seal we can reach, else a shard
+      let goal=null;
+      // defend Emberfall: hunt Nightmares near the village when the ward is under pressure
+      const nm=S.mobs.map((m,i)=>[m,i]).filter(([m])=>m.alive&&m.k==='nightmare'&&m.L==='s'&&Math.abs(m.c-16)+Math.abs(m.r-25)<=6);
+      if(opts.defend!==false&&!(G.bld('tower')&&!S.flags.unfed)&&nm.length&&S.hp>S.maxHp*.4){const [m]=nm[0];if(S.L!=='s'){const st=[[2,7],[2,12],[30,11],[29,29],[12,26]].map(p=>['d',p[0],p[1]]).find(p=>route(...p));if(st)goal=st;}else{if(!G.tapTile(m.c,m.r))G.act('wait');continue;}}
+      // v0.27: someone in Emberfall will lend a weapon: go and ask
+      if(!goal&&S.L==='s'){const id=['pell','bram','hild'].find(G.canLend)||['pell','bram','hild'].find(G.canWorn);if(id&&(log.ask=(log.ask||0)+1)<60){const p=G.PEOPLE[id].at;if(!G.tapTile(p[0],p[1]))G.act('wait');continue;}}
+      // v0.30: a bounty that is down: Hild pays it, when the bot is in Emberfall anyway (within 8 tiles)
+      if(!goal&&S.L==='s'&&S.flags.bounty&&S.flags.bounty.done&&Math.abs(S.px-16)+Math.abs(S.pz-25)<=8&&(log.bpay=(log.bpay||0)+1)<80){const p=G.PEOPLE.hild.at;if(!G.tapTile(p[0],p[1]))G.act('wait');continue;}
+      // v0.28: your class quest's steps 2 (walk to a place) and 3 (a small boss), when healthy
+      if(!goal&&opts.chain!==false){const qk=G.myQuest(),ch=qk&&G.CHAIN[qk],q=qk&&S.quests[qk];if(ch&&q.st===2&&route('s',...ch.find.at))goal=['s',...ch.find.at];
+        else if(ch&&q.st===3&&S.hp>=S.maxHp*.8&&(log.qb=(log.qb||0)+1)<400){const m=S.mobs.find(m=>m.k===ch.boss.k&&m.alive);if(m&&route(m.L,m.c,m.r))goal=[m.L,m.c,m.r];}}
+      // v0.29: bring Tam home (find him in the Thornwood when healthy, then walk him back to Emberfall)
+      if(!goal&&opts.home!==false){const q=S.quests.bog,F=G.QUESTS.bog.find;if(F&&q&&q.st===1&&S.L==='s'&&S.lvl>=3&&S.hp>=S.maxHp*.7&&(log.ring=(log.ring||0)+1)<300){const i=F.spots.findIndex((p,i)=>!(q.s||[]).includes(i)&&route('s',...p));if(i>=0)goal=['s',...F.spots[i]];}} // v0.30: search the reeds for Greta's ring
+      if(!goal&&opts.home!==false){const q=S.quests.thorn,h=G.QUESTS.thorn.home;if(h&&q&&q.st===1&&S.L==='s'&&S.lvl>=4&&S.hp>=S.maxHp*.7&&(log.tam=(log.tam||0)+1)<300&&route('s',...h.at))goal=['s',...h.at];else if(h&&q&&q.st===2)goal=['s',G.NODES[0].c,G.NODES[0].r];}
+      if(!goal&&opts.defend!==false){for(let i=0;i<G.BEACONS.length;i++){if(S.lit[i])continue;const b=G.BEACONS[i];const rt=route('s',b[0],b[1]);if(rt&&rt.length<=14){goal=['s',b[0],b[1]];break;}}}
+      if(!goal&&S.hp<S.maxHp*.5)goal=['s',G.NODES[0].c,G.NODES[0].r];
+      if(!goal&&!opts.nobuild&&(Object.keys(G.BUILD).some(G.canBuild)||Object.keys(G.MARK).some(G.canRaise)||G.canRecruit()))goal=['s',G.NODES[0].c,G.NODES[0].r]; // v0.21: go home and build when the stores allow
+      // hunt a crowned champion when strong enough and healthy
+      if(!goal&&opts.champs!==false&&S.hp>=S.maxHp*.9)for(const k of G.CHAMPS){const m=S.mobs.find(m=>m.k===k);if(!m||!m.alive||S.lvl<G.EN[k].lvl+(opts.champs==='early'?-2:1)+3*((log.champFail||{})[k]||0))continue;if(route(m.L,m.c,m.r)){goal=[m.L,m.c,m.r];log.champGoal=(log.champGoal||0)+1;break;}}
+      for(const pass of [0,1]){if(goal)break;for(const id of ORDER){if(id!==13&&S.cleared[id])continue;const dk=G.NODES[id].enemy,hard=((log.killers||{})[dk]||0)>=3;if((!pass||hard)&&log.defer&&S.lvl<(log.defer[dk]||0))continue;if(id===13&&G.sealsDone()<12)continue;const nd=G.NODES[id];if(route(nd.L,nd.c,nd.r)){goal=[nd.L,nd.c,nd.r];break;}}}
+      if(!goal&&S.quests.quarry.st===2&&!S.flags.quarry&&route('s',30,12))goal=['s',30,12];
+      if(!goal&&opts.frags)for(let i=0;i<6;i++){if(S.frags[i])continue;const f=G.FRAGS[i];if(route(...f)){goal=f;break;}}
+      if(!goal){for(let i=0;i<6;i++){if(S.frags[i])continue;const f=G.FRAGS[i];if(route(...f)){goal=f;break;}}}
+      if(!goal){ // v0.26: nothing to go to (usually a boss we have been beaten by three times): go and kill monsters until we are bigger
+        const q=S.mobs.map((m,i)=>[m,i]).filter(([m])=>m.alive&&m.k!=='nightmare'&&!G.EN[m.k].champ&&route(m.L,m.c,m.r)).sort((a,b)=>(route(a[0].L,a[0].c,a[0].r)||[]).length-(route(b[0].L,b[0].c,b[0].r)||[]).length)[0];
+        if(q)goal=[q[0].L,q[0].c,q[0].r];}
+      if(!goal){log.stuck++;G.act('wait');if(log.stuck>50)break;continue;}
+      if(opts.frags&&G.fragsFound()<6&&G.sealsDone()>=12){for(let i=0;i<6;i++){if(S.frags[i])continue;const f=G.FRAGS[i];if(route(...f)){goal=f;break;}}}
+      const rt=route(...goal);
+      if(!rt){G.act('wait');continue;}
+      // walk toward the furthest point along the route on this layer, within move range; stairs are targets too
+      var tgt=null;for(let i=1;i<rt.length;i++){const [L,c,r]=rt[i];if(L!==S.L)break;tgt=[c,r];if(i>=S.move)break;const t=G.tileAt(L,c,r);if(t==='v'||t==='^')break;}
+      if(!tgt){ // goal reached or layer change at our feet: step off and back on (v0.21: standing on Emberfall, tap it to go in)
+        if(!G.tapTile(S.px,S.pz))G.act('wait');continue;}
+      // v0.23 (review 1: the rare bot run stuck on the map): the bot's own route and the game's walking path can disagree, and it bounced
+      // between two tiles forever (Sunken Chapel, going for Cinder). If the last 12 places are just two, walk the route one tile at a time.
+      {const H=log.hist=(log.hist||[]);H.push(S.L+S.px+','+S.pz);if(H.length>12)H.shift();if(H.length===12&&new Set(H).size<=2&&rt[1]&&rt[1][0]===S.L){tgt=[rt[1][1],rt[1][2]];log.osc=(log.osc||0)+1;}}
+      // a monster in the way: charge it
+      const mi=G.mobAt(S.L,tgt[0],tgt[1]);
+      const before=S.turn;
+      if(opts.slow&&Math.random()<opts.slow){G.act('wait');continue;}
+      if(!G.tapTile(tgt[0],tgt[1])){
+        const blk=rt.slice(1).find(([L,c,r])=>L===S.L&&G.mobAt(L,c,r)>=0); // v0.21: a monster blocks the way: charge that one (the rare stuck run)
+        if(blk&&G.tapTile(blk[1],blk[2])){}else{
+        const m=S.mobs.map((m,i)=>[m,i]).filter(([m])=>m.alive&&m.L===S.L).sort((a,b)=>(Math.abs(a[0].c-S.px)+Math.abs(a[0].r-S.pz))-(Math.abs(b[0].c-S.px)+Math.abs(b[0].r-S.pz)))[0];
+        if(m&&!G.tapTile(m[0].c,m[0].r))G.act('wait');else if(!m)G.act('wait');
+      }}
+      if(false)log.events.push('t'+S.turn+' at '+S.L+S.px+','+S.pz+' goal '+goal+' tgt '+tgt+' hp '+S.hp+' nm '+S.mobs.filter(m=>m.alive&&m.k==='nightmare').map(m=>m.c+','+m.r).join('/')); // v0.23: what the rare endless run is doing
+      const pos=S.L+S.px+','+S.pz;if(pos===lastPos){same++;if(same>60){log.events.push('stuck at '+pos+' goal '+goal);break;}}else{same=0;lastPos=pos;}
+    }
+  }
+  const S=G.S;
+  const where=S.L+' '+S.px+','+S.pz+' screen '+S.screen+' seals '+G.sealsDone()+' stuckN '+log.stuck+' steps '+n+' hp '+S.hp+'/'+S.maxHp+' lvl '+S.lvl+' cleared '+Object.keys(S.cleared).join('.');
+  return {worn:Object.keys((S.flags&&S.flags.worn)||{}).length,lentKills:Object.values((S.flags&&S.flags.wk)||{}).reduce((a,b)=>a+b,0),warden:(S.flags&&S.flags.warden)||0,eggs:(S.flags&&S.flags.eggs)||0,hatched:(S.flags&&S.flags.hatched)||0,nestsBroken:(S.flags&&S.flags.nestsBroken)||0,nests:(S.flags&&S.flags.nests)||0,combs:(S.flags&&S.flags.combs)||0,bells:(S.flags&&S.flags.bells)||0,bellhit:(S.flags&&S.flags.bellhit)||0,flee:(S.flags&&S.flags.flee)||0,calls:(S.flags&&S.flags.calls)||0,helpin:(S.flags&&S.flags.helpin)||0,shields:(S.flags&&S.flags.shields)||0,shieldBack:(S.flags&&S.flags.shieldBack)||0,turned:(S.flags&&S.flags.turned)||0,fled:(S.flags&&S.flags.fled)||0,finds:Object.keys((S.flags&&S.flags.finds)||{}).length,ring:(S.quests.bog||{}).st,bpaid:(S.flags&&S.flags.bpaid)||0,snuf:(S.flags&&S.flags.snuffed)||0,posts:(S.posts||[]).length,hallB:G.bld('hall'),wk:(S.flags&&S.flags.watchKills)||0,wcall:(S.flags&&S.flags.watchCalls)||0,gd:(S.guards||[]).filter(g=>!g.up).length,lost:(S.flags&&S.flags.guardsLost)||0,where,cls,build:build(cls),maxD,maxS,dream:G.dreamCount(),lit:Object.keys(S.lit).length,nm:S.mobs.filter(m=>m.k==='nightmare').length,end:S.end||('stuck:'+S.screen),deaths:log.deaths,turns:S.turn,day:Math.floor((7+S.turn)/24)+1,lvl:S.lvl,seals:G.sealsDone(),frags:G.fragsFound(),stir:S.stir,mobFights:log.mobFights,charges:log.charges,kills:S.kills,quests:Object.values(S.quests).filter(q=>q.st===9).length,chain:(()=>{const k=G.myQuest();return k&&G.CHAIN[k]?S.quests[k].st:0;})(),tam:S.quests.thorn.st,ev:log.events.concat(log.deaths>4?['fell to '+JSON.stringify(log.killers)]:[]).join(';'),kl:log.killers||{},items:S.items.length,brewed:log.brewed,built:Object.keys(G.BUILD).reduce((a,k)=>a+G.bld(k),0),prov:S.prov,used:log.used,champs:S.mobs.filter(m=>G.EN[m.k].champ&&!m.alive).length,homes:S.homes||0,marks:G.marksUp(),hp:S.maxHp,atk:S.atk,def:S.def,move:S.move};
+}
+module.exports={G,run,policy};
+if(require.main===module){
+  const N=+process.argv[2]||10,opts={frags:process.argv.includes('frags'),stir:process.argv.includes('stir'),slow:process.argv.includes('slow')?.5:process.argv.includes('vslow')?.67:0,defend:!process.argv.includes('nodefend'),gear:!process.argv.includes('nogear'),weapons:!process.argv.includes('noweapons'),cls:['warrior','ranger','mage'].find(c=>process.argv.includes(c)),diff:['gentle','standard','nightmare'].find(c=>process.argv.includes(c)),brew:!process.argv.includes('nobrew'),champs:process.argv.includes('nochamps')?false:process.argv.includes('early')?'early':true,build:['bridge','pure','sentinel'].find(c=>process.argv.includes(c)),nobuild:process.argv.includes('nobuild'),home:!process.argv.includes('nohome')};
+  const t={},rs=[];for(let i=0;i<N;i++){const r=run(opts);rs.push(r);t[r.end]=(t[r.end]||0)+1;}
+  const avg=k=>(rs.reduce((a,r)=>a+r[k],0)/N).toFixed(1);
+  console.log(JSON.stringify(t),'maxDream',avg('maxD'),'maxStir',avg('maxS'),'watchKills',avg('wk'),'hornCalls',avg('wcall'),'guardsLost',avg('lost'),'topStir',Math.max(...rs.map(r=>r.maxS)),'dream',avg('dream'),'lit',avg('lit'),'nightmares',avg('nm'),'deaths',avg('deaths'),'turns',avg('turns'),'days',avg('day'),'lvl',avg('lvl'),'seals',avg('seals'),'frags',avg('frags'),'stir',avg('stir'),'mobFights',avg('mobFights'),'charged',avg('charges'),'quests',avg('quests'),'chainDone',rs.filter(r=>r.chain===9).length+'/'+rs.length,'gear',avg('items'),'brewed',avg('brewed'),'built',avg('built'),'prov',avg('prov'),'used',avg('used'),'champs',avg('champs'),'homes',avg('homes'),'marks',avg('marks'),'snuffed',avg('snuf'),'posts',avg('posts'),'hall',avg('hallB'),'hp',avg('hp'),'atk',avg('atk'),'move',avg('move'));
+  for(const c of ['warrior','ranger','mage']){const q=rs.filter(r=>r.cls===c);if(q.length)console.log(' ',c.padEnd(8),'runs',q.length,'wins',q.filter(r=>r.end==='win').length,'deaths',(q.reduce((a,r)=>a+r.deaths,0)/q.length).toFixed(1),...['bridge','pure'].map(b=>{const z=q.filter(r=>r.build===b);return z.length?b+' '+(z.reduce((a,r)=>a+r.deaths,0)/z.length).toFixed(1)+' ('+z.length+')':'';}));}
+  console.log('Tam home',rs.filter(r=>r.tam===9).length,'of',N); // v0.29
+  console.log('bounties paid by Hild',avg('bpaid')); // v0.30
+  console.log('nests sent',avg('nests'),'eggs laid',avg('eggs'),'hatched',avg('hatched'),'nests broken',avg('nestsBroken'),'honey combs',avg('combs')); // v0.38
+  console.log('lent weapons worn in',avg('worn'),'kills with lent weapons',avg('lentKills'),'warden ring rules',avg('warden')); // v0.39
+  console.log('runners (a hurt monster ran)',avg('flee'),'got away',avg('fled'),'secrets found',avg('finds'),'Aldous cut ropes',avg('bells'),'bells landed on you',avg('bellhit')); // v0.34
+  console.log('callers (a hurt monster called its brood)',avg('calls'),'help got to you',avg('helpin'),'turned back',avg('turned')); // v0.35
+  console.log('shield-mates (one stepped in front of a hurt one)',avg('shields'),'the hurt one fought after',avg('shieldBack')); // v0.36
+  console.log('Greta\'s ring found',rs.filter(r=>r.ring===9).length,'of',N); // v0.30
+  console.log('stir by source (total over runs)',JSON.stringify(G.STIRLOG));
+  rs.filter(r=>/^stuck/.test(r.end)).forEach(r=>console.log('STUCK',r.cls,r.end,r.where,r.ev)); // v0.21: the rare stuck run, with where it stopped
+  rs.filter(r=>r.ev).slice(0,process.argv.includes('ev')?99:3).forEach(r=>console.log(r.ev));
+  if(process.argv.includes('ev')){const K={};rs.forEach(r=>{for(const k in r.kl)K[k]=(K[k]||0)+r.kl[k];});console.log('all falls by killer',JSON.stringify(Object.entries(K).sort((a,b)=>b[1]-a[1])));} // v0.17: who kills the bot, over every run
+}
