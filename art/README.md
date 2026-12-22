@@ -30,6 +30,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 07 | 2026-12-22 | The underground: Deep floor and walls, six champion dens, fight features, move marks | **Approved**, in the game since v0.45 | [`source/batch-07/`](source/batch-07/) | [`batch-07-integration.md`](batch-07-integration.md) |
 | 08 | 2026-12-22 | Vessa, Hob and Cinder, fight effects, monster attacks, scenery, village pieces, landmarks | **Approved**, in the game since v0.46 | [`source/batch-08/`](source/batch-08/) | [`batch-08-integration.md`](batch-08-integration.md) |
 | 09 | 2026-12-22 | Flat arenas for Vessa, Hob and Cinder, lamp, pool and coal animations, redrawn hedge | **Approved**, in the game since v0.47 | [`source/batch-09/`](source/batch-09/) | [`batch-09-integration.md`](batch-09-integration.md) |
+| Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 
 ## Asset list: batch 1
 

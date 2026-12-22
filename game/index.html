@@ -234,12 +234,6 @@ main.wait .grid{opacity:.55}
 .intent.sig{border-color:var(--gold)}
 .log{min-height:44px;font-size:15px;color:var(--dim);display:flex;flex-direction:column;gap:2px;justify-content:flex-end}
 .log p:last-child{color:var(--mist)}
-.title{flex:1;justify-content:flex-end;gap:14px;position:relative;isolation:isolate}
-#tbg{position:absolute;left:-16px;right:-16px;top:-14px;bottom:-14px;width:calc(100% + 32px);height:calc(100% + 28px);z-index:-1;image-rendering:pixelated;pointer-events:none}
-.title>*:not(#tbg){position:relative}
-.title h1{text-shadow:0 2px 0 #000,0 0 18px rgba(240,180,80,.35)}
-.title p{text-shadow:0 1px 2px #000,0 0 6px #000}
-.title p{max-width:34ch}
 .cast{display:flex;gap:6px;align-items:flex-end}
 .cast img{width:48px;height:48px}
 .cast img:last-child{width:72px;height:72px}
@@ -385,6 +379,32 @@ button.vt .pips i{width:11px}button.vt.has{background:linear-gradient(#3a3a2a,#2
 @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
 #intro.still *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.chip,.lvlup{animation:none}.breathe{animation:none}.bar i{transition:none}#flash.on{animation:none}#flash.fall{animation:none;opacity:.8}}
+/* title screen: Emberfall at Dusk */
+#app:has(.efStart) :is(#god,#stats){display:none!important}
+main:has(.efStart){padding:0!important;overflow:auto;background:#040520;display:block}
+.efStart{position:relative;isolation:isolate;min-height:540px;height:100%;overflow:hidden;color:#fce6b6;container-type:size;background:#040520}
+.efStart .vale{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;image-rendering:pixelated}
+.efStart h1{position:absolute;margin:0;top:max(3.8%,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(96%,40cqh);line-height:0;filter:drop-shadow(0 3px 4px #0e081e)}
+.efStart h1 svg{width:100%;height:auto}
+.efStart nav{display:flex;align-items:center;flex-direction:column;position:absolute;inset:71% 0 max(2%,env(safe-area-inset-bottom));justify-content:center;gap:clamp(4px,1.25cqh,14px)}
+.efStart button{box-sizing:border-box;cursor:pointer;position:relative;flex:none;display:flex;align-items:center;justify-content:center;color:#ffdfad;background:#100e24;border:1px solid #a17351;border-radius:0;font:600 clamp(16px,2.4cqh,21px) Georgia,serif;letter-spacing:.6px;width:min(67%,310px);height:clamp(44px,6.6cqh,60px);padding:0;box-shadow:inset 0 0 0 3px #100e24,inset 0 0 0 4px #513443;clip-path:polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px))}
+.efStart button:first-child{color:#321323;border-color:#ffe8a6;background:linear-gradient(#ffdc86,#efa650 52%,#de8435);box-shadow:inset 0 0 0 2px #693321,inset 0 0 0 4px #ffcd70}
+.efStart button:first-child:before,.efStart button:first-child:after{content:"";position:absolute;width:7px;height:7px;transform:rotate(45deg);background:#8c4021;left:8%}
+.efStart button:first-child:after{left:auto;right:8%}
+.efStart [data-a=sound]{background:none;box-shadow:none;border:0;font:15px Georgia,serif;color:#e3c9b0;gap:8px;letter-spacing:.4px;height:44px;width:150px}
+.efStart button:focus-visible,.efStart button:hover{filter:brightness(1.2);text-decoration:underline}
+.efStart button:active{transform:translateY(2px)}
+.efStart i{position:absolute;pointer-events:none;width:3px;height:3px;background:#ffca66;box-shadow:0 0 6px #ff732b;animation:efEmber 5s infinite;opacity:0}
+@keyframes efEmber{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(10px,-42px)}}
+@media(prefers-reduced-motion:reduce){.efStart i{animation:none}}
+@container (aspect-ratio>0.56){.efStart .vale{object-fit:cover;object-position:50% 62%}}
+
+#main .efStart button{min-height:44px;text-align:center}
+#main .efStart button b{font:inherit;color:inherit}
+#main .efStart button:focus-visible{outline:2px solid ivory;outline-offset:-6px}
+#main .efStart .vale{max-width:none;pointer-events:none}
+#main .efStart [data-a=sound]::before{content:'♫';font-size:18px}
+@media(max-height:600px){#main .efStart nav{gap:3px;bottom:1%}}
 </style>
 </head>
 <body>

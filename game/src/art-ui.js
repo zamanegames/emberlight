@@ -8,7 +8,8 @@
   const load=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(i,0,128,64,64,0,0,64,64);c.npc=i;B.npc[name]=c;res();};i.onerror=res;i.src=ART_SRC('npc/'+f+'/stand',P('npc-'+f));});
   const css=()=>{
     // frames are painted on a pointer-events:none layer behind the content, so padding, sizes and labels stay as they were
-    const lay=(sel,img,slice,bw,out)=>`${sel}{position:relative;isolation:isolate;border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+    // the title screen draws its own buttons: every frame below leaves them alone
+    const lay=(sel0,img,slice,bw,out,sel=sel0.split(',').map(s=>s+':where(:not(.efStart *))').join(','))=>`${sel}{position:relative;isolation:isolate;border-color:transparent!important;background:transparent!important;box-shadow:none!important}
       ${sel.split(',').map(s=>s+'::before').join(',')}{content:'';position:absolute;inset:-${out}px;z-index:-1;pointer-events:none;border:${bw}px solid transparent;border-image:url(${P(img)}) ${slice} fill / ${bw}px stretch;image-rendering:pixelated}`;
     const st=document.createElement('style');st.id='b4css';st.textContent=[
       lay('.panel','ui-panel',12,12,2),

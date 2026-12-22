@@ -2805,16 +2805,8 @@ function talkHtml(){
 }
 
 const V={
- title(){
-  let saved=!!loadSave();
-  return `<div class="stack title"><canvas id="tbg" aria-hidden="true"></canvas><h1>Oruun Sleeps</h1>
-  <p class="gold" style="font-size:22px">Emberlight</p>
-  <p>Twelve demigods keep the twelve seals on the Gate. Behind it, their father sleeps.</p>
-  <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
-  <p class="stir">Beat a demigod and you take what it fought with.</p>
-  <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.48.</p>
-  <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). Prototype version 0.49.
+ title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
   return `<div class="panel"><h2>Who are you?</h2><p class="dim">How Emberfall will know you. Your path comes next.</p></div>
@@ -5252,44 +5244,4 @@ function start(d){if(d&&d.screen&&(d.dream||d.screen==='title'))S=fixSave(d);
   render();}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-/* ---------- visuals pass (19 Dec): the title screen's backdrop. A pixel-art night over the valley: the lake where Oruun sleeps
-   (his face under the water, breathing), the far hills, an Emberlight burning on the near hill with moths round it, Emberfall's
-   windows, stars. Drawn small and scaled up crisp; it only runs while the title is on screen. ---------- */
-const TBG=(()=>{if(window.NOFX)return {draw(){}}; /* v0.38: the headless bots (sim.js, fights.js) have no canvas: the title scene sat at module level and stopped them */const off=document.createElement('canvas'),x=off.getContext('2d');let last=0,st=null,mo=null;
-  const R=mulberry(4242),px=(c,i,j,w=1,h=1)=>{x.fillStyle=c;x.fillRect(i|0,j|0,w|0||1,h|0||1);};
-  function hills(W,y0,amp,seed,col){const r=mulberry(seed);let h=y0;x.fillStyle=col;for(let i=0;i<W;i++){h+=((r()-.5)*amp);h=Math.max(y0-amp*3,Math.min(y0+amp,h));x.fillRect(i,h|0,1,999);}}
-  function draw(cv,t){
-    const W=128,H=Math.max(150,Math.min(300,Math.round(W*cv.clientHeight/Math.max(1,cv.clientWidth)))),T=Math.max(60,Math.min(H*.36,cv.clientHeight?H*(cv.clientHeight-500)/cv.clientHeight:H*.3))|0; // T: the scene's height, above the words
-    if(off.width!==W||off.height!==H){off.width=W;off.height=H;st=null;}
-    if(!st){st=[];for(let i=0;i<70;i++)st.push([R()*W,R()*T*.5,R(),R()<.15]);mo=[];for(let i=0;i<7;i++)mo.push([R()*6.28,R()*6.28,.6+R()*.8]);}
-    const hz=T*.42|0,lk=T*.76|0;
-    const g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#07060f');g.addColorStop(.6,'#151030');g.addColorStop(1,'#2d1d45');x.fillStyle=g;x.fillRect(0,0,W,hz+2);x.fillStyle='#0b0d0c';x.fillRect(0,lk,W,H);
-    st.forEach(([a,b,p,big])=>{const v=.45+.55*Math.sin(t/700+p*40);px(`rgba(230,225,255,${v.toFixed(2)})`,a,b);if(big&&v>.8){px('rgba(230,225,255,.35)',a-1,b);px('rgba(230,225,255,.35)',a+1,b);px('rgba(230,225,255,.35)',a,b-1);px('rgba(230,225,255,.35)',a,b+1);}});
-    const mx=W*.8|0,my=Math.max(8,T*.16)|0;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){if(i*i+j*j<=36&&(i-3)*(i-3)+(j+2)*(j+2)>30)px(i*i+j*j>26?'#c8c2a8':'#ece6cc',mx+i,my+j);}
-    hills(W,hz-10,2.2,11,'#1c1634');hills(W,hz-4,1.6,23,'#141026');
-    // the lake, and the sleeper under it
-    const lg=x.createLinearGradient(0,hz,0,lk);lg.addColorStop(0,'#1a1238');lg.addColorStop(1,'#0c0a1c');x.fillStyle=lg;x.fillRect(0,hz,W,lk-hz+1);
-    const br=.5+.5*Math.sin(t/1900),cx=W*.5,cy=(hz+lk)/2;
-    const fg=x.createRadialGradient(cx,cy,2,cx,cy,W*.34);fg.addColorStop(0,`rgba(150,70,200,${(.22+.16*br).toFixed(2)})`);fg.addColorStop(1,'rgba(150,70,200,0)');x.fillStyle=fg;x.fillRect(0,hz,W,lk-hz);
-    const ec=`rgba(240,170,255,${(.45+.35*br).toFixed(2)})`;for(const s of[-1,1])for(let i=-6;i<=6;i++){const yy=cy+1-Math.round(i*i/14);px(ec,cx+s*15+i,yy);}
-    for(let i=-4;i<=4;i++)px(`rgba(240,170,255,${(.25+.25*br).toFixed(2)})`,cx+i,cy+9-Math.round(Math.abs(i)/3));
-    for(let k=0;k<7;k++){const yy=hz+3+k*((lk-hz)/7)|0,o=(t/90+k*23)%W,w=6+k%3*4;px('rgba(120,140,220,.28)',o,yy,w,1);px('rgba(120,140,220,.28)',o-W,yy,w,1);}
-    for(let k=0;k<5;k++)px('rgba(232,228,208,.5)',mx-3+Math.sin(t/400+k)*2,hz+4+k*3,5-k%2*2,1); // the moon on the water
-    const mi=(t/120)%(W*2);for(let k=0;k<3;k++){x.fillStyle='rgba(170,110,220,.10)';x.fillRect((mi+k*70)%(W+60)-60,hz+2+k*4,46,3);}
-    // the near hill: Emberfall's roofs and windows, and an Emberlight
-    hills(W,lk+4,1.2,37,'#0b0f0c');
-    const hs=[[W*.62,lk+3],[W*.7,lk+1],[W*.79,lk+4],[W*.87,lk+2]];
-    hs.forEach(([a,b],i)=>{a|=0;b|=0;x.fillStyle='#090b0a';x.fillRect(a-5,b-4,11,7);for(let k=0;k<6;k++)x.fillRect(a-5+k,b-4-k,11-2*k,1);
-      const on=Math.sin(t/(900+i*130)+i*2)>-.85;px(on?'#f0c060':'#3a2a18',a-2,b-1,2,2);if(i%2)px(on?'#f0c060':'#3a2a18',a+2,b-1,2,2);
-      if(on){const wg=x.createRadialGradient(a,b,0,a,b,9);wg.addColorStop(0,'rgba(240,180,80,.22)');wg.addColorStop(1,'rgba(240,180,80,0)');x.fillStyle=wg;x.fillRect(a-9,b-9,18,18);}});
-    const bx=W*.2|0,by=lk+1;x.fillStyle='#090b0a';x.fillRect(bx-1,by-6,3,8);x.fillRect(bx-3,by-7,7,2);
-    const fl=.75+.25*Math.sin(t/90)*Math.sin(t/37);const bg=x.createRadialGradient(bx,by-9,0,bx,by-9,22*fl);bg.addColorStop(0,'rgba(255,190,90,.45)');bg.addColorStop(1,'rgba(255,150,60,0)');x.fillStyle=bg;x.fillRect(bx-24,by-32,48,48);
-    px('#ff9a3a',bx-2,by-10,5,3);px('#ffd070',bx-1,by-11-(fl>.85?1:0),3,3);px('#fff4c0',bx,by-11,1,2);
-    for(let k=0;k<4;k++){const a=(t/600+k*1.7)%1;px(`rgba(255,200,120,${(1-a).toFixed(2)})`,bx+Math.sin(k*9+t/300)*2,by-12-a*14);}
-    mo.forEach(([a,b,s])=>{const xx=bx+Math.sin(t/700*s+a)*9,yy=by-12+Math.sin(t/430*s+b)*6,f=Math.sin(t/60+a*9)>0;px('#e8e0c8',xx,yy);px('rgba(232,224,200,.7)',xx+(f?1:-1),yy-(f?1:0));});
-    for(let k=0;k<9;k++){const a=(t/5200+k*.37)%1,xx=(k*41+Math.sin(t/1300+k)*6)%W,yy=lk+8+((k*29)%Math.max(8,H-lk-16)),v=Math.max(0,Math.sin(t/500+k*2));if(v>.2)px(`rgba(216,255,112,${(v*.8).toFixed(2)})`,xx,yy-a*6);} // fireflies over the dark fields
-    const sc=x.createLinearGradient(0,lk,0,H);sc.addColorStop(0,'rgba(20,17,24,0)');sc.addColorStop(.25,'rgba(20,17,24,.55)');sc.addColorStop(1,'rgba(20,17,24,.9)');x.fillStyle=sc;x.fillRect(0,lk,W,H-lk);
-    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}cv.getContext('2d').drawImage(off,0,0);}
-  function loop(ms){const cv=document.getElementById('tbg');if(cv&&ms-last>70){last=ms;try{draw(cv,ms);}catch(e){}}requestAnimationFrame(loop);}
-  requestAnimationFrame(loop);return {draw};})();
 

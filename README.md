@@ -1,5 +1,5 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v046.png" alt="The title, Emberfall village, the crossing gate, the Sunken Chapel graves and the village at dusk" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v049.png" alt="Version 0.49: the new title screen, Emberfall village, the crossing gate, the Sunken Chapel graves and the village at dusk" width="100%"></p>
 <p align="center"><sub>Version 0.46, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.47** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.49** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.47)
+## Where we are now (22 December 2026, v0.49)
 
 | Area | Status |
 |---|---|
@@ -49,15 +49,18 @@
 | Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
 | Vessa, Hob and Cinder with animation, fight effects, monster attacks, village and nature scenery, earned landmarks (batch 08) | 🟡 In the game, not yet play-tested ([08](art/batch-08-integration.md)) |
 | Flat arenas for Vessa, Hob and Cinder, with animated lamps, pools and coals, and a redrawn hedge (batch 09) | 🟡 In the game, not yet play-tested ([09](art/batch-09-integration.md)) |
+| Art list: new drawings drop in by slot, with no code changes (v0.48) | 🟡 Built; no real delivery through it yet |
+| Title screen "Emberfall at Dusk" (v0.49) | 🟡 In the game, both button states captured; not checked on a phone |
 | Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
 
-**Next art:** the other nine demigods and their arenas, after the director has seen the first three.
+**Next art:** Corve the Huntsman and his island arena (batch 10, requested).
 
-**Not verified:** v0.47 arenas have been captured with no page errors, but not play-tested, and not checked on a real phone.
+**Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
 
 ## The art
 
+<p align="center"><img src="art/showcase/title-v049.png" alt="The title screen: first visit, and with a saved game" width="70%"></p>
 <p align="center"><img src="art/showcase/batch-09-gallery.png" alt="Batch 09: three demigod arenas, the redrawn hedge, lamp, pool and coals" width="100%"></p>
 <p align="center"><img src="art/showcase/batch-08-gallery.png" alt="Batch 08: three demigods, monster attack frames, village pieces, scenery and fight effects" width="100%"></p>
 <p align="center"><img src="art/showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, shown at 2x" width="100%"></p>

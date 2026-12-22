@@ -43,8 +43,5 @@
       const cell=e.cell||i.height;(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms:e.ms||{idle:270,attack:110,hurt:85}[act],n:Math.floor(i.width/cell)};
       if(act==='idle'){const c=document.createElement('canvas');c.width=c.height=cell;c.getContext('2d').drawImage(i,0,0,cell,cell,0,0,cell,cell);A.img['slotstill:'+key]=c;map[key]='slotstill:'+key;size[key]=e.show||cell;if(key==='mothling')delete A.img['mothling-flutter'];}}
     window.ART=A;
-    const st=document.createElement('style');st.textContent='.title{background:linear-gradient(180deg,rgba(7,6,12,0) 24%,rgba(7,6,12,.42) 40%,rgba(7,6,12,.42) 68%,rgba(7,6,12,.25) 78%,rgba(7,6,12,.6)),#07060c url(px/art/star-lake.jpg) center 30%/cover no-repeat}#tbg{display:none}';document.head.appendChild(st);
-    // phones get the smaller title picture; if it fails to load, the JPEG above stays
-    if(window.matchMedia&&matchMedia('(max-width:600px)').matches){const m=new Image();m.onload=()=>{st.textContent=st.textContent.replace('px/art/star-lake.jpg','px/b5/star-lake-mobile-v05.webp');};m.src='px/b5/star-lake-mobile-v05.webp';}
     start();});
 })();

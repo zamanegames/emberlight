@@ -110,3 +110,10 @@ assets, code, or other relevant files.
 - **ChatGPT (art):** 19 assets.
 - **Claude (integration):** wired in; captured with no page errors; README images renewed. Not play-tested. Report: `art/batch-09-integration.md`.
 - **Next:** daily run should fight Vessa, Hob and Cinder on v0.47 to the end, douse a coal and check the coal pip and lamps.
+
+
+## 2026-12-22: title screen (v0.49)
+
+- **ChatGPT (art):** picture, logo, styles and title layout.
+- **Claude (integration):** built in on top of v0.48; button frames from batch 04 now skip the title. Title captured in both states; no gameplay testing.
+- **Next:** scheduled checks should look at the title on a phone and tap Continue, New Game and Sound.
