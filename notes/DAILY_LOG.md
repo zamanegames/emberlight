@@ -92,3 +92,7 @@ assets, code, or other relevant files.
 - **Claude (integration):** the Deep and the champion dens now use the flat view. Build and file checks only. Report: `art/batch-07-integration.md`.
 - **Next:** daily run should walk the Deep, fight there, and fight one crowned champion on v0.45 and fix what is broken. Check coals and high rock in surface fights.
 
+
+## 2026-12-22: fix for a black game view (v0.45)
+
+- **Claude:** the batch 07 build drew nothing on the map or in fights. Fixed, and screens captured for the README. Build checks alone missed it: after art changes, open the game once and check for page errors.

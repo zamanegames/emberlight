@@ -39,7 +39,7 @@ Use `TBD` where the team has not decided yet.
 - **In the game:** the pixel-art surface; our own cottage, trees and all 12 weapons; art batches 02 and 03 (monsters, champions, quest bosses, village buildings, deep tiles, icons, title, Mothling flutter), approved 22 Dec; the Warrior's Heavy attack; art batch 04 (villagers, interface frames, meters, icons, cave floor edges); art batch 05 (villager and monster movement, Mothling attack and hurt, deep props, stairs, moss, wall corners) and batch 06 (male Warrior, ground, water, bridge, shore details, villager walks) and batch 07 (the Deep and champion dens in the flat view), build-checked only.
 - **Still stand-in art:** the other five hero variants and some scenery (LPC). Demigods are not in our own art yet.
 - **Not placed:** mine frame, pickaxe, stump, rain effects, the marsh wisp and the separate den pieces (see the batch 05 to 07 reports).
-- **Not verified:** v0.43 to v0.45 art in gameplay (build checks only); v0.45 on a real phone.
+- **Not verified:** v0.43 to v0.45 art in play (screens captured, not play-tested); v0.45 on a real phone.
 - **Blocked:** none.
 
 ## Canon and uncertainty

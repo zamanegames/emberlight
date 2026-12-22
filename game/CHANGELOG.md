@@ -61,3 +61,4 @@
 - v0.43 (22 Dec 2026): ChatGPT's art batch 05: villagers breathe and blink, monsters idle, Mothling attack and hurt, new deep props, ascent stairs, glow-moss, wall corners, smaller title picture on phones. No rules changed. Build checks only.
 - v0.44 (22 Dec 2026): ChatGPT's art batch 06: male Warrior, villager walks, new ground, animated river, lake and marsh water, timber bridge, lantern, shore details and small effects. No rules or map changes. Build checks only.
 - v0.45 (22 Dec 2026): ChatGPT's art batch 07: the Deep and the six champion dens are drawn in the flat pixel view, with new fight features and move marks. No rules changed. Build checks only.
+- v0.45 fix (22 Dec 2026): the map and fight views drew nothing (a code comment had swallowed a line). Fixed.

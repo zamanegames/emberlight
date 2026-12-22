@@ -1,5 +1,6 @@
-<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps on a phone (historical v0.41 screens): title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
-<p align="center"><sub>Historical screens from v0.41; the game has changed since.</sub></p>
+<p align="center"><img src="art/showcase/game-v045.png" alt="Version 0.45 on a phone: the title, Emberfall village, the river crossing, the Deep and a champion den" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v045-fights.png" alt="Version 0.45: the village at dusk, a surface fight, a fight in the Deep and two champion dens" width="100%"></p>
+<p align="center"><sub>Version 0.45, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -52,10 +53,8 @@
 
 **Next art:** batch 08 is being drawn by ChatGPT: demigods (starting with Vessa, Hob and Cinder), fight effects, monster attack and hurt frames, and remaining stand-in scenery and village pieces.
 
-**Not verified:** v0.45 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
+**Not verified:** v0.45 has been captured screen by screen but not play-tested, and has not been checked on a real phone.
 
-<p align="center"><img src="art/screenshots/batch-04-in-game.png" alt="Version 0.42: the village, the deep and a fight with the new art" width="100%"></p>
-<p align="center"><sub>Version 0.42. There are no screenshots of v0.43 to v0.45 yet.</sub></p>
 
 ## The art
 
