@@ -15,6 +15,8 @@ def local(src):
 TIPS="for(const k in TIPS)S.flags['tip_'+k]=1;"
 SC={
  'village':(VIL+TIPS+"S.turn=4;S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
+ 'vdusk':(VIL+TIPS+"S.turn=13;S.lit={};BEACONS.forEach((b,i)=>S.lit[i]=1);S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
+ 'vnight':(VIL+TIPS+"S.turn=15;S.lit={};BEACONS.forEach((b,i)=>S.lit[i]=1);S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
  'dusk':(SETUP+TIPS+"S.turn=10;S.L='s';S.px=16;S.pz=16;S.prev=[16,16];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
  'night':(SETUP+NIGHT+"S.px=8;S.pz=16;S.prev=[8,16];reveal();S.screen='map';render()",2500),
  'start':(SETUP+TIPS+"S.screen='map';render()",2500),
@@ -33,6 +35,6 @@ async def main():
             try:await pg.evaluate(js)
             except Exception as e:print(n,'js error',str(e)[:200])
             await pg.wait_for_timeout(w);await pg.screenshot(path=f'{out}/{n}.png')
-            print(n,await pg.evaluate("[S.screen,S.L,document.getElementById('px').style.display]"))
+            print(n,await pg.evaluate("[S.screen,S.L,document.getElementById('px').style.display,light()]"))
         await b.close()
 asyncio.run(main())

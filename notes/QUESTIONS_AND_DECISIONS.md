@@ -9,7 +9,8 @@ accepted.
 | ID | Question | Owner / source | Needed by | Status |
 | --- | --- | --- | --- | --- |
 | Q1 | Replace the CC-BY-SA/GPL-only art pieces (axe, mage robe and long hair, graves, statues, campfire) with OGA-BY ones and add an in-game credits screen? Claude recommends yes, before any app-store release. | Claude, 2026-12-22 | Before an app-store release | **Open** |
-| Q2 | Which visual direction from ChatGPT's mockups (Ember Storybook, Lantern Gothic, Dream Woodcut, Bright Tactics, Night-Sky Myth)? "Emberfall Asset Pack 01" was liked; not yet formally chosen. | Director | Before asset production | **Open** |
+| Q2 | Which visual direction from ChatGPT's mockups? | Director | Before asset production | **Answered 2026-12-22: Lantern Gothic** (see decisions) |
+| Q4 | Emberlight base: redraw it front-facing to match the straight-on cottages? (ChatGPT's open check; Claude agrees) | ChatGPT / Claude, 2026-12-22 | Next art batch | **Open** |
 | Q3 | Ground tiles and walking characters: keep the free animated LPC art for these for now (Claude's proposal, because image generators struggle with exact tiles and matching frames), or have ChatGPT produce them too? | Claude, 2026-12-22 | First asset batch | **Open** |
 
 ## Answered questions and decisions
@@ -40,6 +41,12 @@ Link to related work where useful.
 - **Answer / decision:** The director asked for the scheduled Claude runs to work with this repository. The daily run pushes a public copy of the game code, tools, game bible and a daily-log entry after each successful update; the weekly run adds the weekly review, updates the project context and lists open questions. Neither run edits ChatGPT's art or files.
 - **Rationale:** One shared record for both assistants.
 - **Impact / follow-up:** The game's working copy stays in Claude; this repository is the public copy. Names and private details are kept out.
+
+### 2026-12-22: Lantern Gothic is the visual direction
+
+- **Answer / decision:** The director confirmed Lantern Gothic as the visual direction (Q2).
+- **Rationale:** Chosen from ChatGPT's visual-direction work.
+- **Impact / follow-up:** All new art follows Lantern Gothic. The individual batch 1 assets are preliminary and need technical validation; they are not approved as final.
 
 ### YYYY-MM-DD — Question or decision
 

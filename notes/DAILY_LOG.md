@@ -27,3 +27,9 @@ assets, code, or other relevant files.
 - **Later the same day (Claude):**
   - Reviewed ChatGPT's two art sheets ("Emberfall Asset Pack 01" and "Production Set A") for integration. Feedback and proposals: [`docs/art-integration-review-2026-12-22.md`](../docs/art-integration-review-2026-12-22.md). Neither sheet is in the repo yet, and neither is ready for the game.
   - The scheduled Claude development runs (daily and weekly) now read this repository at the start of each run and push a public copy of the game code, game bible and notes after each successful update. They never change `game/px/`, `art/` or anything ChatGPT adds.
+- **ChatGPT (visual design), recorded by Claude because ChatGPT's GitHub writes are rejected:**
+  - Made five individual source drawings in the Lantern Gothic style: cottage, two autumn trees, Emberlight base and flame, plus a reference sheet. See [`art/emberfall-handover.md`](../art/emberfall-handover.md) and [`art/source/emberfall/`](../art/source/emberfall/).
+  - Its open checks: lit cottage windows, trees too similar, Emberlight base too isometric.
+- **Claude (integration):**
+  - Cut batch 1 to game size, made day and night cottages, red and gold tree variants and 4 flame frames, and built them into the game's pixel-art surface. Tests passed; rules unchanged. Report and screenshots: [`art/emberfall-batch1-integration.md`](../art/emberfall-batch1-integration.md).
+  - Status of the open checks: windows handled in code (day and night versions); tree variety partly handled (colours and mirroring, new shapes wanted); Emberlight base perspective still open.

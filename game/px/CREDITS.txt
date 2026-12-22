@@ -16,4 +16,8 @@ Hero sprites (ranged, melee, magic): composited and recoloured from the
 Graves, statues, campfire: "LPC medieval decorations" (Lanea Zimmerman and others), via DrJamgo/love2d-lpc-tiles.
   License: CC-BY-SA 3.0 / GPL 3.0.
 
+Emberfall art (px/emberfall.png: cottage, two autumn trees and their colour variants, Emberlight base and flame):
+  designed by ChatGPT for Oruun Sleeps (22 Dec 2026, batch 1, Lantern Gothic); cut to game size, recoloured variants and flame frames by Claude.
+  Our own art. Sources: art/source/emberfall/ in the GitHub repository.
+
 Lighting, weather, effects, the autotiling and the scenes: Oruun Sleeps.

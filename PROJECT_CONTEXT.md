@@ -17,7 +17,7 @@ Use `TBD` where the team has not decided yet.
 - **Player experience:** Pokémon-style boss moments and type advantages, Into the Breach-style readable tactics, a living world like Stardew Valley. The first map takes about 3 to 4 hours. Difficulty: Gentle, Standard or Nightmare. No permadeath.
 - **Core gameplay loop:** Explore the valley turn by turn, fight broods and demigods on the map grid, take a demigod's gift, rebuild Emberfall, and hold back the Stir (the one clock, 0 to 100: at 100 the village falls asleep).
 - **Design pillars:** depth over breadth; one clock (the Stir); the style triangle (melee beats ranged beats magic beats melee) with damage types against monster bodies, never telling the player which style is best; "take what they fought with"; each class plays in its own way.
-- **Visual direction:** Flat top-down 2D pixel art, 32 px tiles, warm autumn palette, lamplight against a spreading violet dream. ChatGPT leads the art direction; the first asset sheet ("Emberfall Asset Pack 01", 22 Dec) set the style. Current in-game art is free LPC pixel art as a stand-in.
+- **Visual direction:** **Lantern Gothic** (confirmed 2026-12-22): flat top-down 2D pixel art, 32 px tiles, dark slate and night blues, warm lamplight and lit windows, autumn trees, a violet dream. ChatGPT leads the art; Claude cuts and builds it in. In the game: ChatGPT's batch 1 (cottages, trees, Emberlights, preliminary); everything else is still free LPC pixel art as a stand-in.
 - **Tone and themes:** Quiet folk tale, melancholy but warm, dry humour. Short, odd, warm writing.
 
 ## Current priorities
@@ -35,8 +35,8 @@ Use `TBD` where the team has not decided yet.
 
 ## Current state
 
-- **Recently completed:** The pixel-art "new look" on the surface map and surface fights (22 Dec 2026); the art brief and technical spec for ChatGPT.
-- **In progress:** ChatGPT's 5 visual-direction mockups and first single assets.
+- **Recently completed:** The pixel-art "new look" on the surface map and surface fights; the art brief and technical spec; ChatGPT's first art batch (cottage, trees, Emberlight) cut and built into the game for review (all 22 Dec 2026).
+- **In progress:** Review of batch 1 in the game; the next art batch (front-facing Emberlight base, more tree shapes, more buildings and props).
 - **Blocked:** None.
 - **Next milestone:** First ChatGPT assets in the game (buildings, trees, props), then people and monsters in the new art.
 

@@ -951,7 +951,7 @@ function buildWorld(){
      move and danger tiles (read from the overlay mesh), fog of war, time of day. The 3D camera is set so that its projection lands on
      this picture, so numbers, barks and bubbles in #fxl stay in place. Taps go to tapTile() and act('cmove') as before. ---------- */
   const PX=(()=>{
-    const TS=32,IMG={},NAMES=['terrain','trees','plants','rocks','mush','props','houses','hero_ranged_walk','hero_ranged_act','hero_ranged_hurt','hero_melee_walk','hero_melee_act','hero_melee_hurt','hero_magic_walk','hero_magic_act','hero_magic_hurt'];
+    const TS=32,IMG={},NAMES=['terrain','trees','plants','rocks','mush','props','houses','hero_ranged_walk','hero_ranged_act','hero_ranged_hurt','hero_melee_walk','hero_melee_act','hero_melee_hurt','hero_magic_walk','hero_magic_act','hero_magic_hurt','emberfall'];
     let ready=false,on=false,nLoaded=0;
     if(!window.NOFX)NAMES.forEach(n=>{const i=new Image();i.onload=()=>{if(++nLoaded===NAMES.length)ready=true;};i.onerror=()=>{};i.src='px/'+n+'.png';IMG[n]=i;});
     const cv=document.createElement('canvas');cv.id='px';cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;display:none;touch-action:none';
@@ -987,12 +987,14 @@ function buildWorld(){
       return c;}
     /* ---- things standing on tiles ---- */
     const TR={orange:[128,0,96,112],orange2:[224,0,96,118],red:[128,128,96,112],red2:[224,128,96,118],yellow:[128,256,96,112],yellow2:[224,256,96,118],pine:[128,384,96,112],pine2:[224,384,96,118]};
+    // Emberfall art by ChatGPT (22 Dec, Lantern Gothic, batch 1), cut to game size by Claude: px/emberfall.png
+    const EF={cd:[0,34,94,94],cn:[96,34,94,94],ta:[192,29,94,99],tar:[288,29,94,99],tb:[384,22,94,106],tbg:[480,22,94,106],eb:[576,82,40,46],ef:[618,92,24,36]};let NK=0;
     const BUSH=[[0,0],[32,0],[64,0],[96,0],[128,0],[0,32],[32,32],[64,32],[96,32],[128,32]];
     function buildProps(){const P=[];const add=(c,r,y,f,o)=>P.push(Object.assign({c,r,y,f},o||{}));
       for(let r=0;r<HH;r++)for(let c=0;c<W;c++){const t=T(c,r),h=hsh(c,r,7),X0=c*TS,Y0=r*TS;
         switch(t){
-          case 't':add(c,r,Y0+28,'tree',{k:['orange','orange2','red','red2','yellow','yellow2'][Math.floor(h*6)]});break;
-          case 'a':add(c,r,Y0+28,'tree',{k:h<.5?'orange':'orange2',apple:1});break;
+          case 't':add(c,r,Y0+28,'tree',{k:['ta','tar','tb','tbg'][Math.floor(h*4)],fl:hsh(c,r,11)<.5});break;
+          case 'a':add(c,r,Y0+28,'tree',{k:h<.5?'tb':'ta',fl:hsh(c,r,11)<.5,apple:1});break;
           case 'p':add(c,r,Y0+28,'tree',{k:h<.5?'pine':'pine2'});break;
           case 'o':add(c,r,Y0+26,'img',{im:'rocks',s:h<.4?[128,0,64,64]:h<.7?[64,64,64,32]:[128,64,32,32]});break;
           case 'c':add(c,r,Y0+28,'img',{im:'props',s:[64,226,32,62]});break;
@@ -1008,7 +1010,7 @@ function buildWorld(){
           case 'K':add(c,r,Y0+26,'kiln');break;
           case 'G':add(c,r,Y0+30,'gate',{gate:1});break;
           case '#':{const up=T(c,r-1),dn=T(c,r+1);
-            if(dn!=='#'&&h<.55&&r>0)add(c,r,Y0+24,'tree',{k:['pine','pine2','red','orange'][Math.floor(h*8)%4]});
+            if(dn!=='#'&&h<.55&&r>0)add(c,r,Y0+24,'tree',{k:['pine','pine2','tar','ta'][Math.floor(h*8)%4],fl:hsh(c,r,12)<.5});
             add(c,r,Y0+30,'bush',{b:BUSH[Math.floor(h*10)],n:2,wall:1});
             if(up!=='#'&&hsh(c,r,9)<.35)add(c,r,Y0+16,'img',{im:'rocks',s:[128,64,32,32]});break;}
           case '.':if(h<.05)add(c,r,Y0+20,'img',{im:'plants',s:BUSH[Math.floor(hsh(c,r,8)*10)].concat([32,32])});else if(h<.09)add(c,r,Y0+20,'img',{im:'mush',s:[[0,96],[32,96],[64,96]][Math.floor(hsh(c,r,8)*3)].concat([32,32])});break;
@@ -1017,16 +1019,18 @@ function buildWorld(){
     function gateGone(c,r){const lay=LAY.s;return !!(lay&&lay.gated.find(q=>q.c===c&&q.r===r&&q.gone));}
     function drawProp(p,t){const sx=p.c*TS-camX,sy=p.y-camY;
       switch(p.f){
-        case 'tree':{const s=TR[p.k],sw=Math.sin(t*1.2+p.c*.7)*.6;g.drawImage(IMG.trees,s[0],s[1],s[2],s[3],Math.round(sx+16-48+sw),Math.round(sy-s[3]+6),s[2],s[3]);
+        case 'tree':{const sw=Math.sin(t*1.2+p.c*.7)*.6;if(EF[p.k]){const e=EF[p.k];efDraw(e,sx+16+sw,sy+4,p.fl);}else{const s=TR[p.k];g.drawImage(IMG.trees,s[0],s[1],s[2],s[3],Math.round(sx+16-48+sw),Math.round(sy-s[3]+6),s[2],s[3]);}
           if(p.apple){g.fillStyle='#d8301c';for(let n=0;n<5;n++)g.fillRect(Math.round(sx+16-28+hsh(p.c,p.r,n)*56),Math.round(sy-90+hsh(p.r,p.c,n)*50),2,2);}break;}
         case 'img':{const s=p.s,sw=p.sway?Math.round(Math.sin(t*1.6+p.c)*1):0;g.drawImage(IMG[p.im],s[0],s[1],s[2],s[3],Math.round(sx+16-s[2]/2)+sw,Math.round(sy-s[3]+4),s[2],s[3]);break;}
         case 'bush':{if(p.gate&&gateGone(p.c,p.r))break;for(let n=0;n<p.n;n++){const b=p.wall?BUSH[Math.floor(hsh(p.c,p.r,20+n)*10)]:p.b;g.drawImage(IMG.plants,b[0],b[1],32,32,Math.round(sx-6+n*(p.n>2?10:14)+hsh(p.c,p.r,n)*4),Math.round(sy-30+(n%2)*3),32,32);}break;}
         case 'fence':{g.fillStyle='#4a2e18';g.fillRect(sx,sy-12,32,3);g.fillRect(sx,sy-5,32,3);for(let i=2;i<32;i+=10){g.fillStyle='#3a2212';g.fillRect(sx+i,sy-16,4,16);g.fillStyle='#8a5a32';g.fillRect(sx+i,sy-16,3,14);}g.fillStyle='#a87240';g.fillRect(sx,sy-12,32,1);break;}
-        case 'house':{const v=p.v?[96,32,80,80]:[0,16,96,96];g.drawImage(IMG.houses,v[0],v[1],v[2],v[3],Math.round(sx+16-v[2]/2),Math.round(sy-v[3]+2),v[2],v[3]);break;}
+        case 'house':{cottage(sx+16,sy+2,p.v);break;}
         case 'mill':{g.drawImage(IMG.houses,176,0,128,112,Math.round(sx+16-64),Math.round(sy-110),128,112);const cx=sx+16+38,cy=sy-92,a=t*.8;g.strokeStyle='#3a2414';g.lineWidth=3;for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(b)*30,cy+Math.sin(b)*30);g.stroke();}g.fillStyle='#d8c8a8';for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.save();g.translate(cx,cy);g.rotate(b);g.fillRect(8,-5,22,6);g.restore();}g.fillStyle='#2a1a10';g.fillRect(cx-2,cy-2,4,4);break;}
         case 'kiln':{g.drawImage(IMG.rocks,64,64,64,32,Math.round(sx-16),Math.round(sy-26),64,32);fire(sx+16,sy-6,t);break;}
         case 'gate':{if(gateGone(p.c,p.r))break;g.drawImage(IMG.props,64,226,32,62,Math.round(sx-14),Math.round(sy-60),32,62);g.drawImage(IMG.props,64,226,32,62,Math.round(sx+14),Math.round(sy-60),32,62);g.fillStyle='#2a2a30';for(let i=4;i<30;i+=5)g.fillRect(sx+i,sy-44,2,40);g.fillStyle='#5a5a66';g.fillRect(sx+2,sy-46,28,3);g.fillRect(sx+2,sy-24,28,2);break;}
       }}
+    function efDraw(e,cx,by,flip){const x=Math.round(cx-e[2]/2),y=Math.round(by-e[3]);if(flip){g.save();g.translate(x+e[2],y);g.scale(-1,1);g.drawImage(IMG.emberfall,e[0],e[1],e[2],e[3],0,0,e[2],e[3]);g.restore();}else g.drawImage(IMG.emberfall,e[0],e[1],e[2],e[3],x,y,e[2],e[3]);}
+    function cottage(cx,by,flip){efDraw(EF.cd,cx,by,flip);const lit=homesLit()?NK:0;if(lit>0){const a=g.globalAlpha;g.globalAlpha=a*Math.min(1,lit*1.4);efDraw(EF.cn,cx,by,flip);g.globalAlpha=a;}}
     function fire(x,y,t){const f=Math.floor(t*10+x)%5;g.drawImage(IMG.props,f*32,296,32,60,Math.round(x-16),Math.round(y-52),32,60);}
     /* ---- the hero: LPC sheets, 64 px frames, rows up/left/down/right ---- */
     const H={x:0,y:0,dir:2,walkT:0,act:-1,actK:'',hurt:0};
@@ -1054,10 +1058,9 @@ function buildWorld(){
       const c=m.material.color;if(!ghost&&(c.g<.95||u.white>0)){tint(im,0,0,im.width,u.white>0?'#ffffff':'#ff3020');g.globalAlpha=u.white>0?.9:Math.min(.8,1-c.g);g.drawImage(tc,0,0,im.width,im.height,-w/2,-h,w,h);}
       g.restore();g.globalAlpha=ga;}
     function beaconDraw(i,m,t){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY,lit=!!(S.lit&&S.lit[i]);
-      g.drawImage(IMG.rocks,64,64,64,32,Math.round(x-32),Math.round(y-24),64,32);g.fillStyle='#4a4640';g.fillRect(Math.round(x-7),Math.round(y-22),14,12);g.fillStyle='#6e6860';g.fillRect(Math.round(x-9),Math.round(y-24),18,4);
-      if(lit)fire(x,y-18,t);else{g.fillStyle='#2a2420';g.fillRect(Math.round(x-5),Math.round(y-27),10,3);}}
-    function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY,v=hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5?[96,32,80,80]:[0,16,96,96];
-      g.drawImage(IMG.houses,v[0],v[1],v[2],v[3],Math.round(x-v[2]/2),Math.round(y-v[3]+4),v[2],v[3]);}
+      efDraw(EF.eb,x,y+2,false);
+      if(lit){const f=Math.floor(t*9+i)%4,e=EF.ef;g.drawImage(IMG.emberfall,e[0]+f*24,e[1],24,36,Math.round(x-12),Math.round(y-36-26),24,36);}}
+    function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;cottage(x,y+4,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5);}
     /* ---- fight effects (same events as the 3D view: run(f)) ---- */
     let ps=[],projs=[],arcs=[],shake=0,flash=0;
     const COL={arrow:['#e8e0d0','#8a5a2a'],stone:['#8a8680','#c8c4bc'],fire:['#fff0a0','#ffb040','#ff6a20','#c02a10'],water:['#7fc8d8','#cfe4f0','#5a96cc'],air:['#ffffff','#c8e8ff','#fff6c0'],earth:['#a89878','#7a6a52'],silk:['#f0f0e8','#d8d8d0'],dream:['#dc84e6','#ff8af0','#ffffff'],prism:['#8ad0f0','#dc84e6','#ffffff'],magic:['#fff0a0','#ffb040','#ff6a20']};
@@ -1111,6 +1114,7 @@ function buildWorld(){
       // the goal: a soft gold beam
       const goal=!fight&&S.screen==='map'?nextGoal():null;
       if(goal&&goal.L==='s'){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
+      NK=Math.max(0,Math.min(1,(.95-light())/.5));
       // back to front
       const L=[];
       for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
@@ -1149,7 +1153,7 @@ function buildWorld(){
         if(S.dream)for(let r=r0;r<=r1;r+=2)for(let c=c0;c<=c1;c+=2)if(dreamAt(c,r))glow(lg,c*TS+16-camX,r*TS+16-camY,40,'170,80,220',.25);}
       g.globalCompositeOperation='multiply';g.drawImage(lmc,0,0);g.globalCompositeOperation='lighter';
       if(nk>0){BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(g,c*TS+16-camX,r*TS-camY,26*fl,'255,130,40',.4*Math.min(1,nk));});
-        for(const p of props)if(p.f==='house'&&homesLit()){const x=p.c*TS+16-camX,y=p.y-camY;g.fillStyle=`rgba(255,200,100,${(.55*Math.min(1,nk)).toFixed(2)})`;if(p.v)g.fillRect(Math.round(x-6),Math.round(y-50),14,10);else g.fillRect(Math.round(x+2),Math.round(y-46),12,10);}}
+        }
       for(const p of ps){p.age+=dt;p.vx*=.95;p.vy=p.vy*.95+40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}ps=ps.filter(p=>p.age<p.life);
       for(const p of ps){g.globalAlpha=Math.max(0,1-p.age/p.life);g.fillStyle=p.c;g.fillRect(Math.round(p.x-camX),Math.round(p.y-camY),p.s,p.s);}g.globalAlpha=1;
       g.globalCompositeOperation='source-over';
