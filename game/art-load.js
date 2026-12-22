@@ -1,7 +1,10 @@
 /* Loads ChatGPT's Lantern Gothic art (batches 02 and 03, approved by the director on 22 Dec 2026), then the game.
    The game asks window.ART for a drawing and keeps its own wherever there is none, so a missing file never breaks it.
    Files: px/art/. Untouched originals: art/source/ in the GitHub repository. */
-(function(){
+(function boot(){
+  // the art list first: every loader asks ART_SRC(slot, its own file), so a drawing in the list takes that place
+  if(!window.ART_SRC){const by={};window.ART_SLOT=s=>by[s]||null;window.ART_SRC=(s,f)=>by[s]?'px/slots/'+by[s].file:f;
+    const l=document.createElement('script');l.src='art-list.js';l.onload=l.onerror=()=>{for(const e of window.ART_LIST||[])by[e.slot]=e;boot();};document.body.appendChild(l);return;}
   const start=()=>{const s=document.createElement('script');s.src='art-ui.js';document.body.appendChild(s);};
   // game sprite name -> file in px/art
   const map={mothling:'mothling',bogspawn:'bog-spawn',stonekin:'stone-kin',thornling:'thornling',ghoul:'crypt-ghoul',silkling:'silkling',stray:'nightmare',
@@ -23,7 +26,8 @@
   // batch 08 (22 Dec 2026), px/b8/: three demigods (96 px frames) and attack and hurt frames for regular monsters (64 px)
   const DEMI=['vessa','hob','cinder'],FOES={bogspawn:'bog-spawn',stonekin:'stone-kin',thornling:'thornling',ghoul:'crypt-ghoul',silkling:'silkling',stray:'nightmare'};
   const b8=[...DEMI.flatMap(n=>[n+'-idle',n+'-attack',n+'-hurt']),...Object.values(FOES).flatMap(n=>[n+'-attack',n+'-hurt'])];
-  Promise.all([...files.map(f=>get(f,'px/art/'+f+'.png')),...b5.map(f=>get('b5:'+f,'px/b5/'+f+'-v05.png')),...b8.map(f=>get('b8:'+f,'px/b8/'+f+'-v08.png'))]).then(()=>{
+  Promise.all([...files.map(f=>get(f,ART_SRC('art/'+f,'px/art/'+f+'.png'))),...b5.map(f=>get('b5:'+f,ART_SRC('b5/'+f,'px/b5/'+f+'-v05.png'))),...b8.map(f=>get('b8:'+f,'px/b8/'+f+'-v08.png')),
+    ...(window.ART_LIST||[]).filter(e=>/^(foe|icon)\//.test(e.slot)).map(e=>get('slot:'+e.slot,'px/slots/'+e.file))]).then(()=>{
     const sh8=(key,act,file,cell,ms)=>{const i=A.img['b8:'+file];if(i)(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms};};
     for(const k in FOES){sh8(k,'attack',FOES[k]+'-attack',64,110);sh8(k,'hurt',FOES[k]+'-hurt',64,85);}
     for(const n of DEMI){const i=A.img['b8:'+n+'-idle'];if(!i)continue; // a demigod's still picture is the first idle frame
@@ -32,6 +36,12 @@
     sheet('bogspawn','idle','bog-spawn-idle-48',48,720);sheet('thornling','idle','thornling-idle-48',48,720);
     sheet('ghoul','idle','crypt-ghoul-idle',64,720);sheet('stray','idle','nightmare-idle',64,720);sheet('silkling','idle','silkling-idle',64,720);sheet('stonekin','idle','stone-kin-idle',64,720);
     sheet('mothling','attack','mothling-attack-48',48,120);sheet('mothling','hurt','mothling-hurt-48',48,120);
+    // from the art list: foe/<sprite>/<idle|attack|hurt> (four or more square frames in a row) and icon/<sprite>
+    for(const e of window.ART_LIST||[]){const [kind,key,act]=e.slot.split('/'),i=A.img['slot:'+e.slot];if(!i)continue;
+      if(kind==='icon'){map[key]='slot:'+e.slot;continue;}
+      if(kind!=='foe')continue;
+      const cell=e.cell||i.height;(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms:e.ms||{idle:270,attack:110,hurt:85}[act],n:Math.floor(i.width/cell)};
+      if(act==='idle'){const c=document.createElement('canvas');c.width=c.height=cell;c.getContext('2d').drawImage(i,0,0,cell,cell,0,0,cell,cell);A.img['slotstill:'+key]=c;map[key]='slotstill:'+key;size[key]=e.show||cell;if(key==='mothling')delete A.img['mothling-flutter'];}}
     window.ART=A;
     const st=document.createElement('style');st.textContent='.title{background:linear-gradient(180deg,rgba(7,6,12,0) 24%,rgba(7,6,12,.42) 40%,rgba(7,6,12,.42) 68%,rgba(7,6,12,.25) 78%,rgba(7,6,12,.6)),#07060c url(px/art/star-lake.jpg) center 30%/cover no-repeat}#tbg{display:none}';document.head.appendChild(st);
     // phones get the smaller title picture; if it fails to load, the JPEG above stays

@@ -5,7 +5,7 @@
   const P=n=>'px/b4/'+n+'-v04.png';
   const people={p_bram:'bram',p_hild:'hild',p_pell:'pell',p_orrin:'orrin',guard:'watch',villager:'basket',villager2:'farmhand',p_benna:'benna'};
   const B={npc:{},icon:(m,n)=>P('icon-'+m+'-'+(n||32))};
-  const load=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(i,0,128,64,64,0,0,64,64);c.npc=i;B.npc[name]=c;res();};i.onerror=res;i.src=P('npc-'+f);});
+  const load=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(i,0,128,64,64,0,0,64,64);c.npc=i;B.npc[name]=c;res();};i.onerror=res;i.src=ART_SRC('npc/'+f+'/stand',P('npc-'+f));});
   const css=()=>{
     // frames are painted on a pointer-events:none layer behind the content, so padding, sizes and labels stay as they were
     const lay=(sel,img,slice,bw,out)=>`${sel}{position:relative;isolation:isolate;border-color:transparent!important;background:transparent!important;box-shadow:none!important}
@@ -37,7 +37,7 @@
   };
   const slate=new Promise(res=>{const i=new Image();i.onload=()=>{if(window.ART)ART.img.slate47=i;res();};i.onerror=res;i.src=P('slate-47');});
   // batch 05: breathing and blinking while standing (columns 0,1,2,1,0,3,0)
-  const idle=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{if(B.npc[name])B.npc[name].idle=i;res();};i.onerror=res;i.src='px/b5/npc-'+f+'-idle-v05.png';});
-  const walk=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{if(B.npc[name])B.npc[name].walk=i;res();};i.onerror=res;i.src='px/b6/npc-'+f+'-walk-v06.png';});
+  const idle=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{if(B.npc[name])B.npc[name].idle=i;res();};i.onerror=res;i.src=ART_SRC('npc/'+f+'/idle','px/b5/npc-'+f+'-idle-v05.png');});
+  const walk=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{if(B.npc[name])B.npc[name].walk=i;res();};i.onerror=res;i.src=ART_SRC('npc/'+f+'/walk','px/b6/npc-'+f+'-walk-v06.png');});
   Promise.all([...Object.entries(people).map(load),slate]).then(()=>Promise.all(Object.entries(people).map(idle))).then(()=>Promise.all(Object.entries(people).map(walk))).then(()=>{window.B4=B;css();start();});
 })();

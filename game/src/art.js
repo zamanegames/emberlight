@@ -109,7 +109,7 @@ function spr(name,frame){ // 32x32 canvas
   return sprCache[key]=cv;
 }
 const urls={};
-function url(name,bg){if(name&&name.slice(0,3)==='b4:'){const [,m,f]=name.split(':');return window.B4?B4.icon(m):url(f,bg);} if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
+function url(name,bg){if(name&&name.slice(0,3)==='b4:'){const [,m,f]=name.split(':');return window.B4?B4.icon(m):url(f,bg);} if(name&&name.slice(0,3)==='wi_')return window.ART_SRC?ART_SRC('weapon-icon/'+name.slice(3),'px/'+name+'.png'):'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
  const k=name+(bg||'');if(urls[k])return urls[k];try{const src=spr(name),n=src.npc?64:window.ART&&ART.map[name]?Math.max(32,src.width):32,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n);}x.drawImage(src,0,0,n,n);return urls[k]=cv.toDataURL();}catch(e){return '';}}
 const portrait=name=>url(name,'#221d2a');
 

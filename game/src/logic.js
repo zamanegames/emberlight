@@ -76,6 +76,7 @@ const WPN={
 const WSMITH=['hammer','sling','rainwand']; // v0.18
 // ChatGPT's weapon art: a weapon listed here uses its own icon (px/wi_<id>.png) everywhere. One added later keeps its code-drawn icon until its art arrives.
 for(const k of ['axe','felling','hammer','maul','bow','recurve','sling','longbow','wand','kilnrod','rainwand','staff'])if(WPN[k])WPN[k].icon='wi_'+k;
+if(window.ART_LIST)for(const e of window.ART_LIST){const k=e.slot.split('/');if(k[0]==='weapon-icon'&&WPN[k[1]])WPN[k[1]].icon='wi_'+k[1];}
 /* ---------- equipment: armour, talisman, back and two rings ---------- */
 const GSLOT={armour:{name:'Armour',icon:'i_shield'},talisman:{name:'Talisman',icon:'i_tali'},back:{name:'Back',icon:'i_cloak'},ring1:{name:'Ring',icon:'i_ring'},ring2:{name:'Ring',icon:'i_ring'}};
 const ITEM={
@@ -1796,7 +1797,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.47.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.48.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

@@ -555,7 +555,7 @@ function spr(name,frame){ // 32x32 canvas
   return sprCache[key]=cv;
 }
 const urls={};
-function url(name,bg){if(name&&name.slice(0,3)==='b4:'){const [,m,f]=name.split(':');return window.B4?B4.icon(m):url(f,bg);} if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
+function url(name,bg){if(name&&name.slice(0,3)==='b4:'){const [,m,f]=name.split(':');return window.B4?B4.icon(m):url(f,bg);} if(name&&name.slice(0,3)==='wi_')return window.ART_SRC?ART_SRC('weapon-icon/'+name.slice(3),'px/'+name+'.png'):'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
  const k=name+(bg||'');if(urls[k])return urls[k];try{const src=spr(name),n=src.npc?64:window.ART&&ART.map[name]?Math.max(32,src.width):32,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n);}x.drawImage(src,0,0,n,n);return urls[k]=cv.toDataURL();}catch(e){return '';}}
 const portrait=name=>url(name,'#221d2a');
 
@@ -1092,6 +1092,7 @@ const WPN={
 const WSMITH=['hammer','sling','rainwand']; // v0.18
 // ChatGPT's weapon art: a weapon listed here uses its own icon (px/wi_<id>.png) everywhere. One added later keeps its code-drawn icon until its art arrives.
 for(const k of ['axe','felling','hammer','maul','bow','recurve','sling','longbow','wand','kilnrod','rainwand','staff'])if(WPN[k])WPN[k].icon='wi_'+k;
+if(window.ART_LIST)for(const e of window.ART_LIST){const k=e.slot.split('/');if(k[0]==='weapon-icon'&&WPN[k[1]])WPN[k[1]].icon='wi_'+k[1];}
 /* ---------- equipment: armour, talisman, back and two rings ---------- */
 const GSLOT={armour:{name:'Armour',icon:'i_shield'},talisman:{name:'Talisman',icon:'i_tali'},back:{name:'Back',icon:'i_cloak'},ring1:{name:'Ring',icon:'i_ring'},ring2:{name:'Ring',icon:'i_ring'}};
 const ITEM={
@@ -2812,7 +2813,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.47.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.48.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3577,11 +3578,11 @@ if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // C
 // art batch 05: which animation frame a figure shows now. attack and hurt play once when a lunge or a hit starts; idle loops
 function animFrame(m){const im=m.userData.baseMap?m.userData.baseMap.image:m.material.map&&m.material.map.image,a=im&&im.anim;if(!a)return null;
   const u=m.userData,now=performance.now()/1000;
-  const big=a.idle&&a.idle.cell===96,atk=u.act&&u.act.k==='attack'; // batch 08: a demigod's attack starts at the wind-up and is not restarted by the lunge
+  const big=a.idle&&a.idle.cell>=96,atk=u.act&&u.act.k==='attack'; // batch 08: a demigod's attack starts at the wind-up and is not restarted by the lunge
   if(u.die>0){u.act=null;}else if(a.hurt&&u.white>(u.pw||0)+.2)u.act={k:'hurt',t:now};else if(a.attack&&!(big&&atk)&&(u.lunge>(u.pl||0)+.2||big&&u.wind>(u.pwd||0)+.2))u.act={k:'attack',t:now};
   u.pw=u.white;u.pl=u.lunge;u.pwd=u.wind;
-  if(u.act){const s=a[u.act.k],i=Math.floor((now-u.act.t)*1000/s.ms);if(s&&i<4)return {img:s.img,cell:s.cell,i};u.act=null;}
-  const s=a.idle;return s?{img:s.img,cell:s.cell,i:Math.floor(now*1000/s.ms+m.id%4)%4}:null;}
+  if(u.act){const s=a[u.act.k],i=Math.floor((now-u.act.t)*1000/s.ms);if(s&&i<(s.n||4))return {img:s.img,cell:s.cell,i};u.act=null;}
+  const s=a.idle;return s?{img:s.img,cell:s.cell,i:Math.floor(now*1000/s.ms+m.id%4)%(s.n||4)}:null;}
 const IDLE_T=[[0,.6],[1,.48],[2,.6],[1,.48],[0,.36],[3,.12],[0,.24]];
 function idleCol(t){let x=t%2.88;for(const [c,d] of IDLE_T){if(x<d)return c;x-=d;}return 0;}
 // wall tops: rounded outer and inner corners (sheet rows: outer, inner; columns TL TR BL BR)
@@ -4445,7 +4446,7 @@ function buildWorld(){
     else if(!still&&m!==hero&&m!==bell){
       const k=u.kind,ph=u.base.x*1.3;
       if(k==='wisp'){m.position.y+=.25+Math.sin(ms/350+ph)*.12;const s=1+Math.sin(ms/220+ph)*.08;m.scale.set(s,s,1);}
-      else if(k==='vessa'||k==='mothling'||k==='skarn'){m.position.y+=.2+Math.sin(ms/260+ph)*.1;if(!(base&&base.image&&base.image.anim&&base.image.anim.idle&&base.image.anim.idle.cell===96))m.scale.set(1-.22*Math.abs(Math.sin(ms/130+ph)),1,1);}
+      else if(k==='vessa'||k==='mothling'||k==='skarn'){m.position.y+=.2+Math.sin(ms/260+ph)*.1;if(!(base&&base.image&&base.image.anim&&base.image.anim.idle&&base.image.anim.idle.cell>=96))m.scale.set(1-.22*Math.abs(Math.sin(ms/130+ph)),1,1);}
       else if(k==='oruun')m.scale.set(1,1+Math.sin(ms/900)*.04,1);
       else if(k!=='house')m.scale.set(1,1+Math.sin(ms/480+ph)*.035,1);
     }else if(m!==hero)m.scale.y=1;
@@ -4607,6 +4608,8 @@ function buildWorld(){
   const PX=(()=>{
     const TS=32,IMG={},NAMES=['terrain','trees','plants','rocks','mush','props','houses','emberfall'];
     let ready=false,on=false,nLoaded=0;
+    // the art list (art-list.js): a drawing listed there takes its slot; see dropart.py for the slots
+    const SRC=window.ART_SRC||((s,f)=>f),SLOT=window.ART_SLOT||(()=>null);
     if(!window.NOFX)NAMES.forEach(n=>{const i=new Image();i.onload=()=>{if(++nLoaded===NAMES.length)ready=true;};i.onerror=()=>{};i.src='px/'+n+'.png';IMG[n]=i;});
     const cv=document.createElement('canvas');cv.id='px';cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;display:none;touch-action:none';
     $('gl').insertAdjacentElement('afterend',cv);const X=cv.getContext('2d');
@@ -4618,7 +4621,7 @@ function buildWorld(){
     const kind=t=>'~Fb'.includes(t)?'W':':hisvq"G'.includes(t)?'D':'G';
     /* ---- batch 06 (ChatGPT, 22 Dec): male Warrior, ground, water, bridge and shore dressing, px/b6/. Anything that fails to load keeps the older drawing. ---- */
     const B6={},B6_HAND={"walk":[[[43,41,1],[43,38,1],[43,38,1],[43,40,1],[43,42,1],[43,44,1],[43,42,1],[43,40,1],[43,38,1]],[[32,41,0],[26,38,0],[28,38,0],[32,40,0],[36,42,0],[38,44,0],[36,42,0],[32,40,0],[28,38,0]],[[21,41,0],[21,38,0],[21,38,0],[21,40,0],[21,42,0],[21,44,0],[21,42,0],[21,40,0],[21,38,0]],[[32,41,0],[38,38,0],[36,38,0],[32,40,0],[28,42,0],[26,44,0],[28,42,0],[32,40,0],[36,38,0]]],"slash":[[[44,35,1],[47,23,1],[43,14,1],[32,10,1],[19,23,1],[19,34,1]],[[25,35,0],[34,19,0],[21,16,0],[8,33,0],[15,44,0],[23,40,0]],[[21,34,0],[17,21,0],[22,16,0],[36,30,0],[44,40,0],[36,40,0]],[[39,35,0],[30,19,0],[43,16,0],[56,33,0],[49,44,0],[41,40,0]]],"shoot":[[[43,40,1],[44,37,1],[45,33,1],[46,29,1],[46,26,1],[46,23,1],[45,21,1],[45,20,1],[45,20,1],[46,18,1],[47,24,1],[46,30,1],[44,36,1]],[[28,40,0],[25,37,0],[22,34,0],[18,31,0],[15,29,0],[14,28,0],[13,27,0],[13,27,0],[13,27,0],[16,26,0],[16,30,0],[20,34,0],[24,38,0]],[[22,46,0],[23,43,0],[24,40,0],[25,37,0],[26,35,0],[26,34,0],[26,33,0],[26,33,0],[26,33,0],[26,32,0],[26,36,0],[24,40,0],[23,44,0]],[[36,40,0],[39,37,0],[42,34,0],[46,31,0],[49,29,0],[50,28,0],[51,27,0],[51,27,0],[51,27,0],[48,26,0],[48,30,0],[44,34,0],[40,38,0]]],"spellcast":[[[40,39,1],[45,33,1],[46,22,1],[44,12,1],[47,16,1],[50,26,1],[42,37,1]],[[24,39,0],[19,33,0],[18,22,0],[24,12,0],[17,16,0],[14,26,0],[22,37,0]],[[24,39,0],[19,33,0],[18,22,0],[24,12,0],[17,16,0],[14,26,0],[22,37,0]],[[40,39,0],[45,33,0],[46,22,0],[40,12,0],[47,16,0],[50,26,0],[42,37,0]]]};
-    if(!window.NOFX)["marsh-wisp","dirt-1","dirt-2","dirt-3","dirt-4","dirt-5","dirt-6","sand-1","sand-2","sand-3","sand-4","sand-5","sand-6","grass-1","grass-2","grass-3","grass-4","grass-outer","grass-inner","river-47","lake-47","marsh-47","timber-bridge","river-current-1","river-current-2","river-current-3","lake-current-1","lake-current-2","lake-current-3","marsh-current-1","marsh-current-2","marsh-current-3","bollard","driftwood","lantern","stones","leaves","leaves-motion","lily","lily-motion","reeds","reeds-motion","sedge","sedge-motion","falling-leaf","fireflies","fish-rise","fish-shadow","foam-wake","mist-thread","star-glints","lantern-reflection","warrior-m-walk","warrior-m-slash","warrior-m-shoot","warrior-m-spellcast","warrior-m-hurt"].forEach(n=>{const i=new Image();i.onload=()=>{B6[n]=i;ground=null;};i.src='px/b6/'+n+'-v06.png';});
+    if(!window.NOFX)["marsh-wisp","dirt-1","dirt-2","dirt-3","dirt-4","dirt-5","dirt-6","sand-1","sand-2","sand-3","sand-4","sand-5","sand-6","grass-1","grass-2","grass-3","grass-4","grass-outer","grass-inner","river-47","lake-47","marsh-47","timber-bridge","river-current-1","river-current-2","river-current-3","lake-current-1","lake-current-2","lake-current-3","marsh-current-1","marsh-current-2","marsh-current-3","bollard","driftwood","lantern","stones","leaves","leaves-motion","lily","lily-motion","reeds","reeds-motion","sedge","sedge-motion","falling-leaf","fireflies","fish-rise","fish-shadow","foam-wake","mist-thread","star-glints","lantern-reflection","warrior-m-walk","warrior-m-slash","warrior-m-shoot","warrior-m-spellcast","warrior-m-hurt"].forEach(n=>{const i=new Image();i.onload=()=>{B6[n]=i;ground=null;};i.src=SRC('b6/'+n,'px/b6/'+n+'-v06.png');});
     const have=(...n)=>n.every(k=>B6[k]);
     const MASKS=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,23,27,31,38,39,46,47,55,63,76,77,78,79,95,110,111,127,137,139,141,143,155,159,175,191,205,207,223,239,255];
     const STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4675,18 +4678,25 @@ function buildWorld(){
       const lf=B6['falling-leaf'];if(lf)for(const p of props)if(p.f==='tree'&&onScreen(p.c,p.r)&&(isW(p.c+1,p.r)||isW(p.c-1,p.r)||isW(p.c,p.r+1))){const f=once(t,p.c,p.r,9,14);if(f>=0)cellOf(lf,f,32,32,p.c*TS-camX,p.r*TS-28+f*4-camY);}}
     /* ---- batch 07 (ChatGPT, 22 Dec): the Deep and the champions' dens in the flat view, px/b7/. Art only: layout, sight and rules stay in the game's own code. ---- */
     const B7={},B7N=["greywing-stone","greywing-wall","greywing-props","greywing-arch","greywing-den","bloated-stone","bloated-wall","bloated-props","bloated-arch","bloated-den","bramblejack-stone","bramblejack-wall","bramblejack-props","bramblejack-arch","bramblejack-den","cairn-stone","cairn-wall","cairn-props","cairn-arch","cairn-den","gravedigger-stone","gravedigger-wall","gravedigger-props","gravedigger-arch","gravedigger-den","weaver-stone","weaver-wall","weaver-props","weaver-arch","weaver-den","deep-stone","deep-wall","flame","feature-coals","feature-shard","feature-rock","deep-crystal","deep-water","deep-trim","tactics"];
-    if(!window.NOFX)B7N.forEach(n=>{const i=new Image();i.onload=()=>{B7[n]=i;};i.src='px/b7/'+n+'.png';});
+    if(!window.NOFX)B7N.forEach(n=>{const i=new Image();i.onload=()=>{B7[n]=i;};i.src=SRC('b7/'+n,'px/b7/'+n+'.png');});
     const DEEPNEED=['deep-stone','deep-wall','deep-trim','deep-water','deep-crystal','tactics','feature-coals','feature-shard','feature-rock'];
     const DEEPB5=['ascent','glow-moss-1','glow-moss-2','glow-moss-3','deep-column','deep-rock','deep-mushrooms','deep-web-gate','deep-rubble'];
     /* ---- batch 08 (ChatGPT, 22 Dec): surface scenery and earned landmarks, px/b8/. Each falls back to the older drawing. ---- */
     const B8={},B8N=['gate','grave-1','grave-2','grave-3','grave-4','grave-5','statue','pine-1','pine-2','rock-64x64','rock-64x32','rock-32x32','bush-1','bush-2','bush-3','bush-4','bush-5','bush-6','reeds-1','reeds-2','crop-1','crop-2','crop-3','mushrooms-1','mushrooms-2','mushrooms-3','fence','kiln','mill','sails','lamp','well','belltower'];
-    if(!window.NOFX)B8N.forEach(n=>{const i=new Image();i.onload=()=>{B8[n]=i;};i.src='px/b8/'+n+'-v08.png';});
+    if(!window.NOFX)B8N.forEach(n=>{const i=new Image();i.onload=()=>{B8[n]=i;};i.src=SRC('b8/'+n,'px/b8/'+n+'-v08.png');});
     /* ---- batch 09 (ChatGPT, 22 Dec): flat arenas for Vessa, Hob and Cinder, and a redrawn hedge mark, px/b9/. Art only. ---- */
     const B9={},B9ARENA={vessa:['vessa-lamp'],hob:['shared-pool'],cinder:['cinder-coals','shared-pool']};
     const B9N=[...Object.keys(B9ARENA).flatMap(k=>[k+'-den',k+'-arch']),'vessa-lamp','shared-pool','cinder-coals'];
-    if(!window.NOFX){B9N.forEach(n=>{const i=new Image();i.onload=()=>{B9[n]=i;};i.src='px/b9/'+n+'.png';});
+    if(!window.NOFX){B9N.forEach(n=>{const i=new Image();i.onload=()=>{B9[n]=i;};i.src=SRC('b9/'+n,'px/b9/'+n+'.png');});
       const h=new Image();h.onload=()=>{B8.hedge=h;};h.src='px/b9/hedge-v09.png';}
     const B9FEAT={lamp:['vessa-lamp',120],pool:['shared-pool',160],coals:['cinder-coals',130]};
+    /* any other boss's arena goes flat as soon as its painted floor is in the art list: arena/<boss>/den (one plate, 32 px a cell of its map),
+       arena/<boss>/arch (optional) and arena/<boss>/<feature> (a strip of 32 px frames). Features without a drawing: lamps, pools and coals use the
+       shared ones, upright things keep their older picture; flat ones (shaft, flag, rock) need a drawing or the arena stays 3D. */
+    const SA={};if(!window.NOFX)for(const e of window.ART_LIST||[])if(e.slot.slice(0,6)==='arena/'){const i=new Image();i.onload=()=>{SA[e.slot.slice(6)]=i;};i.src='px/slots/'+e.file;}
+    const FLATK=['pool','coals','shaft','flag','rock'];
+    const isDemi=k=>!!(B9ARENA[k]||SA[k+'/den']);
+    function featOf(k,f){const i=SA[k+'/'+f],e=i&&SLOT('arena/'+k+'/'+f);if(i)return {i,ms:e&&e.ms||130};const a=B9FEAT[f];return a&&B9[a[0]]?{i:B9[a[0]],ms:a[1]}:null;}
     const LANDMARK={vessa:'lamp',hob:'well',brakka:'hedge',aldous:'belltower'};
     const stand=(n,x,by)=>{const i=B8[n];if(!i)return false;g.drawImage(i,Math.round(x-i.width/2),Math.round(by-i.height));return true;}; // bottom centre on the foot point
     const pick=(p,n,s)=>n+'-'+(1+Math.floor(hsh(p.c,p.r,s)*({bush:6,reeds:2,crop:3,mushrooms:3})[n]));
@@ -4712,7 +4722,7 @@ function buildWorld(){
     function drawWisp(t){const i=B6['marsh-wisp'],c=5,r=28,seen=S.seen&&S.seen.s;
       if(!i||S.screen!=='map'||!night()||!seen||seen[r*W+c]!=='1'||T(c,r)!=='~')return;cellOf(i,STILL?0:Math.floor(t/.18)%8,32,32,c*TS-camX,r*TS-camY);}
     /* is everything there for this place? 'deep', or a champion's key. If not, the game keeps the older 3D view. */
-    const can=k=>B9ARENA[k]?!!(B9[k+'-den']&&B9[k+'-arch']&&B7.tactics&&B9ARENA[k].every(n=>B9[n])):k==='deep'?DEEPNEED.every(n=>B7[n])&&!!window.ART&&DEEPB5.every(n=>ART.img['b5:'+n])
+    const can=k=>SA[k+'/den']?!!(B7.tactics&&ARENAS[k]&&ARENAS[k].feat.every(f=>!FLATK.includes(f.k)||featOf(k,f.k))):B9ARENA[k]?!!(B9[k+'-den']&&B9[k+'-arch']&&B7.tactics&&B9ARENA[k].every(n=>B9[n])):k==='deep'?DEEPNEED.every(n=>B7[n])&&!!window.ART&&DEEPB5.every(n=>ART.img['b5:'+n])
       :!!(B7[k+'-den']&&B7[k+'-arch']&&B7.flame&&B7.tactics&&B7['feature-coals']&&B7['feature-shard']&&B7['feature-rock']);
     const TD=(c,r)=>(c<0||r<0||c>=W||r>=HH)?'#':MAPS.d[r][c];
     const open_=(c,r)=>TD(c,r)!=='#';
@@ -4739,10 +4749,11 @@ function buildWorld(){
     /* a fight's live features: coals, the high rock, the ember shard. Spent ones are not drawn. */
     const FEATART={coals:'feature-coals',rock:'feature-rock',shard:'feature-shard'};
     function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
-      if(B9ARENA[S.L.slice(2)]){for(const f of F){const a=!f.used&&B9FEAT[f.k];if(a&&B9[a[0]])strip(B9[a[0]],STILL?0:Math.floor(t*1000/a[1])%8,f.c*TS-camX,f.r*TS-camY);}return;}
+      const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){const a=!f.used&&featOf(bk,f.k);if(a)g.drawImage(a.i,(STILL?0:Math.floor(t*1000/a.ms)%Math.max(1,Math.floor(a.i.width/32)))*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}return;}
       for(const f of F){const im=!f.used&&B7[FEATART[f.k]];if(!im)continue;strip(im,STILL?0:Math.floor(t/.14)%(im.width/32),f.c*TS-camX,f.r*TS-camY);}}
     /* the den: one painted plate 15x10 tiles at map cell 9,11, the arch over its north wall and two braziers */
     function drawDen(key,t){const X=9*TS-camX,Y=11*TS-camY,fl=B7.flame;
+      if(SA[key+'/den']){const A=ARENAS[key],w=A.rows[0].length,x=(16-(w>>1))*TS-camX,y=(16-(A.rows.length>>1))*TS-camY,a=SA[key+'/arch']||B9[key+'-arch'];g.drawImage(SA[key+'/den'],x,y);if(a)g.drawImage(a,Math.round(x+w*16-a.width/2),y-32);return;}
       if(B9ARENA[key]){g.drawImage(B9[key+'-den'],X,Y);g.drawImage(B9[key+'-arch'],X+208,Y-32);return;}
       g.drawImage(B7[key+'-den'],X,Y);g.drawImage(B7[key+'-arch'],X+208,Y-32);
       for(const col of [4,10])strip(fl,STILL?0:Math.floor(t/.12)%(fl.width/32),X+col*TS,Y);}
@@ -4832,7 +4843,10 @@ function buildWorld(){
     const ACT={ranged:{anim:'shoot',n:13,d:.62},melee:{anim:'slash',n:6,d:.36},magic:{anim:'spellcast',n:7,d:.5}};
     const CLS={melee:'warrior',ranged:'ranger',magic:'mage'},WDEF={melee:'axe',ranged:'bow',magic:'staff'};
     const HERO_SCALE=.8; // the director: at 1.0 the hero looked too big beside the villagers and cottage doors
-    const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false};o.img.onload=()=>{o.ok=true;};o.img.src='px/'+n+'.png';}return o.ok?o.img:null;}
+    const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false};o.img.onload=()=>{o.ok=true;};o.img.src=SRC(n[0]==='h'?'weapon/'+n.slice(2):n[0]==='b'?'hero/'+n.slice(2).replace(/_/g,'/'):n,'px/'+n+'.png');}return o.ok?o.img:null;}
+    /* where the hand is in each frame: with a drawing from the art list, with the male Warrior's own sheets, else the shared table */
+    const heroSex=()=>S.look&&S.look.sex==='f'?'f':'m',heroSlot=a=>SLOT('hero/'+S.cls+'/'+heroSex()+'/'+a);
+    function handsOf(a){const e=heroSlot(a);return e?e.hands||null:S.cls==='warrior'&&heroSex()==='m'&&B6['warrior-m-'+a]&&B6_HAND[a]||null;}
     /* The hero is a body sheet (px/b_<class>_<sex>_<anim>.png, 64 px frames, rows up/left/down/right) plus ONE drawing of the weapon in
        hand (px/h_<WPN id>.png, pointing straight up). The weapon is posed here in code: where the hand is in each frame, and the angle
        (degrees clockwise from straight up). A new weapon needs only its drawing; until then it borrows its style's: axe, bow, staff. */
@@ -4856,7 +4870,7 @@ function buildWorld(){
     function weapon(st){const id=S.wield&&S.wield[st],own=id&&WPN[id]&&WPN[id].style===st?id:WDEF[st],im=lz('h_'+own);
       return im?{id:own,im}:{id:WDEF[st],im:lz('h_'+WDEF[st])};}
     /* hand and angle at animation position p (whole frames; the fraction turns the weapon smoothly between them) */
-    function pose(st,anim,row,p){const hands=(S.cls==='warrior'&&!(S.look&&S.look.sex==='f')&&B6['warrior-m-'+anim]&&B6_HAND[anim]||HAND[anim])[row],i=Math.max(0,Math.min(hands.length-1,p|0)),j=Math.min(hands.length-1,i+1),u=Math.max(0,Math.min(1,p-i));
+    function pose(st,anim,row,p){const hands=(handsOf(anim)||HAND[anim])[row],i=Math.max(0,Math.min(hands.length-1,p|0)),j=Math.min(hands.length-1,i+1),u=Math.max(0,Math.min(1,p-i));
       const A=anim==='walk'?null:SWING[st][row];return {x:hands[i][0],y:hands[i][1],a:A?turn(A[i],A[j],u):REST[st][row]};}
     function held(W,P,ox,oy,flip,k){const g_=GRIP[W.id]||.7,len=W.im.height,a=P.a*Math.PI/180,x=ox+P.x*k,y=oy+P.y*k;
       g.save();g.translate(x,y);g.rotate(a);g.scale(flip?-k:k,k);g.drawImage(W.im,-W.im.width/2,-len*g_);g.restore();
@@ -4875,10 +4889,10 @@ function buildWorld(){
         H.act+=dt;if(H.act>=A.d&&!ghost)H.act=-1;}
       else{fr=H.walkT>0?1+Math.floor(t*11)%8:0;p=fr;
         if(!ghost&&H.walkT>0&&(H.dust-=dt)<=0){H.dust=.16;ps.push({x:H.x+(Math.random()-.5)*8,y:H.y,vx:(Math.random()-.5)*14,vy:-12,c:'#c8ac84',life:.35,age:0,s:2});}}
-      const own=cls==='warrior'&&sex==='m'&&B6['warrior-m-'+anim];
+      const own=cls==='warrior'&&sex==='m'&&!heroSlot(anim)&&B6['warrior-m-'+anim],hands_=handsOf(anim);
       const body=own||lz('b_'+cls+'_'+sex+'_'+anim);if(!body)return;
       const k=HERO_SCALE,ox=sx-32*k,oy=sy-58*k,W=anim==='hurt'?null:weapon(st),P=W&&W.im&&pose(st,anim,row,p);
-      let behind_=row===0;if(P&&own&&B6_HAND[anim]){const h=B6_HAND[anim][row],a=h[Math.max(0,Math.min(h.length-1,p|0))];P.x=a[0];P.y=a[1];behind_=!!a[2];}
+      let behind_=row===0;if(P&&hands_){const h=hands_[row],a=h[Math.max(0,Math.min(h.length-1,p|0))];P.x=a[0];P.y=a[1];behind_=!!a[2];}
       const flip=W&&(st==='ranged'?row===3:row===1),behind=behind_;let tip=null;
       if(P&&behind)tip=held(W,P,ox,oy,flip,k);
       g.drawImage(body,fr*64,(anim==='hurt'?0:row)*64,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));
@@ -4988,7 +5002,7 @@ function buildWorld(){
       const L=[];
       if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
       for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
-        if(!surf&&featM.indexOf(m)>=0&&(FEATART[m.userData.k]||m.userData.k==='lamp'&&B9ARENA[S.L.slice(2)]))continue; // drawn flat by drawFeats
+        if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
         const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
         if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
@@ -5078,7 +5092,7 @@ function buildWorld(){
     const raw=ms-last,dt=Math.min(.05,raw/1000);last=ms;if(raw>0&&raw<500)fpsAvg=fpsAvg*.95+(1000/raw)*.05;
     const fight=(S.screen==='combat'||busy)&&arena,map=S.screen==='map'&&!fight;
     V2.set(!!fight&&S.L==='A_oruun'&&!window.NO2D);
-    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&(S.L==='A_den'||['vessa','hob','cinder'].includes(arena.key)&&S.L==='A_'+arena.key)&&PX.can(arena.key))); // batch 07 and 09: the Deep, the dens and three demigod arenas are flat
+    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&(S.L==='A_den'||arena.key!=='oruun'&&S.L==='A_'+arena.key)&&PX.can(arena.key))); // batch 07 and 09: the Deep, the dens and every demigod arena whose drawings are there are flat
     if(!fight&&!map)return;
     if(stopT>0&&!still){stopT-=raw/1000;hero.material.userData.uf.value=hero.userData.white>0?1:0;if(V2.on)V2.draw(ms,0,hero,foeMesh());else if(PX.on)PX.draw(ms,0,hero.userData,foeMesh(),fight);else PP.draw(still?0:ms);return;} // freeze frame on impact
     const L=S.L,lay=LAY[L],tick=Math.floor(ms/330);

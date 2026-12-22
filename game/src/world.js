@@ -9,11 +9,11 @@ if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // C
 // art batch 05: which animation frame a figure shows now. attack and hurt play once when a lunge or a hit starts; idle loops
 function animFrame(m){const im=m.userData.baseMap?m.userData.baseMap.image:m.material.map&&m.material.map.image,a=im&&im.anim;if(!a)return null;
   const u=m.userData,now=performance.now()/1000;
-  const big=a.idle&&a.idle.cell===96,atk=u.act&&u.act.k==='attack'; // batch 08: a demigod's attack starts at the wind-up and is not restarted by the lunge
+  const big=a.idle&&a.idle.cell>=96,atk=u.act&&u.act.k==='attack'; // batch 08: a demigod's attack starts at the wind-up and is not restarted by the lunge
   if(u.die>0){u.act=null;}else if(a.hurt&&u.white>(u.pw||0)+.2)u.act={k:'hurt',t:now};else if(a.attack&&!(big&&atk)&&(u.lunge>(u.pl||0)+.2||big&&u.wind>(u.pwd||0)+.2))u.act={k:'attack',t:now};
   u.pw=u.white;u.pl=u.lunge;u.pwd=u.wind;
-  if(u.act){const s=a[u.act.k],i=Math.floor((now-u.act.t)*1000/s.ms);if(s&&i<4)return {img:s.img,cell:s.cell,i};u.act=null;}
-  const s=a.idle;return s?{img:s.img,cell:s.cell,i:Math.floor(now*1000/s.ms+m.id%4)%4}:null;}
+  if(u.act){const s=a[u.act.k],i=Math.floor((now-u.act.t)*1000/s.ms);if(s&&i<(s.n||4))return {img:s.img,cell:s.cell,i};u.act=null;}
+  const s=a.idle;return s?{img:s.img,cell:s.cell,i:Math.floor(now*1000/s.ms+m.id%4)%(s.n||4)}:null;}
 const IDLE_T=[[0,.6],[1,.48],[2,.6],[1,.48],[0,.36],[3,.12],[0,.24]];
 function idleCol(t){let x=t%2.88;for(const [c,d] of IDLE_T){if(x<d)return c;x-=d;}return 0;}
 // wall tops: rounded outer and inner corners (sheet rows: outer, inner; columns TL TR BL BR)
@@ -877,7 +877,7 @@ function buildWorld(){
     else if(!still&&m!==hero&&m!==bell){
       const k=u.kind,ph=u.base.x*1.3;
       if(k==='wisp'){m.position.y+=.25+Math.sin(ms/350+ph)*.12;const s=1+Math.sin(ms/220+ph)*.08;m.scale.set(s,s,1);}
-      else if(k==='vessa'||k==='mothling'||k==='skarn'){m.position.y+=.2+Math.sin(ms/260+ph)*.1;if(!(base&&base.image&&base.image.anim&&base.image.anim.idle&&base.image.anim.idle.cell===96))m.scale.set(1-.22*Math.abs(Math.sin(ms/130+ph)),1,1);}
+      else if(k==='vessa'||k==='mothling'||k==='skarn'){m.position.y+=.2+Math.sin(ms/260+ph)*.1;if(!(base&&base.image&&base.image.anim&&base.image.anim.idle&&base.image.anim.idle.cell>=96))m.scale.set(1-.22*Math.abs(Math.sin(ms/130+ph)),1,1);}
       else if(k==='oruun')m.scale.set(1,1+Math.sin(ms/900)*.04,1);
       else if(k!=='house')m.scale.set(1,1+Math.sin(ms/480+ph)*.035,1);
     }else if(m!==hero)m.scale.y=1;
@@ -1036,7 +1036,7 @@ function buildWorld(){
     const raw=ms-last,dt=Math.min(.05,raw/1000);last=ms;if(raw>0&&raw<500)fpsAvg=fpsAvg*.95+(1000/raw)*.05;
     const fight=(S.screen==='combat'||busy)&&arena,map=S.screen==='map'&&!fight;
     V2.set(!!fight&&S.L==='A_oruun'&&!window.NO2D);
-    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&(S.L==='A_den'||['vessa','hob','cinder'].includes(arena.key)&&S.L==='A_'+arena.key)&&PX.can(arena.key))); // batch 07 and 09: the Deep, the dens and three demigod arenas are flat
+    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&(S.L==='A_den'||arena.key!=='oruun'&&S.L==='A_'+arena.key)&&PX.can(arena.key))); // batch 07 and 09: the Deep, the dens and every demigod arena whose drawings are there are flat
     if(!fight&&!map)return;
     if(stopT>0&&!still){stopT-=raw/1000;hero.material.userData.uf.value=hero.userData.white>0?1:0;if(V2.on)V2.draw(ms,0,hero,foeMesh());else if(PX.on)PX.draw(ms,0,hero.userData,foeMesh(),fight);else PP.draw(still?0:ms);return;} // freeze frame on impact
     const L=S.L,lay=LAY[L],tick=Math.floor(ms/330);
