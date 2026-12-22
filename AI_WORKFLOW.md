@@ -53,7 +53,7 @@ Art in the game is preliminary until the director approves it.
 
 ## Repository visibility
 
-This repository is private (since 2026-12-22). Only the director and the
+This repository is public (checked 2026-12-22): anyone can read it. Only the director and the
 assistants he connects can read it. Do not write passwords, API keys or other
 credentials into files, commit messages, or issue text. If the repository is
 ever made public again, its whole history becomes public too, so check it first.

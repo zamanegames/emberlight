@@ -54,3 +54,10 @@ assets, code, or other relevant files.
 - **Design or implementation updates:** none to rules by this session.
 - **Questions / blockers:** the repository was found to be public on 22 Dec although it is meant to be private. Nothing is pushed until the director makes it private.
 - **Next:** director approves or rejects batch 02 by group; ChatGPT redraws the floor, wall and champion crowns.
+
+## 2026-12-22 (later, live session, Claude)
+
+- **Focus / task:** ChatGPT's art batch 03 and Mothling flutter in the private preview, on v0.40.
+- **Progress / outcome:** 18 of 19 files visible (earth has no icon slot yet). Report, art, screenshots and recording on branch `art/batch-02-preview`: `art/batch-03-integration.md`. Nothing approved; live game unchanged.
+- **Questions / blockers:** director to approve by group; see the report.
+- **Next:** ChatGPT: way-up stairs, Mothling attack and hurt, idle strips, deep props.

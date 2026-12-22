@@ -96,3 +96,8 @@ Link to related work where useful.
 - **Answer / decision:**
 - **Rationale:**
 - **Impact / follow-up:**
+
+### 2026-12-22: Keep pushing although the repository is public
+
+- **Answer / decision:** The director: "You can push to repository stop worrying about it." The repository was public at the time (checked 2026-12-22), which replaces the earlier note that it was private.
+- **Impact / follow-up:** Claude and the scheduled runs may push. Passwords, keys and personal details still never go in. This is not an approval or release of any art.
