@@ -143,4 +143,4 @@ In each direction, if you can spare one image: **Oruun rising from the lake**, a
 
 ## 8. What happens next
 
-Lantern Gothic was chosen on 22 December 2026 and batches 1 to 9 are in the game. Read the latest report in `../art/` (now `batch-09-integration.md`) before drawing; the next batch number is 10 (Corve the Huntsman, requested); give every asset a "slot". The sections above that describe five directions are kept as background.
+Lantern Gothic was chosen on 22 December 2026 and batches 1 to 9 are in the game. Read the latest report in `../art/` (now `batch-09-integration.md`) before drawing; the next batch number is 11 (the interface; 10, Corve the Huntsman, is on hold); give every asset that has one its "slot". The sections above that describe five directions are kept as background.

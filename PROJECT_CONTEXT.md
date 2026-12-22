@@ -24,7 +24,7 @@ Use `TBD` where the team has not decided yet.
 
 1. Class special attacks: the Warrior's Heavy is in; the Ranger's skills next, then the Mage's area spells.
 2. This week's plan from weekly review 4 (22 to 27 Dec): demigod counter-moves (Oruun the hardest fight), even out the classes, the Stir's pacing, quest variety, loot moments. See `notes/WEEKLY_REVIEWS.md`.
-3. Art: batch 10 (Corve the Huntsman and his arena), dropped in through the art list.
+3. Art, in order: the interface (batch 11), the other heroes, the character and class screens, then the other demigods. Corve (batch 10) is on hold.
 4. Polish as we go.
 
 ## Constraints and conventions

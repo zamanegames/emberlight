@@ -54,7 +54,7 @@
 | Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
 
-**Next art:** Corve the Huntsman and his island arena (batch 10, requested).
+**Next art:** the interface (batch 11), then the other heroes, then the character and class screens. Corve (batch 10) is on hold.
 
 **Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
 
