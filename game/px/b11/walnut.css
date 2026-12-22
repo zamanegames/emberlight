@@ -1,0 +1,86 @@
+@font-face{font-family:EF11;src:url(DejaVuSansCondensed.ttf);font-display:swap}
+@font-face{font-family:EF11;src:url(DejaVuSansCondensed-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:EFHead;src:url(LiberationSerif-Bold.ttf);font-weight:700;font-display:swap}
+#app[data-ui11]{--gold:#ffd585;--mist:#e8d3b2;--line:#976645;--slate:#291e17;--cream:#fff1cf;--bg:#1a1412;--head:700 19px/1.1 EFHead,Georgia,serif;background:var(--bg);color:var(--cream);font:15px/1.22 EF11,sans-serif}
+#app[data-ui11] :is(button,.panel,.u11-frame,.u11-talk,#goal,#fmove,.fi,.fc){
+ --skin:url(frame-normal.png);box-sizing:border-box;border:12px solid transparent;border-image:var(--skin) 12 fill / 12px / 0 stretch;background:none;box-shadow:none;border-radius:0;color:var(--cream);padding:0;image-rendering:pixelated;text-shadow:none}
+#app[data-ui11] button{min-height:46px;font:inherit;justify-content:center;gap:4px;white-space:normal;overflow-wrap:anywhere}
+#app[data-ui11] button :is(b,small){color:inherit;white-space:normal;overflow-wrap:anywhere}
+#app[data-ui11] button b{font:var(--head)}
+#app[data-ui11] button small{font:14px/1.15 EF11,sans-serif}
+#app[data-ui11] button:focus-visible{outline:2px solid #fff4ba;outline-offset:-6px}
+#app[data-ui11] :is(.u11-icon,button[data-a]::before){image-rendering:pixelated;pointer-events:none}
+#app[data-ui11] .u11-icon{display:inline-block;width:20px;height:20px;vertical-align:middle;object-fit:contain}
+#app[data-ui11] #god{background:var(--slate);border-bottom:1px solid var(--line);padding:6px 11px;gap:9px;min-height:44px}
+#app[data-ui11] #stats{background:var(--bg);font:700 14px/1.18 EF11,sans-serif;gap:5px 12px;padding:7px 12px;border-bottom:2px solid var(--gold)}
+#app[data-ui11] .u11-meter{height:10px;padding:1px;background:#100c0a;border:1px solid #8a6546;box-sizing:border-box}
+#app[data-ui11] .u11-meter>.u11-fill{height:100%;background:linear-gradient(#ff9b60 32%,#bf4032 32% 75%,#902334 75%)}
+#app[data-ui11] .u11-stir>.u11-fill{background:linear-gradient(#a9e1d3 32%,#4291b0 32% 75%,#39638f 75%)}
+#app[data-ui11] .u11-stir{position:relative}
+#app[data-ui11] .u11-stir::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),#1a1412 calc(20% - 2px) 20%);pointer-events:none}
+#app[data-ui11=map] #goal{top:6px;left:5px;width:calc(100% - 118px);max-width:none;min-height:82px;padding:2px 58px 2px 3px;text-align:left;justify-content:flex-start}
+#app[data-ui11=map] #goal small{font-size:15px}
+#app[data-ui11=map] #goal .go{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:12px solid transparent;border-image:url(frame-selected.png) 12 fill / 12px stretch;color:#351408;font-weight:700;pointer-events:none}
+#app[data-ui11=map] #view #mini{box-sizing:content-box;width:89px;height:89px;right:5px;top:6px;border:8px solid transparent;border-image:url(frame-panel.png) 12 / 8px stretch;background:#241a15}
+#app[data-ui11=map] #hud{padding:0 4px max(6px,env(safe-area-inset-bottom));background:#1a1412;gap:4px;border-top:2px solid #976645}
+#app[data-ui11=map] #stat{padding:9px 10px;background:#2e2119;font-size:15px}
+#app[data-ui11=map] #stat b{font:var(--head);color:var(--gold)}
+#app[data-ui11=map] #hud .hb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#app[data-ui11=map] #hud .hb button{min-width:0;min-height:76px;flex-direction:column;gap:6px;border-width:7px;border-image-width:7px;padding:2px 0}
+#app[data-ui11=map] #hud .hb button b{font:700 14px/1.1 EF11,sans-serif}
+#app[data-ui11=map] .hb button::before{content:"";width:32px;height:32px;background:var(--ico) center/contain no-repeat}
+#app[data-ui11=map] .hb [data-a=wait]{--ico:url(icon-hour.png);--skin:url(frame-selected.png);color:#351408}
+#app[data-ui11=map] .hb [data-a=gifts]{--ico:url(icon-kit.png)}
+#app[data-ui11=map] .hb [data-a=quests]{--ico:url(icon-book.png)}
+#app[data-ui11=map] .hb [data-a=zoom]{--ico:url(icon-zoom.png)}
+#app[data-ui11=map] .hb [data-a=sound]{--ico:url(icon-sound.png)}
+#app[data-ui11=map] #tip{bottom:calc(130px + env(safe-area-inset-bottom))}
+#app[data-ui11=fight] #foebar{inset:0 0 auto;padding:6px 12px;background:#2b201a;text-shadow:none}
+#app[data-ui11=fight] #foebar b{font:var(--head);color:var(--gold)}
+#app[data-ui11=fight] #fmove{font-size:15px;color:#a9e1d3;text-align:center;border-width:8px;border-image-width:8px}
+#app[data-ui11=fight] .fc{padding:1px 4px;border-width:5px;border-image-width:5px;font:700 14px/1.1 EF11,sans-serif}
+#app[data-ui11=fight] #main.fight{min-height:0;flex:0 1 395px;display:flex;flex-direction:column;gap:5px;padding:4px 6px max(6px,env(safe-area-inset-bottom));overflow-y:auto;box-sizing:border-box}
+#app[data-ui11=fight] #main .fi{--skin:url(frame-ember.png);border-width:9px;border-image-width:9px;padding:0 4px;gap:2px;order:0}
+#app[data-ui11=fight] .fi :is(p,.intent){font:15px/1.16 EF11,sans-serif;margin:0}
+#app[data-ui11=fight] .fi .intent{font-weight:700}
+#app[data-ui11=fight] #main .tabs{order:1;display:grid;gap:4px;grid-template-columns:1.28fr 1fr 1fr}
+#app[data-ui11=fight] #main .tab{min-width:0;min-height:54px;padding:0 2px;border-width:7px;border-image-width:7px;overflow:visible}
+#app[data-ui11=fight] #main .tab b{font:700 16px/1.12 EF11,sans-serif}
+#app[data-ui11=fight] #main .grid{order:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#app[data-ui11=fight] #main .grid button{min-height:78px;border-width:9px;border-image-width:9px;padding:1px 3px;text-align:left;display:block;position:relative}
+#app[data-ui11=fight] #main .grid .ic{position:absolute;inset:1px auto auto 1px;width:24px;height:24px;object-fit:contain}
+#app[data-ui11=fight] .grid button:has(.ic) b{padding-left:28px;min-height:24px}
+#app[data-ui11=fight] #main .grid button b{font:var(--head);color:var(--gold)}
+#app[data-ui11=fight] #main .grid button small{font:15px/1.14 EF11,sans-serif}
+#app[data-ui11=fight] [data-a=strike]{--skin:url(frame-ember.png)}
+#app[data-ui11=fight] [data-a=guard]{--skin:url(frame-guard.png)}
+#app[data-ui11=fight] #main .grid [data-a=retreat]{grid-column:1/-1;min-height:48px}
+#app[data-ui11=fight] .grid [data-a=retreat] .tx{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+#app[data-ui11=fight] #main>:is(.tip,.log,.fchips,.movebar){order:3;flex:none;overflow:visible;max-height:none;font-size:15px}
+#app[data-ui11=fight] #main .grid:has([data-a=strike])>:not([data-a=strike],[data-a=guard]){order:1}
+#app[data-ui11] .panel{--skin:url(frame-panel.png);padding:4px;font-size:16px;line-height:1.35}
+#app[data-ui11] :is(.panel,.u11-talk) :is(h2,h3){font:var(--head);color:var(--gold)}
+#app[data-ui11] :is(.u11-talk,.panel.talk){--skin:url(frame-dialogue.png);padding:4px;text-align:left;font-size:16px;line-height:1.3}
+#app[data-ui11] .u11-talk[data-tail]::after{content:"";position:absolute;top:calc(100% + 9px);left:var(--speaker-x,50%);transform:translateX(-50%);width:24px;height:12px;background:url(tail.png) no-repeat}
+#app[data-ui11] button:is(.on,[aria-pressed=true],[aria-selected=true]){--skin:url(frame-selected.png)!important;color:#351408!important}
+#app[data-ui11] button:enabled:active{--skin:url(frame-pressed.png)!important;color:#fff1cf!important}
+#app[data-ui11] button:is(:disabled,[aria-disabled=true]){--skin:url(frame-disabled.png)!important;color:#c4b49f!important;opacity:1}
+#app[data-ui11] button:is(.on,:active,:disabled,[aria-pressed=true],[aria-selected=true],[aria-disabled=true]) b{color:inherit!important}
+@media(max-height:760px){
+ #app[data-ui11=fight] #main.fight{flex-basis:320px;gap:4px}
+ #app[data-ui11=fight] #main .grid button{min-height:70px}
+ #app[data-ui11=fight] #main .tab{min-height:48px}
+ #app[data-ui11=fight] #main .fi{border-width:7px;border-image-width:7px}
+ #app[data-ui11=map] #hud .hb button{min-height:66px}
+}
+#app[data-ui11=fight] #main.fight{flex:1 1 0;min-height:0}
+#app[data-ui11=fight] #main.fight>p.sm{order:4}
+#app[data-ui11=fight] #view.arena{flex:0 0 38%;min-height:230px}
+#app[data-ui11=fight] #main.fight .grid button:disabled b{color:#c4b49f}
+#app[data-ui11=fight] #main.fight .tab small{white-space:normal;overflow-wrap:anywhere;font-size:14px}
+#app[data-ui11=fight] #main.fight .grid button:active b{color:inherit}
+@media(max-height:760px){
+ #app[data-ui11=fight] #view.arena{flex:0 0 35%}
+ #app[data-ui11=fight] #main .fi{max-height:92px;overflow-y:auto;flex-shrink:0}
+ #app[data-ui11=fight] #main .tabs{max-height:76px;overflow:auto;flex-shrink:0}
+}

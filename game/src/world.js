@@ -53,6 +53,7 @@ function render(){
   $('snd').firstElementChild.textContent=audio.isOn()?'Sound':'Muted';
   if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings
   if(S.screen==='combat'&&lastScr!=='combat'&&S.c)fightIntro(S.c);lastScr=S.screen; // v0.11: every fight opens with a wipe; bosses with their own intro
+  ui11(); // batch 11: before anything is measured or drawn
   audio.setMode(S.screen==='combat'?'fight':'calm');audio.setStir((S.stir||0)/100);
   if(world)world.sync();
   try{
@@ -447,7 +448,7 @@ function buildWorld(){
   // v0.32 (living world): a villager within 3 tiles says one short line over their head, at most one every 4 turns (people.js barkLine)
   let bark=null,barkT=-99,barkLast='';
   function sayBark(){if(S.screen!=='map'||S.L!=='s'||window.NOFX||S.turn>=barkT&&S.turn-barkT<4)return;let bi=-1,bd=4;vPos.forEach((p,i)=>{const d=Math.max(Math.abs(p[0]-S.px),Math.abs(p[1]-S.pz));if(d<bd&&vCards[i]&&vCards[i].visible){bd=d;bi=i;}});if(bi<0)return;
-    const t=barkLine(barkLast);if(!t)return;barkLast=t;barkT=S.turn;if(bark)bark.el.remove();const el=document.createElement('span');el.className='bark';el.textContent=t;$('fxl').appendChild(el);bark={el,i:bi,until:performance.now()+3600};sfx('bark');setTimeout(()=>{if(bark&&bark.el===el){el.remove();bark=null;}},3600);}
+    const t=barkLine(barkLast);if(!t)return;barkLast=t;barkT=S.turn;if(bark)bark.el.remove();const el=document.createElement('span');el.className='bark u11-talk';el.dataset.tail='';el.textContent=t;$('fxl').appendChild(el);bark={el,i:bi,until:performance.now()+3600};sfx('bark');setTimeout(()=>{if(bark&&bark.el===el){el.remove();bark=null;}},3600);}
   // v0.35 (smarter monsters, behaviour 2): the one a hurt monster called walks in with a red count over its head and a red trail ahead of it
   let callEl=null;
   function placeCall(ms){const c=S.c,i=c&&c.called>=0&&S.screen==='combat'?c.called:-1,m=i>=0?mobs[i]:null,o=i>=0?S.mobs[i]:null;
@@ -459,7 +460,8 @@ function buildWorld(){
   function placeBark(){if(!bark)return;const m=vCards[bark.i];if(!m||!m.visible||S.screen!=='map'){bark.el.style.display='none';return;}const v=m.userData.base.clone();v.y+=m.userData.size*1.05;v.project(cam);const vw=$('view').clientWidth,vh=$('view').clientHeight;
     let x=(v.x+1)/2*vw,y=(1-v.y)/2*vh;{const h=hero.userData.base.clone();h.y+=hero.userData.size*.5;h.project(cam);const hx=(h.x+1)/2*vw,hy=(1-h.y)/2*vh,bh=bark.el.offsetHeight||50; // never cover the hero: step the bubble sideways
       if(Math.abs(x-hx)<95&&hy<y+10&&hy>y-bh-40)x=hx+(x>=hx?1:-1)*110;}
-    bark.el.style.display='';bark.el.style.left=Math.max(82,Math.min(vw-82,x))+'px';bark.el.style.top=Math.max(60,y)+'px';}
+    bark.el.style.display='';const bl=Math.max(100,Math.min(vw-100,x)),bw=bark.el.offsetWidth||150;bark.el.style.left=bl+'px';bark.el.style.setProperty('--speaker-x',Math.max(20,Math.min(bw-20,x-bl+bw/2))-12+12+'px'); // the tail points at whoever speaks
+    bark.el.style.top=Math.max(60,y)+'px';}
   // v0.24: landmarks raised from seal relics stand round the square; the Moth lantern glows at night
   const mCards=Object.keys(MARK).map(k=>{const [c,r]=MARK[k].at,m=card(MARK[k].spr,k==='aldous'?2.1:k==='vessa'?1.75:k==='brakka'?1.25:1.35);m.userData.base.copy(at('s',c,r));m.userData.kind='house';m.userData.L='s';m.userData.mk=k;m.userData.cr=[c,r];m.visible=false;
     if(k==='vessa'){const gl=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));gl.rotation.x=-Math.PI/2;gl.renderOrder=3;gl.visible=false;scene.add(gl);m.userData.glow=gl;}return m;});
