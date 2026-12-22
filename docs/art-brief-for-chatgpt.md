@@ -93,7 +93,7 @@ Bigger "crowned champions" exist for each (Old Greywing the giant moth, the Bloa
   4. A bottom bar of buttons: End turn, Kit, Journal, Zoom, Sound.
 - **Fight screen:** the world view shrinks to the top half, showing the hero, the enemy and the grid. The enemy's name plate and health bar sit on top. Below are panels: what the enemy will do next, a log line, three style tabs (Melee, Ranged, Magic), and four big action buttons (Strike, Stand fast or Guard, Satchel, Retreat). Big damage numbers pop over heads, with tags like "weak spot!" and "opening!".
 - **Boss entrances:** a full-screen card with the boss's name, title and one spoken line, Pokémon-style.
-- **Current look (Dec 2026):** we just switched to free "LPC" style pixel art: 32 px tiles, about 170 colours, soft shading, dark outlines, warm autumn palette. It works, but it isn't *ours*. We want a look that's distinctive and owned by us.
+- **Current look (22 Dec 2026, v0.46):** **Lantern Gothic**, our own pixel art drawn by ChatGPT (32 px tiles). It replaced the free LPC stand-ins almost everywhere; see `../art/README.md` for what is in and `../art/showcase/` for screenshots.
 
 ## 5. Hard rules for every image (so it can go into the game)
 
@@ -143,8 +143,4 @@ In each direction, if you can spare one image: **Oruun rising from the lake**, a
 
 ## 8. What happens next
 
-1. the director (the game's owner) picks the strongest direction, or mixes two.
-2. For the chosen one, we'll ask for full asset sheets: all monsters, all 12 demigods, tile sets for each area, UI frames, icons and effects, following the rules in section 5.
-3. Claude cuts the sheets into game sprites, animates them, adds light, weather and effects, and builds them into the game.
-
-Thank you! Be bold. We'd rather choose between 5 strong, very different ideas than 5 safe, similar ones.
+Lantern Gothic was chosen on 22 December 2026 and batches 1 to 8 are in the game. Read the latest report in `../art/` (now `batch-08-integration.md`) before drawing; the next batch number is 09. The sections above that describe five directions are kept as background.
