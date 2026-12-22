@@ -2,7 +2,7 @@
 
 Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12-22). Rules for game-ready art: [`../docs/art-technical-spec.md`](../docs/art-technical-spec.md).
 
-<p align="center"><img src="showcase/batch-08-gallery.png" alt="Batch 08 assets" width="100%"></p>
+<p align="center"><img src="showcase/batch-09-gallery.png" alt="Batch 09 assets" width="100%"></p>
 <p align="center"><img src="showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, 2x" width="100%"></p>
 
 ## Folders
@@ -29,6 +29,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 06 | 2026-12-22 | Male Warrior, ground, water, bridge and shore details, villager walks | **Approved**, in the game since v0.44 | [`source/batch-06/`](source/batch-06/) | [`batch-06-integration.md`](batch-06-integration.md) |
 | 07 | 2026-12-22 | The underground: Deep floor and walls, six champion dens, fight features, move marks | **Approved**, in the game since v0.45 | [`source/batch-07/`](source/batch-07/) | [`batch-07-integration.md`](batch-07-integration.md) |
 | 08 | 2026-12-22 | Vessa, Hob and Cinder, fight effects, monster attacks, scenery, village pieces, landmarks | **Approved**, in the game since v0.46 | [`source/batch-08/`](source/batch-08/) | [`batch-08-integration.md`](batch-08-integration.md) |
+| 09 | 2026-12-22 | Flat arenas for Vessa, Hob and Cinder, lamp, pool and coal animations, redrawn hedge | **Approved**, in the game since v0.47 | [`source/batch-09/`](source/batch-09/) | [`batch-09-integration.md`](batch-09-integration.md) |
 
 ## Asset list: batch 1
 
@@ -47,10 +48,10 @@ The game loads them from one packed sheet: [`../game/px/emberfall.png`](../game/
 | Batches | Game copies |
 |---|---|
 | 02, 03 | [`../game/px/art/`](../game/px/art/) (the title picture is saved as JPEG for phones) |
-| 04 to 08 | `../game/px/b4/`, `b5/`, `b6/`, `b7/`, `b8/` |
+| 04 to 09 | `../game/px/b4/`, `b5/`, `b6/`, `b7/`, `b8/`, `b9/` |
 
 `batch-02-preview/` is the old preview loader, kept for history.
 
 ## Next
 
-Decided by the director's feedback on batch 08: most likely the other demigods and flat-pixel art for the demigod arenas.
+The other nine demigods and their arenas, after the director has seen the first three.

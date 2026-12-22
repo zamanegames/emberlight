@@ -1,5 +1,5 @@
-<p align="center"><img src="art/showcase/game-v046.png" alt="Version 0.46 on a phone: the title, Emberfall village, the crossing gate, the Sunken Chapel graves and the village at dusk" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v046-fights.png" alt="Version 0.46: fights with Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v046.png" alt="The title, Emberfall village, the crossing gate, the Sunken Chapel graves and the village at dusk" width="100%"></p>
 <p align="center"><sub>Version 0.46, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.46** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.47** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.46)
+## Where we are now (22 December 2026, v0.47)
 
 | Area | Status |
 |---|---|
@@ -48,16 +48,17 @@
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
 | Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
 | Vessa, Hob and Cinder with animation, fight effects, monster attacks, village and nature scenery, earned landmarks (batch 08) | 🟡 In the game, not yet play-tested ([08](art/batch-08-integration.md)) |
-| Demigod arenas in flat pixel art | ⏳ Still the older 3D view (Oruun's Bed has its own pixel view) |
+| Flat arenas for Vessa, Hob and Cinder, with animated lamps, pools and coals, and a redrawn hedge (batch 09) | 🟡 In the game, not yet play-tested ([09](art/batch-09-integration.md)) |
 | Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
 
-**Next art:** the director's feedback on batch 08 decides it: the other demigods, and flat-pixel demigod arenas.
+**Next art:** the other nine demigods and their arenas, after the director has seen the first three.
 
-**Not verified:** v0.46 has been captured screen by screen with no page errors, but not play-tested, and not checked on a real phone.
+**Not verified:** v0.47 arenas have been captured with no page errors, but not play-tested, and not checked on a real phone.
 
 ## The art
 
+<p align="center"><img src="art/showcase/batch-09-gallery.png" alt="Batch 09: three demigod arenas, the redrawn hedge, lamp, pool and coals" width="100%"></p>
 <p align="center"><img src="art/showcase/batch-08-gallery.png" alt="Batch 08: three demigods, monster attack frames, village pieces, scenery and fight effects" width="100%"></p>
 <p align="center"><img src="art/showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, shown at 2x" width="100%"></p>
 

@@ -1,0 +1,933 @@
+{
+ "batch": "09",
+ "message_to_claude": "Claude, forwarding by the director approves Batch 09 for implementation and normal release. Extract unpack_python to unpack09.py and run python unpack09.py FILE.json once with Pillow. Keep previews out of runtime. Register the 19 PNGs under px/b9. Keep B07 and B08 separate and intact.\n\nIn game/src/world.js extend the current A_den PX.set predicate for fights on A_vessa, A_hob and A_cinder only, with matching key and assets ready. Respect NO2D/NOPX. Retain the previous renderer if incomplete. No arenaKey, map, collision, targeting or mechanics changes. In game/src/px.js extend can(key) for B9 and branch drawDen before the champion code. Use the existing 480 by 352 camera, projection, tile picking, B7 tactics and 96px B8 actors. Keep A_oruun, champions, Deep and other fights unchanged. Preserve end-of-fight lastKey handling.\n\nMatch ARENAS[key].rows to metadata first. X=9*32-camX, Y=11*32-camY. Draw key-den at X,Y then key-arch at X+208,Y-32. No B7 decorative flames on these three. Plates contain terrain, boundaries and static props, never actors or interactive features. Stone, wall and props strips are modular alternatives for changed layouts, not extra layers. Prop order Vessa pine/tree/fence/mill, Hob two reed variants, Cinder rock/kiln/fence. Hob's wall is dark water. The centre raised plank retains high ground. The two kilns are cold.\n\nIn drawFeats use the current encounter feature array. For each unused lamp draw vessa-lamp, pool shared-pool, coals cinder-coals at f.c*32-camX, f.r*32-camY. These are world coordinates already. Crop frame floor(t*1000/frame_ms)%8 from the horizontal strip or 0 in STILL. Clear immediately on removal or f.used, including douse. Suppress matching legacy featM cards only when replaced. Draw below tactics and actors. Preserve existing status and interaction cues. Cinder starts in front of one coal bed. If covered, show a small active coal pip on its tile above the sprite without moving the coal or boss. Omit pip when spent.\n\nReplace only the Brakka village LANDMARK.hedge image with hedge-v09, bottom centre 32,48, one draw at the existing raised mark, no repeats, no changes to combat hedges. Keep other landmark logic unchanged.\n\nBrief static references and normal build only. No gameplay, screenshot loops or simulations. Report blockers once, keep fallback and continue unaffected work. Update GitHub, live build, README and integration notes through the usual workflow, excluding sensitive information and the handover itself. Report commit, release status and remaining fallbacks.",
+ "metadata": {
+  "batch": "09",
+  "tile": 32,
+  "origin": [
+   9,
+   11
+  ],
+  "units": "Zero-based source pixel xy and cell-local anchors. 0 ms static. Local grid indices below.",
+  "rows": {
+   "vessa": [
+    "   #########   ",
+    "  #p.,,M,,.p#  ",
+    " #p.,,,,,,,.p# ",
+    "#t..,,:B:,,..t#",
+    "#..L...:...L..#",
+    "#f....:::....f#",
+    "#..,,..:..,,..#",
+    " #f..,.H.,..f# ",
+    "  #f.......f#  ",
+    "   #########   "
+   ],
+   "hob": [
+    "   ~~~~~~~~~   ",
+    "  ~~rr,,,rr~~  ",
+    " ~~r..,,,..r~~ ",
+    "~~r.P..B..P..~~",
+    "~r....:::....r~",
+    "~,..r.:=:.r..,~",
+    "~r....:::....r~",
+    "~~r...,H,...r~~",
+    " ~~rr,,,,,rr~~ ",
+    "   ~~~~~~~~~   "
+   ],
+   "cinder": [
+    "   #########   ",
+    "  #o..K.K..o#  ",
+    " #o.,,,k,,,.o# ",
+    "#...k,:B:,k...#",
+    "#.P...:::...P.#",
+    "#....,,:,,....#",
+    "#o..k.:::.k..o#",
+    " #....,H,....# ",
+    "  #f..,,,..f#  ",
+    "   #########   "
+   ]
+  },
+  "locations": {
+   "vessa": {
+    "B": [
+     [
+      7,
+      3
+     ]
+    ],
+    "H": [
+     [
+      7,
+      7
+     ]
+    ],
+    "L": [
+     [
+      3,
+      4
+     ],
+     [
+      11,
+      4
+     ]
+    ],
+    "k": [],
+    "P": [],
+    "=": []
+   },
+   "hob": {
+    "B": [
+     [
+      7,
+      3
+     ]
+    ],
+    "H": [
+     [
+      7,
+      7
+     ]
+    ],
+    "L": [],
+    "k": [],
+    "P": [
+     [
+      4,
+      3
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    "=": [
+     [
+      7,
+      5
+     ]
+    ]
+   },
+   "cinder": {
+    "B": [
+     [
+      7,
+      3
+     ]
+    ],
+    "H": [
+     [
+      7,
+      7
+     ]
+    ],
+    "L": [],
+    "k": [
+     [
+      7,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      10,
+      6
+     ]
+    ],
+    "P": [
+     [
+      2,
+      4
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    "=": []
+   }
+  },
+  "limitations": "Static artwork review only. No runtime tests."
+ },
+ "assets": [
+  {
+   "name": "vessa-stone.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 993,
+   "sha256": "9bcda3915cd1e5fb69925ca2419012fb454519cef5079010aec1c6bb8104d1bd",
+   "where": "vessa",
+   "rule": ". base | , alternate | : path or planks | worn",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "vessa-wall.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 645,
+   "sha256": "ac98a48b8f6e72a19be0c23efbd71c9cbaf733242851002a16e12e4265e54aa2",
+   "where": "vessa",
+   "rule": "# face | post | alcove | rubble",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "vessa-props.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 877,
+   "sha256": "0cd368ac70859e21f326eaf45adb10e98b11d5ef81e4981c1a4726f97ed788fa",
+   "where": "vessa",
+   "rule": "p | t | f | M",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "vessa-arch.png",
+   "canvas": [
+    64,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 1295,
+   "sha256": "c09e5ef335c22c800848aeace4e5ab83e552365bb8c255817c8e07ffc4db09bc",
+   "where": "vessa",
+   "rule": "North crest",
+   "cell": [
+    64,
+    64
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    32,
+    64
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "vessa-den.png",
+   "canvas": [
+    480,
+    320
+   ],
+   "media_type": "image/png",
+   "bytes": 16380,
+   "sha256": "70d267f4e57fe9a2f69f908acc932682bfb2f3d8ae2a9b91e833826962bd8fa0",
+   "where": "vessa",
+   "rule": "Static plate, features excluded",
+   "cell": [
+    480,
+    320
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "hob-stone.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 673,
+   "sha256": "5b01585ceeb3874158e42e4f6fe050500fee7abdb3c66afc7c7eec4ab77441d7",
+   "where": "hob",
+   "rule": ". base | , alternate | : path or planks | = raised",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "hob-wall.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 362,
+   "sha256": "20b7a5bc4e0e088b57e0a6e89d424f002e14681b45c77562a7af7e5768e27232",
+   "where": "hob",
+   "rule": "~ open | bank S | bank N | both",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "hob-props.png",
+   "canvas": [
+    64,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 528,
+   "sha256": "40b07f9ab620c208b9de0c977f9b2207d851c23093a38f457c739169f475f970",
+   "where": "hob",
+   "rule": "r | r",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "hob-arch.png",
+   "canvas": [
+    64,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 1012,
+   "sha256": "4901f9d2a187c4e98e60625d5261dcaa212666b74fcb91b95f10cae29e874c6b",
+   "where": "hob",
+   "rule": "North crest",
+   "cell": [
+    64,
+    64
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    32,
+    64
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "hob-den.png",
+   "canvas": [
+    480,
+    320
+   ],
+   "media_type": "image/png",
+   "bytes": 15482,
+   "sha256": "e4d329bbb000b8f8bd30c58419cc66d38b111a6bfc36a6bd9f51bbe17baf478e",
+   "where": "hob",
+   "rule": "Static plate, features excluded",
+   "cell": [
+    480,
+    320
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "cinder-stone.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 636,
+   "sha256": "5f2f24eabfe63da3e44d2ce1479f1ab4b8a17c0640a45174337d80b73cf89743",
+   "where": "cinder",
+   "rule": ". base | , alternate | : path or planks | worn",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "cinder-wall.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 666,
+   "sha256": "f1502db4babff9babdf850277bb9f65f917c2462ebe1b58f112822b64529e282",
+   "where": "cinder",
+   "rule": "# face | post | alcove | rubble",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "cinder-props.png",
+   "canvas": [
+    96,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 617,
+   "sha256": "8bde275ea8ee1e67294b6dcbee3abef82ba38cb609bb6d432f6ed92e50dc4a49",
+   "where": "cinder",
+   "rule": "o | K | f",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "cinder-arch.png",
+   "canvas": [
+    64,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 995,
+   "sha256": "73d696e10bc652449e363077180e95943c219a352c7dd46c2634129583f03b7b",
+   "where": "cinder",
+   "rule": "North crest",
+   "cell": [
+    64,
+    64
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    32,
+    64
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "cinder-den.png",
+   "canvas": [
+    480,
+    320
+   ],
+   "media_type": "image/png",
+   "bytes": 14004,
+   "sha256": "458d5fefa05224452898ff192934108d710f9f33679afafb42e4d7ff3c1bfa8a",
+   "where": "cinder",
+   "rule": "Static plate, features excluded",
+   "cell": [
+    480,
+    320
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "when": "During named fight",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": false
+  },
+  {
+   "name": "vessa-lamp.png",
+   "canvas": [
+    256,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 637,
+   "sha256": "84c4f7c0871f695b6a50782dd6bf45c8aa51dfb4bf3281910b3debf8a9680f5f",
+   "where": "vessa",
+   "rule": "Active feature only",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 120,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     160,
+     0
+    ],
+    [
+     192,
+     0
+    ],
+    [
+     224,
+     0
+    ]
+   ],
+   "when": "Active and unused only",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": true
+  },
+  {
+   "name": "shared-pool.png",
+   "canvas": [
+    256,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 736,
+   "sha256": "9297e3925bf3d20388d74d55800b9672969a14f8f100065cdfe30d861ab17038",
+   "where": "Hob and Cinder pools",
+   "rule": "Active feature only",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 160,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     160,
+     0
+    ],
+    [
+     192,
+     0
+    ],
+    [
+     224,
+     0
+    ]
+   ],
+   "when": "Active and unused only",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": true
+  },
+  {
+   "name": "cinder-coals.png",
+   "canvas": [
+    256,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 708,
+   "sha256": "82daf2610592795050836a46720d1a40ff6b66611ab66cacd96ea69798d7292f",
+   "where": "cinder",
+   "rule": "Active feature only",
+   "cell": [
+    32,
+    32
+   ],
+   "frame_ms": 130,
+   "anchor": [
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     96,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     160,
+     0
+    ],
+    [
+     192,
+     0
+    ],
+    [
+     224,
+     0
+    ]
+   ],
+   "when": "Active and unused only",
+   "map_position": "Existing arena grid only",
+   "new_rule": "None",
+   "loop": true
+  },
+  {
+   "name": "hedge-v09.png",
+   "canvas": [
+    64,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 1264,
+   "sha256": "73788523be5e9a04fb0f39e593277e8cf9a68f8b7fa29993b37643d9eea22d47",
+   "where": "Emberfall",
+   "rule": "Brakka raised landmark [14,28] only",
+   "cell": [
+    64,
+    48
+   ],
+   "frame_ms": 0,
+   "anchor": [
+    32,
+    48
+   ],
+   "cells": [
+    [
+     0,
+     0
+    ]
+   ],
+   "when": "hasMark(brakka)",
+   "map_position": "Surface 14,28 replace B8 hedge once",
+   "new_rule": "None",
+   "loop": false
+  }
+ ],
+ "feedback_template": "Report flat route for each arena, feature visibility, hedge binding, blockers and commit. No extra runs."
+}

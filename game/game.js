@@ -2812,7 +2812,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.46.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.47.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4679,8 +4679,14 @@ function buildWorld(){
     const DEEPNEED=['deep-stone','deep-wall','deep-trim','deep-water','deep-crystal','tactics','feature-coals','feature-shard','feature-rock'];
     const DEEPB5=['ascent','glow-moss-1','glow-moss-2','glow-moss-3','deep-column','deep-rock','deep-mushrooms','deep-web-gate','deep-rubble'];
     /* ---- batch 08 (ChatGPT, 22 Dec): surface scenery and earned landmarks, px/b8/. Each falls back to the older drawing. ---- */
-    const B8={},B8N=['gate','grave-1','grave-2','grave-3','grave-4','grave-5','statue','pine-1','pine-2','rock-64x64','rock-64x32','rock-32x32','bush-1','bush-2','bush-3','bush-4','bush-5','bush-6','reeds-1','reeds-2','crop-1','crop-2','crop-3','mushrooms-1','mushrooms-2','mushrooms-3','fence','kiln','mill','sails','lamp','well','hedge','belltower'];
+    const B8={},B8N=['gate','grave-1','grave-2','grave-3','grave-4','grave-5','statue','pine-1','pine-2','rock-64x64','rock-64x32','rock-32x32','bush-1','bush-2','bush-3','bush-4','bush-5','bush-6','reeds-1','reeds-2','crop-1','crop-2','crop-3','mushrooms-1','mushrooms-2','mushrooms-3','fence','kiln','mill','sails','lamp','well','belltower'];
     if(!window.NOFX)B8N.forEach(n=>{const i=new Image();i.onload=()=>{B8[n]=i;};i.src='px/b8/'+n+'-v08.png';});
+    /* ---- batch 09 (ChatGPT, 22 Dec): flat arenas for Vessa, Hob and Cinder, and a redrawn hedge mark, px/b9/. Art only. ---- */
+    const B9={},B9ARENA={vessa:['vessa-lamp'],hob:['shared-pool'],cinder:['cinder-coals','shared-pool']};
+    const B9N=[...Object.keys(B9ARENA).flatMap(k=>[k+'-den',k+'-arch']),'vessa-lamp','shared-pool','cinder-coals'];
+    if(!window.NOFX){B9N.forEach(n=>{const i=new Image();i.onload=()=>{B9[n]=i;};i.src='px/b9/'+n+'.png';});
+      const h=new Image();h.onload=()=>{B8.hedge=h;};h.src='px/b9/hedge-v09.png';}
+    const B9FEAT={lamp:['vessa-lamp',120],pool:['shared-pool',160],coals:['cinder-coals',130]};
     const LANDMARK={vessa:'lamp',hob:'well',brakka:'hedge',aldous:'belltower'};
     const stand=(n,x,by)=>{const i=B8[n];if(!i)return false;g.drawImage(i,Math.round(x-i.width/2),Math.round(by-i.height));return true;}; // bottom centre on the foot point
     const pick=(p,n,s)=>n+'-'+(1+Math.floor(hsh(p.c,p.r,s)*({bush:6,reeds:2,crop:3,mushrooms:3})[n]));
@@ -4706,7 +4712,7 @@ function buildWorld(){
     function drawWisp(t){const i=B6['marsh-wisp'],c=5,r=28,seen=S.seen&&S.seen.s;
       if(!i||S.screen!=='map'||!night()||!seen||seen[r*W+c]!=='1'||T(c,r)!=='~')return;cellOf(i,STILL?0:Math.floor(t/.18)%8,32,32,c*TS-camX,r*TS-camY);}
     /* is everything there for this place? 'deep', or a champion's key. If not, the game keeps the older 3D view. */
-    const can=k=>k==='deep'?DEEPNEED.every(n=>B7[n])&&!!window.ART&&DEEPB5.every(n=>ART.img['b5:'+n])
+    const can=k=>B9ARENA[k]?!!(B9[k+'-den']&&B9[k+'-arch']&&B7.tactics&&B9ARENA[k].every(n=>B9[n])):k==='deep'?DEEPNEED.every(n=>B7[n])&&!!window.ART&&DEEPB5.every(n=>ART.img['b5:'+n])
       :!!(B7[k+'-den']&&B7[k+'-arch']&&B7.flame&&B7.tactics&&B7['feature-coals']&&B7['feature-shard']&&B7['feature-rock']);
     const TD=(c,r)=>(c<0||r<0||c>=W||r>=HH)?'#':MAPS.d[r][c];
     const open_=(c,r)=>TD(c,r)!=='#';
@@ -4733,9 +4739,11 @@ function buildWorld(){
     /* a fight's live features: coals, the high rock, the ember shard. Spent ones are not drawn. */
     const FEATART={coals:'feature-coals',rock:'feature-rock',shard:'feature-shard'};
     function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
+      if(B9ARENA[S.L.slice(2)]){for(const f of F){const a=!f.used&&B9FEAT[f.k];if(a&&B9[a[0]])strip(B9[a[0]],STILL?0:Math.floor(t*1000/a[1])%8,f.c*TS-camX,f.r*TS-camY);}return;}
       for(const f of F){const im=!f.used&&B7[FEATART[f.k]];if(!im)continue;strip(im,STILL?0:Math.floor(t/.14)%(im.width/32),f.c*TS-camX,f.r*TS-camY);}}
     /* the den: one painted plate 15x10 tiles at map cell 9,11, the arch over its north wall and two braziers */
     function drawDen(key,t){const X=9*TS-camX,Y=11*TS-camY,fl=B7.flame;
+      if(B9ARENA[key]){g.drawImage(B9[key+'-den'],X,Y);g.drawImage(B9[key+'-arch'],X+208,Y-32);return;}
       g.drawImage(B7[key+'-den'],X,Y);g.drawImage(B7[key+'-arch'],X+208,Y-32);
       for(const col of [4,10])strip(fl,STILL?0:Math.floor(t/.12)%(fl.width/32),X+col*TS,Y);}
     /* move and danger tiles as corner marks: danger first, then where you can step */
@@ -4980,7 +4988,7 @@ function buildWorld(){
       const L=[];
       if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
       for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
-        if(!surf&&featM.indexOf(m)>=0&&FEATART[m.userData.k])continue; // drawn flat by drawFeats
+        if(!surf&&featM.indexOf(m)>=0&&(FEATART[m.userData.k]||m.userData.k==='lamp'&&B9ARENA[S.L.slice(2)]))continue; // drawn flat by drawFeats
         const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
         if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
@@ -4990,6 +4998,10 @@ function buildWorld(){
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
       for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1)cardDraw(e[2]);else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
+      if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
+        const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;
+        g.fillStyle='#1a0c08';g.fillRect(x-4,y-4,8,8);g.fillStyle='#ff7a2a';g.fillRect(x-3,y-3,6,6);g.fillStyle=p?'#ffe080':'#ffb040';g.fillRect(x-1,y-1,3,3);}
       g.globalAlpha=.38;heroDraw(t,dt,hu,true);if(fight&&F&&F.visible)cardDraw(F,0,true);g.globalAlpha=1; // seen through roofs and trees
       // temper badges and "has news" marks over heads
       for(let i=0;i<badges.length;i++){const b=badges[i],m=mobs[i];if(!b.visible||!m||!b.material.map)continue;const im=b.material.map.image,x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-m.userData.size*32*1.1-12;g.drawImage(im,0,0,im.width,im.height,Math.round(x-8),Math.round(y),16,16);}
@@ -5066,7 +5078,7 @@ function buildWorld(){
     const raw=ms-last,dt=Math.min(.05,raw/1000);last=ms;if(raw>0&&raw<500)fpsAvg=fpsAvg*.95+(1000/raw)*.05;
     const fight=(S.screen==='combat'||busy)&&arena,map=S.screen==='map'&&!fight;
     V2.set(!!fight&&S.L==='A_oruun'&&!window.NO2D);
-    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&S.L==='A_den'&&PX.can(arena.key))); // batch 07: the Deep and the dens join the flat view
+    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&(S.L==='A_den'||['vessa','hob','cinder'].includes(arena.key)&&S.L==='A_'+arena.key)&&PX.can(arena.key))); // batch 07 and 09: the Deep, the dens and three demigod arenas are flat
     if(!fight&&!map)return;
     if(stopT>0&&!still){stopT-=raw/1000;hero.material.userData.uf.value=hero.userData.white>0?1:0;if(V2.on)V2.draw(ms,0,hero,foeMesh());else if(PX.on)PX.draw(ms,0,hero.userData,foeMesh(),fight);else PP.draw(still?0:ms);return;} // freeze frame on impact
     const L=S.L,lay=LAY[L],tick=Math.floor(ms/330);

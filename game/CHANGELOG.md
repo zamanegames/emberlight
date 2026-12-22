@@ -63,3 +63,4 @@
 - v0.45 (22 Dec 2026): ChatGPT's art batch 07: the Deep and the six champion dens are drawn in the flat pixel view, with new fight features and move marks. No rules changed. Build checks only.
 - v0.45 fix (22 Dec 2026): the map and fight views drew nothing (a code comment had swallowed a line). Fixed.
 - v0.46 (22 Dec 2026): ChatGPT's batch 08. Vessa, Hob and Cinder with idle, attack and hurt; fight effects; monster attack and hurt frames; new gates, graves, statues, pines, rocks, bushes, reeds, crops, fences, kiln and mill; landmarks for earned marks; a marsh wisp at night. Looks only.
+- v0.47 (22 Dec 2026): ChatGPT's batch 09. Vessa, Hob and Cinder fight in flat pixel-art arenas (mill, marsh, kiln) with animated lamps, pools and coals; Brakka's village hedge is redrawn. No rule changes.
