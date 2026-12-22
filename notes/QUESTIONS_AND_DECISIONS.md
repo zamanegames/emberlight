@@ -113,3 +113,8 @@ Link to related work where useful.
 
 - **Answer / decision:** The director: "I approve all update the githuyb so everything is alligned we will be polishing everything anyway as the time goes".
 - **Impact / follow-up:** All batch 02 and 03 art and the Mothling flutter are in the game (v0.41), champions stand larger in arenas, and the repository matches. Polishing continues. Drawings with no place in the game yet (moss, cart, cocoon, roots, glass, damage-type and health icons) stay in art/source. Demigods are not started.
+
+### 2026-12-22: Heavy, weekly review timing, Ranger special
+
+- **Answer / decision:** The director agreed to all three suggestions: the Warrior's Heavy keeps its price; a weekly review run less than 4 days after the last one only tests and keeps the plan; one Ranger special is enough for now.
+- **Impact / follow-up:** No game change. The weekly scheduled task has the new short-week rule.
