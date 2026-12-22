@@ -519,6 +519,7 @@ const mul=(h,f)=>{const c=hex(h).map(v=>Math.max(0,Math.min(255,Math.round(v*f))
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const sprCache={};
 function spr(name,frame){ // 32x32 canvas
+  if(window.B4&&B4.npc[name])return B4.npc[name];
   const B=window.ART;if(B&&B.map[name]){const k='art|'+name;if(sprCache[k])return sprCache[k];const i=B.img[B.map[name]];
     if(i){const s=Math.max(i.width,i.height),c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(i,(s-i.width)/2,s-i.height);c.art=B.size[name]||0;if(name==='mothling')c.frames=B.img['mothling-flutter']||null;return sprCache[k]=c;}}
   const key=name+'|'+(frame||0);if(sprCache[key])return sprCache[key];
@@ -554,8 +555,8 @@ function spr(name,frame){ // 32x32 canvas
   return sprCache[key]=cv;
 }
 const urls={};
-function url(name,bg){if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
- const k=name+(bg||'');if(urls[k])return urls[k];try{const src=spr(name),n=window.ART&&ART.map[name]?Math.max(32,src.width):32,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n);}x.drawImage(src,0,0,n,n);return urls[k]=cv.toDataURL();}catch(e){return '';}}
+function url(name,bg){if(name&&name.slice(0,3)==='b4:'){const [,m,f]=name.split(':');return window.B4?B4.icon(m):url(f,bg);} if(name&&name.slice(0,3)==='wi_')return 'px/'+name+'.png'; // visuals live (22 Dec): ChatGPT's weapon icons are files, one per weapon
+ const k=name+(bg||'');if(urls[k])return urls[k];try{const src=spr(name),n=src.npc?64:window.ART&&ART.map[name]?Math.max(32,src.width):32,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n);}x.drawImage(src,0,0,n,n);return urls[k]=cv.toDataURL();}catch(e){return '';}}
 const portrait=name=>url(name,'#221d2a');
 
 /* ---------- ground textures, 32x32, with ragged borders where two kinds of ground meet ---------- */
@@ -1201,7 +1202,7 @@ const DIFF={
 };
 /* v0.27 (review 2, plan item 6): grow: the attack bonus starts at 0 and rises by 1 with each of the first seals, up to atk. */
 const dif=()=>DIFF[S.diff]||DIFF.standard;
-const PATHS={might:{name:'Might',style:'melee',icon:'i_sword'},craft:{name:'Craft',style:'ranged',icon:'i_bow'},arcana:{name:'Arcana',style:'magic',icon:'i_wand'}};
+const PATHS={might:{name:'Might',style:'melee',icon:'b4:melee:i_sword'},craft:{name:'Craft',style:'ranged',icon:'b4:ranged:i_bow'},arcana:{name:'Arcana',style:'magic',icon:'b4:magic:i_wand'}};
 /* v0.20 (Linas, 28 Nov): ONE talent web, no separate hybrid board. Three corners (Might, Craft, Arcana) bleed into each other like the
    Path of Exile passive tree. Where two corners meet the mix is its own class: Rogue (Might+Craft), Battlemage (Might+Arcana), Sentinel
    (Craft+Arcana, the arcane archer), and the Lamplighter heart in the middle. Design: project doc oruun-sleeps/talent-tree.md.
@@ -2690,7 +2691,7 @@ function stirCard(){const k=stepOf(),P=STEPS[k],lit=Object.keys(S.lit).length;
   return `<div class="panel stirc" id="stirp"><h3>The Stir: <span style="color:${P.col}">${P.name}</span> <small class="dim">${S.stir} of 100</small></h3>
   <div class="ssteps">${STEPS.map((q,i)=>`<span class="${i===k?'now':i<k?'past':''}" style="--c:${q.col}"><b>${q.name}</b><small>${i*20}</small></span>`).join('')}<span class="end"><b>Asleep</b><small>100</small></span></div>
   <p class="dim">${P.say}</p>
-  <div class="schips"><span class="up"><img class="ic" alt="" src="${url('i_moon')}">Each night <b>+${nightRise()}</b></span><span class="dn"><img class="ic" alt="" src="${url('i_flame')}">Each dawn <b>−${hearth()}</b></span><span><img class="ic" alt="" src="${url('i_seal')}">A seal <b>+${Math.max(1,Math.round(STIRR.seal*dif().tide))}</b></span><span><img class="ic" alt="" src="${url('i_flame')}">Emberlights <b>${lit}/${BEACONS.length}</b></span><span class="sk"><img class="ic" alt="" src="${url(POW.storm.icon)}">Your skills <b>×${pot().toFixed(2)}</b></span></div><p class="dim sm">The higher the Stir, the harder your demigod skills land.</p></div>`;} /* v0.34 (review 3 cut 1): skills ×N lives here, not on the Stir bar */
+  <div class="schips"><span class="up"><img class="ic" alt="" src="${url('i_moon')}">Each night <b>+${nightRise()}</b></span><span class="dn"><img class="ic" alt="" src="${url('i_flame')}">Each dawn <b>−${hearth()}</b></span><span><img class="ic" alt="" src="${url('i_seal')}">A seal <b>+${Math.max(1,Math.round(STIRR.seal*dif().tide))}</b></span><span><img class="ic" alt="" src="${url('b4:lantern:i_flame')}">Emberlights <b>${lit}/${BEACONS.length}</b></span><span class="sk"><img class="ic" alt="" src="${url(POW.storm.icon)}">Your skills <b>×${pot().toFixed(2)}</b></span></div><p class="dim sm">The higher the Stir, the harder your demigod skills land.</p></div>`;} /* v0.34 (review 3 cut 1): skills ×N lives here, not on the Stir bar */
 function head(){ // v0.20: one clock. The Stir in five named steps, the step you are in lit, and what it does to your skills
   const st=S.stir??STIRR.start,k=stepOf(st),P=STEPS[k];
   {const g=$('god'),tap=S.screen==='map';if(g.dataset&&g.classList){if(tap)g.dataset.a='stir';else delete g.dataset.a;g.classList.toggle('tap',tap);}} // v0.28 (review 2 cleanup 5): the one place the Stir shows on the map; tap it for the Journal's Stir card
@@ -2723,7 +2724,7 @@ const where=id=>{const n=NODES[id];return regionName(n.L,n.c,n.r)+(n.L==='d'?', 
 const strikePow=st=>!S.wield[st]?0:S.atk+WPN[S.wield[st]].pow+wmAtk(WPN[S.wield[st]])+styleBonus(st); // v0.26: a forge mark counts
 function bestiary(){ // v0.19: what you have learned by hitting things
   const ks=Object.keys(S.best||{}).filter(k=>EN[k]);
-  return `<div class="panel bst"><h3>Bestiary</h3>${ks.length?ks.map(k=>`<div class="brow"><img alt="" src="${url(EN[k].spr)}"><p><b>${EN[k].name}</b> <span class="dim">${BODYLOOK[EN[k].body]}</span>${foundLine(k)?' <span class="gold">'+foundLine(k)+'</span>':''}</p></div>`).join(''):'<p class="dim">Nothing yet. Every monster you hit is written here: which of your blows hurt it, and which it shrugged off.</p>'}</div>`;}
+  return `<div class="panel bst"><h3>Bestiary</h3>${ks.length?ks.map(k=>`<div class="brow"><img alt="" src="${url(EN[k].spr)}"><p><b>${EN[k].name}</b> <span class="dim">${window.B4&&({wing:1,fluid:1,stone:1,plant:1,bone:1,chitin:1,dream:1})[EN[k].body]?`<img class="b4i" alt="" src="${B4.icon({wing:'wings',plant:'thorn'}[EN[k].body]||EN[k].body,24)}">`:''}${BODYLOOK[EN[k].body]}</span>${foundLine(k)?' <span class="gold">'+foundLine(k)+'</span>':''}</p></div>`).join(''):'<p class="dim">Nothing yet. Every monster you hit is written here: which of your blows hurt it, and which it shrugged off.</p>'}</div>`;}
 function tipsPanel(){const t=S.flags&&S.flags.tipt||{},ks=Object.keys(t);return ks.length?`<div class="panel"><h3>Tips you have seen</h3>${ks.map(k=>'<p class="dim sm">'+t[k]+'</p>').join('')}</div>`:'';}
 const wayRow=k=>{const C=CLASS[k],col=REGION[TALENT[C.talent].path].col;return `<span class="way" style="border-color:${col}"><img alt="" src="${url(C.way.icon)}"><span><b style="color:${col}">${C.way.name}</b><span>${C.way.line}</span></span></span>`;}; // v0.32 (answer 64)
 function buildCard(){
@@ -2782,11 +2783,11 @@ function markCard(k){ // v0.24, v0.27: one seal relic or landmark, opened from i
 // v0.25: lamplighters at the Emberlights, chosen in the Hearth panel under the Lamp hall
 function postRow(){if(!bld('hall'))return '';const n=(S.posts||[]).filter(i=>posted(i)).length;
   return `<h3 class="sm">Lamplighters <span class="dim">${n} of ${postCap()} posted${S.flags.pUnfed?' · <span class="bad">unfed</span>':''}</span></h3><div class="psts">${BEACONS.map(([c,r],i)=>{const on=(S.posts||[]).includes(i)&&S.lit[i],g=S.gutter&&S.gutter[i];
-    return `<button data-a="post" data-v="${i}" class="pst${on?' on':''}${g?' bad':''}"${S.lit[i]?'':' disabled'}><img alt="" src="${url(on?'lamplighter':S.lit[i]?'i_flame':'beacon')}"><span><b>${cap(lightName(i).replace(/^the /,''))}</b><small>${!S.lit[i]?'dark':on?'guarded':g?'guttering!':'tap to post'}</small></span></button>`;}).join('')}</div>`;}
+    return `<button data-a="post" data-v="${i}" class="pst${on?' on':''}${g?' bad':''}"${S.lit[i]?'':' disabled'}><img alt="" src="${url(on?'lamplighter':S.lit[i]?'b4:lantern:i_flame':'beacon')}"><span><b>${cap(lightName(i).replace(/^the /,''))}</b><small>${!S.lit[i]?'dark':on?'guarded':g?'guttering!':'tap to post'}</small></span></button>`;}).join('')}</div>`;}
 // v0.25: the Emberfall pill on the map. One thing at a time: a light guttering (go and save it), a relic waiting, or something to build
 let pillKey='';
 function pillInfo(){if(!S||S.screen!=='map'||S.L!=='s'||!S.flags)return null;
-  const g=Object.keys(S.gutter||{}).map(Number).find(i=>S.lit[i]);if(g!==undefined){const [c,r]=BEACONS[g];return {k:'g'+g,ic:'i_flame',cls:'bad',t:'Emberlight guttering',s:cap(lightName(g))+' · Nightmare at its edge',c,r};}
+  const g=Object.keys(S.gutter||{}).map(Number).find(i=>S.lit[i]);if(g!==undefined){const [c,r]=BEACONS[g];return {k:'g'+g,ic:'b4:lantern:i_flame',cls:'bad',t:'Emberlight guttering',s:cap(lightName(g))+' · Nightmare at its edge',c,r};}
   const mk=Object.keys(MARK).find(canRaise);if(mk)return {k:'m'+mk,ic:MARK[mk].spr,t:'Relic waiting',s:'Raise '+(/^(The |\w+'s )/.test(MARK[mk].name)?'':'the ')+MARK[mk].name.replace(/^The /,'the '),c:VILLAGE[0],r:VILLAGE[1]};
   const bk=['tower','wall','granary','hall','forge'].find(canBuild);if(bk)return {k:'b'+bk,ic:BUILD[bk].icon,t:'Emberfall can build',s:BUILD[bk].names[bld(bk)],c:VILLAGE[0],r:VILLAGE[1]};
   return null;}
@@ -2811,7 +2812,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.41.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.42.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -2923,7 +2924,7 @@ const r=rarOf(k);
     return btn('forge',k,rarTag(r)+(own?'Yours: '+I.name:I.name+' · '+gearPrice(k)+' gold'+(gearPrice(k)<I.price?' <span class="good">(forge price)</span>':''))+suitPill(I),(I.slot==='ring'?'Ring':GSLOT[I.slot].name)+'. '+I.desc+(x&&!hasT(Object.keys(I.cb)[0])?' <span class="dim">Combo needs the '+x.name+' talent.</span>':'')+(own?'':' '+cmpLine(k)),'r-'+r,own||S.gold<gearPrice(k),I.icon);}).join('');}).join('');
   const wrow=`<h3 class="sm">Weapons: a second damage type for each style</h3><p class="dim sm">Keep both: in a fight, tap the style again to swap. Free.</p>`+WSMITH.map(k=>{const X=WPN[k],own=S.weapons.includes(k),r=wrarOf(k),cur=WPN[S.wield[X.style]];
     return btn('buyw',k,rarTag(r)+(own?'Yours: '+X.name:X.name+' · '+X.price+' gold')+suitPill(X),STYLE[X.style].name+'. '+X.desc+(own?'':!cur?' <span class="cmp">Your first '+STYLE[X.style].name.toLowerCase()+' weapon.</span>':' <span class="cmp">Instead of '+cur.name+': '+cap(cur.type==='prism'?'prism':cur.type)+' → '+cap(X.type)+(X.pow===cur.pow?', same attack':', attack '+(X.pow>cur.pow?'+':'−')+Math.abs(X.pow-cur.pow))+'.</span>') /* v0.39 (answer 62): the swap hint once, above the cards */,'r-'+r,own||S.gold<X.price,X.icon);}).join('');
-  return `<div class="panel row"><img class="portrait" alt="" src="${portrait('i_ring')}"><div><h2>The smith</h2><p>Old Benna works by the light of the one forge in Emberfall that never went out. "Bring me gold, I'll bring you something that keeps you breathing."</p><p class="dim">You have ${S.gold} gold. New gear goes on if its slot is free.${bld('forge')>1?' <span class="gold">Her rare shelf is open: bridge gear at two thirds.</span>':''}</p></div></div>
+  return `<div class="panel row"><img class="portrait" alt="" src="${portrait(window.B4&&B4.npc.p_benna?'p_benna':'i_ring')}"><div><h2>The smith</h2><p>Old Benna works by the light of the one forge in Emberfall that never went out. "Bring me gold, I'll bring you something that keeps you breathing."</p><p class="dim">You have ${S.gold} gold. New gear goes on if its slot is free.${bld('forge')>1?' <span class="gold">Her rare shelf is open: bridge gear at two thirds.</span>':''}</p></div></div>
   <h3>Work on what you have</h3><div class="stack">${work}</div>
   <div class="stack">${wrow}</div>
   <h3>Gear for sale</h3><div class="stack">${rows}${btn('village','','Back to the square','','go')}</div>`;},
@@ -2938,7 +2939,7 @@ const r=rarOf(k);
     +Object.keys(AMARK).map(m=>{const M=AMARK[m],on=S.amark===m;
       return btn('mark','armour:'+m,(on?'Worked: ':'')+M.name,M.desc+(on?' <span class="dim">'+M.say+'</span>':''),on?'w':'',on||poor,M.icon);}).join('')+'</div>'
     :`<p class="tip"><b>Armour marks</b> need a forge. Benna will not put a rivet in anything on a borrowed fire.</p>`;
-  return `<div class="panel row"><img class="portrait" alt="" src="${portrait('i_forge')}"><div><h2>Benna's forge</h2><p>${lv>2?'The master forge roars day and night, and half the village warms its hands at it.':lv>1?'The great forge takes two to work it. Dunn pumps, Benna hammers.':'The new forge is small and very hot. "Now then, '+(S.name||'you')+'. Bring me gold and tell me what you want it to do."'}</p>
+  return `<div class="panel row"><img class="portrait" alt="" src="${portrait(window.B4&&B4.npc.p_benna?'p_benna':'i_forge')}"><div><h2>Benna's forge</h2><p>${lv>2?'The master forge roars day and night, and half the village warms its hands at it.':lv>1?'The great forge takes two to work it. Dunn pumps, Benna hammers.':'The new forge is small and very hot. "Now then, '+(S.name||'you')+'. Bring me gold and tell me what you want it to do."'}</p>
    <p class="dim">A mark costs <b class="gold">${cost} gold</b>. You have ${S.gold}. Change a mark whenever you like; the old one goes back in the fire.</p></div></div>
   ${poor?'<p class="tip"><b>Not enough gold.</b> Every fight pays some; demigods and bounties pay most.</p>':''}
   <h3>Your weapons</h3>${wsec}
@@ -2964,7 +2965,7 @@ const r=rarOf(k);
   const mine=ownW(S.style),bw=bestW(S.style); // v0.18: swap weapons in a fight, free
   const swapTip=mine.length>1&&bw!==S.wield[S.style]&&wsc(bw)>wsc(S.wield[S.style])?`<p class="tip">Tip: tap <b>${STYLE[S.style].name}</b> again to swap to the <b>${WPN[bw].name}</b>: ${wtype(WPN[bw],body)} finds its weak spot. Free, it does not use your turn.</p>`:'';
   const tabs=['melee','ranged','magic'].map(s=>{if(!S.wield[s])return `<button class="tab none" disabled aria-label="${STYLE[s].name}: no weapon yet"><span class="tx"><b>${STYLE[s].name}</b></span></button>`; /* v0.31 (cleanup): a style with no weapon is a narrow dim tab, no "no weapon" line */const X=WPN[S.wield[s]],ty=wtype(X,body),kn=known(c.key,ty),rg=RANGE[s][1];
-    return `<button data-a="style" data-v="${s}" class="tab ${S.style===s?'on':''}${prismHits(s)&&!paneBy()?' mirr':''}"${c.pinned>0&&S.style!==s?' disabled':''}>${prismHits(s)&&!paneBy()?'<i class="badge pr" title="Thrown back">↩</i>':comboMult(s)>1?'<i class="badge cb">Combo</i>':''}<img class="ic" alt="" src="${url(X.icon)}"><span class="tx"><b>${STYLE[s].name} <span class="rch ${dist()<=rg?'':'bad'}" title="reach ${rg}">↔${rg}</span></b><small class="${kn==='w'?'good':kn==='r'?'bad':''}">${cap(ty)}${kn==='w'?': weak spot':kn==='r'?': resisted':kn==='n'?': plain':' · ?'}${ownW(s).length>1?`<i class="sw${S.style===s&&bestW(s)!==S.wield[s]&&wsc(bestW(s))>wsc(S.wield[s])?' go':''}" title="Tap again to swap weapon">×${ownW(s).length}</i>`:''}</small></span></button>`;}).join('');
+    return `<button data-a="style" data-v="${s}" class="tab ${S.style===s?'on':''}${prismHits(s)&&!paneBy()?' mirr':''}"${c.pinned>0&&S.style!==s?' disabled':''}>${prismHits(s)&&!paneBy()?'<i class="badge pr" title="Thrown back">↩</i>':comboMult(s)>1?'<i class="badge cb">Combo</i>':''}<img class="ic" alt="" src="${url(X.icon)}"><span class="tx"><b>${window.B4?`<img class="b4i" alt="" src="${B4.icon(s,24)}">`:''}${STYLE[s].name} <span class="rch ${dist()<=rg?'':'bad'}" title="reach ${rg}">↔${rg}</span></b><small class="${kn==='w'?'good':kn==='r'?'bad':''}">${cap(ty)}${kn==='w'?': weak spot':kn==='r'?': resisted':kn==='n'?': plain':' · ?'}${ownW(s).length>1?`<i class="sw${S.style===s&&bestW(s)!==S.wield[s]&&wsc(bestW(s))>wsc(S.wield[s])?' go':''}" title="Tap again to swap weapon">×${ownW(s).length}</i>`:''}</small></span></button>`;}).join('');
   const pw=S.equip.filter(p=>!POW[p].style||POW[p].style===S.style).map(p=>{const P=POW[p],cd=c.cd[p]>0,up=p==='toll'&&c.bell,noecho=p==='echo'&&(!c.last||(c.last==='toll'&&c.bell));
     const what=p==='undertow'?tideDmg()+' damage, '+P.short:p==='toll'?(up?'The bell is raised':bellDmg()+' damage, '+P.short):p==='storm'?stormDmg()+' damage, '+P.short+(c.soaked>0?', doubled: soaked':''):p==='quake'?quakeDmg()+' damage, '+P.short:p==='kindle'?burnDmg()+' a turn. '+P.short:p==='echo'?(c.last?'Repeat '+POW[c.last].name:'Nothing to repeat yet'):p==='riposte'?'Answer for about '+riposteDmg():p==='veil'&&c.burn>0?'Dodge, and ignite for '+boomDmg():P.short;
     const why=canHit(p);return btn(p,'',P.name,(c.webbed>0?'Bound by silk. ':cd?'Ready in '+c.cd[p]+'. ':why?why+'. ':'')+what+'.','k',cd||up||noecho||c.webbed>0||!!why,P.icon);}).join('');
@@ -2980,7 +2981,7 @@ const r=rarOf(k);
       return `<button data-a="brew" data-v="${b}" class="w"${why?' disabled':''}><img class="ic" alt="" src="${url(B.icon)}"><span class="tx"><b>${B.name} ×${S.brews[b]}</b><small>${why?why+'. ':''}${b==='flask'?flaskDmg()+' fire damage, burns 2 turns':b==='net'?'Holds it still 2 turns, hits +3':b==='grit'?'Its next attack misses':''}</small></span></button>`;}).join('')
      +btn('potion','','Potion',S.potions+' left. Heals '+potHeal()+', puts out fire','',S.potions<1||S.hp>=S.maxHp&&!(c.pburn>0||c.webbed>0||c.pinned>0),'i_potion')+btn('bag','','Close satchel','','go',false,'i_back')
     :`${nm}${sw&&ap>=0?btn('strike','',(w.style==='ranged'?'Step in, shoot':w.style==='magic'?'Step in, cast':'Step in, strike'),'Walk '+apd+' tile'+(apd===1?'':'s')+', then about '+strikeEst()+' damage','',false,w.icon):btn('strike','',w.style==='melee'?'Strike':w.style==='ranged'?'Shoot':'Cast',sw?sw+'.':'About '+strikeEst()+' damage'+(c.bell?'. Bell falls first':'')+(c.poise?'. From guard, +4':''),'',!!sw,w.icon)}
-   ${btn('guard','',guardWay()==='aim'?'Aim':guardWay()==='stand'?'Stand fast':'Guard',guardWay()==='aim'?'Guard. Next shot: Opening':guardWay()==='stand'?'Guard. Answer up close':'Block 60%. Next strike +4','',false,guardWay()==='aim'?'i_bow':'i_shield')}${heavyBtn()}
+   ${btn('guard','',guardWay()==='aim'?'Aim':guardWay()==='stand'?'Stand fast':'Guard',guardWay()==='aim'?'Guard. Next shot: Opening':guardWay()==='stand'?'Guard. Answer up close':'Block 60%. Next strike +4','',false,guardWay()==='aim'?'b4:ranged:i_bow':'b4:guard:i_shield')}${heavyBtn()}
    ${pw}
    ${btn('bag','','Satchel',S.potions+' potion'+(S.potions===1?'':'s')+(nb?', '+nb+' brew'+(nb===1?'':'s'):'')+'. Using one takes your turn','',S.potions<1&&!nb,'i_potion')}
    ${e.boss?'':btn('retreat','','Retreat',foeCanHit(it.style,c.fx,c.fz)&&it.dmg?'It gets one free hit':'Out of its reach: you get clear','',false,'i_back')}`;
@@ -3572,6 +3573,15 @@ if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // C
     if(type==='cavetop'){x.fillStyle='rgba(6,5,8,.66)';x.fillRect(0,0,32,32);} // cap drawn dark, so walls and floor stay apart
     if(type==='cave'&&v===3)for(const [i,j] of [[4,6],[19,21],[24,8]]){x.fillStyle='#2a6a5a';x.fillRect(i-1,j,6,3);x.fillStyle='#4ab89a';x.fillRect(i,j,4,2);x.fillStyle='#b8fff0';x.fillRect(i+1,j,2,1);} // the glow-moss stays
     return c;};}
+// art batch 04: ChatGPT's slate edges on the cave floor. The mask is N1 E2 S4 W8 NE16 SE32 SW64 NW128 (8 columns, 6 rows in the sheet)
+const SLATE47=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,23,27,31,38,39,46,47,55,63,76,77,78,79,95,110,111,127,137,139,141,143,155,159,175,191,205,207,223,239,255];
+function slateMask(c,r){const f=(x,y)=>x>=0&&y>=0&&x<W&&y<HH&&!'#~ '.includes(MAPS.d[y][x]);const n=f(c,r-1),e=f(c+1,r),s=f(c,r+1),w=f(c-1,r);
+  return (n?1:0)|(e?2:0)|(s?4:0)|(w?8:0)|(n&&e&&f(c+1,r-1)?16:0)|(s&&e&&f(c+1,r+1)?32:0)|(s&&w&&f(c-1,r+1)?64:0)|(n&&w&&f(c-1,r-1)?128:0);}
+function slateEdge(cv,m){const A=typeof window!=='undefined'&&window.ART&&ART.img.slate47,i=SLATE47.indexOf(m);if(!A||m===255||i<0)return cv;
+  const x=cv.getContext('2d'),sx=32*(i%8),sy=32*Math.floor(i/8),E=6,cut=(a,b,w,h)=>x.drawImage(A,sx+a,sy+b,w,h,a,b,w,h); // only the rim is drawn; the floor's own fill stays
+  if(!(m&1))cut(0,0,32,E);if(!(m&4))cut(0,32-E,32,E);if(!(m&8))cut(0,0,E,32);if(!(m&2))cut(32-E,0,E,32);
+  if((m&3)===3&&!(m&16))cut(32-E,0,E,E);if((m&6)===6&&!(m&32))cut(32-E,32-E,E,E);if((m&12)===12&&!(m&64))cut(0,32-E,E,E);if((m&9)===9&&!(m&128))cut(0,0,E,E);
+  return cv;}
 function render(){
   if(S.end==='fallen'&&S.screen==='map'){S.c=null;S.screen='ending';} // v0.20: at 100 Stir Emberfall falls asleep
   head();
@@ -3780,7 +3790,7 @@ function buildWorld(){
     for(let r=0;r<HH;r++)for(let c=0;c<W;c++){
       if(MAPS[L][r][c]===' ')continue; // v0.19: the void around an arena
       const T=LK[r][c],y=hgt(L,c,r)*YS,nb=nbOf(c,r),fr=T.anim||1,cs=[],tile=r*W+c;
-      for(let f=0;f<fr;f++)cs.push(cell([T.top,T.v,nb,f].join('|'),()=>tileCanvas(T.top,T.v,nb,f)));
+      for(let f=0;f<fr;f++){const em=L==='d'&&T.top==='cave'?slateMask(c,r):255;cs.push(cell([T.top,T.v,nb,f,em].join('|'),()=>slateEdge(tileCanvas(T.top,T.v,nb,f),em)));}
       const q=quad([c,y,r],[c+1,y,r],[c+1,y,r+1],[c,y,r+1],cs[0],[ao(c,r,c,r),ao(c,r,c+1,r),ao(c,r,c+1,r+1),ao(c,r,c,r+1)],1,tile);
       if(fr>1)anims.push({B:LAND,q,cells:cs,off:(c*3+r*5)%fr,slow:fr===3?1:2});
       const sk=T.side||(L==='d'?'cavewall':'earth'),sd=cell(sk,()=>tileCanvas(sk,0));
@@ -4678,6 +4688,13 @@ function buildWorld(){
       if(!ghost&&m.userData.sh&&m.userData.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(u.base.x*TS-camX,y,w*.32,3.5,0,0,7);g.fill();}
       g.save();g.translate(Math.round(x),Math.round(y-lift));if(flip)g.scale(-1,1);if(m.rotation.z)g.rotate(-m.rotation.z*(flip?-1:1));
       if(m.material.transparent&&m.material.opacity<1)g.globalAlpha=ga*m.material.opacity;
+      if(im.npc){const d=m.userData,now=clock;let mx=m.position.x-(d.lx??m.position.x),mz=m.position.z-(d.lz??m.position.z);d.lx=m.position.x;d.lz=m.position.z;
+        if(Math.hypot(mx,mz)>.004){d.dir=Math.abs(mx)>Math.abs(mz)?(mx<0?1:3):(mz<0?0:2);d.mv=now+.18;}
+        else if(!(d.mv>now)){const dx=H.x-u.base.x*TS,dy=H.y-(u.base.z+.1)*TS;d.dir=Math.hypot(dx,dy)<TS*1.7&&Math.hypot(dx,dy)>4?(Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2)):2;}
+        const bob=d.mv>now&&Math.floor(now*7)%2?1:0;if(flip)g.scale(-1,1);
+        g.drawImage(im.npc,0,(d.dir??2)*64,64,64,-32,-60-bob,64,64);
+        if(!ghost&&u.white>0){tint(im.npc,0,(d.dir??2)*64,64,'#ffffff');g.globalAlpha=.9;g.drawImage(tc,0,0,64,64,-32,-60-bob,64,64);}
+        g.restore();g.globalAlpha=ga;return;}
       const strip=im.frames,src=strip||im,sw=strip?64:im.width,sh=strip?64:im.height,sx=strip?(Math.floor(clock/.12+m.id%4)%4)*64:0; // 120 ms a frame, each moth on its own beat
       g.drawImage(src,sx,0,sw,sh,-w/2,-h,w,h);
       const c=m.material.color;if(!ghost&&(c.g<.95||u.white>0)){tint(src,sx,0,sw,u.white>0?'#ffffff':'#ff3020');g.globalAlpha=u.white>0?.9:Math.min(.8,1-c.g);g.drawImage(tc,0,0,sw,sh,-w/2,-h,w,h);}
@@ -4758,7 +4775,7 @@ function buildWorld(){
       g.globalAlpha=.38;heroDraw(t,dt,hu,true);if(fight&&F&&F.visible)cardDraw(F,0,true);g.globalAlpha=1; // seen through roofs and trees
       // temper badges and "has news" marks over heads
       for(let i=0;i<badges.length;i++){const b=badges[i],m=mobs[i];if(!b.visible||!m||!b.material.map)continue;const im=b.material.map.image,x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-m.userData.size*32*1.1-12;g.drawImage(im,0,0,im.width,im.height,Math.round(x-8),Math.round(y),16,16);}
-      for(const m of pCards){const a=m.userData.ask;if(!a||!a.visible||!m.visible)continue;const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-50+Math.sin(t*3)*2;g.fillStyle='#1a0d0a';g.fillRect(Math.round(x-3),Math.round(y-1),6,12);g.fillStyle='#ffd040';g.fillRect(Math.round(x-2),Math.round(y),4,7);g.fillRect(Math.round(x-2),Math.round(y+8),4,2);}
+      for(const m of pCards){const a=m.userData.ask;if(!a||!a.visible||!m.visible)continue;const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-(window.B4?66:50)+Math.sin(t*3)*2;g.fillStyle='#1a0d0a';g.fillRect(Math.round(x-3),Math.round(y-1),6,12);g.fillStyle='#ffd040';g.fillRect(Math.round(x-2),Math.round(y),4,7);g.fillRect(Math.round(x-2),Math.round(y+8),4,2);}
       // v0.40 (Looks, readable play): the quest marks and finds the 3D view drew as loose sprites, now on the pixel map too: a class quest's
       // marked place and where Tam hides (a gold beam and a "?"), Greta's three glints in the reeds, and the gold star where you found a secret
       if(!fight){const ask=askTex.image,gl=glintTex.image;

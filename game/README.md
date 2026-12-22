@@ -1,11 +1,12 @@
 # Oruun Sleeps: Emberlight, the game code
 
-A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.41, with ChatGPT's art batches 1 to 3).
+A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.42, with ChatGPT's art batches 1 to 3).
 
 | Path | What |
 |---|---|
 | `index.html`, `art-load.js`, `game.js` | The built game. `art-load.js` loads `px/art/`, then `game.js`. Serve the folder over a local web server (`python3 -m http.server`): opening the file directly can block the art. |
 | `px/art/` | ChatGPT's approved drawings, batches 02 and 03. |
+| `px/b4/`, `art-ui.js` | ChatGPT's batch 04 and the code that puts it on screen. |
 | `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) the weapon drawings (`h_*`, `wi_*`) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
 | `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, finds, classes, journal, world. `build.py` slots `px.js` into `world.js`. |
 | `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `pxshot.py` (screenshots of the pixel-art view). |

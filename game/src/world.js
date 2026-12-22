@@ -5,6 +5,15 @@ if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // C
     if(type==='cavetop'){x.fillStyle='rgba(6,5,8,.66)';x.fillRect(0,0,32,32);} // cap drawn dark, so walls and floor stay apart
     if(type==='cave'&&v===3)for(const [i,j] of [[4,6],[19,21],[24,8]]){x.fillStyle='#2a6a5a';x.fillRect(i-1,j,6,3);x.fillStyle='#4ab89a';x.fillRect(i,j,4,2);x.fillStyle='#b8fff0';x.fillRect(i+1,j,2,1);} // the glow-moss stays
     return c;};}
+// art batch 04: ChatGPT's slate edges on the cave floor. The mask is N1 E2 S4 W8 NE16 SE32 SW64 NW128 (8 columns, 6 rows in the sheet)
+const SLATE47=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,23,27,31,38,39,46,47,55,63,76,77,78,79,95,110,111,127,137,139,141,143,155,159,175,191,205,207,223,239,255];
+function slateMask(c,r){const f=(x,y)=>x>=0&&y>=0&&x<W&&y<HH&&!'#~ '.includes(MAPS.d[y][x]);const n=f(c,r-1),e=f(c+1,r),s=f(c,r+1),w=f(c-1,r);
+  return (n?1:0)|(e?2:0)|(s?4:0)|(w?8:0)|(n&&e&&f(c+1,r-1)?16:0)|(s&&e&&f(c+1,r+1)?32:0)|(s&&w&&f(c-1,r+1)?64:0)|(n&&w&&f(c-1,r-1)?128:0);}
+function slateEdge(cv,m){const A=typeof window!=='undefined'&&window.ART&&ART.img.slate47,i=SLATE47.indexOf(m);if(!A||m===255||i<0)return cv;
+  const x=cv.getContext('2d'),sx=32*(i%8),sy=32*Math.floor(i/8),E=6,cut=(a,b,w,h)=>x.drawImage(A,sx+a,sy+b,w,h,a,b,w,h); // only the rim is drawn; the floor's own fill stays
+  if(!(m&1))cut(0,0,32,E);if(!(m&4))cut(0,32-E,32,E);if(!(m&8))cut(0,0,E,32);if(!(m&2))cut(32-E,0,E,32);
+  if((m&3)===3&&!(m&16))cut(32-E,0,E,E);if((m&6)===6&&!(m&32))cut(32-E,32-E,E,E);if((m&12)===12&&!(m&64))cut(0,32-E,E,E);if((m&9)===9&&!(m&128))cut(0,0,E,E);
+  return cv;}
 function render(){
   if(S.end==='fallen'&&S.screen==='map'){S.c=null;S.screen='ending';} // v0.20: at 100 Stir Emberfall falls asleep
   head();
@@ -213,7 +222,7 @@ function buildWorld(){
     for(let r=0;r<HH;r++)for(let c=0;c<W;c++){
       if(MAPS[L][r][c]===' ')continue; // v0.19: the void around an arena
       const T=LK[r][c],y=hgt(L,c,r)*YS,nb=nbOf(c,r),fr=T.anim||1,cs=[],tile=r*W+c;
-      for(let f=0;f<fr;f++)cs.push(cell([T.top,T.v,nb,f].join('|'),()=>tileCanvas(T.top,T.v,nb,f)));
+      for(let f=0;f<fr;f++){const em=L==='d'&&T.top==='cave'?slateMask(c,r):255;cs.push(cell([T.top,T.v,nb,f,em].join('|'),()=>slateEdge(tileCanvas(T.top,T.v,nb,f),em)));}
       const q=quad([c,y,r],[c+1,y,r],[c+1,y,r+1],[c,y,r+1],cs[0],[ao(c,r,c,r),ao(c,r,c+1,r),ao(c,r,c+1,r+1),ao(c,r,c,r+1)],1,tile);
       if(fr>1)anims.push({B:LAND,q,cells:cs,off:(c*3+r*5)%fr,slow:fr===3?1:2});
       const sk=T.side||(L==='d'?'cavewall':'earth'),sd=cell(sk,()=>tileCanvas(sk,0));

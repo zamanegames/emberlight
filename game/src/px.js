@@ -156,6 +156,13 @@
       if(!ghost&&m.userData.sh&&m.userData.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(u.base.x*TS-camX,y,w*.32,3.5,0,0,7);g.fill();}
       g.save();g.translate(Math.round(x),Math.round(y-lift));if(flip)g.scale(-1,1);if(m.rotation.z)g.rotate(-m.rotation.z*(flip?-1:1));
       if(m.material.transparent&&m.material.opacity<1)g.globalAlpha=ga*m.material.opacity;
+      if(im.npc){const d=m.userData,now=clock;let mx=m.position.x-(d.lx??m.position.x),mz=m.position.z-(d.lz??m.position.z);d.lx=m.position.x;d.lz=m.position.z;
+        if(Math.hypot(mx,mz)>.004){d.dir=Math.abs(mx)>Math.abs(mz)?(mx<0?1:3):(mz<0?0:2);d.mv=now+.18;}
+        else if(!(d.mv>now)){const dx=H.x-u.base.x*TS,dy=H.y-(u.base.z+.1)*TS;d.dir=Math.hypot(dx,dy)<TS*1.7&&Math.hypot(dx,dy)>4?(Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2)):2;}
+        const bob=d.mv>now&&Math.floor(now*7)%2?1:0;if(flip)g.scale(-1,1);
+        g.drawImage(im.npc,0,(d.dir??2)*64,64,64,-32,-60-bob,64,64);
+        if(!ghost&&u.white>0){tint(im.npc,0,(d.dir??2)*64,64,'#ffffff');g.globalAlpha=.9;g.drawImage(tc,0,0,64,64,-32,-60-bob,64,64);}
+        g.restore();g.globalAlpha=ga;return;}
       const strip=im.frames,src=strip||im,sw=strip?64:im.width,sh=strip?64:im.height,sx=strip?(Math.floor(clock/.12+m.id%4)%4)*64:0; // 120 ms a frame, each moth on its own beat
       g.drawImage(src,sx,0,sw,sh,-w/2,-h,w,h);
       const c=m.material.color;if(!ghost&&(c.g<.95||u.white>0)){tint(src,sx,0,sw,u.white>0?'#ffffff':'#ff3020');g.globalAlpha=u.white>0?.9:Math.min(.8,1-c.g);g.drawImage(tc,0,0,sw,sh,-w/2,-h,w,h);}
@@ -236,7 +243,7 @@
       g.globalAlpha=.38;heroDraw(t,dt,hu,true);if(fight&&F&&F.visible)cardDraw(F,0,true);g.globalAlpha=1; // seen through roofs and trees
       // temper badges and "has news" marks over heads
       for(let i=0;i<badges.length;i++){const b=badges[i],m=mobs[i];if(!b.visible||!m||!b.material.map)continue;const im=b.material.map.image,x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-m.userData.size*32*1.1-12;g.drawImage(im,0,0,im.width,im.height,Math.round(x-8),Math.round(y),16,16);}
-      for(const m of pCards){const a=m.userData.ask;if(!a||!a.visible||!m.visible)continue;const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-50+Math.sin(t*3)*2;g.fillStyle='#1a0d0a';g.fillRect(Math.round(x-3),Math.round(y-1),6,12);g.fillStyle='#ffd040';g.fillRect(Math.round(x-2),Math.round(y),4,7);g.fillRect(Math.round(x-2),Math.round(y+8),4,2);}
+      for(const m of pCards){const a=m.userData.ask;if(!a||!a.visible||!m.visible)continue;const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-(window.B4?66:50)+Math.sin(t*3)*2;g.fillStyle='#1a0d0a';g.fillRect(Math.round(x-3),Math.round(y-1),6,12);g.fillStyle='#ffd040';g.fillRect(Math.round(x-2),Math.round(y),4,7);g.fillRect(Math.round(x-2),Math.round(y+8),4,2);}
       // v0.40 (Looks, readable play): the quest marks and finds the 3D view drew as loose sprites, now on the pixel map too: a class quest's
       // marked place and where Tam hides (a gold beam and a "?"), Greta's three glints in the reeds, and the gold star where you found a secret
       if(!fight){const ask=askTex.image,gl=glintTex.image;

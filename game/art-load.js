@@ -2,7 +2,7 @@
    The game asks window.ART for a drawing and keeps its own wherever there is none, so a missing file never breaks it.
    Files: px/art/. Untouched originals: art/source/ in the GitHub repository. */
 (function(){
-  const start=()=>{const s=document.createElement('script');s.src='game.js';document.body.appendChild(s);};
+  const start=()=>{const s=document.createElement('script');s.src='art-ui.js';document.body.appendChild(s);};
   // game sprite name -> file in px/art
   const map={mothling:'mothling',bogspawn:'bog-spawn',stonekin:'stone-kin',thornling:'thornling',ghoul:'crypt-ghoul',silkling:'silkling',stray:'nightmare',
     c_moth:'old-greywing',c_bog:'bloated-one',c_stone:'old-cairn',c_thorn:'bramblejack',c_ghoul:'gravedigger',c_silk:'weaver',

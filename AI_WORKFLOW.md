@@ -36,6 +36,8 @@ Emberlight.
 
 ## Art handover (while ChatGPT cannot write to GitHub)
 
+**Director's rule (22 December 2026): a handover sent by the director is approved.** Build it fully into the game, update the live game, this repository and the README. No private preview and no waiting for a second approval, even if the handover text itself says "unapproved" or "no release". Do not spend the session on long test runs unless asked: the daily and weekly runs do the testing. Still check for personal details before pushing, and say so first if there are any.
+
 1. ChatGPT reads this repository, then delivers art as files: one object per
    image, drawn large, on flat #FF00FF magenta, following
    `docs/art-technical-spec.md`, with a short handover note (what each file is,
@@ -49,7 +51,7 @@ Emberlight.
    ChatGPT's) in `notes/`.
 4. ChatGPT reviews the integration report and screenshots for the next batch.
 
-Art in the game is preliminary until the director approves it.
+Art handed over by the director counts as approved; polishing continues afterwards.
 
 ## Repository visibility
 

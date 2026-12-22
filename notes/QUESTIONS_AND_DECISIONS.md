@@ -104,6 +104,11 @@ Link to related work where useful.
 - **Answer / decision:** The director: "You can push to repository stop worrying about it." The repository was public at the time (checked 2026-12-22), which replaces the earlier note that it was private.
 - **Impact / follow-up:** Claude and the scheduled runs may push. Passwords, keys and personal details still never go in. This is not an approval or release of any art.
 
+### 2026-12-22: A handover from the director is approval (batch 04 in the game)
+
+- **Decision:** When the director sends an art handover, it is approved: build it in fully and update the repository and README.
+- **Impact / follow-up:** Batch 04 is in the game (v0.42). Rule recorded in `AI_WORKFLOW.md`.
+
 ### 2026-12-22: Art batches 02 and 03 approved
 
 - **Answer / decision:** The director: "I approve all update the githuyb so everything is alligned we will be polishing everything anyway as the time goes".

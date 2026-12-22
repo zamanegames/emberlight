@@ -71,3 +71,9 @@ assets, code, or other relevant files.
 ## 2026-12-22 (repository tidy-up, live session, Claude)
 
 - **Progress / outcome:** README, project context, weekly review summaries, open questions, art and docs pages brought up to v0.41; new screenshots and art gallery; repository description added.
+
+## 2026-12-22: art batch 04 (v0.42)
+
+- **Claude (integration):** built ChatGPT's batch 04 into the game, live artifact and repository, on the director's instruction. Report: `art/batch-04-integration.md`.
+- **Next:** daily and weekly runs test it; ChatGPT's next batch.
+
