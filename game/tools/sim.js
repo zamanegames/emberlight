@@ -4,7 +4,7 @@ const els={};
 global.document={getElementById:id=>els[id]||(els[id]=el()),addEventListener(){},createElement(){throw new Error('no dom')}};
 global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 const src=fs.readFileSync(require('path').join(__dirname,'game.js'),'utf8');
-const G=new Function(src+';return {canWorn,wornKills,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,comboMult,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
+const G=new Function(src+';return {heavyOk,heavyEst,HEAVY,canWorn,wornKills,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,comboMult,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
 process.argv.filter(a=>/^\w+=[\d.]+$/.test(a)).forEach(a=>{const [k,v]=a.split('=');G.STIRR[k]=+v;}); // v0.21: try Stir numbers from the command line, e.g. seal=6 night=4
 const PREF={armour:['runemail','mail','cairnplate','glass','lampcoat','brigandine','boghide','barkhide','leathers','silkvest','jerkin','robe'],talisman:['gravelamp','lantern','lullaby','focus','wardstone','emberheart'],back:['warcloak','dustcloak','weavershawl','stormmantle','quiver','ashmantle','bogwrap','travcloak','huntcloak'],
  ring:['r_root','r_bramble','r_stone','r_grey','r_tide','r_bone','r_flint','r_coal','r_feather','r_iron','r_grit','r_moth','r_salt','r_thorn']};
@@ -19,7 +19,7 @@ const TORDER={ // each class's bridge covers the style its own beats lose to: Wa
 // v0.21: `node sim.js 12 ranger sentinel` (or mage) walks the Sentinel bridge, to keep it as strong as the others
 const SENT={ranger:['r3','s1','x3','s3','s4','r2','s2','r4','r5','a3','h1','a1'],mage:['a3','s2','s3','x3','s4','s1','a2','a5','a4','r3','h2','r1'],warrior:['m3','b1','x1','b3','h2','s3','x3','s4','s1','m2','m4','m5']};
 const build=cls=>opts0.build||(Math.floor((runI-1)/3)%2?'pure':'bridge');
-let runN=0,runI=0,opts0={};
+let runN=0,runI=0,opts0={},HEAVYN=0; // v0.40: Heavy blows the bot's Warriors swung
 /* v0.26: Benna's forge. Once it stands, the bot marks every weapon it carries and (at the Great forge) its armour, keeping enough
    Salvage back for the next building. Keen on its own style's weapon, Weighted on the others; the armour mark fits the class. */
 function forgeWork(){
@@ -117,6 +117,8 @@ function policy(){
   if(c.veil&&rdy('storm'))return 'storm';
   if(S.style==='melee'&&c.riposte&&!(c.key==='rust'&&!c.colourwise&&G.colourIn()))return 'guard';
   if(G.prismHits(S.style)&&!G.paneBy())return 'guard'; // v0.33: any caught style in Nhal's cathedral
+  // v0.40: the Warrior's Heavy: when its next move is small (or it is stunned, held or cannot reach), or it finishes the fight
+  if(G.heavyOk()&&!G.canHit('strike')&&!c.veil&&!(S.style==='melee'&&c.riposte)&&!G.prismHits(S.style)&&(c.hp<=G.heavyEst()||!big&&(c.stun||c.rooted>0||it.dmg<S.maxHp*.15||!G.foeCanHit(it.style,c.fx,c.fz)))){HEAVYN++;return 'heavy';}
   return G.canHit('strike')?'guard':'strike';
 }
 // route across both layers, through stairs, using the game's own passable()
@@ -228,6 +230,7 @@ if(require.main===module){
   console.log('callers (a hurt monster called its brood)',avg('calls'),'help got to you',avg('helpin'),'turned back',avg('turned')); // v0.35
   console.log('shield-mates (one stepped in front of a hurt one)',avg('shields'),'the hurt one fought after',avg('shieldBack')); // v0.36
   console.log('Greta\'s ring found',rs.filter(r=>r.ring===9).length,'of',N); // v0.30
+  console.log('Warrior Heavy blows a game',(HEAVYN/Math.max(1,rs.filter(r=>r.cls==='warrior').length)).toFixed(1));
   console.log('stir by source (total over runs)',JSON.stringify(G.STIRLOG));
   rs.filter(r=>/^stuck/.test(r.end)).forEach(r=>console.log('STUCK',r.cls,r.end,r.where,r.ev)); // v0.21: the rare stuck run, with where it stopped
   rs.filter(r=>r.ev).slice(0,process.argv.includes('ev')?99:3).forEach(r=>console.log(r.ev));

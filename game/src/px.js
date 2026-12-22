@@ -164,7 +164,7 @@
       if(lit){const f=Math.floor(t*9+i)%4,e=EF.ef;g.drawImage(IMG.emberfall,e[0]+f*24,e[1],24,36,Math.round(x-12),Math.round(y-36-26),24,36);}}
     function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;cottage(x,y+4,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5);}
     /* ---- fight effects (same events as the 3D view: run(f)) ---- */
-    let ps=[],projs=[],arcs=[],shake=0,flash=0;
+    let ps=[],projs=[],arcs=[],shake=0,flash=0,rings=[],charge=0; // v0.40: rings = shock rings on the ground (the Warrior's Heavy), charge = its wind-up glow
     const COL={arrow:['#e8e0d0','#8a5a2a'],stone:['#8a8680','#c8c4bc'],fire:['#fff0a0','#ffb040','#ff6a20','#c02a10'],water:['#7fc8d8','#cfe4f0','#5a96cc'],air:['#ffffff','#c8e8ff','#fff6c0'],earth:['#a89878','#7a6a52'],silk:['#f0f0e8','#d8d8d0'],dream:['#dc84e6','#ff8af0','#ffffff'],prism:['#8ad0f0','#dc84e6','#ffffff'],magic:['#fff0a0','#ffb040','#ff6a20']};
     function burst(x,y,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=sp*(.4+Math.random()*.8);ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,c:cols[i%cols.length],life:.3+Math.random()*.4,age:0,s:Math.random()<.3?2:1});}}
     function fpos(){const F=foeMesh();return F?[F.userData.base.x*TS,(F.userData.base.z+.1)*TS,F.userData.size]:[H.x,H.y,1];}
@@ -173,6 +173,11 @@
       if(f.type==='shoot'){const me=f.who==='hero',a=me?[H.x,H.y-30]:[F[0],F[1]-F[2]*20],b=me?[F[0],F[1]-F[2]*18]:[H.x,H.y-26];projs.push({k:f.val,x0:a[0],y0:a[1],x1:b[0],y1:b[1],t:0,d:f.val==='arrow'||f.val==='stone'?.16:.26});}
       if(f.type==='slash'){const me=f.who==='hero';const tg=me?[F[0],F[1]-F[2]*16]:[H.x,H.y-24];arcs.push({x:tg[0],y:tg[1],t:0,dir:me?(H.x<F[0]?1:-1):(F[0]<H.x?1:-1)});}
       if(f.type==='hit'){const me=f.who==='hero';if(me){H.hurt=.35;shake=Math.max(shake,5);burst(H.x,H.y-26,16,['#ff6a50','#ffffff','#ffb0a0'],70);}else{const big=f.val/Math.max(1,f.fmax||1)>=.18||!!f.tag;shake=Math.max(shake,big?6:3);burst(F[0],F[1]-F[2]*16,big?34:20,COL[S.style==='magic'?'fire':S.style==='ranged'?'arrow':'air'],big?110:80);}}
+      if(f.type==='mark'){const me=f.who==='hero',x=me?H.x:F[0],y=me?H.y:F[1]; // v0.40: the Warrior's Heavy, read on the pixel map
+        if(f.val==='heavyup'){charge=.6;for(let i=0;i<22;i++){const a=i/22*6.28;ps.push({x:x+Math.cos(a)*26,y:y-14+Math.sin(a)*12,vx:-Math.cos(a)*40,vy:-Math.sin(a)*20,c:['#ffd070','#ffb040','#fff6c0'][i%3],life:.5,age:0,s:2});}}
+        else if(f.val==='offbal'){burst(x,y-28,14,['#ff6a5a','#ffd0b0'],60);rings.push({x,y,t:0,d:.35,r:16,col:'255,90,80'});}
+        else if(f.val==='reels'){for(let i=0;i<3;i++)ps.push({x:x-8+i*8,y:y-F[2]*32-6,vx:(i-1)*16,vy:-18,c:'#ffe070',life:.7,age:0,s:2});}}
+      if(f.type==='hit'&&f.tag==='heavy'&&f.who!=='hero'){shake=Math.max(shake,12);flash=Math.max(flash,.25);rings.push({x:F[0],y:F[1],t:0,d:.5,r:46,col:'255,200,90'});rings.push({x:F[0],y:F[1],t:-.12,d:.5,r:30,col:'255,240,200'});burst(F[0],F[1]-4,30,['#a89878','#7a6a52','#d8c8a0'],120);}
       if(f.type==='die'&&f.who!=='hero'){flash=.5;burst(F[0],F[1]-20,60,['#ffffff','#fff0c0','#c8c0b0'],140);}}
     /* ---- taps ---- */
     function tile(e){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*BW+camX,y=(e.clientY-b.top)/b.height*BH+camY;return [Math.floor(x/TS),Math.floor(y/TS)];}
@@ -231,6 +236,16 @@
       // temper badges and "has news" marks over heads
       for(let i=0;i<badges.length;i++){const b=badges[i],m=mobs[i];if(!b.visible||!m||!b.material.map)continue;const im=b.material.map.image,x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-m.userData.size*32*1.1-12;g.drawImage(im,0,0,im.width,im.height,Math.round(x-8),Math.round(y),16,16);}
       for(const m of pCards){const a=m.userData.ask;if(!a||!a.visible||!m.visible)continue;const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-50+Math.sin(t*3)*2;g.fillStyle='#1a0d0a';g.fillRect(Math.round(x-3),Math.round(y-1),6,12);g.fillStyle='#ffd040';g.fillRect(Math.round(x-2),Math.round(y),4,7);g.fillRect(Math.round(x-2),Math.round(y+8),4,2);}
+      // v0.40 (Looks, readable play): the quest marks and finds the 3D view drew as loose sprites, now on the pixel map too: a class quest's
+      // marked place and where Tam hides (a gold beam and a "?"), Greta's three glints in the reeds, and the gold star where you found a secret
+      if(!fight){const ask=askTex.image,gl=glintTex.image;
+        for(const [mk,bm] of [[qMark,qBeam],[tMark,tBeam]]){if(!mk.visible)continue;const x=mk.position.x*TS-camX,y=mk.position.z*TS-camY+12,gr=g.createLinearGradient(0,y-120,0,y);
+          gr.addColorStop(0,'rgba(255,224,120,0)');gr.addColorStop(1,`rgba(255,224,120,${(.32+.12*Math.sin(t*2.4)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(Math.round(x-6),Math.round(y-120),12,120);
+          g.fillStyle='rgba(255,236,170,.45)';g.beginPath();g.ellipse(x,y,9,3.5,0,0,7);g.fill();g.drawImage(ask,0,0,ask.width,ask.height,Math.round(x-9),Math.round(y-62+Math.sin(t*3)*3),18,18);}
+        g.globalCompositeOperation='lighter';
+        for(const gm of gCardsF){if(!gm.visible)continue;const x=gm.position.x*TS-camX,y=gm.position.z*TS-camY,k=.6+.4*Math.abs(Math.sin(t*2.2+gm.position.x)),sz=Math.round(14*k+6);g.globalAlpha=.55+.45*k;g.drawImage(gl,0,0,gl.width,gl.height,Math.round(x-sz/2),Math.round(y-18-sz/2),sz,sz);}
+        for(const id in sCards){const m=sCards[id];if(!m.visible||SECRETS[id].L!=='s')continue;const x=m.position.x*TS-camX,y=m.position.z*TS-camY,tw=Math.sin(t*1.4+m.position.x),sz=Math.round(16+3*tw);g.globalAlpha=.8+.2*tw;glow(g,x,y-18,14,'240,208,96',.5);g.drawImage(gl,0,0,gl.width,gl.height,Math.round(x-sz/2),Math.round(y-18-sz/2),sz,sz);}
+        g.globalAlpha=1;g.globalCompositeOperation='source-over';}
       // the 3D particles, flat
       const yRef=hu.base.y;
       for(const m of parts){const u=m.userData;if(u.life<=0||!m.visible)continue;const x=m.position.x*TS-camX,y=(m.position.z-(m.position.y-yRef))*TS-camY;if(x<-8||y<-8||x>BW+8||y>BH+8)continue;
@@ -243,6 +258,9 @@
       projs=projs.filter(p=>p.t<1);
       for(const a of arcs){a.t+=dt/.22;const x=a.x-camX,y=a.y-camY;g.strokeStyle=`rgba(255,255,255,${(1-a.t).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.arc(x-a.dir*4,y,18,-1.4+a.t*.6,.6+a.t*.6);g.stroke();g.strokeStyle=`rgba(255,240,180,${((1-a.t)*.6).toFixed(2)})`;g.lineWidth=1;g.beginPath();g.arc(x-a.dir*4,y,22,-1.2+a.t*.6,.4+a.t*.6);g.stroke();}
       arcs=arcs.filter(a=>a.t<1);
+      for(const r of rings){r.t+=dt/r.d;if(r.t<0)continue;const k=Math.min(1,r.t),x=r.x-camX,y=r.y-camY;g.strokeStyle=`rgba(${r.col},${(1-k).toFixed(2)})`;g.lineWidth=3*(1-k)+1;g.beginPath();g.ellipse(x,y,4+k*r.r,2+k*r.r*.45,0,0,7);g.stroke();}
+      rings=rings.filter(r=>r.t<1);g.lineWidth=1;
+      if(charge>0){charge=Math.max(0,charge-dt);const k=charge/.6,x=H.x-camX,y=H.y-camY;g.globalCompositeOperation='lighter';glow(g,x,y-22,26+18*(1-k),'255,190,80',.75*k+.2);g.globalCompositeOperation='source-over';g.strokeStyle=`rgba(255,214,120,${(.4+.6*k).toFixed(2)})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,8+18*k,3+8*k,0,0,7);g.stroke();g.lineWidth=1;}
       // light: the time of day, the hero's lantern at dusk and night, lit Emberlights, Emberfall's windows, kilns and fires
       const lt=light(),GR=grade(lt),amb=`rgb(${GR.map(v=>Math.max(0,Math.min(255,Math.round(v*235)))).join(',')})`,night=lt<.9;
       lg.globalCompositeOperation='source-over';lg.fillStyle=amb;lg.fillRect(0,0,BW,BH);lg.globalCompositeOperation='lighter';

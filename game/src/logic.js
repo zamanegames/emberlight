@@ -1087,7 +1087,7 @@ function gift(g){
   else if(g==='quake'){const d=quakeDmg();c.brace=0;c.briar=0;strikeFoe(d,'The ground comes up under it for #.',{sure:true,ranged:true,magic:true,fx:'boom'});}
 }
 function playerAct(a,v){
-  const c=S.c;if(!c)return;fxT=0;
+  const c=S.c;if(!c)return;fxT=0;if(a==='heavy'){if(!heavyOk())return;c.hv=1;a='strike';} // v0.40: the Warrior's Heavy (classes.js)
   if(a==='retreat'){
     if(S.woke||EN[c.key].boss)return;
     const it=intent(),hit=it.dmg&&foeCanHit(it.style,c.fx,c.fz)?it.dmg:0;S.hp-=hit;S.c=null;
@@ -1109,7 +1109,7 @@ function playerAct(a,v){
     if(c.snared>0&&c.hp>0){c.stun=true;c.log.push('Snared, it cannot get clear. It is stunned.');fx('stun','foe');}
     if(c.hp<=0)return win();fxT+=420;}
   if(a==='strike'){const w=weapon(),ty=strikeType(w),m=mult(w.style,ty),braced=c.brace>0,ce=comboEff(w.style),wm=webMult(w.style),bs=w.style==='melee'&&wm>1,sg=w.style!=='melee'&&c.sigil,sb=w.style==='ranged'&&hasT('s4')&&ty!==wtype(w,fbody()),fg=w.style==='melee'&&c.forge;
-    fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
+    if(c.hv)heavyUp();fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
     { // v0.26: a reed bed on Corve's isle hides you once, either way round: his shot loses you, or you shoot out of it and he never saw you coming
       const rb=c.key==='corve'?reedsIn():null;
       if(rb&&!c.ambush){rb.k='trodden';c.ambush=true;c.log.push('<span class="gold">Out of the reeds.</span> He is watching the water; you come at him from somewhere else.');fx('mark','hero','opening');} }
@@ -1119,10 +1119,10 @@ function playerAct(a,v){
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
-      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm));const tag=ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
+      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
       if(fg){c.forge=false;const h=Math.min(2,S.maxHp-S.hp);S.hp+=h;}
-      const how=(cm>1?' <span class="gold">'+(comboKey(w.style)?TALENT[comboKey(w.style)].name:'Lamplighter')+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
-      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.poise=false;
+      const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(cm>1?' <span class="gold">'+(comboKey(w.style)?TALENT[comboKey(w.style)].name:'Lamplighter')+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
+      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.poise=false;heavyAfter();
       if(w.snare&&c.hp>0)c.snared=Math.max(c.snared,2);
       if(!c.veilMiss&&c.hp>0){wpnRule(w,braced);if(c.waim)wardAim();}c.waim=0; // v0.39: the warden's bow-ring
       if(!c.veilMiss&&c.hp>0&&ty==='fire')burnHedge();
@@ -1218,7 +1218,7 @@ function enemyAct(again){
       const fl=c.key==='gorm'&&t==='quake'&&c.arena?flagIn():null; // v0.31: the old stone holds once; then his roots drag you off it (answer 50)
       if(fl&&!c.rootwise){d=Math.ceil(d*.5);c.rootwise=true;c.log.push('<span class="gold">The old stone holds.</span> The ground heaves all round it, and his roots break on cut stone. He goes very still, and thinks about it.');fx('stonehold','hero',[fl.c,fl.r]);fxT+=320;}
       else if(fl){const to=dragTo();d=Math.ceil(d*.75);if(to){c.hx=to[0];c.hz=to[1];fx('rootdrag','hero',[fl.c,fl.r,to[0],to[1]]);fxT+=200;fx('hmove','hero',to);fxT+=300;}c.log.push('<span class="bad">His roots come up round the stone</span> and drag you off it, toward him.');}
-      S.hp-=d;fx(blocked?'block':'hit','hero',d);
+      d=offbHit(d);S.hp-=d;fx(blocked?'block':'hit','hero',d);
       const sf=blocked&&c.stand&&dist()<=1&&S.hp>0&&c.hp>0; // v0.32: the Warrior stands fast and answers
       c.log.push(c.name+(t==='heavy'?' lands a heavy blow for ':t==='toll'?(e.words?e.words.toll:' brings the bell down for '):t==='undertow'?' pulls you under for ':t==='storm'?' calls lightning down for ':t==='kindle'?' throws a coal for ':t==='pin'?' pins you with a shot for ':t==='web'?' throws a web over you for ':t==='quake'?' shakes the ground for ':' hits you for ')+d+(blocked?' through your guard.':'.'));
       if(sf){const back=standDmg();c.hp=Math.max(0,c.hp-back);fxT+=160;fx('lunge','hero');fx('mark','hero','stand');fx('hit','foe',back);c.log.push('<span class="gold">Stand fast:</span> you take it on the haft and answer for '+back+'.');if(c.hp<=0){c.lastT=t;return win();}}
@@ -1248,7 +1248,7 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
 }
 function endTurn(){
   const c=S.c;
-  c.guard=false;c.stand=false;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
+  c.guard=false;c.stand=false;c.hv=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0)c.rooted--;
   groundTurn();if(c.hp<=0)return win();
@@ -1642,7 +1642,7 @@ function act(a,v){
   else if(a==='mark'){const [k,m]=String(v).split(':');if(!(k==='armour'?setAMark(m):setWMark(k,m)))return;sfx('forge');setTimeout(()=>sfx('build'),260);}
   else if(a==='buy'){if(S.gold<12)return;S.gold-=12;S.potions++;}
   else if(a==='title'){S={screen:'title'};}
-  else if(was){if(a==='strike'&&!stepIn()){render();return;}playerAct(a,v);}
+  else if(was){if((a==='strike'||a==='heavy')&&!stepIn()){render();return;}playerAct(a,v);}
   if(was&&FXQ.length&&!window.NOFX){
     const q=FXQ;
     if(world)world.play(q);else q.forEach(f=>setTimeout(()=>applyFx(f),f.t));
@@ -1796,7 +1796,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.39.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.40.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1965,12 +1965,12 @@ const r=rarOf(k);
       return `<button data-a="brew" data-v="${b}" class="w"${why?' disabled':''}><img class="ic" alt="" src="${url(B.icon)}"><span class="tx"><b>${B.name} ×${S.brews[b]}</b><small>${why?why+'. ':''}${b==='flask'?flaskDmg()+' fire damage, burns 2 turns':b==='net'?'Holds it still 2 turns, hits +3':b==='grit'?'Its next attack misses':''}</small></span></button>`;}).join('')
      +btn('potion','','Potion',S.potions+' left. Heals '+potHeal()+', puts out fire','',S.potions<1||S.hp>=S.maxHp&&!(c.pburn>0||c.webbed>0||c.pinned>0),'i_potion')+btn('bag','','Close satchel','','go',false,'i_back')
     :`${nm}${sw&&ap>=0?btn('strike','',(w.style==='ranged'?'Step in, shoot':w.style==='magic'?'Step in, cast':'Step in, strike'),'Walk '+apd+' tile'+(apd===1?'':'s')+', then about '+strikeEst()+' damage','',false,w.icon):btn('strike','',w.style==='melee'?'Strike':w.style==='ranged'?'Shoot':'Cast',sw?sw+'.':'About '+strikeEst()+' damage'+(c.bell?'. Bell falls first':'')+(c.poise?'. From guard, +4':''),'',!!sw,w.icon)}
-   ${btn('guard','',guardWay()==='aim'?'Aim':guardWay()==='stand'?'Stand fast':'Guard',guardWay()==='aim'?'Guard. Next shot: Opening':guardWay()==='stand'?'Guard. Answer up close':'Block 60%. Next strike +4','',false,guardWay()==='aim'?'i_bow':'i_shield')}
+   ${btn('guard','',guardWay()==='aim'?'Aim':guardWay()==='stand'?'Stand fast':'Guard',guardWay()==='aim'?'Guard. Next shot: Opening':guardWay()==='stand'?'Guard. Answer up close':'Block 60%. Next strike +4','',false,guardWay()==='aim'?'i_bow':'i_shield')}${heavyBtn()}
    ${pw}
    ${btn('bag','','Satchel',S.potions+' potion'+(S.potions===1?'':'s')+(nb?', '+nb+' brew'+(nb===1?'':'s'):'')+'. Using one takes your turn','',S.potions<1&&!nb,'i_potion')}
    ${e.boss?'':btn('retreat','','Retreat',foeCanHit(it.style,c.fx,c.fz)&&it.dmg?'It gets one free hit':'Out of its reach: you get clear','',false,'i_back')}`;
   return `<div class="fi"><p class="intent ${it.sig?'sig':''}"><span class="${it.sig?'gold':'dim'}">${c.stun?'Stunned':it.sig?'Signature':'Next'}${c.stun?'':' ('+STYLE[fs].name.toLowerCase()+')'}:</span> ${c.stun?'it will lose this move':it.label}.${reachTxt}${it.sig&&(e.gift||e.weapon)&&!e.boss&&!c.stun?' <span class="dim">Win: it is yours.</span>':''}${e.boss?' <span class="dim">Stage '+c.phase+' of 4.</span>':''}</p>
-   <p class="dim sm">${bodyLine(c.key,'-')}</p></div>${chips.length?`<p class="fchips">${chips.map(([t,k])=>`<i class="fc ${k}">${t}</i>`).join('')}</p>`:''}
+   ${(c.rounds||0)<1?`<p class="dim sm">${bodyLine(c.key,'-')}</p>`:''}</div>${chips.length?`<p class="fchips">${chips.map(([t,k])=>`<i class="fc ${k}">${t}</i>`).join('')}</p>`:''}
   <div class="log" aria-live="polite">${c.log.filter(Boolean).slice(tip||swapTip?-1:-2).map(l=>`<p>${l}</p>`).join('')}</div>
   <p class="movebar"><b>${c.ap}</b>/${cMove()} moves · ${dist()} tile${dist()===1?'':'s'} apart${highGround(S.style)?' · <span class="good">high ground</span>':''}.${S.kills>=1||c.tip?'':' <span class="dim">Tap a blue tile to step.</span>'}${dist()===1&&it.style==='melee'&&!c.opp&&!c.stun?' <span class="bad">Stepping away gives it a free strike.</span>':''}</p>
   ${c.bag?'':`${swapTip||tip}<div class="tabs" style="grid-template-columns:${['melee','ranged','magic'].map(s=>S.wield[s]?'minmax(0,2fr)':'minmax(0,1fr)').join(' ')}">${tabs}</div>`}

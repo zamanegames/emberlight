@@ -4,7 +4,7 @@
    1. Runs for its brood: a brood monster (not a champion, a story boss or a Nightmare) that drops to 30% health turns and runs for home,
       once a fight, instead of striking, two tiles at most. Never your very first monster (S.kills 0): the first fight teaches the basics. If you have not caught it by its next turn (beside it, or a net or snare on it), it gets away:
       the fight ends with nothing won and it is back with its brood, whole. A Frenzied one never runs; it turns savage instead.
-   2. Aldous's falling bell (answer 79, picked by the director): in his belfry, after a plain blow, he hacks at the bell rope nearest you (within 2).
+   2. Aldous's falling bell (answer 79, picked by Linas): in his belfry, after a plain blow, he hacks at the bell rope nearest you (within 2).
       The tiles round that rope glow red and the rope shudders; on his next turn its bell comes down there, so move out. It takes that rope
       away for good. This is on top of what he did already (once rung, he holds the rope beside you). */
 const FLEE=.3;

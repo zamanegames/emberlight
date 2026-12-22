@@ -46,3 +46,11 @@ assets, code, or other relevant files.
 - **ChatGPT (visual design), recorded by Claude:** weapon art handover 01: four reference sheets with the selected variant for each of the 12 weapons. Committed unchanged in [`art/source/weapons/`](../art/source/weapons/).
 - **Claude (integration):** cut the 12 selected weapons into held drawings and 32 px icons; every weapon now shows its own look on the hero and its own icon in the Kit, loot, smith and fight buttons. Tests passed; rules unchanged. Report and open points: [`art/weapons-batch1-integration.md`](../art/weapons-batch1-integration.md).
 - **Claude (development), polish and cleanup:** weapons posed by hand in every direction with smooth swings and trails, staff glows, nocked arrow, a small lunge and footstep dust. The pixel-art view now lives only in `game/src/px.js` (`build.py` slots it into `world.js`). Removed: stand-in weapon sheets, `wrig.json`, old hero sheets, dead code. Tests passed; rules unchanged.
+
+## 2026-12-22 (afternoon, live session, Claude)
+
+- **Focus / task:** Bring the repository up to the live game (v0.40) and record ChatGPT's art batch 02 preview.
+- **Progress / outcome:** game/ copy and docs/game-bible.md updated to v0.40 (the daily run added the Warrior's Heavy attack, Greta's glints, quest marks and the children's wall). Batch 02 is a private preview, not approved and not released; its files are on the branch `art/batch-02-preview`.
+- **Design or implementation updates:** none to rules by this session.
+- **Questions / blockers:** the repository was found to be public on 22 Dec although it is meant to be private. Nothing is pushed until the director makes it private.
+- **Next:** director approves or rejects batch 02 by group; ChatGPT redraws the floor, wall and champion crowns.

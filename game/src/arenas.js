@@ -63,7 +63,7 @@ const ARENAS={
    ' #=...,H,...=# ',
    '  #o.......o#  ',
    '   #########   ']},
-// v0.26 (answer 4, ROADMAP D): Corve's isle. Open ground, deep water all round, and four stands of reed. He shoots from the far bank, and starts 6 tiles off, not 4: he is a bow, and the whole idea of him is that he is out of reach (see the report, 7 Dec: asked the director to confirm):
+// v0.26 (answer 4, ROADMAP D): Corve's isle. Open ground, deep water all round, and four stands of reed. He shoots from the far bank, and starts 6 tiles off, not 4: he is a bow, and the whole idea of him is that he is out of reach (see the report, 7 Dec: asked Linas to confirm):
  // step into a reed bed and his shot loses you (no pin, and it lands 40% softer), but he poles round for the angle and that bed is trodden after.
  corve:{name:"The Huntsman's Isle",line:'A low island in black water, four stands of reed, and a hooded man on the far bank who has already seen you.',
   lt:.62,sky:[.1,.13,.14],lamp:0,floor:{'.':'marsh',',':'grass',':':'planks'},side:'earth',

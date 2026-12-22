@@ -145,6 +145,10 @@ const audio=(()=>{
     clear(t){tone(523,t,.1,'triangle',.07);tone(784,t+.07,.16,'triangle',.06);}, // v0.34: you were out of the way
     shimmer(t){[1319,1568,1760].forEach((f,i)=>tone(f,t+i*.07,.35,'sine',.025));noise(t,.4,.03,6000,8000,1,'highpass');}, // v0.35: something hidden is near (an effect, not music)
     secret(t){[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.09,.4,'sine',.06));noise(t,.3,.06,5000,7000,1.5,'highpass');}, // v0.34: a secret found (an effect, not music)
+    heavyup(t){tone(70,t,.42,'sawtooth',.16,140,null,.3);noise(t,.4,.18,180,900,1.2,'lowpass');tone(140,t+.28,.12,'triangle',.08,180);}, // v0.40: the Warrior's Heavy winds up: a rising growl
+    heavy(t){noise(t,.05,.7,5000,1800,1);tone(62,t,.6,'sine',.9,24);noise(t+.02,.5,.5,900,50,.7,'lowpass');tone(110,t+.05,.35,'square',.08,40);}, // v0.40: Heavy lands: a deep crack and a ground thump
+    reels(t){tone(240,t,.14,'triangle',.08,170);tone(200,t+.12,.18,'triangle',.07,140);},
+    offbal(t){tone(330,t,.18,'square',.05,200);tone(220,t+.08,.2,'triangle',.07,150);noise(t,.12,.1,600,250,1.2);},
     warden(t){tone(1318,t,.35,'triangle',.07);tone(988,t+.06,.45,'sine',.06);noise(t,.02,.25,5200,3000,4);}, // v0.39: the warden's ring wakes: a small iron chime
     gong(t){[1,1.5,2.02,2.7].forEach((m,i)=>tone(98*m,t,1.6/(i+1),'sine',.3/(i+1)));}
   };
