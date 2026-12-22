@@ -3,7 +3,7 @@
 **Status: preview only. Nothing approved, nothing released.** Built on v0.39; the live game has since moved to v0.40, so approved art must be wired onto v0.40 or newer.
 
 - Art, unchanged PNGs: `art/source/batch-02/` (53 files)
-- Preview loader: `art/batch-02-preview/b2.js` (needs small hooks in art.js, px.js, people.js and world.js that are not merged)
+- Preview loader: `art/batch-02-preview/b2.js` (its hooks are in `art/batch-02-preview/preview-hooks.patch`, not merged)
 - Screenshots: `art/screenshots/batch-02-*.png`
 
 **Results:** 31 tested in the preview, 2 imported but not seen on screen (coins, boots), 4 held for redraw (slate, fracture, wall, descent), 16 with no place in the game yet (mothling-folded, moss, cart, cocoon, roots, glass, health, helm, slash, crush, arrow, fire, water, air, earth, stir-study), 0 failed.
