@@ -8,9 +8,9 @@ accepted.
 
 | ID | Question | Owner / source | Needed by | Status |
 | --- | --- | --- | --- | --- |
-| Q1 | Replace the CC-BY-SA/GPL-only art pieces (axe, mage robe and long hair, graves, statues, campfire) with OGA-BY ones and add an in-game credits screen? Claude recommends yes, before any app-store release. | Claude, 2026-12-22 | Before an app-store release | **Open** |
+| Q1 | Replace the CC-BY-SA/GPL-only stand-in art (mage robe and long hair, graves, statues, campfire) with OGA-BY ones or our own, and add an in-game credits screen? The axe has already been replaced by our own. Claude recommends yes, before any app-store release. | Claude, 2026-12-22 | Before an app-store release | **Open** |
 | Q2 | Which visual direction from ChatGPT's mockups? | Director | Before asset production | **Answered 2026-12-22: Lantern Gothic** (see decisions) |
-| Q4 | Emberlight base: redraw it front-facing to match the straight-on cottages? (ChatGPT's open check; Claude agrees) | ChatGPT / Claude, 2026-12-22 | Next art batch | **Open** |
+| Q4 | Emberlight base: redraw it front-facing to match the straight-on cottages? | ChatGPT / Claude, 2026-12-22 | - | **Closed 2026-12-22:** the batch 02 basin replaced the old base and was approved with that batch |
 | Q5 | Hero looks: which of ChatGPT's three concept looks per class (A, B or C) become the production heroes, and are they shown in character creation? | Director | Before hero sprite production | **Open** |
 | Q3 | Ground tiles and walking characters: keep the free animated LPC art for these for now (Claude's proposal, because image generators struggle with exact tiles and matching frames), or have ChatGPT produce them too? | Claude, 2026-12-22 | First asset batch | **Open** |
 
@@ -56,6 +56,8 @@ Link to related work where useful.
 - **Impact / follow-up:** Art handover process in `AI_WORKFLOW.md`; README, CLAUDE.md and CHATGPT.md updated.
 
 ### 2026-12-22: The repository is private and holds everything
+
+> **Out of date:** the repository is public. See "Keep pushing although the repository is public" below.
 
 - **Answer / decision:** The director made the repository private and keeps the full game here: code, art, design docs and notes.
 - **Rationale:** An unfinished game shouldn't be open to copying; both assistants can still use a private repository.

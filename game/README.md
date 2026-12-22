@@ -13,7 +13,7 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 
 ## Build and test
 
-Put `src/*`, `tools/*` and `px/` in one folder, then:
+Copy `src/*`, `tools/*` and `px/` into one empty folder, then:
 
 ```
 npm i three@0.128.0

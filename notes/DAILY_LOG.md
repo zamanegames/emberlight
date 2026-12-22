@@ -67,3 +67,7 @@ assets, code, or other relevant files.
 - **Focus / task:** Put the approved art batches 02 and 03 into the game (v0.41).
 - **Progress / outcome:** New `art-load.js` and `game/px/art/`; larger champions; game copy, bible, reports and README aligned.
 - **Next:** ChatGPT: way-up stairs, Mothling attack and hurt, idle strips, deep props.
+
+## 2026-12-22 (repository tidy-up, live session, Claude)
+
+- **Progress / outcome:** README, project context, weekly review summaries, open questions, art and docs pages brought up to v0.41; new screenshots and art gallery; repository description added.

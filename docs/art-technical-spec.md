@@ -1,5 +1,7 @@
 # Oruun Sleeps: technical spec for art (22 Dec 2026)
 
+> **Status (22 Dec 2026, v0.41):** the format rules below still apply. Lantern Gothic is chosen; monsters, champions, quest bosses, most village buildings, weapons and many icons are already our own art ([`../art/`](../art/)). Still needed: people, ground tiles, demigods and Oruun, arenas and more animation.
+
 The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. This page adds the **technical side**: what the game is now, how it draws things, and the exact format art needs to be in so Claude can build it in.
 
 ## Where things are in this repository
@@ -8,7 +10,7 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
 |---|---|
 | `game/index.html` + `game/game.js` | The current build. Open `game/index.html` in a browser (it needs internet for three.js). Phone-size window (390 × 844) is best. |
 | `art/screenshots/` | The game as it looks on 22 Dec 2026. |
-| `game/px/` | The pixel art the game uses now, so you can see sizes and sheet layouts. **This is free third-party art (LPC, see `game/px/CREDITS.txt`). Use it only to see the format, don't copy it.** The goal is to replace it with our own. |
+| `game/px/` | The pixel art the game uses now, so you can see sizes and sheet layouts. **`game/px/art/` and the weapon drawings are our own; most other sheets are free third-party art (LPC, see `game/px/CREDITS.txt`): use those only to see the format, don't copy them.** |
 | `game/src/` | The full source. The rendering code for the new look is `px.js` (also inside `world.js`). |
 | `docs/game-bible.md` | Every rule, monster, boss, place and number. |
 
@@ -38,7 +40,7 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
    - a 3 × 3 block of 32 px tiles: a patch of the ground with its edges and corners (the centre tile is plain fill),
    - a 2 × 2 block for the inside corners (the fill with a small bite out of each corner),
    - 3 to 6 plain fill variations so large areas don't look tiled.
-   The edge line runs through the middle of the edge tiles. `current-art/terrain.png` shows exactly this layout (top-left: the grass patch; below it at y = 192: the inside corners).
+   The edge line runs through the middle of the edge tiles. `game/px/terrain.png` shows exactly this layout (top-left: the grass patch; below it at y = 192: the inside corners).
 7. **Objects** (trees, houses, lamps, rocks, graves): any size; the base sits on a 32 px tile. Trees about 96 px wide and 112 px tall. Cottages about 96 × 96 px (3 × 3 tiles), larger buildings up to 128 × 112 px.
 8. **Consistent everything:** one palette, one outline rule (e.g. dark coloured outline, not black), light always from the top left.
 
@@ -67,6 +69,6 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
 ## Order of work we'd suggest
 
 1. The 5 direction mockups from the brief (one image per message).
-2. the director picks one.
+2. The director picks one (done: Lantern Gothic).
 3. First production batch in that style: **grass, path and water autotiles, 2 trees, 1 cottage, the Warrior's walk sheet and the Mothling.** Claude builds them in straight away and sends back screenshots, so we confirm the format works before making the rest.
 4. Then everything else, area by area.

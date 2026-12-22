@@ -8,4 +8,4 @@
 | [`weapon-art-spec.md`](weapon-art-spec.md) | How weapons show on the hero, the 12 weapons that need art, and what to draw for each (icon, held weapon). | Before drawing weapons or item icons |
 | [`art-integration-review-2026-12-22.md`](art-integration-review-2026-12-22.md) | Claude's review of the first presentation sheets and why they couldn't go in as they were. | Background on how the delivery format was agreed |
 
-The latest report on art that went into the game lives in [`../art/`](../art/).
+Reports on art that went into the game are in [`../art/`](../art/); weekly reviews and decisions are in [`../notes/`](../notes/).

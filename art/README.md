@@ -2,7 +2,7 @@
 
 Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12-22). Rules for game-ready art: [`../docs/art-technical-spec.md`](../docs/art-technical-spec.md).
 
-<p align="center"><img src="showcase/emberfall-batch1-gallery.png" alt="Batch 1 at game size, 3x" width="85%"></p>
+<p align="center"><img src="showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, 2x" width="100%"></p>
 
 ## Folders
 
@@ -19,7 +19,10 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 
 | Batch | Date | Assets | Status | Handover | Integration report |
 |---|---|---|---|---|---|
-| Emberfall 1 | 2026-12-22 | Cottage, tree A, tree B, Emberlight base, Emberlight flame | In the game, **preliminary** | [`emberfall-handover.md`](emberfall-handover.md) | [`emberfall-batch1-integration.md`](emberfall-batch1-integration.md) |
+| Emberfall 1 | 2026-12-22 | Cottage, tree A, tree B, Emberlight base, Emberlight flame | In the game (base later replaced by the batch 02 basin) | [`emberfall-handover.md`](emberfall-handover.md) | [`emberfall-batch1-integration.md`](emberfall-batch1-integration.md) |
+| Weapons 1 | 2026-12-22 | 12 weapons (held drawing and icon) | In the game | [`source/weapons/`](source/weapons/) | [`weapons-batch1-integration.md`](weapons-batch1-integration.md) |
+| 02 | 2026-12-22 | Monsters, champions, quest bosses, buildings, trees, props, icons, title | **Approved**, in the game since v0.41 | [`source/batch-02/`](source/batch-02/) | [`batch-02-integration.md`](batch-02-integration.md) |
+| 03 | 2026-12-22 | Redraws of champions, floor, walls, stairs, title; Mothling flutter | **Approved**, in the game since v0.41 | [`source/batch-03/`](source/batch-03/) | [`batch-03-integration.md`](batch-03-integration.md) |
 
 ## Asset list: batch 1
 
@@ -33,9 +36,10 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 
 The game loads them from one packed sheet: [`../game/px/emberfall.png`](../game/px/emberfall.png).
 
+## In-game files
+
+Batches 02 and 03 are used from [`../game/px/art/`](../game/px/art/) (the title picture is saved as JPEG for phones). `batch-02-preview/` is the old preview loader, kept for history.
+
 ## Next
 
-The next batch is proposed at the end of the [latest integration report](emberfall-batch1-integration.md): a front-facing Emberlight base, different tree shapes and a pine, more buildings, and props.
-
-## Batches 02 and 03 (approved 22 Dec 2026)
-Originals: `source/batch-02/`, `source/batch-03/`. In game: `../game/px/art/` (current versions; the title picture saved as JPEG for phones). Reports: `batch-02-integration.md`, `batch-03-integration.md`. `batch-02-preview/` is the old preview loader, kept for history.
+Way-up stairs, Mothling attack and hurt, idle animations for Bog-spawn and Thornling, then deep props. Details at the end of the [batch 03 report](batch-03-integration.md). Demigods are not started.

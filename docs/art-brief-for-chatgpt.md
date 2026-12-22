@@ -1,5 +1,7 @@
 # Oruun Sleeps: art brief for ChatGPT
 
+> **Historical brief (22 Dec 2026).** The five directions were explored and **Lantern Gothic** was chosen. The story, world and character descriptions still apply; for what is needed now see [`../art/README.md`](../art/README.md).
+
 **What this is:** everything you need to know about our phone game *Oruun Sleeps*, so you can design **5 different visual directions** for it. We'll pick one, and Claude (who builds the game) will turn your images into the real game: cutting sprites, animating, lighting and wiring them into the code.
 
 **What we need from you:** pictures, not code. For each of the 5 directions: a map screen mockup, a fight screen mockup and an asset sheet (details in section 6). Please read sections 1 to 5 first so the art fits the game.

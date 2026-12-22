@@ -1,4 +1,4 @@
-<p align="center"><img src="art/showcase/banner.png" alt="Oruun Sleeps: Emberfall by day, at night, and a fight on the map" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps v0.41 on a phone: title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -10,6 +10,7 @@
 <a href="art/">Art</a> ·
 <a href="docs/game-bible.md">Game bible</a> ·
 <a href="notes/DAILY_LOG.md">Daily log</a> ·
+<a href="notes/WEEKLY_REVIEWS.md">Weekly reviews</a> ·
 <a href="notes/QUESTIONS_AND_DECISIONS.md">Decisions &amp; open questions</a>
 </p>
 
@@ -27,31 +28,32 @@
 | **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Damage types against monster bodies; read the enemy and choose |
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
-| **Stage** | Prototype v0.41 with ChatGPT's art in the game (December 2026). No deadline |
+| **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
+| **Stage** | Playable browser prototype, **v0.41** (22 December 2026). No deadline |
 
-## Where we are now
-
-<p align="center"><img src="art/showcase/before-after.png" alt="Emberfall before and after the new art" width="80%"></p>
+## Where we are now (22 December 2026, v0.41)
 
 | Area | Status |
 |---|---|
-| Game rules, bosses, village, talents | ✅ Playable, improved by daily development runs |
-| Surface map and fights in pixel art | ✅ Done (22 Dec 2026) |
-| Our own art, batch 1: cottage, trees, Emberlight | ✅ In the game, **preliminary** ([report](art/emberfall-batch1-integration.md)) |
-| Emberlight base, front-facing redraw | 🟡 Open ([Q4](notes/QUESTIONS_AND_DECISIONS.md)) |
-| Weapons on the hero | ✅ Posed in every direction, with swing trails and staff glows ([weapon art spec](docs/weapon-art-spec.md)) |
-| Weapon art (all 12, ChatGPT batch 1) | ✅ In the game: each weapon's own look in the hand and its own icon ([report](art/weapons-batch1-integration.md)) |
-| ChatGPT art batches 02 and 03: monsters, champions, quest bosses, village buildings, deep floor and walls, icons, title, Mothling flutter | ✅ In the game, approved 22 Dec ([02](art/batch-02-integration.md), [03](art/batch-03-integration.md)) |
-| Class special attacks (Warrior heavy, Ranger skills, Mage area spells) | ⏳ Decided, being built by the daily run |
-| Way-up stairs, more animations, deep props | ⏳ Next art batch |
-| People and demigods in our own art | ⏳ Later (heroes are still free stand-in art) |
-| The underground and boss arenas | 🟡 New deep tiles in; still the older 3D view |
+| Valley, 12 demigods and Oruun, quests, loot, talents, village | ✅ Playable, improved by daily development runs |
+| Surface map and surface fights in pixel art | ✅ Done |
+| Our own art: cottage, trees, 12 weapons (batch 1) | ✅ In the game |
+| Our own art: monsters, champions, quest bosses, village buildings, deep floor and walls, icons, title, Mothling flutter (batches 02 and 03) | ✅ Approved and in the game ([02](art/batch-02-integration.md), [03](art/batch-03-integration.md)) |
+| Class special attacks | 🟡 Warrior's Heavy done; Ranger skills and Mage area spells next |
+| Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
+| Deep and boss arenas in flat pixel art | 🟡 New deep tiles in; still the older 3D view (Oruun's Bed has its own pixel view) |
+| People, ground and scenery in our own art | ⏳ Later (free stand-in art for now) |
+| Demigods in our own art | ⏳ Not started |
 
-## The art so far
+**Next art:** way-up stairs, Mothling attack and hurt, idle animations for other monsters, deep props ([details](art/batch-03-integration.md)).
 
-<p align="center"><img src="art/showcase/emberfall-batch1-gallery.png" alt="Batch 1 sprites at game size, shown at 3x" width="85%"></p>
+**Not verified yet:** v0.41 has passed automated tests, but has not been checked on a real phone.
 
-Designed by ChatGPT, cut to game size and built in by Claude. Originals: [`art/source/emberfall/`](art/source/emberfall/) · game-size sprites: [`art/processed/emberfall/`](art/processed/emberfall/).
+## The art
+
+<p align="center"><img src="art/showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, shown at 2x" width="100%"></p>
+
+Designed by ChatGPT, approved by the director, built in by Claude. Originals are in [`art/source/`](art/source/); the whole art record is in [`art/`](art/).
 
 ## Who does what
 
@@ -102,9 +104,10 @@ emberlight/
 | I want to… | Go to |
 |---|---|
 | Understand the game | [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md), then [`docs/game-bible.md`](docs/game-bible.md) |
-| Play it | [`game/index.html`](game/index.html) (download `game/` and open it in a browser, phone-size window) |
+| Play it | Download the repository, run `python3 -m http.server` inside `game/`, open `http://localhost:8000` in a phone-size window (needs internet for three.js) |
 | Make art for it | [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md) and [`docs/art-technical-spec.md`](docs/art-technical-spec.md), then the latest report in [`art/`](art/) |
-| See what changed recently | [`notes/DAILY_LOG.md`](notes/DAILY_LOG.md) |
+| See what changed recently | [`notes/DAILY_LOG.md`](notes/DAILY_LOG.md), [`game/CHANGELOG.md`](game/CHANGELOG.md) |
+| See the plan and how the game scores | [`notes/WEEKLY_REVIEWS.md`](notes/WEEKLY_REVIEWS.md) |
 | See what's decided and what's open | [`notes/QUESTIONS_AND_DECISIONS.md`](notes/QUESTIONS_AND_DECISIONS.md) |
 | Work on the code | [`game/README.md`](game/README.md) |
 
@@ -116,6 +119,6 @@ emberlight/
 
 ## Licences
 
-The game's art is our own (ChatGPT's batches) plus free third-party pixel art (LPC) used as a stand-in until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game.
+The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for people, ground and scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins (the mage's robe and long hair, graves, statues, campfire) are CC-BY-SA / GPL only and are marked to be replaced before any app-store release.
 
 **Visibility:** this repository is **public** (checked 2026-12-22): anyone can read it. Never put passwords, keys, other credentials or anything personal here.
