@@ -96,3 +96,10 @@ assets, code, or other relevant files.
 ## 2026-12-22: fix for a black game view (v0.45)
 
 - **Claude:** the batch 07 build drew nothing on the map or in fights. Fixed, and screens captured for the README. Build checks alone missed it: after art changes, open the game once and check for page errors.
+
+
+## 2026-12-22: batch 08, demigods and fights (v0.46)
+
+- **ChatGPT (art):** 68 assets.
+- **Claude (integration):** wired in; screens captured with no page errors; README images renewed. Not play-tested. Report: `art/batch-08-integration.md`.
+- **Next:** daily run should fight Vessa, Hob and Cinder on v0.46 through to the end, watching effects and monster attack frames; check the lamp, well and hedge marks.

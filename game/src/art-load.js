@@ -20,7 +20,15 @@
   A.anim={}; // game sprite name -> {idle,attack,hurt}; each {img, cell (px), ms per frame}, four frames in a row
   const sheet=(key,act,file,cell,ms)=>{const i=A.img['b5:'+file];if(i)(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms};};
   const get=(k,src)=>new Promise(res=>{const i=new Image();i.onload=()=>{A.img[k]=i;res();};i.onerror=res;i.src=src;});
-  Promise.all([...files.map(f=>get(f,'px/art/'+f+'.png')),...b5.map(f=>get('b5:'+f,'px/b5/'+f+'-v05.png'))]).then(()=>{
+  // batch 08 (22 Dec 2026), px/b8/: three demigods (96 px frames) and attack and hurt frames for regular monsters (64 px)
+  const DEMI=['vessa','hob','cinder'],FOES={bogspawn:'bog-spawn',stonekin:'stone-kin',thornling:'thornling',ghoul:'crypt-ghoul',silkling:'silkling',stray:'nightmare'};
+  const b8=[...DEMI.flatMap(n=>[n+'-idle',n+'-attack',n+'-hurt']),...Object.values(FOES).flatMap(n=>[n+'-attack',n+'-hurt'])];
+  Promise.all([...files.map(f=>get(f,'px/art/'+f+'.png')),...b5.map(f=>get('b5:'+f,'px/b5/'+f+'-v05.png')),...b8.map(f=>get('b8:'+f,'px/b8/'+f+'-v08.png'))]).then(()=>{
+    const sh8=(key,act,file,cell,ms)=>{const i=A.img['b8:'+file];if(i)(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms};};
+    for(const k in FOES){sh8(k,'attack',FOES[k]+'-attack',64,110);sh8(k,'hurt',FOES[k]+'-hurt',64,85);}
+    for(const n of DEMI){const i=A.img['b8:'+n+'-idle'];if(!i)continue; // a demigod's still picture is the first idle frame
+      const c=document.createElement('canvas');c.width=c.height=96;c.getContext('2d').drawImage(i,0,0,96,96,0,0,96,96);
+      A.img['b8still:'+n]=c;map[n]='b8still:'+n;size[n]=96;sh8(n,'idle',n+'-idle',96,270);sh8(n,'attack',n+'-attack',96,115);sh8(n,'hurt',n+'-hurt',96,85);}
     sheet('bogspawn','idle','bog-spawn-idle-48',48,720);sheet('thornling','idle','thornling-idle-48',48,720);
     sheet('ghoul','idle','crypt-ghoul-idle',64,720);sheet('stray','idle','nightmare-idle',64,720);sheet('silkling','idle','silkling-idle',64,720);sheet('stonekin','idle','stone-kin-idle',64,720);
     sheet('mothling','attack','mothling-attack-48',48,120);sheet('mothling','hurt','mothling-hurt-48',48,120);

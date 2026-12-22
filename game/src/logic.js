@@ -1796,7 +1796,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.45.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.46.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

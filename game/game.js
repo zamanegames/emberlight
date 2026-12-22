@@ -2812,7 +2812,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.45.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.46.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3577,9 +3577,10 @@ if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // C
 // art batch 05: which animation frame a figure shows now. attack and hurt play once when a lunge or a hit starts; idle loops
 function animFrame(m){const im=m.userData.baseMap?m.userData.baseMap.image:m.material.map&&m.material.map.image,a=im&&im.anim;if(!a)return null;
   const u=m.userData,now=performance.now()/1000;
-  if(a.hurt&&u.white>(u.pw||0)+.2)u.act={k:'hurt',t:now};else if(a.attack&&u.lunge>(u.pl||0)+.2)u.act={k:'attack',t:now};
-  u.pw=u.white;u.pl=u.lunge;
-  if(u.act){const s=a[u.act.k],i=Math.floor((now-u.act.t)*1000/s.ms);if(i<4)return {img:s.img,cell:s.cell,i};u.act=null;}
+  const big=a.idle&&a.idle.cell===96,atk=u.act&&u.act.k==='attack'; // batch 08: a demigod's attack starts at the wind-up and is not restarted by the lunge
+  if(u.die>0){u.act=null;}else if(a.hurt&&u.white>(u.pw||0)+.2)u.act={k:'hurt',t:now};else if(a.attack&&!(big&&atk)&&(u.lunge>(u.pl||0)+.2||big&&u.wind>(u.pwd||0)+.2))u.act={k:'attack',t:now};
+  u.pw=u.white;u.pl=u.lunge;u.pwd=u.wind;
+  if(u.act){const s=a[u.act.k],i=Math.floor((now-u.act.t)*1000/s.ms);if(s&&i<4)return {img:s.img,cell:s.cell,i};u.act=null;}
   const s=a.idle;return s?{img:s.img,cell:s.cell,i:Math.floor(now*1000/s.ms+m.id%4)%4}:null;}
 const IDLE_T=[[0,.6],[1,.48],[2,.6],[1,.48],[0,.36],[3,.12],[0,.24]];
 function idleCol(t){let x=t%2.88;for(const [c,d] of IDLE_T){if(x<d)return c;x-=d;}return 0;}
@@ -3893,7 +3894,7 @@ function buildWorld(){
     m.userData={base:new THREE.Vector3(),lunge:0,flash:0,die:0,size,sh,white:0,sq:0,kb:new THREE.Vector3(),spr:name,wind:0,windR:5,tell:0};CARDS.push(m);return m;
   }
   const sites=NODES.map(n=>{
-    const m=card(n.id===0?'house':n.event?'wisp':EN[n.enemy].spr,n.boss?2.7:n.id===0?1.7:n.event?1.1:1.55);
+    const m=card(n.id===0?'house':n.event?'wisp':EN[n.enemy].spr,!n.event&&n.id!==0&&spr(EN[n.enemy].spr).art===96?3:n.boss?2.7:n.id===0?1.7:n.event?1.1:1.55); // batch 08 demigods: 96 px frames, three tiles
     m.userData.base.copy(at(n.L,n.c,n.r));m.userData.home=m.userData.base.clone();m.userData.kind=n.event?'wisp':n.enemy||'house';m.userData.L=n.L;return m;});
   const chests=CHESTS.map(([L,c,r])=>{const m=card('chest',1);m.userData.base.copy(at(L,c,r));m.userData.kind='house';m.userData.L=L;return m;});
   const frags=FRAGS.map(([L,c,r])=>{const m=card('frag',1);m.userData.base.copy(at(L,c,r));m.userData.kind='wisp';m.userData.L=L;return m;});
@@ -4300,11 +4301,47 @@ function buildWorld(){
     else if(ty==='earth'){emit(g,{n:14,colors:['#a89878','#7a6a52'],ring:.8,speed:1.6,up:.6,life:.6,size:.15,grav:-5});}
     else if(ty==='arrow'){emit(mid,{n:6,colors:['#c8a878','#8a5a2a','#e8e0d0'],speed:2,life:.35,size:.07,grav:-5});}
   }
+  /* ---- batch 08 (ChatGPT, 22 Dec): fight effects, px/b8/. One layer over either view (the flat one lines the 3D camera up with its picture),
+     so each effect is drawn once. Where a sheet has not loaded, the older effect stays. Picture only: no rules, timing or positions. ---- */
+  const FX8=(()=>{
+    const DEF={'arrow-shot':[32,40],'stone-shot':[32,40],'fire-shot':[32,65],'water-shot':[32,65],'dream-shot':[32,65],slash:[64,42],'heavy-shock':[64,65],'hit-sparks':[64,35],'death-burst':[64,65],'dust-veil':[64,105],undertow:[64,65],kindle:[64,65]};
+    const IMG={};if(!window.NOFX)for(const n in DEF){const i=new Image();i.onload=()=>{IMG[n]=i;};i.src='px/b8/'+n+'-v08.png';}
+    const cv=document.createElement('canvas');cv.id='fx8';cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated';
+    $('fxl').insertAdjacentElement('beforebegin',cv);const X=cv.getContext('2d');
+    let list=[],fightRef=null,dirty=false,lit={}; // a lingering effect waits for the blow that causes it to be shown
+    const has=n=>!!IMG[n]&&!V2.on;
+    const shot=(val,who)=>{const k=who!=='hero'&&S.c&&S.c.key==='hob'&&val==='arrow'?'water':val,n=k+'-shot';return has(n)?n:null;};
+    function add(n,m,h,o){list.push(Object.assign({n,m,h,t:0},o||{}));}
+    const at_=(m,h)=>{const v=m.userData.base.clone();v.y+=m.userData.size*h;return v;};
+    function ev(f,F){if(V2.on)return;const me=f.who==='hero'?hero:F,other=f.who==='hero'?F:hero;
+      if(f.type==='kindle'||f.type==='dust')lit[f.type+(f.who==='hero'?'h':'f')]=true;
+      if(f.type==='shoot'){const n=shot(f.val,f.who);if(n)add(n,me,.55,{to:other,th:.5,d:f.val==='arrow'||f.val==='stone'?.16:.26});}
+      else if(f.type==='slash'&&f.val!=='crush'&&has('slash'))add('slash',F,.5,{flip:hero.userData.base.x>F.userData.base.x});
+      else if(f.type==='hit'){if(f.val>0&&has('hit-sparks'))add('hit-sparks',me,.5);if(f.tag==='heavy'&&f.who!=='hero'&&has('heavy-shock'))add('heavy-shock',me,0);}
+      else if(f.type==='die'&&f.who!=='hero'&&has('death-burst'))add('death-burst',me,.5);
+      else if(f.type==='tide'&&has('undertow'))add('undertow',other,.5,{face:me});}
+    function draw(dt){
+      const ref=arena?S.c||fightRef:null;if(!arena||ref!==fightRef){list=[];lit={};fightRef=ref;}
+      if(!list.length&&!(arena&&S.c&&!V2.on)){if(dirty){X.clearRect(0,0,cv.width,cv.height);dirty=false;}return;}
+      const vw=$('view').clientWidth,vh=$('view').clientHeight,dp=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(vw*dp)||cv.height!==Math.round(vh*dp)){cv.width=Math.round(vw*dp);cv.height=Math.round(vh*dp);}
+      X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,cv.width,cv.height);X.imageSmoothingEnabled=false;dirty=true;
+      const P=v=>{const p=v.clone().project(cam);return [(p.x+1)/2*cv.width,(1-p.y)/2*cv.height];};
+      const tile=m=>{const a=m.userData.base.clone(),b=a.clone();b.x+=1;return Math.hypot(P(b)[0]-P(a)[0],P(b)[1]-P(a)[1])/32;};
+      const put=(n,x,y,i,k,rot,flip)=>{const c=DEF[n][0];X.save();X.translate(x,y);if(rot)X.rotate(rot);X.scale(flip?-k:k,k);X.drawImage(IMG[n],i*c,0,c,c,-c/2,-c/2,c,c);X.restore();};
+      for(const e of list){e.t+=dt;const [c,ms]=DEF[e.n],frames=Math.round(IMG[e.n].width/c),k=tile(e.m);
+        if(e.to){const u=Math.min(1,e.t/e.d),a=P(at_(e.m,e.h)),b=P(at_(e.to,e.th));put(e.n,a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,Math.floor(e.t*1000/ms)%frames,k,Math.atan2(b[1]-a[1],b[0]-a[0]));e.done=u>=1;}
+        else{const i=Math.floor(e.t*1000/ms);if(i>=frames){e.done=true;continue;}const a=P(at_(e.m,e.h));let rot=0;if(e.face){const b=P(at_(e.face,e.h));rot=Math.atan2(b[1]-a[1],b[0]-a[0]);}put(e.n,a[0],a[1],i,k,rot,e.flip);}}
+      list=list.filter(e=>!e.done);
+      // what lingers on a fighter while the status holds
+      const F=foeMesh(),C=S.c;if(C&&F&&S.screen==='combat'&&!V2.on){const t=performance.now();
+        for(const [n,key,on,m] of [['dust-veil','dustf',C.veil,F],['dust-veil','dusth',C.pveil,hero],['kindle','kindlef',C.burn>0,F],['kindle','kindleh',C.pburn>0,hero]]){if(!on)lit[key]=false;else if(lit[key]&&has(n)&&m.visible){const a=P(at_(m,.5));put(n,a[0],a[1],Math.floor(t/DEF[n][1])%8,tile(m));}}}}
+    return {ev,draw,has,shot};})();
   function run(f){
     if(V2.on)V2.ev(f);
     if(PX.on)PX.ev(f);
     applyFx(f);
     const F=foeMesh();if(!F)return;
+    FX8.ev(f,F);
     if(f.type==='fmove'){if(arena){arena.fx=f.val[0];arena.fz=f.val[1];}return;}
     if(f.type==='hmove'){if(arena){arena.hx=f.val[0];arena.hz=f.val[1];}return;}
     if(f.type==='windup'){ // v0.09: anticipation. The hero draws back his weapon; a foe rears up, glows red and shows a "!"
@@ -4315,11 +4352,11 @@ function buildWorld(){
         else{const tip=u.base.clone();tip.x+=face*.35;tip.y+=u.size*.6;emit(tip,{n:4,colors:['#e8e0d0','#ffffff'],speed:.2,life:.2,size:.07,spread:.2});}}
       else{u.windR=1/.3;u.tell=1;sfx('tell');number(me,'!','#ff5a4a','big',-6);emit(top,{n:10,colors:['#ff5a4a','#e04a3a','#ffb0a0'],ring:.6,speed:0,life:.3,size:.1,to:top});}
       return;}
-    if(f.type==='slash'){hitTy=f.val;if(f.val==='crush')return;const tg=F.userData;slash.position.copy(tg.base);slash.position.y+=tg.size*.5;slash.position.z+=.25;slash.userData.t=0;slash.userData.dir=face;slash.visible=true;return;}
+    if(f.type==='slash'){hitTy=f.val;if(f.val==='crush'||FX8.has('slash'))return;const tg=F.userData;slash.position.copy(tg.base);slash.position.y+=tg.size*.5;slash.position.z+=.25;slash.userData.t=0;slash.userData.dir=face;slash.visible=true;return;}
     if(f.type==='shoot'){const from=(f.who==='hero'?hero:F),to=(f.who==='hero'?F:hero),a=from.userData.base.clone(),b=to.userData.base.clone();a.y+=from.userData.size*.55;b.y+=to.userData.size*.5;
       if(f.who==='hero')hitTy=f.val;
       const P={stone:['#8a8680','#c8c4bc','#5a5650'],arrow:['#e8e0d0','#8a5a2a'],fire:['#f0d060','#d8782a','#e04a3a'],water:['#7fc8d8','#cfe4f0','#5a96cc'],air:['#fff6c0','#ffffff'],earth:['#a89878','#7a6a52'],silk:['#f0f0e8','#d8d8d0'],dream:['#dc84e6','#ff8af0','#7a48b0'],prism:['#8ad0f0','#dc84e6']}[f.val]||['#ffffff'];
-      emit(a,{n:f.val==='arrow'?3:f.val==='stone'?2:10,colors:P,to:b,life:.24,size:f.val==='arrow'?.09:f.val==='stone'?.16:.17,spread:.12});emit(a,{n:4,colors:P,to:b,life:.3,size:.07,spread:.3});sfx(f.val==='arrow'||f.val==='stone'?'lunge':f.val==='water'?'h_water':'kindle');from.userData.lunge=.35;return;}
+      if(!FX8.shot(f.val,f.who)){emit(a,{n:f.val==='arrow'?3:f.val==='stone'?2:10,colors:P,to:b,life:.24,size:f.val==='arrow'?.09:f.val==='stone'?.16:.17,spread:.12});emit(a,{n:4,colors:P,to:b,life:.3,size:.07,spread:.3});}sfx(f.val==='arrow'||f.val==='stone'?'lunge':f.val==='water'?'h_water':'kindle');from.userData.lunge=.35;return;}
     const tgt=f.who==='hero'?hero:F,oth=f.who==='hero'?F:hero,u=tgt.userData,mid=u.base.clone();mid.y+=u.size*.5;mid.z-=.2;
     if(f.type==='lunge'){u.lunge=1;u.sq=-.9;}
     else if(f.type==='hit'){const frac=f.val/Math.max(1,f.who==='hero'?S.maxHp:f.fmax),big=frac>=.22||['heavy','weak','charge','opening','deadeye','high','combo','rally','lamplight','backstab','sigil','spellbound','forge'].includes(f.tag);impact(tgt,oth,frac,big);
@@ -4327,7 +4364,7 @@ function buildWorld(){
         {const fl=$('flash'),col={heavy:'255,192,80',combo:'184,104,220',opening:'255,224,112',high:'154,216,255',charge:'255,154,90',rally:'255,140,60',lamplight:'255,216,144',backstab:'232,176,64',sigil:'90,176,240',spellbound:'90,176,240',forge:'240,138,74'}[f.tag]||'240,208,96';fl.style.background='radial-gradient(ellipse at 50% 50%,rgba('+col+',0) 40%,rgba('+col+',.85) 100%)';fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');}
         if(f.tag==='heavy'){shake=Math.max(shake,1.1);stopT=Math.max(stopT,.2);const g=u.base.clone();g.y+=.05;emit(g,{n:26,colors:['#a89878','#7a6a52','#d8c8a0','#ffc050'],ring:1.3,speed:2.6,up:.3,life:.7,size:.18,grow:1.3,alpha:.85});} // v0.40: the Warrior's Heavy lands: a long freeze, a big shake, the ground jumps
         if(f.tag==='combo'){slash.position.copy(u.base);slash.position.y+=u.size*.55;slash.position.z+=.25;slash.userData.t=0;slash.userData.dir=-face;slash.visible=true;}sfx(f.tag);}
-      emit(mid,{n:big?22:12,colors:f.who==='hero'?['#ffffff','#ff6a5a','#e04a3a']:['#ffffff','#ffe0a0','#ff9a5a'],speed:big?3.6:2.6,life:.45,size:big?.17:.13,grav:-5});
+      if(!FX8.has('hit-sparks'))emit(mid,{n:big?22:12,colors:f.who==='hero'?['#ffffff','#ff6a5a','#e04a3a']:['#ffffff','#ffe0a0','#ff9a5a'],speed:big?3.6:2.6,life:.45,size:big?.17:.13,grav:-5});
       if(big){emit(mid,{n:12,colors:['#ffffff','#fff6c0'],ring:.35,speed:2.2,life:.25,size:.1});if(f.who==='hero'){const fl=$('flash');fl.style.background='radial-gradient(ellipse at 50% 50%,rgba(255,40,30,0) 35%,rgba(220,30,20,.95) 100%)';fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');}sfx('crit');}
       if(f.who!=='hero'&&hitTy){typedHit(hitTy,tgt,mid,big);hitTy=null;}
       number(tgt,'-'+f.val,f.who==='hero'?'#ff6a5a':big?'#ffd060':'#ffffff',big?'big':'');
@@ -4408,7 +4445,7 @@ function buildWorld(){
     else if(!still&&m!==hero&&m!==bell){
       const k=u.kind,ph=u.base.x*1.3;
       if(k==='wisp'){m.position.y+=.25+Math.sin(ms/350+ph)*.12;const s=1+Math.sin(ms/220+ph)*.08;m.scale.set(s,s,1);}
-      else if(k==='vessa'||k==='mothling'||k==='skarn'){m.position.y+=.2+Math.sin(ms/260+ph)*.1;m.scale.set(1-.22*Math.abs(Math.sin(ms/130+ph)),1,1);}
+      else if(k==='vessa'||k==='mothling'||k==='skarn'){m.position.y+=.2+Math.sin(ms/260+ph)*.1;if(!(base&&base.image&&base.image.anim&&base.image.anim.idle&&base.image.anim.idle.cell===96))m.scale.set(1-.22*Math.abs(Math.sin(ms/130+ph)),1,1);}
       else if(k==='oruun')m.scale.set(1,1+Math.sin(ms/900)*.04,1);
       else if(k!=='house')m.scale.set(1,1+Math.sin(ms/480+ph)*.035,1);
     }else if(m!==hero)m.scale.y=1;
@@ -4581,7 +4618,7 @@ function buildWorld(){
     const kind=t=>'~Fb'.includes(t)?'W':':hisvq"G'.includes(t)?'D':'G';
     /* ---- batch 06 (ChatGPT, 22 Dec): male Warrior, ground, water, bridge and shore dressing, px/b6/. Anything that fails to load keeps the older drawing. ---- */
     const B6={},B6_HAND={"walk":[[[43,41,1],[43,38,1],[43,38,1],[43,40,1],[43,42,1],[43,44,1],[43,42,1],[43,40,1],[43,38,1]],[[32,41,0],[26,38,0],[28,38,0],[32,40,0],[36,42,0],[38,44,0],[36,42,0],[32,40,0],[28,38,0]],[[21,41,0],[21,38,0],[21,38,0],[21,40,0],[21,42,0],[21,44,0],[21,42,0],[21,40,0],[21,38,0]],[[32,41,0],[38,38,0],[36,38,0],[32,40,0],[28,42,0],[26,44,0],[28,42,0],[32,40,0],[36,38,0]]],"slash":[[[44,35,1],[47,23,1],[43,14,1],[32,10,1],[19,23,1],[19,34,1]],[[25,35,0],[34,19,0],[21,16,0],[8,33,0],[15,44,0],[23,40,0]],[[21,34,0],[17,21,0],[22,16,0],[36,30,0],[44,40,0],[36,40,0]],[[39,35,0],[30,19,0],[43,16,0],[56,33,0],[49,44,0],[41,40,0]]],"shoot":[[[43,40,1],[44,37,1],[45,33,1],[46,29,1],[46,26,1],[46,23,1],[45,21,1],[45,20,1],[45,20,1],[46,18,1],[47,24,1],[46,30,1],[44,36,1]],[[28,40,0],[25,37,0],[22,34,0],[18,31,0],[15,29,0],[14,28,0],[13,27,0],[13,27,0],[13,27,0],[16,26,0],[16,30,0],[20,34,0],[24,38,0]],[[22,46,0],[23,43,0],[24,40,0],[25,37,0],[26,35,0],[26,34,0],[26,33,0],[26,33,0],[26,33,0],[26,32,0],[26,36,0],[24,40,0],[23,44,0]],[[36,40,0],[39,37,0],[42,34,0],[46,31,0],[49,29,0],[50,28,0],[51,27,0],[51,27,0],[51,27,0],[48,26,0],[48,30,0],[44,34,0],[40,38,0]]],"spellcast":[[[40,39,1],[45,33,1],[46,22,1],[44,12,1],[47,16,1],[50,26,1],[42,37,1]],[[24,39,0],[19,33,0],[18,22,0],[24,12,0],[17,16,0],[14,26,0],[22,37,0]],[[24,39,0],[19,33,0],[18,22,0],[24,12,0],[17,16,0],[14,26,0],[22,37,0]],[[40,39,0],[45,33,0],[46,22,0],[40,12,0],[47,16,0],[50,26,0],[42,37,0]]]};
-    if(!window.NOFX)["dirt-1","dirt-2","dirt-3","dirt-4","dirt-5","dirt-6","sand-1","sand-2","sand-3","sand-4","sand-5","sand-6","grass-1","grass-2","grass-3","grass-4","grass-outer","grass-inner","river-47","lake-47","marsh-47","timber-bridge","river-current-1","river-current-2","river-current-3","lake-current-1","lake-current-2","lake-current-3","marsh-current-1","marsh-current-2","marsh-current-3","bollard","driftwood","lantern","stones","leaves","leaves-motion","lily","lily-motion","reeds","reeds-motion","sedge","sedge-motion","falling-leaf","fireflies","fish-rise","fish-shadow","foam-wake","mist-thread","star-glints","lantern-reflection","warrior-m-walk","warrior-m-slash","warrior-m-shoot","warrior-m-spellcast","warrior-m-hurt"].forEach(n=>{const i=new Image();i.onload=()=>{B6[n]=i;ground=null;};i.src='px/b6/'+n+'-v06.png';});
+    if(!window.NOFX)["marsh-wisp","dirt-1","dirt-2","dirt-3","dirt-4","dirt-5","dirt-6","sand-1","sand-2","sand-3","sand-4","sand-5","sand-6","grass-1","grass-2","grass-3","grass-4","grass-outer","grass-inner","river-47","lake-47","marsh-47","timber-bridge","river-current-1","river-current-2","river-current-3","lake-current-1","lake-current-2","lake-current-3","marsh-current-1","marsh-current-2","marsh-current-3","bollard","driftwood","lantern","stones","leaves","leaves-motion","lily","lily-motion","reeds","reeds-motion","sedge","sedge-motion","falling-leaf","fireflies","fish-rise","fish-shadow","foam-wake","mist-thread","star-glints","lantern-reflection","warrior-m-walk","warrior-m-slash","warrior-m-shoot","warrior-m-spellcast","warrior-m-hurt"].forEach(n=>{const i=new Image();i.onload=()=>{B6[n]=i;ground=null;};i.src='px/b6/'+n+'-v06.png';});
     const have=(...n)=>n.every(k=>B6[k]);
     const MASKS=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,23,27,31,38,39,46,47,55,63,76,77,78,79,95,110,111,127,137,139,141,143,155,159,175,191,205,207,223,239,255];
     const STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4641,6 +4678,33 @@ function buildWorld(){
     if(!window.NOFX)B7N.forEach(n=>{const i=new Image();i.onload=()=>{B7[n]=i;};i.src='px/b7/'+n+'.png';});
     const DEEPNEED=['deep-stone','deep-wall','deep-trim','deep-water','deep-crystal','tactics','feature-coals','feature-shard','feature-rock'];
     const DEEPB5=['ascent','glow-moss-1','glow-moss-2','glow-moss-3','deep-column','deep-rock','deep-mushrooms','deep-web-gate','deep-rubble'];
+    /* ---- batch 08 (ChatGPT, 22 Dec): surface scenery and earned landmarks, px/b8/. Each falls back to the older drawing. ---- */
+    const B8={},B8N=['gate','grave-1','grave-2','grave-3','grave-4','grave-5','statue','pine-1','pine-2','rock-64x64','rock-64x32','rock-32x32','bush-1','bush-2','bush-3','bush-4','bush-5','bush-6','reeds-1','reeds-2','crop-1','crop-2','crop-3','mushrooms-1','mushrooms-2','mushrooms-3','fence','kiln','mill','sails','lamp','well','hedge','belltower'];
+    if(!window.NOFX)B8N.forEach(n=>{const i=new Image();i.onload=()=>{B8[n]=i;};i.src='px/b8/'+n+'-v08.png';});
+    const LANDMARK={vessa:'lamp',hob:'well',brakka:'hedge',aldous:'belltower'};
+    const stand=(n,x,by)=>{const i=B8[n];if(!i)return false;g.drawImage(i,Math.round(x-i.width/2),Math.round(by-i.height));return true;}; // bottom centre on the foot point
+    const pick=(p,n,s)=>n+'-'+(1+Math.floor(hsh(p.c,p.r,s)*({bush:6,reeds:2,crop:3,mushrooms:3})[n]));
+    function scenery(p,sx,sy,t){
+      if(p.f==='tree'&&(p.k==='pine'||p.k==='pine2'))return stand(p.k==='pine'?'pine-1':'pine-2',sx+16+Math.sin(t*1.2+p.c*.7)*.6,sy+4);
+      if(p.f==='img'){const s=p.s,x=sx+16;
+        if(p.t==='o'&&p.im==='rocks')return stand('rock-'+s[2]+'x'+s[3],x,sy+4);
+        if(p.t==='g')return stand('grave-'+(1+Math.floor(hsh(p.c,p.r,7)*5)),x,sy+4);
+        if(p.t==='i')return stand('statue',x,sy+4);
+        if(p.t==='r')return stand(pick(p,'reeds',31),x,sy+4);
+        if(p.t==='"')return stand(pick(p,'crop',32),x+Math.round(Math.sin(t*1.6+p.c)),sy+4);
+        if(p.t==='.'&&p.im==='mush')return stand(pick(p,'mushrooms',33),x,sy+4);
+        if(p.t==='.'&&p.im==='plants')return stand(pick(p,'bush',34),x,sy+4);
+        return false;}
+      if(p.f==='bush'){if(p.gate&&gateGone(p.c,p.r))return true;if(![1,2,3,4,5,6].every(n=>B8['bush-'+n]))return false;
+        for(let n=0;n<p.n;n++)stand('bush-'+(1+Math.floor(hsh(p.c,p.r,20+n)*6)),sx+10+n*(p.n>2?10:14)+hsh(p.c,p.r,n)*4,sy+2+(n%2)*3);return true;}
+      if(p.f==='fence')return stand('fence',sx+16,sy+2);
+      if(p.f==='kiln')return stand('kiln',sx+16,sy+4); // its fire is in the drawing
+      if(p.f==='gate')return gateGone(p.c,p.r)||stand('gate',sx+16,sy+2);
+      if(p.f==='mill'&&B8.mill&&B8.sails){const x=Math.round(sx+16-64),y=Math.round(sy-112);g.drawImage(B8.mill,x,y);g.save();g.translate(x+98,y+44);g.rotate(STILL?0:t*.8);g.drawImage(B8.sails,-48,-48);g.restore();return true;}
+      return false;}
+    /* the marsh wisp (batch 06 drawing): one patch of water north of the crossing, at night */
+    function drawWisp(t){const i=B6['marsh-wisp'],c=5,r=28,seen=S.seen&&S.seen.s;
+      if(!i||S.screen!=='map'||!night()||!seen||seen[r*W+c]!=='1'||T(c,r)!=='~')return;cellOf(i,STILL?0:Math.floor(t/.18)%8,32,32,c*TS-camX,r*TS-camY);}
     /* is everything there for this place? 'deep', or a champion's key. If not, the game keeps the older 3D view. */
     const can=k=>k==='deep'?DEEPNEED.every(n=>B7[n])&&!!window.ART&&DEEPB5.every(n=>ART.img['b5:'+n])
       :!!(B7[k+'-den']&&B7[k+'-arch']&&B7.flame&&B7.tactics&&B7['feature-coals']&&B7['feature-shard']&&B7['feature-rock']);
@@ -4712,7 +4776,7 @@ function buildWorld(){
     // Emberfall art by ChatGPT (22 Dec, Lantern Gothic, batch 1), cut to game size by Claude: px/emberfall.png
     const EF={cd:[0,34,94,94],cn:[96,34,94,94],ta:[192,29,94,99],tar:[288,29,94,99],tb:[384,22,94,106],tbg:[480,22,94,106],eb:[576,82,40,46],ef:[618,92,24,36]};let NK=0;
     const BUSH=[[0,0],[32,0],[64,0],[96,0],[128,0],[0,32],[32,32],[64,32],[96,32],[128,32]];
-    function buildProps(){const P=[];const add=(c,r,y,f,o)=>P.push(Object.assign({c,r,y,f},o||{}));
+    function buildProps(){const P=[];const add=(c,r,y,f,o)=>P.push(Object.assign({c,r,y,f,t:T(c,r)},o||{}));
       for(let r=0;r<HH;r++)for(let c=0;c<W;c++){const t=T(c,r),h=hsh(c,r,7),X0=c*TS,Y0=r*TS;
         switch(t){
           case 't':add(c,r,Y0+28,'tree',{k:['ta','tar','tb','tbg'][Math.floor(h*4)],fl:hsh(c,r,11)<.5,art:window.ART&&hsh(c,r,19)<.3?(hsh(c,r,20)<.5?'birch':'rowan'):null});break;
@@ -4740,6 +4804,7 @@ function buildWorld(){
       return P;}
     function gateGone(c,r){const lay=LAY.s;return !!(lay&&lay.gated.find(q=>q.c===c&&q.r===r&&q.gone));}
     function drawProp(p,t){const sx=p.c*TS-camX,sy=p.y-camY;
+      if(scenery(p,sx,sy,t))return;
       switch(p.f){
         case 'tree':{const sw=Math.sin(t*1.2+p.c*.7)*.6;const ni=p.art&&window.ART&&ART.img[p.art];if(ni){g.drawImage(ni,Math.round(sx+16-48+sw),Math.round(sy+4-112));break;}if(EF[p.k]){const e=EF[p.k];efDraw(e,sx+16+sw,sy+4,p.fl);}else{const s=TR[p.k];g.drawImage(IMG.trees,s[0],s[1],s[2],s[3],Math.round(sx+16-48+sw),Math.round(sy-s[3]+6),s[2],s[3]);}
           if(p.apple){g.fillStyle='#d8301c';for(let n=0;n<5;n++)g.fillRect(Math.round(sx+16-28+hsh(p.c,p.r,n)*56),Math.round(sy-90+hsh(p.r,p.c,n)*50),2,2);}break;}
@@ -4821,6 +4886,7 @@ function buildWorld(){
     function tint(img,sx,sy,sz,col){tx.clearRect(0,0,192,192);tx.globalCompositeOperation='source-over';tx.drawImage(img,sx,sy,sz,sz,0,0,sz,sz);tx.globalCompositeOperation='source-in';tx.fillStyle=col;tx.fillRect(0,0,sz,sz);tx.globalCompositeOperation='source-over';}
     /* ---- every other figure: the 3D view's cards, drawn flat at their place ---- */
     function cardDraw(m,yRef,ghost){const u=m.userData,im=m.material.map&&m.material.map.image;if(!im)return;const ga=g.globalAlpha;
+      if(u.mk&&LANDMARK[u.mk]&&stand(LANDMARK[u.mk],u.base.x*TS-camX,(u.base.z+.1)*TS-camY))return;
       const sz=u.size,k=sz>=2.2?2:sz>=1.45?1.5:1,w=im.art||32*k,h=w*Math.max(.04,m.scale.y),flip=m.scale.x<0; // im.art: ChatGPT art
       const x=m.position.x*TS-camX,y=(u.base.z+.1)*TS-camY,lift=Math.max(0,(m.position.y-u.base.y))*TS;
       if(!ghost&&m.userData.sh&&m.userData.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(u.base.x*TS-camX,y,w*.32,3.5,0,0,7);g.fill();}
@@ -4849,15 +4915,15 @@ function buildWorld(){
     function fpos(){const F=foeMesh();return F?[F.userData.base.x*TS,(F.userData.base.z+.1)*TS,F.userData.size]:[H.x,H.y,1];}
     function ev(f){if(!on)return;const F=fpos();
       if(f.who==='hero'&&(f.type==='windup'||f.type==='lunge')&&H.act<0){H.act=0;const dx=F[0]-H.x,dy=F[1]-H.y;H.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2);}
-      if(f.type==='shoot'){const me=f.who==='hero',a=me?[H.x,H.y-30]:[F[0],F[1]-F[2]*20],b=me?[F[0],F[1]-F[2]*18]:[H.x,H.y-26];projs.push({k:f.val,x0:a[0],y0:a[1],x1:b[0],y1:b[1],t:0,d:f.val==='arrow'||f.val==='stone'?.16:.26});}
-      if(f.type==='slash'){const me=f.who==='hero';const tg=me?[F[0],F[1]-F[2]*16]:[H.x,H.y-24];arcs.push({x:tg[0],y:tg[1],t:0,dir:me?(H.x<F[0]?1:-1):(F[0]<H.x?1:-1)});}
-      if(f.type==='hit'){const me=f.who==='hero';if(me){H.hurt=.35;shake=Math.max(shake,5);burst(H.x,H.y-26,16,['#ff6a50','#ffffff','#ffb0a0'],70);}else{const big=f.val/Math.max(1,f.fmax||1)>=.18||!!f.tag;shake=Math.max(shake,big?6:3);burst(F[0],F[1]-F[2]*16,big?34:20,COL[S.style==='magic'?'fire':S.style==='ranged'?'arrow':'air'],big?110:80);}}
+      if(f.type==='shoot'&&!FX8.shot(f.val,f.who)){const me=f.who==='hero',a=me?[H.x,H.y-30]:[F[0],F[1]-F[2]*20],b=me?[F[0],F[1]-F[2]*18]:[H.x,H.y-26];projs.push({k:f.val,x0:a[0],y0:a[1],x1:b[0],y1:b[1],t:0,d:f.val==='arrow'||f.val==='stone'?.16:.26});}
+      if(f.type==='slash'&&!FX8.has('slash')){const me=f.who==='hero';const tg=me?[F[0],F[1]-F[2]*16]:[H.x,H.y-24];arcs.push({x:tg[0],y:tg[1],t:0,dir:me?(H.x<F[0]?1:-1):(F[0]<H.x?1:-1)});}
+      if(f.type==='hit'){const me=f.who==='hero';if(me){H.hurt=.35;shake=Math.max(shake,5);if(!FX8.has('hit-sparks'))burst(H.x,H.y-26,16,['#ff6a50','#ffffff','#ffb0a0'],70);}else{const big=f.val/Math.max(1,f.fmax||1)>=.18||!!f.tag;shake=Math.max(shake,big?6:3);if(!FX8.has('hit-sparks'))burst(F[0],F[1]-F[2]*16,big?34:20,COL[S.style==='magic'?'fire':S.style==='ranged'?'arrow':'air'],big?110:80);}}
       if(f.type==='mark'){const me=f.who==='hero',x=me?H.x:F[0],y=me?H.y:F[1]; // v0.40: the Warrior's Heavy, read on the pixel map
         if(f.val==='heavyup'){charge=.6;for(let i=0;i<22;i++){const a=i/22*6.28;ps.push({x:x+Math.cos(a)*26,y:y-14+Math.sin(a)*12,vx:-Math.cos(a)*40,vy:-Math.sin(a)*20,c:['#ffd070','#ffb040','#fff6c0'][i%3],life:.5,age:0,s:2});}}
         else if(f.val==='offbal'){burst(x,y-28,14,['#ff6a5a','#ffd0b0'],60);rings.push({x,y,t:0,d:.35,r:16,col:'255,90,80'});}
         else if(f.val==='reels'){for(let i=0;i<3;i++)ps.push({x:x-8+i*8,y:y-F[2]*32-6,vx:(i-1)*16,vy:-18,c:'#ffe070',life:.7,age:0,s:2});}}
       if(f.type==='hit'&&f.tag==='heavy'&&f.who!=='hero'){shake=Math.max(shake,12);flash=Math.max(flash,.25);rings.push({x:F[0],y:F[1],t:0,d:.5,r:46,col:'255,200,90'});rings.push({x:F[0],y:F[1],t:-.12,d:.5,r:30,col:'255,240,200'});burst(F[0],F[1]-4,30,['#a89878','#7a6a52','#d8c8a0'],120);}
-      if(f.type==='die'&&f.who!=='hero'){flash=.5;burst(F[0],F[1]-20,60,['#ffffff','#fff0c0','#c8c0b0'],140);}}
+      if(f.type==='die'&&f.who!=='hero'){flash=.5;if(!FX8.has('death-burst'))burst(F[0],F[1]-20,60,['#ffffff','#fff0c0','#c8c0b0'],140);}}
     /* ---- taps ---- */
     function tile(e){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*BW+camX,y=(e.clientY-b.top)/b.height*BH+camY;return [Math.floor(x/TS),Math.floor(y/TS)];}
     cv.addEventListener('click',e=>{if(!on)return;const [c,r]=tile(e);
@@ -4897,6 +4963,7 @@ function buildWorld(){
         const god=tt==='~'&&((c-16)/5.5)**2+((r-3)/2)**2<1;
         for(let n=0;n<2;n++){if(Math.sin(t*2.6+c*1.3+r*2.1+n*2)>.55){g.fillStyle=god?'rgba(230,200,255,.8)':'rgba(200,235,240,.55)';g.fillRect(x0+4+Math.floor(hsh(c,r,n)*20),y0+6+n*12,4+n*2,1);}}
         if(god&&hsh(c,r,Math.floor(t*2))>.8){g.fillStyle='#fff';g.fillRect(x0+Math.floor(hsh(c,r,40)*30),y0+Math.floor(hsh(c,r,41)*30),1,1);}}
+      if(surf&&!fight)drawWisp(t);
       // the dream
       if(surf&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
       // a fight: the ground outside the arena sinks into shadow (the 3D stage mesh), then move and danger tiles (the overlay mesh)
@@ -5126,6 +5193,7 @@ function buildWorld(){
     ORU.update(ms/1000,dt,F);
     LU.uLan.value.x=hero.position.x;LU.uLan.value.y=hero.position.z-.12; // visuals pass: the lantern walks with the hero
     if(V2.on)V2.draw(ms,dt,hero,F);else if(PX.on)PX.draw(ms,dt,hero.userData,F,fight);else PP.draw(still?0:ms);
+    FX8.draw(dt);
   }
   $('gl').addEventListener('click',e=>{
     if(S.screen==='combat'&&!busy){const b=$('gl').getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},cam);

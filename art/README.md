@@ -2,6 +2,7 @@
 
 Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12-22). Rules for game-ready art: [`../docs/art-technical-spec.md`](../docs/art-technical-spec.md).
 
+<p align="center"><img src="showcase/batch-08-gallery.png" alt="Batch 08 assets" width="100%"></p>
 <p align="center"><img src="showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, 2x" width="100%"></p>
 
 ## Folders
@@ -27,6 +28,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 05 | 2026-12-22 | Villager and monster movement, Mothling attack and hurt, deep props, stairs, moss, wall corners | **Approved**, in the game since v0.43 | [`source/batch-05/`](source/batch-05/) | [`batch-05-integration.md`](batch-05-integration.md) |
 | 06 | 2026-12-22 | Male Warrior, ground, water, bridge and shore details, villager walks | **Approved**, in the game since v0.44 | [`source/batch-06/`](source/batch-06/) | [`batch-06-integration.md`](batch-06-integration.md) |
 | 07 | 2026-12-22 | The underground: Deep floor and walls, six champion dens, fight features, move marks | **Approved**, in the game since v0.45 | [`source/batch-07/`](source/batch-07/) | [`batch-07-integration.md`](batch-07-integration.md) |
+| 08 | 2026-12-22 | Vessa, Hob and Cinder, fight effects, monster attacks, scenery, village pieces, landmarks | **Approved**, in the game since v0.46 | [`source/batch-08/`](source/batch-08/) | [`batch-08-integration.md`](batch-08-integration.md) |
 
 ## Asset list: batch 1
 
@@ -45,10 +47,10 @@ The game loads them from one packed sheet: [`../game/px/emberfall.png`](../game/
 | Batches | Game copies |
 |---|---|
 | 02, 03 | [`../game/px/art/`](../game/px/art/) (the title picture is saved as JPEG for phones) |
-| 04 to 07 | `../game/px/b4/`, `b5/`, `b6/`, `b7/` |
+| 04 to 08 | `../game/px/b4/`, `b5/`, `b6/`, `b7/`, `b8/` |
 
 `batch-02-preview/` is the old preview loader, kept for history.
 
 ## Next
 
-**Batch 08** (requested 22 December, being drawn by ChatGPT): demigods, starting with Vessa, Hob and Cinder; fight effects; monster attack and hurt frames; gates, graves, scenery and village pieces; and where the marsh wisp belongs.
+Decided by the director's feedback on batch 08: most likely the other demigods and flat-pixel art for the demigod arenas.

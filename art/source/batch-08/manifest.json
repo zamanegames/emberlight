@@ -1,0 +1,3507 @@
+{
+ "message_to_claude": "Claude, director forwarding authorizes full implementation of Batch 08 in the live game. Keep 07 independent and intact. No other demigods or Oruun until director feedback. The available repository snapshot was zamanegames/emberlight v0.44, before the 07 renderer report. Reconcile with your latest working code. Read metadata and per-asset records. Save unpack_python as unpack08.py and run python unpack08.py FILE.json once with Pillow in a fresh directory. Assets only are runtime files. Keep previews, package and personal data out of deployment. Flag any secrets or personal data before public posting.\n\nA. Register px/b8 strips with the asset loader. Bind vessa, hob, cinder by actual enemy key, both world encounters and their own fights. In src/px.js cardDraw or current actor equivalent crop one cell BEFORE sizing, flipping, tinting or drawing a ghost. Use the same cell in any remaining src/world.js Three.js card texture or UV path. Do not route these fights into the champion den. Use native 96 width at 32px world scale, anchored to actor feet. Preserve depth and avoid shrinking to standard mob width. Idle loops. Attack begins on committed windup, contact or release at zero-based 2, recover at 3. Do not restart at lunge and shoot if already playing. Hurt on real damage, never on a miss. Defeat overrides hurt, then resume idle only for living actors. Use event clock, not simulation turns. Keep current action duration and damage timing.\n\nB. Hook existing combat events in PX.ev and any equivalent non-PX path, using one rendering path per event. Replace matching arcs, projectiles and particle dots only after textures load. Keep gameplay, targeting, status counters, telegraphs, screen shake and text. Sample shot frames across existing flight duration. Rotate right-facing shots around centre using atan2(targetY-startY,targetX-startX). Map arrow/stone/fire/water/dream directly except Hob's ranged spit uses water visually even when emitted as arrow. Preserve unprovided silk and other fallbacks. Slash on melee arc, shock on actual heavy impact, sparks on damage, death burst once. Dust veil follows protected actor until veil clears, kindle follows affected actor until burn clears. Draw undertow once pointing victim to caster when an actual pull is shown. Never move an actor from visual code. For inherited abilities use the actual target and status, not enemy identity alone. Clear visual queues on exit, interruption and new fight.\n\nC. Patch regular keys only. Keep Batch 05 idles. All use 64px sources at (32,60) feet. Existing 48px displays take one native frame scaled once to 48 with pivot (24,45). No extra derivatives. Never apply to champions or Mothling.\n\nD/E. In surface buildProps and drawProp preserve deterministic hsh choices, gateGone, original occupancy, draw order and existing sort y. Map existing props using each record. Graves use index floor(h*5)+1. Preserve existing p and o size choices, plants on r and crop rows, shrub and mushroom scatter. Keep Batch 06 animated shoreline reeds. Replace existing campfire slot only, frame floor(t*10)%5. Kiln contains a fire mouth, remove duplicate generic flame there. Mill body placement at sx+16-64, sy-112. Translate to body top left plus (98,44), rotate sails at existing t*0.8 radians about their centre and draw at (-48,-48). Replace old stroke sails. Keep smoothing off. Keep existing light system. Retain all required credits for remaining third party assets.\n\nF. Replace existing mark sprites only when hasMark(key) is true. Use live landmark coordinates if they moved. No second placement. Taking a relic alone does not display its landmark. Cinder's hearthstone stays untouched.\n\nBatch 06 marsh-wisp-v06.png already supplied. Reuse its original 256x32 strip, 8 frames at 180 ms, centre anchor 16,16. Register with B6 if omitted. Proposed visual placement on the v0.44 surface, single instance at zero-based column 5 row 28, the ~ water beside the island immediately north of the F crossing. Centre at world (176,912) before camera subtraction. Only while S.L==='s', S.screen==='map', night() (21:00 inclusive to 05:00 exclusive), tile currently visible and still marsh water. Suppress during fights, menus, hidden fog, daylight and NOFX. Frame 0 for still mode. Draw after ripples and before foreground reeds and actors. No interaction, light source, loot or collision. New cosmetic time and location condition only. If map changed skip invalid site and report.\n\nBuild from sources. No gameplay, playthroughs, smoke tests, screenshots or retry loops. A brief static reference check and normal build suffice. Keep fallback on a blocker, report it once and continue unrelated work. Leave gameplay checks to scheduled reviews. Update live game, GitHub, README, daily log and integration record through the normal workflow. Distinguish built, published and actually tested. Report commit and deployment status.",
+ "batch": "08",
+ "metadata": {
+  "version": "08",
+  "units": "Native RGBA px. Zero-based source top-left xy. Anchor relative to single cell. Frame_ms nominal. Static 0. No padding. Nearest sampling.",
+  "groups": {
+   "A": "Three demigod style tests",
+   "B": "Fight FX",
+   "C": "Regular enemies",
+   "D": "Structures and fire",
+   "E": "Scenery",
+   "F": "Earned landmarks"
+  },
+  "marsh_wisp": "Batch 06 marsh-wisp-v06.png already supplied. Reuse its original 256x32 strip, 8 frames at 180 ms, centre anchor 16,16. Register with B6 if omitted. Proposed visual placement on the v0.44 surface, single instance at zero-based column 5 row 28, the ~ water beside the island immediately north of the F crossing. Centre at world (176,912) before camera subtraction. Only while S.L==='s', S.screen==='map', night() (21:00 inclusive to 05:00 exclusive), tile currently visible and still marsh water. Suppress during fights, menus, hidden fog, daylight and NOFX. Frame 0 for still mode. Draw after ripples and before foreground reeds and actors. No interaction, light source, loot or collision. New cosmetic time and location condition only. If map changed skip invalid site and report.",
+  "source_basis": "Vessa B, Hob A, Maudie B from original triptychs. New sprite interpretations. Attack row shared per boss. No separate spell animation.",
+  "limitations": "Static validation only. Exact renderer after 07 unverified. Landmark positions and effect dispatch based on v0.44. No additional requested group outstanding.",
+  "batch09": "Await director review of these three before other nine or Oruun. Resolve integration feedback first."
+ },
+ "assets": [
+  {
+   "name": "vessa-idle-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 4830,
+   "sha256": "c24503a68ea5696fe162bcedfccf7375a98eb46cd740723c34bc74534f5e6b48",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 270,
+   "loop": true,
+   "where": "vessa encounter and existing vessa actor",
+   "when": "idle",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vessa-attack-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 6809,
+   "sha256": "e052721198e0fb480d46ccc287decadc5303ef22ae78c11e404d711c64090cb7",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 115,
+   "loop": false,
+   "where": "vessa encounter and existing vessa actor",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vessa-hurt-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 6228,
+   "sha256": "099d9688445ddc1c976c5a47387b12321bc062f070e9691630060c232a28be1c",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "vessa encounter and existing vessa actor",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hob-idle-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 4662,
+   "sha256": "c33d6fa96f727c0c0bea32692f53ea732322f7b42114935f0da8ee1c16e5d7d4",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 270,
+   "loop": true,
+   "where": "hob encounter and existing hob actor",
+   "when": "idle",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hob-attack-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 6191,
+   "sha256": "da94fa84e7208fcb88bb359af3918bc6f51bdc8b67ba03d909b36debbc15e384",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 115,
+   "loop": false,
+   "where": "hob encounter and existing hob actor",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hob-hurt-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 5268,
+   "sha256": "5568e8b1d1dee28397ee5442ee5d07cf5cc3fd423aa6016a9e656502b7b509fb",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "hob encounter and existing hob actor",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cinder-idle-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 3765,
+   "sha256": "220dc451199249c2122cf9e58d54f9327106de8386de74c4fd0c8c1ac85a2e59",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 270,
+   "loop": true,
+   "where": "cinder encounter and existing cinder actor",
+   "when": "idle",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cinder-attack-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 5647,
+   "sha256": "ffa223a46578581dbc1a0aaed77f8c01ff13704e7aa1d086b8a000d7c0a25079",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 115,
+   "loop": false,
+   "where": "cinder encounter and existing cinder actor",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cinder-hurt-v08.png",
+   "canvas": [
+    384,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 4915,
+   "sha256": "1ab9b8046183d2ac8e38f7827c2ff04a2b6b9f50ffd1f0d6809976e18f324896",
+   "group": "A",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    96
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "cinder encounter and existing cinder actor",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      288,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "arrow-shot-v08.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 309,
+   "sha256": "2dd44ce33e736dc116c45e7b97291ec90cb09be53c9e416ac5485f18fc8cf1b6",
+   "group": "B",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    16
+   ],
+   "frames": 4,
+   "frame_ms": 40,
+   "loop": false,
+   "where": "Projectile from attacker to target",
+   "when": "shoot arrow",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      32,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "stone-shot-v08.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 363,
+   "sha256": "14669330c21487184f7b897f2b1f1d79294fd49b9f818951884706686fdf99a6",
+   "group": "B",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    16
+   ],
+   "frames": 4,
+   "frame_ms": 40,
+   "loop": false,
+   "where": "Projectile from attacker to target",
+   "when": "shoot stone",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      32,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fire-shot-v08.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 545,
+   "sha256": "f66344c1345ef473727d9c262c9d476375de128d69c3b71a1e1ac12367224753",
+   "group": "B",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    16
+   ],
+   "frames": 4,
+   "frame_ms": 65,
+   "loop": false,
+   "where": "Projectile from attacker to target",
+   "when": "shoot fire",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      32,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "water-shot-v08.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 550,
+   "sha256": "271dd416d3f4141bfd802a1d28e0895ca2d9e214fa6a51e7d242387e3efedb2f",
+   "group": "B",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    16
+   ],
+   "frames": 4,
+   "frame_ms": 65,
+   "loop": false,
+   "where": "Projectile from attacker to target",
+   "when": "shoot water",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      32,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dream-shot-v08.png",
+   "canvas": [
+    128,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 573,
+   "sha256": "51da282d88b6eb4ea535361536abc34c7770ddc470e4daa1955fbb7f67359638",
+   "group": "B",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    16
+   ],
+   "frames": 4,
+   "frame_ms": 65,
+   "loop": false,
+   "where": "Projectile from attacker to target",
+   "when": "shoot dream",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      32,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slash-v08.png",
+   "canvas": [
+    384,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 952,
+   "sha256": "a6f0d46a4535f241944003324a749dd6bb90a75312532e17e27e390b6743a3eb",
+   "group": "B",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 6,
+   "frame_ms": 42,
+   "loop": false,
+   "where": "Target torso, mirror toward attack",
+   "when": "slash",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      256,
+      0
+     ]
+    },
+    {
+     "column": 5,
+     "row": 0,
+     "xy": [
+      320,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "heavy-shock-v08.png",
+   "canvas": [
+    512,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 1238,
+   "sha256": "fd7c77b4c12419d205aa491c9363160847640648d83f52e676eabc08847a733f",
+   "group": "B",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 8,
+   "frame_ms": 65,
+   "loop": false,
+   "where": "Contact at feet",
+   "when": "Heavy contact only",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      256,
+      0
+     ]
+    },
+    {
+     "column": 5,
+     "row": 0,
+     "xy": [
+      320,
+      0
+     ]
+    },
+    {
+     "column": 6,
+     "row": 0,
+     "xy": [
+      384,
+      0
+     ]
+    },
+    {
+     "column": 7,
+     "row": 0,
+     "xy": [
+      448,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hit-sparks-v08.png",
+   "canvas": [
+    512,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 734,
+   "sha256": "833a75744d77bec6d63bb0234fd5aaab518fdfc8785b3d8c2d5513a01e12033a",
+   "group": "B",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 8,
+   "frame_ms": 35,
+   "loop": false,
+   "where": "Affected actor centre",
+   "when": "Nonzero damage impact",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      256,
+      0
+     ]
+    },
+    {
+     "column": 5,
+     "row": 0,
+     "xy": [
+      320,
+      0
+     ]
+    },
+    {
+     "column": 6,
+     "row": 0,
+     "xy": [
+      384,
+      0
+     ]
+    },
+    {
+     "column": 7,
+     "row": 0,
+     "xy": [
+      448,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "death-burst-v08.png",
+   "canvas": [
+    512,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 1410,
+   "sha256": "a2629c734d0b9433a34e7398e89d13dd21a81f56596af6aeaa8d3e1c3a652539",
+   "group": "B",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 8,
+   "frame_ms": 65,
+   "loop": false,
+   "where": "Affected actor centre",
+   "when": "Confirmed defeat once",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      256,
+      0
+     ]
+    },
+    {
+     "column": 5,
+     "row": 0,
+     "xy": [
+      320,
+      0
+     ]
+    },
+    {
+     "column": 6,
+     "row": 0,
+     "xy": [
+      384,
+      0
+     ]
+    },
+    {
+     "column": 7,
+     "row": 0,
+     "xy": [
+      448,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dust-veil-v08.png",
+   "canvas": [
+    512,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 1668,
+   "sha256": "205eaf60dca93f615e77402ba209fe3171bbf630ebce086df0890b423cf344bd",
+   "group": "B",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 8,
+   "frame_ms": 105,
+   "loop": true,
+   "where": "Affected actor centre",
+   "when": "Veil active on Vessa or wielder",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      256,
+      0
+     ]
+    },
+    {
+     "column": 5,
+     "row": 0,
+     "xy": [
+      320,
+      0
+     ]
+    },
+    {
+     "column": 6,
+     "row": 0,
+     "xy": [
+      384,
+      0
+     ]
+    },
+    {
+     "column": 7,
+     "row": 0,
+     "xy": [
+      448,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "undertow-v08.png",
+   "canvas": [
+    512,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 3530,
+   "sha256": "944bc841ed09a09d869559f0e52f30b49d07ee81382b93504bf271e3823b198a",
+   "group": "B",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 8,
+   "frame_ms": 65,
+   "loop": false,
+   "where": "Victim toward caster",
+   "when": "Undertow pull cue",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      256,
+      0
+     ]
+    },
+    {
+     "column": 5,
+     "row": 0,
+     "xy": [
+      320,
+      0
+     ]
+    },
+    {
+     "column": 6,
+     "row": 0,
+     "xy": [
+      384,
+      0
+     ]
+    },
+    {
+     "column": 7,
+     "row": 0,
+     "xy": [
+      448,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "kindle-v08.png",
+   "canvas": [
+    512,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 2071,
+   "sha256": "36cdc39ee54381283a0cf60fc3754f7b6fb7525de8a3aa4a96883e64974882ef",
+   "group": "B",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 8,
+   "frame_ms": 65,
+   "loop": true,
+   "where": "Affected actor centre",
+   "when": "Burn active on affected target",
+   "map_position": "None. Track combat event in world space.",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      256,
+      0
+     ]
+    },
+    {
+     "column": 5,
+     "row": 0,
+     "xy": [
+      320,
+      0
+     ]
+    },
+    {
+     "column": 6,
+     "row": 0,
+     "xy": [
+      384,
+      0
+     ]
+    },
+    {
+     "column": 7,
+     "row": 0,
+     "xy": [
+      448,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bog-spawn-attack-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5707,
+   "sha256": "cdd3983853bc6dabf349e98afd0e61f15b4a69b24de298f3e5ff9760581085e8",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 110,
+   "loop": false,
+   "where": "Regular bogspawn only",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bog-spawn-hurt-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 4326,
+   "sha256": "2622851b9222c1f04477b497388433b7a027db84151e1249cb3b534955da6921",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "Regular bogspawn only",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "stone-kin-attack-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 7340,
+   "sha256": "ce8d5cb4c1047c8f49e1d6f6b281b8a478e9254ed18c005e6b8681975d88b87e",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 110,
+   "loop": false,
+   "where": "Regular stonekin only",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "stone-kin-hurt-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5693,
+   "sha256": "4e7a439350fe65a839487c57f646066349616685c4435ee87aa373f9511e8b03",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "Regular stonekin only",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "thornling-attack-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5950,
+   "sha256": "666281375875c494c75298f93ad15217ebc3c14ba4542a107b9f29db6c335128",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 110,
+   "loop": false,
+   "where": "Regular thornling only",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "thornling-hurt-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 4628,
+   "sha256": "fc6ad69cc630b38de3460df0b30c733779f2f063a033b3a97c707f7153aa2baf",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "Regular thornling only",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crypt-ghoul-attack-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 7374,
+   "sha256": "b20845ee05eac44cd521148c3cd6321b18b4c7b6567ee73c84178b977d61d8f0",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 110,
+   "loop": false,
+   "where": "Regular ghoul only",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crypt-ghoul-hurt-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5710,
+   "sha256": "d80d808266a36337164f98d4c20d36db2ff06b22ad304d9a4cadfaff19786d3e",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "Regular ghoul only",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "silkling-attack-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 6894,
+   "sha256": "a048b75dd1e5e3ba049cd4ed3a88ce20fc7f72f2572c5908f404038835e37652",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 110,
+   "loop": false,
+   "where": "Regular silkling only",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "silkling-hurt-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5448,
+   "sha256": "1f2e3bf58c2e96eb3ff97c961e015aecf25064b4d63cef0350441dc7e52676be",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "Regular silkling only",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "nightmare-attack-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 8309,
+   "sha256": "d1ef25273b0a2a20b5eb47a57b352296252bcc4d6dcd73f9ce490fe25a824a51",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 110,
+   "loop": false,
+   "where": "Regular stray only",
+   "when": "attack",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "nightmare-hurt-v08.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5458,
+   "sha256": "6c0bcecec844f0d7ef46e8c9de8012aff60edf10c5c8314baf7368d9efbea798",
+   "group": "C",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "frames": 4,
+   "frame_ms": 85,
+   "loop": false,
+   "where": "Regular stray only",
+   "when": "hurt",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      192,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "gate-v08.png",
+   "canvas": [
+    64,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 684,
+   "sha256": "7c92ec38f2f952b7b91d12af99e1616176b7cf0e159b81bbb463f938ad9340af",
+   "group": "D",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    64
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface G",
+   "when": "Closed only. Hide on gateGone",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "grave-1-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 288,
+   "sha256": "cd021fe81d59cb5056c28c6c0ae6ff643c74b2ffd114e6ffdcf6909a383a847f",
+   "group": "D",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface g variant 0",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "grave-2-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 236,
+   "sha256": "58a4e27f48bea3aa306e2499c6d3304eb1e5ebf509e609c3c06c92efb28abda9",
+   "group": "D",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface g variant 1",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "grave-3-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 296,
+   "sha256": "849ac6d005b39df3e43f6628ec5cf35e4c0a6c6137ed79fb358fdf50da63d5f0",
+   "group": "D",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface g variant 2",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "grave-4-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 291,
+   "sha256": "ced95d91aaf2ee040a1894016ae0af4bf794c9abdcaed2e052510661c1a6ebdc",
+   "group": "D",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface g variant 3",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "grave-5-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 325,
+   "sha256": "0413e0ee8941a503349312fb8b19a0ae38f2df9ab048f4cdcfa14d477b9d1ca8",
+   "group": "D",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface g variant 4",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "statue-v08.png",
+   "canvas": [
+    32,
+    54
+   ],
+   "media_type": "image/png",
+   "bytes": 458,
+   "sha256": "f3e3bf6c98c893d5164859316b6baccbc23f795df992af0d51475571d525388e",
+   "group": "D",
+   "cell": [
+    32,
+    54
+   ],
+   "anchor": [
+    16,
+    54
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface i",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "campfire-v08.png",
+   "canvas": [
+    160,
+    60
+   ],
+   "media_type": "image/png",
+   "bytes": 776,
+   "sha256": "cf859a79a2892aed41dd0fac3d3a8b5adc52f1d5670a9a480647876dc64619b3",
+   "group": "D",
+   "cell": [
+    32,
+    60
+   ],
+   "anchor": [
+    16,
+    52
+   ],
+   "frames": 5,
+   "frame_ms": 100,
+   "loop": true,
+   "where": "Existing outdoor fire sprite",
+   "when": "While lit",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "column": 1,
+     "row": 0,
+     "xy": [
+      32,
+      0
+     ]
+    },
+    {
+     "column": 2,
+     "row": 0,
+     "xy": [
+      64,
+      0
+     ]
+    },
+    {
+     "column": 3,
+     "row": 0,
+     "xy": [
+      96,
+      0
+     ]
+    },
+    {
+     "column": 4,
+     "row": 0,
+     "xy": [
+      128,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pine-1-v08.png",
+   "canvas": [
+    96,
+    112
+   ],
+   "media_type": "image/png",
+   "bytes": 2410,
+   "sha256": "8f1f75651f30ed88eaa383fb699a233a29ef3493d0a39ee10f2881c00efd07eb",
+   "group": "E",
+   "cell": [
+    96,
+    112
+   ],
+   "anchor": [
+    48,
+    112
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface p or existing pine scatter",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pine-2-v08.png",
+   "canvas": [
+    96,
+    112
+   ],
+   "media_type": "image/png",
+   "bytes": 2078,
+   "sha256": "596e3762ab9a9a6f0f54b962fc9381dab0c504764b2aaf50c317a113c8b5c68d",
+   "group": "E",
+   "cell": [
+    96,
+    112
+   ],
+   "anchor": [
+    48,
+    112
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface p or existing pine scatter",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rock-64x64-v08.png",
+   "canvas": [
+    64,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 849,
+   "sha256": "b1355540d34cca7de5c0a0f982d7913d5548b762d7f2e587b7d6b4b7ef48d733",
+   "group": "E",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    64
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface o size 64x64",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rock-64x32-v08.png",
+   "canvas": [
+    64,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 502,
+   "sha256": "50f4adc60915181492ea39f2a7e77d765f893f7409750ddd35e0f66f3952802d",
+   "group": "E",
+   "cell": [
+    64,
+    32
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface o size 64x32",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rock-32x32-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 409,
+   "sha256": "0594d815dec23ae9005e2079135eaaedfcd46a52ce7425be7f605a3dd163dd30",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface o size 32x32",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bush-1-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 382,
+   "sha256": "742d3f545dd5a9f7bbc8ed581d3bc2543d617eca390492526f62753bcae7bed3",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface shrub scatter and x or gated u",
+   "when": "Existing slot while visible. Hide removed u.",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bush-2-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 368,
+   "sha256": "a59a293233d8e001cfd68641439e67216f7c2a44341fe6a8db5ba10adf7b4a01",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface shrub scatter and x or gated u",
+   "when": "Existing slot while visible. Hide removed u.",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bush-3-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 353,
+   "sha256": "f221cabc2c62db9d9a72ae9f0ecfdc35de014b936d70d793c088f594ca125d20",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface shrub scatter and x or gated u",
+   "when": "Existing slot while visible. Hide removed u.",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bush-4-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 363,
+   "sha256": "d0f85614e14973c9db82c461d8c20ce375786613e57da3c783736b7f61e4cfc0",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface shrub scatter and x or gated u",
+   "when": "Existing slot while visible. Hide removed u.",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bush-5-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 366,
+   "sha256": "2b8895578584ffa992b593103e64ed8dc5f30571b0402e92529860d284c832c0",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface shrub scatter and x or gated u",
+   "when": "Existing slot while visible. Hide removed u.",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bush-6-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 353,
+   "sha256": "0e35a68af1ce90c8adbef181734d2047eba942112aa94760c944fa60598f6816",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface shrub scatter and x or gated u",
+   "when": "Existing slot while visible. Hide removed u.",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reeds-1-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 351,
+   "sha256": "9afc99281ebbba2a6e859be3dfd1a4200085cbfc1bf93bc64a83a1ef3114143a",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface r land reed slot",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reeds-2-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 354,
+   "sha256": "08e3c85fa14c73f7d5e6ac5d6dba2768278767e8a891e5220dc94ca6935c25c0",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface r land reed slot",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crop-1-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 360,
+   "sha256": "c1003e484d3efe339d1556b92297248585416a6d23024a0ff7f32cb609bd79cf",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface double-quote crop slot",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crop-2-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 350,
+   "sha256": "57589b174cdba2418079522f8a459a1cd7dcf56a4a1cb81bc0d8c139602abcfd",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface double-quote crop slot",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crop-3-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 345,
+   "sha256": "470454783fcd70be6be780a7a548a332e310509cce7ea3a78c83ac7aa45de497",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface double-quote crop slot",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mushrooms-1-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 313,
+   "sha256": "66a0646df36eb597fc3b94c863e81cd46055b7748a0705e79345e41baf638dab",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface mushroom scatter",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mushrooms-2-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 306,
+   "sha256": "41fc3294d4a5c27de77b848f45c6313492781c57ea798d267cbd2c5895d23a1b",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface mushroom scatter",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mushrooms-3-v08.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 295,
+   "sha256": "a906f85a97e437f14f77c63953a35d18ff7857f615dfd6449a8b1c38f4257250",
+   "group": "E",
+   "cell": [
+    32,
+    32
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface mushroom scatter",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fence-v08.png",
+   "canvas": [
+    32,
+    24
+   ],
+   "media_type": "image/png",
+   "bytes": 214,
+   "sha256": "f862646350694a0c0d36034ec2a53afd3ab721af109b7f5077eaed6133832066",
+   "group": "E",
+   "cell": [
+    32,
+    24
+   ],
+   "anchor": [
+    16,
+    24
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface f",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "kiln-v08.png",
+   "canvas": [
+    64,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 617,
+   "sha256": "f89d90155509734385adfe979d47794b32db9bf9df887c46155362879e6ff982",
+   "group": "E",
+   "cell": [
+    64,
+    48
+   ],
+   "anchor": [
+    32,
+    48
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface K",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mill-v08.png",
+   "canvas": [
+    128,
+    112
+   ],
+   "media_type": "image/png",
+   "bytes": 1707,
+   "sha256": "f7db956bf4a3612adb7f9ef46b2e2c94cd42b6df27e4336449036499740fe5bd",
+   "group": "E",
+   "cell": [
+    128,
+    112
+   ],
+   "anchor": [
+    64,
+    112
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Surface M, body only",
+   "when": "While existing prop is present",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ],
+   "hub": [
+    98,
+    44
+   ]
+  },
+  {
+   "name": "sails-v08.png",
+   "canvas": [
+    96,
+    96
+   ],
+   "media_type": "image/png",
+   "bytes": 708,
+   "sha256": "47ab4bec809102e3968e7b09e38abd22e79f63ae38ef29ec58e539b66dee8257",
+   "group": "E",
+   "cell": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    48
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Mill M rotor",
+   "when": "Rotate at original mill speed",
+   "map_position": "Use existing site or entity",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lamp-v08.png",
+   "canvas": [
+    32,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 488,
+   "sha256": "0f6d2a5bb3026ac56f269c8f3a40f8476c6990c533bb562520980cf8b15ac1c2",
+   "group": "F",
+   "cell": [
+    32,
+    64
+   ],
+   "anchor": [
+    16,
+    64
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Emberfall [15,24]",
+   "when": "hasMark(vessa)",
+   "map_position": "Emberfall [15,24]",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "well-v08.png",
+   "canvas": [
+    48,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 539,
+   "sha256": "a83c49d5c21329a662f45e10d3a759083aae97a1e276a85a0ec593c6ca2895de",
+   "group": "F",
+   "cell": [
+    48,
+    48
+   ],
+   "anchor": [
+    24,
+    48
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Emberfall [19,23]",
+   "when": "hasMark(hob)",
+   "map_position": "Emberfall [19,23]",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hedge-v08.png",
+   "canvas": [
+    64,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 946,
+   "sha256": "618fb4fc7c36a233a9d43131582f58c2dc2b1230667c54226d3973ba0b984aae",
+   "group": "F",
+   "cell": [
+    64,
+    48
+   ],
+   "anchor": [
+    32,
+    48
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Emberfall [14,28]",
+   "when": "hasMark(brakka)",
+   "map_position": "Emberfall [14,28]",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "belltower-v08.png",
+   "canvas": [
+    64,
+    128
+   ],
+   "media_type": "image/png",
+   "bytes": 1060,
+   "sha256": "7fd5d4bf69113f6787c77854da89b7a13c04a1c1348104e8ee75f27d5b015adb",
+   "group": "F",
+   "cell": [
+    64,
+    128
+   ],
+   "anchor": [
+    32,
+    128
+   ],
+   "frames": 1,
+   "frame_ms": 0,
+   "loop": false,
+   "where": "Emberfall [17,22]",
+   "when": "hasMark(aldous)",
+   "map_position": "Emberfall [17,22]",
+   "new_rule": "Visual substitution only",
+   "cells": [
+    {
+     "column": 0,
+     "row": 0,
+     "xy": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "feedback_template": "A\u2013F wired, fallback or unused. Give failing key, exact filename, frame, expected anchor and observed mismatch where known. Confirm wisp mapping, mark visibility, renderer path, build, commit and deployment. No extra runs."
+}

@@ -1,6 +1,6 @@
-<p align="center"><img src="art/showcase/game-v045.png" alt="Version 0.45 on a phone: the title, Emberfall village, the river crossing, the Deep and a champion den" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v045-fights.png" alt="Version 0.45: the village at dusk, a surface fight, a fight in the Deep and two champion dens" width="100%"></p>
-<p align="center"><sub>Version 0.45, captured from the game.</sub></p>
+<p align="center"><img src="art/showcase/game-v046.png" alt="Version 0.46 on a phone: the title, Emberfall village, the crossing gate, the Sunken Chapel graves and the village at dusk" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v046-fights.png" alt="Version 0.46: fights with Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
+<p align="center"><sub>Version 0.46, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.45** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.46** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.45)
+## Where we are now (22 December 2026, v0.46)
 
 | Area | Status |
 |---|---|
@@ -47,17 +47,18 @@
 | Class special attacks | 🟡 Warrior's Heavy done; Ranger skills and Mage area spells next |
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
 | Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
+| Vessa, Hob and Cinder with animation, fight effects, monster attacks, village and nature scenery, earned landmarks (batch 08) | 🟡 In the game, not yet play-tested ([08](art/batch-08-integration.md)) |
 | Demigod arenas in flat pixel art | ⏳ Still the older 3D view (Oruun's Bed has its own pixel view) |
 | Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
-| Demigods in our own art | ⏳ Not started |
+| The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
 
-**Next art:** batch 08 is being drawn by ChatGPT: demigods (starting with Vessa, Hob and Cinder), fight effects, monster attack and hurt frames, and remaining stand-in scenery and village pieces.
+**Next art:** the director's feedback on batch 08 decides it: the other demigods, and flat-pixel demigod arenas.
 
-**Not verified:** v0.45 has been captured screen by screen but not play-tested, and has not been checked on a real phone.
-
+**Not verified:** v0.46 has been captured screen by screen with no page errors, but not play-tested, and not checked on a real phone.
 
 ## The art
 
+<p align="center"><img src="art/showcase/batch-08-gallery.png" alt="Batch 08: three demigods, monster attack frames, village pieces, scenery and fight effects" width="100%"></p>
 <p align="center"><img src="art/showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, shown at 2x" width="100%"></p>
 
 Designed by ChatGPT, approved by the director, built in by Claude. Originals are in [`art/source/`](art/source/); the whole art record is in [`art/`](art/).
@@ -126,6 +127,6 @@ emberlight/
 
 ## Licences
 
-The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for the other five hero variants and some scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins (the mage's robe and long hair, graves, statues, campfire) are CC-BY-SA / GPL only and are marked to be replaced before any app-store release.
+The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for the other five hero variants and some scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins are CC-BY-SA / GPL only and must be replaced before any app-store release: the mage's robe and long hair, and the old grave, statue and campfire sheet, which our batch 08 drawings now cover on screen but which still ships as a fallback.
 
 **Visibility:** this repository is **public** (checked 2026-12-22): anyone can read it. Never put passwords, keys, other credentials or anything personal here.

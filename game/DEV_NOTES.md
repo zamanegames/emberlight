@@ -253,3 +253,11 @@ The director chose the "new look" prototype. The surface map and fights on the s
 
 ## Art files (v0.41, approved by the director 22 Dec)
 index.html loads art-load.js, which loads px/art/*.png and then game.js. Keep both: art-load.js sits beside game.js and in dev/. The game asks window.ART and falls back to its own drawing where a file is missing. Tests need --allow-file-access-from-files and px/ (with px/art/) beside the sources.
+
+## Batch 08 (v0.46)
+
+- px/b8/. art-load.js adds monster attack/hurt and the three demigods (96 px cells; `size` 96; 3D arena figure 3 tiles).
+- world.js FX8: fight effects on one canvas (#fx8) over both views, projected through the 3D camera. PX and 3D skip their older effect where FX8.has().
+- px.js scenery(): surface props and landmarks from B8, older drawing as fallback.
+- Do not put `//` comments in the middle of px.js lines (it blanked the view in v0.45). After art changes, open the game once and check for page errors.
+
