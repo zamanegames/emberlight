@@ -2,7 +2,7 @@
 
 Approved by the director by handing it over. Originals: [`source/batch-07/`](source/batch-07/). Game copies: `../game/px/b7/`.
 
-**Status:** integrated. The first build drew a black screen on the map and in fights (a code error); fixed the same day. Screens then captured from the game (`showcase/game-v045*.png`). Not play-tested.
+**Status:** integrated. The first build drew a black screen on the map and in fights (a code error); fixed the same day. Screens then captured from the game. Not play-tested.
 
 | Art | In the game |
 |---|---|
