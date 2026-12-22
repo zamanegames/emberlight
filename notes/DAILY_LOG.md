@@ -24,3 +24,6 @@ assets, code, or other relevant files.
 - **Design or implementation updates:** Screenshots in [`art/screenshots/`](../art/screenshots/). Game snapshot in [`game/`](../game/).
 - **Questions / blockers:** See Q1 to Q3 in `notes/QUESTIONS_AND_DECISIONS.md`.
 - **Next:** Build ChatGPT's first single assets into the game; people and monsters in the new art.
+- **Later the same day (Claude):**
+  - Reviewed ChatGPT's two art sheets ("Emberfall Asset Pack 01" and "Production Set A") for integration. Feedback and proposals: [`docs/art-integration-review-2026-12-22.md`](../docs/art-integration-review-2026-12-22.md). Neither sheet is in the repo yet, and neither is ready for the game.
+  - The scheduled Claude development runs (daily and weekly) now read this repository at the start of each run and push a public copy of the game code, game bible and notes after each successful update. They never change `game/px/`, `art/` or anything ChatGPT adds.

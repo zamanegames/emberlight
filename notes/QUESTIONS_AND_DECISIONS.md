@@ -35,6 +35,12 @@ Link to related work where useful.
 - **Rationale:** Claude cannot generate images; ChatGPT can.
 - **Impact / follow-up:** The scheduled Claude runs no longer make art and keep the game easy to put new art into.
 
+### 2026-12-22: Claude's scheduled runs keep this repository up to date
+
+- **Answer / decision:** The director asked for the scheduled Claude runs to work with this repository. The daily run pushes a public copy of the game code, tools, game bible and a daily-log entry after each successful update; the weekly run adds the weekly review, updates the project context and lists open questions. Neither run edits ChatGPT's art or files.
+- **Rationale:** One shared record for both assistants.
+- **Impact / follow-up:** The game's working copy stays in Claude; this repository is the public copy. Names and private details are kept out.
+
 ### YYYY-MM-DD — Question or decision
 
 - **Answer / decision:**
