@@ -22,9 +22,10 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | Emberfall 1 | 2026-12-22 | Cottage, tree A, tree B, Emberlight base, Emberlight flame | In the game (base later replaced by the batch 02 basin) | [`emberfall-handover.md`](emberfall-handover.md) | [`emberfall-batch1-integration.md`](emberfall-batch1-integration.md) |
 | Weapons 1 | 2026-12-22 | 12 weapons (held drawing and icon) | In the game | [`source/weapons/`](source/weapons/) | [`weapons-batch1-integration.md`](weapons-batch1-integration.md) |
 | 02 | 2026-12-22 | Monsters, champions, quest bosses, buildings, trees, props, icons, title | **Approved**, in the game since v0.41 | [`source/batch-02/`](source/batch-02/) | [`batch-02-integration.md`](batch-02-integration.md) |
+| 03 | 2026-12-22 | Redraws of champions, floor, walls, stairs, title; Mothling flutter | **Approved**, in the game since v0.41 | [`source/batch-03/`](source/batch-03/) | [`batch-03-integration.md`](batch-03-integration.md) |
 | 04 | 2026-12-22 | Villagers, interface frames, meters, icons, cave floor edges | **Approved**, in the game since v0.42 | [`source/batch-04/`](source/batch-04/) | [`batch-04-integration.md`](batch-04-integration.md) |
 | 05 | 2026-12-22 | Villager and monster movement, Mothling attack and hurt, deep props, stairs, moss, wall corners | **Approved**, in the game since v0.43 | [`source/batch-05/`](source/batch-05/) | [`batch-05-integration.md`](batch-05-integration.md) |
-| 03 | 2026-12-22 | Redraws of champions, floor, walls, stairs, title; Mothling flutter | **Approved**, in the game since v0.41 | [`source/batch-03/`](source/batch-03/) | [`batch-03-integration.md`](batch-03-integration.md) |
+| 06 | 2026-12-22 | Male Warrior hero, ground tiles, villager walking, plus ChatGPT's own work in progress | Request written, not yet delivered | [`batch-06-request.md`](batch-06-request.md) | |
 
 ## Asset list: batch 1
 

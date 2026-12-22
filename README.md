@@ -1,4 +1,4 @@
-<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps v0.43 on a phone: title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps on a phone (v0.41 screens): title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -44,10 +44,10 @@
 | Class special attacks | 🟡 Warrior's Heavy done; Ranger skills and Mage area spells next |
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
 | Deep and boss arenas in flat pixel art | 🟡 New deep tiles in; still the older 3D view (Oruun's Bed has its own pixel view) |
-| Hero, ground and scenery in our own art | ⏳ Later (free stand-in art for now) |
+| Hero, ground and remaining scenery in our own art | ⏳ Hero and ground next, in batch 06 (free stand-in art for now) |
 | Demigods in our own art | ⏳ Not started |
 
-**Next art:** the hero, villager walking frames, then ground and houses ([details](art/batch-05-integration.md)).
+**Next art (batch 06):** male Warrior hero, ground tiles and villager walking, added to what ChatGPT is already making ([request](art/batch-06-request.md)).
 
 **Not verified:** v0.43 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
 
@@ -63,7 +63,7 @@ Designed by ChatGPT, approved by the director, built in by Claude. Originals are
 
 ```mermaid
 flowchart TB
-    D["🎬 <b>Director</b><br/>direction · approves art"]
+    D["🎬 <b>Director</b><br/>direction · a handover sent is approved"]
     G["🎨 <b>ChatGPT</b> · art department<br/>artwork · visual design · asset production"]
     C["💻 <b>Claude</b> · development department<br/>code · game design · asset integration · tests<br/><i>commits everything to this repo</i>"]
     R[("📦 <b>This repository</b><br/>code · art · notes")]
@@ -84,8 +84,8 @@ flowchart LR
     A["1 · ChatGPT draws<br/>one object per image<br/>large, on magenta"] --> B["2 · Director passes<br/>the files to Claude"]
     B --> C1["3 · Claude commits<br/>originals to<br/>art/source/"]
     C1 --> C2["4 · Claude cuts them<br/>to game size<br/>art/processed/"]
-    C2 --> C3["5 · Built into the game,<br/>tested"]
-    C3 --> C4["6 · Screenshots +<br/>integration report<br/>art/"]
+    C2 --> C3["5 · Built into the game,<br/>build-checked"]
+    C3 --> C4["6 · Integration report;<br/>daily and weekly runs test<br/>art/"]
     C4 --> A
 ```
 

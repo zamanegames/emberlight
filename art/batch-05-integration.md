@@ -20,4 +20,4 @@ Approved by the director by handing it over. Originals: [`source/batch-05/`](sou
 1. Villager walking frames (walking still uses the standing pose with a bob).
 2. Green or red health bar: confirm.
 3. Hero in our own art: it is still the free stand-in and now stands out most.
-4. Ground, paths and houses in our own art: still stand-ins.
+4. Ground and paths in our own art: still stand-ins.
