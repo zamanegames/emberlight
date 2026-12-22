@@ -94,10 +94,12 @@
        its WPN id exist (px/w_maul_walk_fg.png ...); until then it borrows its style's: axe, bow, staff. Frames are 64 px, or bigger
        (frame size = sheet height / 4, or / 1 for hurt) for wide swings, centred on the body. */
     const LZ={};function lz(n){let o=LZ[n];if(!o){o=LZ[n]={img:new Image(),ok:false,bad:false};o.img.onload=()=>{o.ok=true;};o.img.onerror=()=>{o.bad=true;};o.img.src='px/'+n+'.png';}return o.ok?o.img:null;}
+    let HERO_SCALE=.8; // visuals live (22 Dec, the director: the hero looked too big): 0.8 matches the villagers and the cottage doors
     const WDEF={melee:'axe',ranged:'bow',magic:'staff'},ACTA={melee:'slash',ranged:'shoot',magic:'spellcast'},CLS={melee:'warrior',ranged:'ranger',magic:'mage'};
     function wlook(st){const id=S.wield&&S.wield[st];if(id&&WPN[id]&&WPN[id].style===st){lz('w_'+id+'_walk_fg');if(LZ['w_'+id+'_walk_fg'].ok)return id;}return WDEF[st];}
-    function layer(img,anim,fr,row,dx0,dy0){const one=anim==='hurt',sz=one?img.height:img.height/4,n=Math.max(1,Math.floor(img.width/sz)),f=Math.min(n-1,Math.max(0,fr|0)),r=one?0:row,o=(sz-64)/2;
-      g.drawImage(img,f*sz,r*sz,sz,sz,Math.round(dx0-o),Math.round(dy0-o),sz,sz);return [sz,f,r];}
+    function layer(img,anim,fr,row,fx,fy){const k=HS(),one=anim==='hurt',sz=one?img.height:img.height/4,n=Math.max(1,Math.floor(img.width/sz)),f=Math.min(n-1,Math.max(0,fr|0)),r=one?0:row,o=(sz-64)/2;
+      g.drawImage(img,f*sz,r*sz,sz,sz,Math.round(fx-(32+o)*k),Math.round(fy-(58+o)*k),Math.round(sz*k),Math.round(sz*k));return [sz,f,r];}
+    const HS=()=>window.__HS||HERO_SCALE;
     function heroDraw(t,dt,hu,ghost){const st=S.style||'melee',sx=H.x-camX,sy=H.y-camY;if(ghost)dt=0;
       if(!ghost){g.fillStyle='rgba(16,8,12,.4)';g.beginPath();g.ellipse(sx,sy,11,4,0,0,7);g.fill();}
       const cls=(S.cls&&['warrior','ranger','mage'].includes(S.cls))?S.cls:CLS[st],sex=S.look&&S.look.sex==='f'?'f':'m';
@@ -105,15 +107,15 @@
       if(hu.die>0){anim='hurt';fr=Math.min(5,Math.floor(hu.die*8));row=0;}
       else if(H.act>=0){const A=ACT[st];anim=ACTA[st];fr=Math.min(A.n-1,Math.floor(H.act/A.d*A.n));H.act+=dt;if(H.act>=A.d&&!ghost)H.act=-1;}
       else fr=H.walkT>0?1+Math.floor(t*11)%8:0;
-      const body=lz('b_'+cls+'_'+sex+'_'+anim),dx=sx-32,dy=sy-58;
+      const body=lz('b_'+cls+'_'+sex+'_'+anim),dx=sx-32,dy=sy-58,k=HS();
       if(!body){ // still loading: the older one-piece sheets
         const img=IMG['hero_'+st+'_'+(anim==='walk'?'walk':anim==='hurt'?'hurt':'act')],sz=anim==='slash'?192:64,o=(sz-64)/2;if(img)g.drawImage(img,Math.max(0,fr|0)*sz,(anim==='hurt'?0:row)*sz,sz,sz,Math.round(dx-o),Math.round(dy-o),sz,sz);return;}
       const look=wlook(st),bg=lz('w_'+look+'_'+anim+'_bg'),fg=lz('w_'+look+'_'+anim+'_fg');
-      if(bg)layer(bg,anim,fr,row,dx,dy);
-      const [bz,bf,br]=layer(body,anim,fr,row,dx,dy);
-      if(fg)layer(fg,anim,fr,row,dx,dy);
+      if(bg)layer(bg,anim,fr,row,sx,sy);
+      const [bz,bf,br]=layer(body,anim,fr,row,sx,sy);
+      if(fg)layer(fg,anim,fr,row,sx,sy);
       if(ghost)return;
-      if(hu.white>0||H.hurt>0){tint(body,bf*bz,br*bz,bz,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,bz,bz,Math.round(dx),Math.round(dy),bz,bz);g.globalAlpha=1;}
+      if(hu.white>0||H.hurt>0){tint(body,bf*bz,br*bz,bz,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,bz,bz,Math.round(sx-32*k),Math.round(sy-58*k),Math.round(bz*k),Math.round(bz*k));g.globalAlpha=1;}
       H.hurt=Math.max(0,H.hurt-dt);}
     function tint(img,sx,sy,sz,col){tx.clearRect(0,0,192,192);tx.globalCompositeOperation='source-over';tx.drawImage(img,sx,sy,sz,sz,0,0,sz,sz);tx.globalCompositeOperation='source-in';tx.fillStyle=col;tx.fillRect(0,0,sz,sz);tx.globalCompositeOperation='source-over';}
     /* ---- every other figure: the 3D view's cards, drawn flat at their place ---- */
