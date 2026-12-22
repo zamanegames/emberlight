@@ -47,14 +47,15 @@
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
 | Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
 | Demigod arenas in flat pixel art | ⏳ Still the older 3D view (Oruun's Bed has its own pixel view) |
-| Other five heroes and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
+| Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | Demigods in our own art | ⏳ Not started |
 
-**Next art:** demigods, fight effects and remaining stand-in scenery (batch 08).
+**Next art:** batch 08 is being drawn by ChatGPT: demigods (starting with Vessa, Hob and Cinder), fight effects, monster attack and hurt frames, and remaining stand-in scenery and village pieces.
 
 **Not verified:** v0.45 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
 
 <p align="center"><img src="art/screenshots/batch-04-in-game.png" alt="Version 0.42: the village, the deep and a fight with the new art" width="100%"></p>
+<p align="center"><sub>Version 0.42. There are no screenshots of v0.43 to v0.45 yet.</sub></p>
 
 ## The art
 
@@ -126,6 +127,6 @@ emberlight/
 
 ## Licences
 
-The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for the other five heroes and some scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins (the mage's robe and long hair, graves, statues, campfire) are CC-BY-SA / GPL only and are marked to be replaced before any app-store release.
+The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for the other five hero variants and some scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins (the mage's robe and long hair, graves, statues, campfire) are CC-BY-SA / GPL only and are marked to be replaced before any app-store release.
 
 **Visibility:** this repository is **public** (checked 2026-12-22): anyone can read it. Never put passwords, keys, other credentials or anything personal here.

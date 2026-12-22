@@ -1,6 +1,6 @@
 # Oruun Sleeps: technical spec for art (22 Dec 2026)
 
-> **Status (22 Dec 2026, v0.41):** the format rules below still apply. Lantern Gothic is chosen; monsters, champions, quest bosses, most village buildings, weapons and many icons are already our own art ([`../art/`](../art/)). Still needed: people, ground tiles, demigods and Oruun, arenas and more animation.
+> **Status (22 Dec 2026, v0.45):** the format rules below still apply. Lantern Gothic is chosen; monsters, champions, quest bosses, villagers, the male Warrior, ground and water, the deep, champion dens, village buildings, weapons and interface art are our own ([`../art/`](../art/)). Still needed: demigods and Oruun, the other five hero variants, remaining scenery and more animation.
 
 The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. This page adds the **technical side**: what the game is now, how it draws things, and the exact format art needs to be in so Claude can build it in.
 

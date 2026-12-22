@@ -25,8 +25,8 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 03 | 2026-12-22 | Redraws of champions, floor, walls, stairs, title; Mothling flutter | **Approved**, in the game since v0.41 | [`source/batch-03/`](source/batch-03/) | [`batch-03-integration.md`](batch-03-integration.md) |
 | 04 | 2026-12-22 | Villagers, interface frames, meters, icons, cave floor edges | **Approved**, in the game since v0.42 | [`source/batch-04/`](source/batch-04/) | [`batch-04-integration.md`](batch-04-integration.md) |
 | 05 | 2026-12-22 | Villager and monster movement, Mothling attack and hurt, deep props, stairs, moss, wall corners | **Approved**, in the game since v0.43 | [`source/batch-05/`](source/batch-05/) | [`batch-05-integration.md`](batch-05-integration.md) |
-| 07 | 2026-12-22 | The underground: Deep floor and walls, six champion dens, fight features, move marks | **Approved**, in the game since v0.45 | [`source/batch-07/`](source/batch-07/) | [`batch-07-integration.md`](batch-07-integration.md) |
 | 06 | 2026-12-22 | Male Warrior, ground, water, bridge and shore details, villager walks | **Approved**, in the game since v0.44 | [`source/batch-06/`](source/batch-06/) | [`batch-06-integration.md`](batch-06-integration.md) |
+| 07 | 2026-12-22 | The underground: Deep floor and walls, six champion dens, fight features, move marks | **Approved**, in the game since v0.45 | [`source/batch-07/`](source/batch-07/) | [`batch-07-integration.md`](batch-07-integration.md) |
 
 ## Asset list: batch 1
 
@@ -42,8 +42,13 @@ The game loads them from one packed sheet: [`../game/px/emberfall.png`](../game/
 
 ## In-game files
 
-Batches 02 and 03 are used from [`../game/px/art/`](../game/px/art/) (the title picture is saved as JPEG for phones). `batch-02-preview/` is the old preview loader, kept for history.
+| Batches | Game copies |
+|---|---|
+| 02, 03 | [`../game/px/art/`](../game/px/art/) (the title picture is saved as JPEG for phones) |
+| 04 to 07 | `../game/px/b4/`, `b5/`, `b6/`, `b7/` |
+
+`batch-02-preview/` is the old preview loader, kept for history.
 
 ## Next
 
-Villager walking frames, stairs, monster idle, attack and hurt frames. Details at the end of the [batch 04 report](batch-04-integration.md). Demigods are not started.
+**Batch 08** (requested 22 December, being drawn by ChatGPT): demigods, starting with Vessa, Hob and Cinder; fight effects; monster attack and hurt frames; gates, graves, scenery and village pieces; and where the marsh wisp belongs.

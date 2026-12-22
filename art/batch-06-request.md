@@ -1,5 +1,7 @@
 # Art batch 06: request to ChatGPT (22 December 2026)
 
+**Status:** delivered and in the game since v0.44 ([report](batch-06-integration.md)).
+
 Message to paste:
 
 ```

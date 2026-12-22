@@ -17,19 +17,19 @@ Use `TBD` where the team has not decided yet.
 - **Player experience:** Pokémon-style boss moments and type advantages, Into the Breach-style readable tactics, a living world like Stardew Valley. The first map takes about 3 to 4 hours. Difficulty: Gentle, Standard or Nightmare. No permadeath.
 - **Core gameplay loop:** Explore the valley turn by turn, fight broods and demigods on the map grid, take a demigod's gift, rebuild Emberfall, and hold back the Stir (the one clock, 0 to 100: at 100 the village falls asleep).
 - **Design pillars:** depth over breadth; one clock (the Stir); the style triangle (melee beats ranged beats magic beats melee) with damage types against monster bodies, never telling the player which style is best; "take what they fought with"; each class plays in its own way.
-- **Visual direction:** **Lantern Gothic** (confirmed 2026-12-22): flat top-down 2D pixel art, 32 px tiles, dark slate and night blues, warm lamplight and lit windows, autumn trees, a violet dream. ChatGPT leads the art; Claude cuts and builds it in. In the game: ChatGPT's batches 1 to 7 (with the weapons and villagers); the hero, ground and most scenery are still free LPC pixel art as a stand-in.
+- **Visual direction:** **Lantern Gothic** (confirmed 2026-12-22): flat top-down 2D pixel art, 32 px tiles, dark slate and night blues, warm lamplight and lit windows, autumn trees, a violet dream. ChatGPT leads the art; Claude cuts and builds it in. In the game: ChatGPT's batches 1 to 7 (with the weapons and villagers), including the male Warrior and new ground; the other five hero variants and some scenery are still free LPC pixel art as a stand-in.
 - **Tone and themes:** Quiet folk tale, melancholy but warm, dry humour. Short, odd, warm writing.
 
 ## Current priorities
 
 1. Class special attacks: the Warrior's Heavy is in; the Ranger's skills next, then the Mage's area spells.
 2. This week's plan from weekly review 4 (22 to 27 Dec): demigod counter-moves (Oruun the hardest fight), even out the classes, the Stir's pacing, quest variety, loot moments. See `notes/WEEKLY_REVIEWS.md`.
-3. Art: ChatGPT's next batch (way-up stairs, Mothling attack and hurt, idle animations, deep props), then villager walking frames; demigods when the director says.
+3. Art: ChatGPT is drawing batch 08 (demigods, fight effects, monster attack and hurt frames, stand-in scenery, village pieces).
 4. Polish as we go.
 
 ## Constraints and conventions
 
-- **Technology / engine:** Browser (HTML, CSS, JavaScript), three.js r128 for the deep and arenas, 2D canvas for the surface. Engine choice for later stays open.
+- **Technology / engine:** Browser (HTML, CSS, JavaScript), 2D canvas for the surface, the deep and the champion dens; three.js r128 for the demigod arenas (and as fallback). Engine choice for later stays open.
 - **Known technical constraints:** 390 × 800 phone screen; the fight buttons Strike and Guard must always stay on screen; the soundtrack is approved and is not changed.
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Brief: [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
@@ -37,9 +37,9 @@ Use `TBD` where the team has not decided yet.
 ## Current state (22 December 2026, v0.45)
 
 - **In the game:** the pixel-art surface; our own cottage, trees and all 12 weapons; art batches 02 and 03 (monsters, champions, quest bosses, village buildings, deep tiles, icons, title, Mothling flutter), approved 22 Dec; the Warrior's Heavy attack; art batch 04 (villagers, interface frames, meters, icons, cave floor edges); art batch 05 (villager and monster movement, Mothling attack and hurt, deep props, stairs, moss, wall corners) and batch 06 (male Warrior, ground, water, bridge, shore details, villager walks) and batch 07 (the Deep and champion dens in the flat view), build-checked only.
-- **Still stand-in art:** the other five heroes and some scenery (LPC). Demigods are not started.
-- **Not placed yet:** moss, cart, cocoon, roots and glass props; health and damage-type icons; way-up stairs tile.
-- **Not verified:** v0.45 on a real phone.
+- **Still stand-in art:** the other five hero variants and some scenery (LPC). Demigods are not in our own art yet.
+- **Not placed:** mine frame, pickaxe, stump, rain effects, the marsh wisp and the separate den pieces (see the batch 05 to 07 reports).
+- **Not verified:** v0.43 to v0.45 art in gameplay (build checks only); v0.45 on a real phone.
 - **Blocked:** none.
 
 ## Canon and uncertainty

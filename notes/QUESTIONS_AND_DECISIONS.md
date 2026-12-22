@@ -12,7 +12,7 @@ accepted.
 | Q2 | Which visual direction from ChatGPT's mockups? | Director | Before asset production | **Answered 2026-12-22: Lantern Gothic** (see decisions) |
 | Q4 | Emberlight base: redraw it front-facing to match the straight-on cottages? | ChatGPT / Claude, 2026-12-22 | - | **Closed 2026-12-22:** the batch 02 basin replaced the old base and was approved with that batch |
 | Q5 | Hero looks: which of ChatGPT's three concept looks per class (A, B or C) become the production heroes, and are they shown in character creation? | Director | Before hero sprite production | **Open** |
-| Q3 | Ground tiles and walking characters: keep the free animated LPC art for these for now (Claude's proposal, because image generators struggle with exact tiles and matching frames), or have ChatGPT produce them too? | Claude, 2026-12-22 | First asset batch | **Open** |
+| Q3 | Ground tiles and walking characters: keep the free animated LPC art for these for now (Claude's proposal, because image generators struggle with exact tiles and matching frames), or have ChatGPT produce them too? | Claude, 2026-12-22 | First asset batch | **Answered 2026-12-22:** ChatGPT supplies them too (batches 06 and 07, in the game) |
 
 ## Answered questions and decisions
 

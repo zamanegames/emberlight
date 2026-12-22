@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, the game code
 
-A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.45, with ChatGPT's art batches 1 to 3).
+A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 from a CDN). This folder is a snapshot of the working build from **22 Dec 2026** (prototype v0.45, with ChatGPT's art batches 1 to 7).
 
 | Path | What |
 |---|---|
@@ -31,11 +31,11 @@ python3 pxshot.py shots/px
 ## How it draws (22 Dec 2026)
 
 - The **surface map** and **fights on the surface** are drawn by **PX**, a flat top-down 2D pixel-art view (32 px tiles, 64 px character frames, light and fog in code).
-- The **deep** and the **boss arenas** still use the older 3D view; Oruun's Bed has its own flat pixel view (V2).
+- The **deep** and the **six champion dens** are drawn by PX too (v0.45, batch 07), with the 3D view as fallback if art is missing. The **demigod arenas** still use the older 3D view; Oruun's Bed has its own flat pixel view (V2).
 - `window.NOPX=1` shows the old 3D surface for comparison.
 
 ## Art licence status
 
-Our own art (`px/emberfall.png`, `px/art/`, the weapon drawings; from ChatGPT, see `../art/`) is ours to use.
+The male Warrior is our own art (batch 06). Our own art (`px/emberfall.png`, `px/art/`, `px/b4/` to `px/b7/`, the weapon drawings; from ChatGPT, see `../art/`) is ours to use.
 
-All scenery (ground, trees, plants, rocks, mushrooms, houses) and the archer hero are usable commercially, including on app stores, with credit (OGA-BY 3.0). The axe, the mage's robe and long hair, and the graves, statues and campfire are CC-BY-SA 3.0 / GPL 3.0 only, and are marked to be replaced before an app-store release (see Open questions in `notes/QUESTIONS_AND_DECISIONS.md`).
+All scenery (ground, trees, plants, rocks, mushrooms, houses) and the archer hero from LPC are usable commercially, including on app stores, with credit (OGA-BY 3.0). The axe, the mage's robe and long hair, and the graves, statues and campfire are CC-BY-SA 3.0 / GPL 3.0 only, and are marked to be replaced before an app-store release (see Open questions in `notes/QUESTIONS_AND_DECISIONS.md`).
