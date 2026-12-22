@@ -350,7 +350,8 @@
       const L=[];
       if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
       for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
-        if(!surf&&featM.indexOf(m)>=0&&FEATART[m.userData.k])continue; // drawn flat by drawFeatsconst y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
+        if(!surf&&featM.indexOf(m)>=0&&FEATART[m.userData.k])continue; // drawn flat by drawFeats
+        const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
         if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
         L.push([y,1,m]);}
