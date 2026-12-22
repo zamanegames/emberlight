@@ -1,11 +1,30 @@
 if(typeof window!=='undefined'&&window.ART&&ART.img.jerkin)ITEM.jerkin.icon='i_jerkin'; // ChatGPT art
 if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // ChatGPT art: ChatGPT's cave floor, wall face, wall top and stairs
-  tileCanvas=function(type,v,nb,f){const im=type==='cave'?I[v===1?'slate-b':v===4?'fracture':'slate']:type==='cavewall'?I.wall:type==='cavetop'?I['wall-top']:type==='down'?I.descent:null; // the way up keeps its light steps: the batch has no 'up' stairs
+  tileCanvas=function(type,v,nb,f){const im=type==='cave'&&v>=5?I['b5:glow-moss-'+(v-4)]:type==='cave'?I[v===1?'slate-b':v===4?'fracture':'slate']:type==='cavewall'?I.wall:type==='cavetop'?I['wall-top']:type==='down'?I.descent:type==='stairs'?I['b5:ascent']:null; // the way up keeps its light steps: the batch has no 'up' stairs
     if(!im)return old(type,v,nb,f);const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(im,0,0);
     if(type==='cavetop'){x.fillStyle='rgba(6,5,8,.66)';x.fillRect(0,0,32,32);} // cap drawn dark, so walls and floor stay apart
     if(type==='cave'&&v===3)for(const [i,j] of [[4,6],[19,21],[24,8]]){x.fillStyle='#2a6a5a';x.fillRect(i-1,j,6,3);x.fillStyle='#4ab89a';x.fillRect(i,j,4,2);x.fillStyle='#b8fff0';x.fillRect(i+1,j,2,1);} // the glow-moss stays
     return c;};}
 // art batch 04: ChatGPT's slate edges on the cave floor. The mask is N1 E2 S4 W8 NE16 SE32 SW64 NW128 (8 columns, 6 rows in the sheet)
+// art batch 05: which animation frame a figure shows now. attack and hurt play once when a lunge or a hit starts; idle loops
+function animFrame(m){const im=m.userData.baseMap?m.userData.baseMap.image:m.material.map&&m.material.map.image,a=im&&im.anim;if(!a)return null;
+  const u=m.userData,now=performance.now()/1000;
+  if(a.hurt&&u.white>(u.pw||0)+.2)u.act={k:'hurt',t:now};else if(a.attack&&u.lunge>(u.pl||0)+.2)u.act={k:'attack',t:now};
+  u.pw=u.white;u.pl=u.lunge;
+  if(u.act){const s=a[u.act.k],i=Math.floor((now-u.act.t)*1000/s.ms);if(i<4)return {img:s.img,cell:s.cell,i};u.act=null;}
+  const s=a.idle;return s?{img:s.img,cell:s.cell,i:Math.floor(now*1000/s.ms+m.id%4)%4}:null;}
+const IDLE_T=[[0,.6],[1,.48],[2,.6],[1,.48],[0,.36],[3,.12],[0,.24]];
+function idleCol(t){let x=t%2.88;for(const [c,d] of IDLE_T){if(x<d)return c;x-=d;}return 0;}
+// wall tops: rounded outer and inner corners (sheet rows: outer, inner; columns TL TR BL BR)
+function capMask(c,r){const w=(x,y)=>x<0||y<0||x>=W||y>=HH||MAPS.d[y][x]==='#';let m=0;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([dx,dy],q)=>{const h=w(c+dx,r),v=w(c,r+dy);if(!h&&!v)m|=1<<q;else if(h&&v&&!w(c+dx,r+dy))m|=16<<q;});return m;}
+function capCorners(cv,m){const A=typeof window!=='undefined'&&window.ART&&ART.img['b5:wall-cap-corners'];if(!A||!m)return cv;const x=cv.getContext('2d');
+  for(let q=0;q<4;q++){const row=m&(1<<q)?0:m&(16<<q)?1:-1;if(row<0)continue;const a=(q&1)*16,b=(q>>1)*16;
+    x.fillStyle='#0c0a10';x.fillRect(a,b,16,16);x.drawImage(A,q*32+a,row*32+b,16,16,a,b,16,16);x.fillStyle='rgba(6,5,8,.66)';x.fillRect(a,b,16,16);}
+  return cv;}
+// deep props: which drawing replaces which, and its size on screen in tiles (width, height)
+const DEEPART={column:{f:'deep-column',w:1.1,h:1.7},mushroom:{f:'deep-mushrooms',w:1,h:1.15},rock:{f:'deep-rock',w:1,h:1.15},rubble:{f:'deep-rubble',w:1.2,h:1.35},web:{f:'deep-web-gate',w:1.1,h:1.25}};
+const animCanvas=new Map();
 const SLATE47=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,23,27,31,38,39,46,47,55,63,76,77,78,79,95,110,111,127,137,139,141,143,155,159,175,191,205,207,223,239,255];
 function slateMask(c,r){const f=(x,y)=>x>=0&&y>=0&&x<W&&y<HH&&!'#~ '.includes(MAPS.d[y][x]);const n=f(c,r-1),e=f(c+1,r),s=f(c,r+1),w=f(c-1,r);
   return (n?1:0)|(e?2:0)|(s?4:0)|(w?8:0)|(n&&e&&f(c+1,r-1)?16:0)|(s&&e&&f(c+1,r+1)?32:0)|(s&&w&&f(c-1,r+1)?64:0)|(n&&w&&f(c-1,r-1)?128:0);}
@@ -141,7 +160,7 @@ function look(L,t,c,r){
       case 'W':return {...F,up:'web',big:.05,gated:'kindle'};
       case 'R':return {...F,up:'rubble',big:.1,gated:'quake'};
       case '^':return {top:'stairs',v:0};
-      case ':':return d%4===0?{top:'cave',v:3,light:[.5,1.15,1.05],moss:1}:{top:'cave',v:2}; // v0.36 (looks): glow-moss along the deep's long walks lights the way on
+      case ':':return d%4===0?{top:'cave',v:typeof window!=='undefined'&&window.ART&&ART.img['b5:glow-moss-3']?5+(c*7+r*13)%3:3,light:[.5,1.15,1.05],moss:1}:{top:'cave',v:2}; // v0.36 (looks): glow-moss along the deep's long walks lights the way on
       default:return F;
     }
   }
@@ -222,7 +241,7 @@ function buildWorld(){
     for(let r=0;r<HH;r++)for(let c=0;c<W;c++){
       if(MAPS[L][r][c]===' ')continue; // v0.19: the void around an arena
       const T=LK[r][c],y=hgt(L,c,r)*YS,nb=nbOf(c,r),fr=T.anim||1,cs=[],tile=r*W+c;
-      for(let f=0;f<fr;f++){const em=L==='d'&&T.top==='cave'?slateMask(c,r):255;cs.push(cell([T.top,T.v,nb,f,em].join('|'),()=>slateEdge(tileCanvas(T.top,T.v,nb,f),em)));}
+      for(let f=0;f<fr;f++){const em=L==='d'&&T.top==='cave'?slateMask(c,r):255,cm=L==='d'&&T.top==='cavetop'?capMask(c,r):0;cs.push(cell([T.top,T.v,nb,f,em,cm].join('|'),()=>capCorners(slateEdge(tileCanvas(T.top,T.v,nb,f),em),cm)));}
       const q=quad([c,y,r],[c+1,y,r],[c+1,y,r+1],[c,y,r+1],cs[0],[ao(c,r,c,r),ao(c,r,c+1,r),ao(c,r,c+1,r+1),ao(c,r,c,r+1)],1,tile);
       if(fr>1)anims.push({B:LAND,q,cells:cs,off:(c*3+r*5)%fr,slow:fr===3?1:2});
       const sk=T.side||(L==='d'?'cavewall':'earth'),sd=cell(sk,()=>tileCanvas(sk,0));
@@ -234,7 +253,14 @@ function buildWorld(){
     }
     for(let r=0;r<HH;r++)for(let c=0;c<W;c++){
       if(MAPS[L][r][c]===' ')continue;const T=LK[r][c],y=hgt(L,c,r)*YS;if(!T.up)continue;
-      const big=T.big||0,a=cell('s'+T.up,()=>spr(T.up,0)),tile=r*W+c;
+      const big=T.big||0,tile=r*W+c,D=L==='d'&&typeof window!=='undefined'&&window.ART&&DEEPART[T.up],di=D&&ART.img['b5:'+D.f];
+      if(di){const nx=Math.ceil(di.width/32),ny=Math.ceil(di.height/32),ox=(nx*32-di.width)/2,oy=ny*32-di.height,x0=c+.5-D.w/2,h=D.h;
+        for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const ci=cell('d'+D.f+i+j,()=>{const cv=document.createElement('canvas');cv.width=cv.height=32;cv.getContext('2d').drawImage(di,ox-i*32,oy-j*32);return cv;});
+          const xa=x0+D.w*i/nx,xb=x0+D.w*(i+1)/nx,ya=y+h*(1-j/ny),yb=y+h*(1-(j+1)/ny),za=r+.75*j/ny,zb=r+.75*(j+1)/ny;
+          const q=PROPS.quad([xa,ya,za],[xb,ya,za],[xb,yb,zb],[xa,yb,zb],ci,1,1,tile);if(T.gated)gated.push({q,g:T.gated,c,r});}
+        if(T.shadow){const n=spos.length/3,x1=c-.1,x2=c+1.3;spos.push(x1,y+.03,r+.4,x2,y+.03,r+.4,x2,y+.03,r+1.12,x1,y+.03,r+1.12);suv.push(0,1,1,1,1,0,0,0);sidx.push(n,n+3,n+2,n,n+2,n+1);}
+        continue;}
+      const a=cell('s'+T.up,()=>spr(T.up,0));
       const q=PROPS.quad([c-big,y+1.15+big*2,r],[c+1+big,y+1.15+big*2,r],[c+1+big,y,r+.75],[c-big,y,r+.75],a,1,1,tile);
       if(T.sway)anims.push({B:PROPS,q,cells:[a,cell('s'+T.up+'b',()=>spr(T.up,1))],off:(c*7+r*3)%4,slow:T.up==='mill'?1:2});
       if(T.gated)gated.push({q,g:T.gated,c,r});
@@ -798,6 +824,11 @@ function buildWorld(){
     if(u.tell>0)u.tell=Math.max(0,u.tell-dt*1.6);
     const tr=u.tell>0?u.tell*(.6+.4*Math.sin(ms/40)):0;
     if(oth&&!still){const dx=Math.sign(oth.userData.base.x-u.base.x)||face,wk=u.wind>0?Math.sin((1-u.wind)*Math.PI/2):0;m.rotation.z=-dx*(Math.min(1,u.lunge)*.5-wk*.4);}else m.rotation.z=0; // lean back into the wind-up, forward into the blow
+    const base=u.baseMap||m.material.map; // art batch 05
+    if(base&&base.image&&base.image.anim){const af=!PX.on&&!still&&animFrame(m);
+      if(af){const k=af.img.src+af.i;let tx=animCanvas.get(k);if(!tx){const cv=document.createElement('canvas');cv.width=cv.height=af.cell;cv.getContext('2d').drawImage(af.img,af.i*af.cell,0,af.cell,af.cell,0,0,af.cell,af.cell);tx=mkTex(cv);animCanvas.set(k,tx);}
+        u.baseMap=base;m.material.map=tx;}
+      else if(u.baseMap){m.material.map=u.baseMap;u.baseMap=null;}}
     u.lunge*=.78;u.flash*=.86;m.material.color.setRGB(1,Math.max(0,1-.7*u.flash-.55*tr),Math.max(0,1-.7*u.flash-.65*tr));
     if(u.flash>.3)m.position.x+=Math.sin(ms/18)*.07;
     if(u.die>0&&m===hero){u.die=Math.min(1,u.die+dt*1.1);const t=u.die,k=Math.min(1,t/.42),fallA=k*k*(Math.PI/2)*(1-.12*Math.sin(Math.min(1,Math.max(0,(t-.42)/.2))*Math.PI));

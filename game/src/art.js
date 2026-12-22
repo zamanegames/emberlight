@@ -75,7 +75,7 @@ const sprCache={};
 function spr(name,frame){ // 32x32 canvas
   if(window.B4&&B4.npc[name])return B4.npc[name];
   const B=window.ART;if(B&&B.map[name]){const k='art|'+name;if(sprCache[k])return sprCache[k];const i=B.img[B.map[name]];
-    if(i){const s=Math.max(i.width,i.height),c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(i,(s-i.width)/2,s-i.height);c.art=B.size[name]||0;if(name==='mothling')c.frames=B.img['mothling-flutter']||null;return sprCache[k]=c;}}
+    if(i){const s=Math.max(i.width,i.height),c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(i,(s-i.width)/2,s-i.height);c.art=B.size[name]||0;if(name==='mothling')c.frames=B.img['mothling-flutter']||null;c.anim=B.anim&&B.anim[name]||null;return sprCache[k]=c;}}
   const key=name+'|'+(frame||0);if(sprCache[key])return sprCache[key];
   const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');
   const p=(c,i,j,w=1,h=1)=>{x.fillStyle=c;x.fillRect(i,j,w,h);};

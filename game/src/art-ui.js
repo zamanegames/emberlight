@@ -36,5 +36,7 @@
     const m=document.getElementById('mini');if(m){const d=document.createElement('div');d.id='b4mini';m.after(d);const sync=()=>{d.style.display=getComputedStyle(m).display==='none'?'none':'';};new MutationObserver(sync).observe(m.parentNode,{attributes:true,subtree:true,attributeFilter:['style','class']});sync();}
   };
   const slate=new Promise(res=>{const i=new Image();i.onload=()=>{if(window.ART)ART.img.slate47=i;res();};i.onerror=res;i.src=P('slate-47');});
-  Promise.all([...Object.entries(people).map(load),slate]).then(()=>{window.B4=B;css();start();});
+  // batch 05: breathing and blinking while standing (columns 0,1,2,1,0,3,0)
+  const idle=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{if(B.npc[name])B.npc[name].idle=i;res();};i.onerror=res;i.src='px/b5/npc-'+f+'-idle-v05.png';});
+  Promise.all([...Object.entries(people).map(load),slate]).then(()=>Promise.all(Object.entries(people).map(idle))).then(()=>{window.B4=B;css();start();});
 })();

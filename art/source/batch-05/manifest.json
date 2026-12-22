@@ -1,0 +1,1010 @@
+{
+ "message_to_claude": "Director handover means approval. Implement Batch 05 in the live game, update GitHub, README and relevant documentation through the existing workflow. No additional approval or preview branch required. Keep secrets and personal information out of public files and alert the director before publishing if found.\n\nZero gameplay runs during integration. No playthroughs, smoke tests, regression suites, screenshot collection or retry loops. Only brief static asset and necessary build checks. If something breaks, record it once, leave a working fallback, continue independent changes and flag the issue for scheduled daily/weekly testing. Do not deploy a known broken build. No new schedules.\n\nRead metadata programmatically without printing Base64. Use unpack_python to extract base64_data. Previews are references only. Skip already integrated assets. Preserve existing mechanics, simulation timing and unrelated changes. No demigod work.\n\nUse the supplied cell coordinates and timing metadata. Keep descent for down, ascent for up. Keep Mothling flutter and trigger attack/hurt as one-shots. Use matching source rectangles for tint and draw passes. Choose one source per action; optional 48px files are alternatives to 64px masters. Use existing display sizes and per-instance idle offsets. For NPCs use the matching direction row, anchor (32,60) and supplied sequence only when standing. Keep existing walks. Use stable moss placement without duplicate dots, bottom-centre props, and experimental wall cap rows outer then inner TL TR BL BR where supported. Preserve collision. Use mobile WebP with desktop fallback. Report only changes and blockers.",
+ "batch": "05",
+ "status": "Approved for implementation by director handover. Supersedes older review-only instructions.",
+ "feedback_template": "One brief update covering implemented groups, commit or delivery status, unresolved issues and exact artwork fixes needed. Gameplay testing deferred.",
+ "assets": [
+  {
+   "name": "ascent-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 677,
+   "sha256": "281203f18e53d4e00e089f8b39ff82ba4c15a0702be55c396519f028aed136dc",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "tile"
+  },
+  {
+   "name": "bog-spawn-idle-48-v05.png",
+   "canvas": [
+    192,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 3982,
+   "sha256": "de046e163b954f62b0cee904ea30446d34b4a1d46204af81954647c03c2ba7b6",
+   "status": "approved for integration according to role",
+   "role": "optional nearest-neighbour derivative",
+   "group": "monster",
+   "game_key": "bogspawn",
+   "action": "idle",
+   "cell": [
+    48,
+    48
+   ],
+   "source_x": [
+    0,
+    48,
+    96,
+    144
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720,
+   "alternative_to": "bog-spawn-idle-v05.png"
+  },
+  {
+   "name": "bog-spawn-idle-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 4535,
+   "sha256": "3fcde19d746fcf338b3e9ffa751a306a486b2433efcc395cf3bbb595efe06613",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "bogspawn",
+   "action": "idle",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720
+  },
+  {
+   "name": "crypt-ghoul-idle-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5903,
+   "sha256": "c85cdafd429ea66a27c346a6797092e80ae17f86c967e857fe5015141bf1697d",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "ghoul",
+   "action": "idle",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720
+  },
+  {
+   "name": "deep-column-v05.png",
+   "canvas": [
+    32,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 3145,
+   "sha256": "f75fbf4a1dddb6472f3d06ff1d23e6a7db8e923e72a64f93f0a0894c012b2425",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    16,
+    48
+   ]
+  },
+  {
+   "name": "deep-mine-frame-v05.png",
+   "canvas": [
+    64,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5969,
+   "sha256": "f4de63f986be8194ada66a8a895b6ce5c50b7e4df30968b49126f2b6a54bccf2",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    32,
+    64
+   ]
+  },
+  {
+   "name": "deep-mushrooms-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 1891,
+   "sha256": "42c8aad7ca246e604983d87a6557c0301a64c9d4e03739f2be51f0cc28e13cbc",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    16,
+    32
+   ]
+  },
+  {
+   "name": "deep-pickaxe-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 1526,
+   "sha256": "9dc1cc7bffc1d1988585436025fca1fa9db37601df89ac869f559f5800044e2c",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    16,
+    32
+   ]
+  },
+  {
+   "name": "deep-rock-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 2428,
+   "sha256": "69c6b4a0d36796f8340ec002815ef01c6112030056ff977b5fa0c367396736b9",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    16,
+    32
+   ]
+  },
+  {
+   "name": "deep-rubble-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 1350,
+   "sha256": "01ebbcf9e7d20c1445a90bdae67de342512d256dff7a0fd5a022f3943b6625d0",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    16,
+    32
+   ]
+  },
+  {
+   "name": "deep-stump-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 2237,
+   "sha256": "24bbb856864524f66c1b56d15f2159f0b1a9e029b553ee6c5c87d7510a4d32d4",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    16,
+    32
+   ]
+  },
+  {
+   "name": "deep-web-gate-v05.png",
+   "canvas": [
+    64,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 10664,
+   "sha256": "9fca2d914939c96bd1ca7801fa70905ca664d0bb42d084c28b298548afebe781",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "prop",
+   "anchor": [
+    32,
+    64
+   ]
+  },
+  {
+   "name": "glow-moss-1-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 898,
+   "sha256": "5f9b15e12f3bd723cc5342aa874d85828323fd071100a46373d61cd545e9a23c",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "tile"
+  },
+  {
+   "name": "glow-moss-2-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 909,
+   "sha256": "20620d3ba69076b35bfebb97928dd32ccbe96366aabc630003da1bfb660a76d7",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "tile"
+  },
+  {
+   "name": "glow-moss-3-v05.png",
+   "canvas": [
+    32,
+    32
+   ],
+   "media_type": "image/png",
+   "bytes": 912,
+   "sha256": "9218570ee3f29f635a193641d11b34e4e1f1ba568909ad27ad03ede0196a6b50",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "tile"
+  },
+  {
+   "name": "mothling-attack-48-v05.png",
+   "canvas": [
+    192,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 9548,
+   "sha256": "1a337c1893214608644c8d839bf5a951d0e8ef86fbdb90a5bdd4007fbffd9437",
+   "status": "approved for integration according to role",
+   "role": "optional nearest-neighbour derivative",
+   "group": "monster",
+   "game_key": "mothling",
+   "action": "attack",
+   "cell": [
+    48,
+    48
+   ],
+   "source_x": [
+    0,
+    48,
+    96,
+    144
+   ],
+   "source_y": 0,
+   "loop": false,
+   "trial_ms_per_frame": 120,
+   "alternative_to": "mothling-attack-v05.png"
+  },
+  {
+   "name": "mothling-attack-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 15442,
+   "sha256": "c11eb55af6f81d300953b1d482cfedd408683a26a0dd22e8d1f9d7867b19bd39",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "mothling",
+   "action": "attack",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": false,
+   "trial_ms_per_frame": 120
+  },
+  {
+   "name": "mothling-hurt-48-v05.png",
+   "canvas": [
+    192,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 10629,
+   "sha256": "07ec625c3184a9d0343a6ce9c835e9838a8de22bb0e49c95234e807a1c1d610d",
+   "status": "approved for integration according to role",
+   "role": "optional nearest-neighbour derivative",
+   "group": "monster",
+   "game_key": "mothling",
+   "action": "hurt",
+   "cell": [
+    48,
+    48
+   ],
+   "source_x": [
+    0,
+    48,
+    96,
+    144
+   ],
+   "source_y": 0,
+   "loop": false,
+   "trial_ms_per_frame": 120,
+   "alternative_to": "mothling-hurt-v05.png"
+  },
+  {
+   "name": "mothling-hurt-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 15212,
+   "sha256": "cce1c7c88f2aacf085e7f5ec83f0c4c8fec304c9fe22f7ff9ca0996b641079a8",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "mothling",
+   "action": "hurt",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": false,
+   "trial_ms_per_frame": 120
+  },
+  {
+   "name": "nightmare-idle-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 6522,
+   "sha256": "d1b95b36bf8ec332890e4054eb35ef75eefc3f21de3dc8deab31a25bd436ce47",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "stray",
+   "action": "idle",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720
+  },
+  {
+   "name": "npc-basket-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 9867,
+   "sha256": "210fd5b1bbc6f970a45a4d119ae4147d8dddbdd974b4a832a8404efaf26e028d",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "generic basket carrier",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "npc-benna-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 9739,
+   "sha256": "231c4c9c94e4b343968751d2e427d2d151ab1ea2cffc551c8259a96b917c7ff4",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "Benna",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "npc-bram-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 10854,
+   "sha256": "36a331f7bd00ba9624a8f22d1c4042c0312afd4b3bcec0236fe838311a913c1e",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "Old Bram",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "npc-farmhand-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 8762,
+   "sha256": "fa1df5e468884dcc2c3a620c5ad17a49fd66d287d090e6bc3547e41c8fdabd56",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "generic farmhand",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "npc-hild-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 9617,
+   "sha256": "5e804392244f67d76b50527999a4e2a59e78715075e512e5cc478db355a3330f",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "Hild",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "npc-orrin-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 10596,
+   "sha256": "b78aae3fe7e7eb11e7ea318e3a1e3959ef4a43ee2bf785fedf7a810c2f953e50",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "Master Orrin",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "npc-pell-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 10435,
+   "sha256": "efc4fa8a83f8b4d795f752e1226d3afec38d2c70a0351580e397d767880841f1",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "Pell",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "npc-watch-idle-v05.png",
+   "canvas": [
+    256,
+    256
+   ],
+   "media_type": "image/png",
+   "bytes": 11261,
+   "sha256": "d3f26acbac02734d7ef7b03635e5ea6afb83b0d6bcd14c1885dfdc0f5c66254c",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "npc",
+   "character": "Village Watch",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    60
+   ],
+   "rows": [
+    "up",
+    "left",
+    "down",
+    "right"
+   ],
+   "columns": [
+    "rest",
+    "inhale",
+    "lift",
+    "blink down / settle other views"
+   ],
+   "loop_columns": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0
+   ],
+   "durations_ms": [
+    600,
+    480,
+    600,
+    480,
+    360,
+    120,
+    240
+   ]
+  },
+  {
+   "name": "silkling-idle-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5693,
+   "sha256": "65ab83d37a4bce6b698dcbd850db1145d4b92a4062f21b9928a26de6b8b920e6",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "silkling",
+   "action": "idle",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720
+  },
+  {
+   "name": "star-lake-mobile-v05.webp",
+   "canvas": [
+    455,
+    864
+   ],
+   "media_type": "image/webp",
+   "bytes": 48312,
+   "sha256": "9855fc3ff01d3f18cf7c902c2ece9cb144bc3db5f6ec66bb935adefb233057f2",
+   "status": "approved for integration according to role",
+   "role": "mobile alternative to existing title",
+   "group": "title"
+  },
+  {
+   "name": "stone-kin-idle-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 5795,
+   "sha256": "a660ae4cea2759c9d7204b8eb547af2fef6d19a97560e720a1a858adb720c57b",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "stonekin",
+   "action": "idle",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720
+  },
+  {
+   "name": "thornling-idle-48-v05.png",
+   "canvas": [
+    192,
+    48
+   ],
+   "media_type": "image/png",
+   "bytes": 4658,
+   "sha256": "86a6fed619b7cbfc65781ea86a944188ad32cd760d881dfca7dbdf714ed3e5d9",
+   "status": "approved for integration according to role",
+   "role": "optional nearest-neighbour derivative",
+   "group": "monster",
+   "game_key": "thornling",
+   "action": "idle",
+   "cell": [
+    48,
+    48
+   ],
+   "source_x": [
+    0,
+    48,
+    96,
+    144
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720,
+   "alternative_to": "thornling-idle-v05.png"
+  },
+  {
+   "name": "thornling-idle-v05.png",
+   "canvas": [
+    256,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 4794,
+   "sha256": "62958a5cfa1ff281ef8bb0788bb09b4c491f3db0d99df4958decdf9a05593930",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "monster",
+   "game_key": "thornling",
+   "action": "idle",
+   "cell": [
+    64,
+    64
+   ],
+   "source_x": [
+    0,
+    64,
+    128,
+    192
+   ],
+   "source_y": 0,
+   "loop": true,
+   "trial_ms_per_frame": 720
+  },
+  {
+   "name": "wall-cap-corners-v05.png",
+   "canvas": [
+    128,
+    64
+   ],
+   "media_type": "image/png",
+   "bytes": 1721,
+   "sha256": "42336abf3617e7abbacf9a136595f4beae8ed78311880608038882040dafb7e8",
+   "status": "approved for integration according to role",
+   "role": "candidate",
+   "group": "tile"
+  }
+ ],
+ "previews": [
+  {
+   "name": "Deep-05.png",
+   "canvas": [
+    756,
+    216
+   ],
+   "media_type": "image/png",
+   "bytes": 37864,
+   "sha256": "4da11d5c43b544993dca04b2845cee4a61e8ad50e0ff7d035d0d4138342b7a93"
+  },
+  {
+   "name": "Emberlight-05-Mothling.gif",
+   "canvas": [
+    192,
+    384
+   ],
+   "media_type": "image/gif",
+   "bytes": 57130,
+   "sha256": "cbfc87a09371f476ea6d76e39d68269a3994e5037f3b624d36bae12392e6a156"
+  },
+  {
+   "name": "Emberlight-05-Idles.gif",
+   "canvas": [
+    768,
+    500
+   ],
+   "media_type": "image/gif",
+   "bytes": 201741,
+   "sha256": "060735de38d4aafad83162a8526ef3a1c4a3357a03caee5f7bfe8b904f6972a5"
+  }
+ ]
+}

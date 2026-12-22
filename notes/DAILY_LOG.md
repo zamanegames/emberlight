@@ -77,3 +77,8 @@ assets, code, or other relevant files.
 - **Claude (integration):** built ChatGPT's batch 04 into the game, live artifact and repository, on the director's instruction. Report: `art/batch-04-integration.md`.
 - **Next:** daily and weekly runs test it; ChatGPT's next batch.
 
+## 2026-12-22: art batch 05 (v0.43)
+
+- **Claude (integration):** built batch 05 into the game, live artifact and repository. Build and file checks only, no gameplay runs. Report: `art/batch-05-integration.md`.
+- **Next:** daily run should open the village, a Mothling fight and the Deep on v0.43 and fix what is broken.
+

@@ -14,8 +14,19 @@
   for(const n of ['mothling','bogspawn','stonekin','thornling','ghoul','silkling','stray'])size[n]=48;
   for(const n of ['c_moth','c_bog','c_stone','c_thorn','c_ghoul','c_silk'])size[n]=64;
   const A={map,size,img:{}},files=[...new Set([...Object.values(map),'basin','birch','rowan','slate','slate-b','fracture','wall','wall-top','descent','mothling-flutter'])];
-  Promise.all(files.map(f=>new Promise(res=>{const i=new Image();i.onload=()=>{A.img[f]=i;res();};i.onerror=res;i.src='px/art/'+f+'.png';}))).then(()=>{
+  // batch 05 (22 Dec 2026), px/b5/: monster idle frames, Mothling attack and hurt, stairs, deep props, glow-moss, wall corners
+  const b5=['ascent','glow-moss-1','glow-moss-2','glow-moss-3','wall-cap-corners','deep-column','deep-mushrooms','deep-rock','deep-rubble','deep-web-gate',
+    'bog-spawn-idle-48','thornling-idle-48','mothling-attack-48','mothling-hurt-48','crypt-ghoul-idle','nightmare-idle','silkling-idle','stone-kin-idle'];
+  A.anim={}; // game sprite name -> {idle,attack,hurt}; each {img, cell (px), ms per frame}, four frames in a row
+  const sheet=(key,act,file,cell,ms)=>{const i=A.img['b5:'+file];if(i)(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms};};
+  const get=(k,src)=>new Promise(res=>{const i=new Image();i.onload=()=>{A.img[k]=i;res();};i.onerror=res;i.src=src;});
+  Promise.all([...files.map(f=>get(f,'px/art/'+f+'.png')),...b5.map(f=>get('b5:'+f,'px/b5/'+f+'-v05.png'))]).then(()=>{
+    sheet('bogspawn','idle','bog-spawn-idle-48',48,720);sheet('thornling','idle','thornling-idle-48',48,720);
+    sheet('ghoul','idle','crypt-ghoul-idle',64,720);sheet('stray','idle','nightmare-idle',64,720);sheet('silkling','idle','silkling-idle',64,720);sheet('stonekin','idle','stone-kin-idle',64,720);
+    sheet('mothling','attack','mothling-attack-48',48,120);sheet('mothling','hurt','mothling-hurt-48',48,120);
     window.ART=A;
     const st=document.createElement('style');st.textContent='.title{background:linear-gradient(180deg,rgba(7,6,12,0) 24%,rgba(7,6,12,.42) 40%,rgba(7,6,12,.42) 68%,rgba(7,6,12,.25) 78%,rgba(7,6,12,.6)),#07060c url(px/art/star-lake.jpg) center 30%/cover no-repeat}#tbg{display:none}';document.head.appendChild(st);
+    // phones get the smaller title picture; if it fails to load, the JPEG above stays
+    if(window.matchMedia&&matchMedia('(max-width:600px)').matches){const m=new Image();m.onload=()=>{st.textContent=st.textContent.replace('px/art/star-lake.jpg','px/b5/star-lake-mobile-v05.webp');};m.src='px/b5/star-lake-mobile-v05.webp';}
     start();});
 })();

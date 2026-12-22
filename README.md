@@ -1,4 +1,4 @@
-<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps v0.42 on a phone: title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps v0.43 on a phone: title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -29,9 +29,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.42** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.43** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.42)
+## Where we are now (22 December 2026, v0.43)
 
 | Area | Status |
 |---|---|
@@ -40,15 +40,16 @@
 | Our own art: cottage, trees, 12 weapons (batch 1) | ✅ In the game |
 | Our own art: monsters, champions, quest bosses, village buildings, deep floor and walls, icons, title, Mothling flutter (batches 02 and 03) | ✅ Approved and in the game ([02](art/batch-02-integration.md), [03](art/batch-03-integration.md)) |
 | Our own art: villagers, interface frames, meters, icons, cave floor edges (batch 04) | ✅ In the game ([04](art/batch-04-integration.md)) |
+| Movement and Deep scenery (batch 05): villager and monster idles, Mothling attack and hurt, deep props, stairs, moss, wall corners | 🟡 In the game, not yet play-tested ([05](art/batch-05-integration.md)) |
 | Class special attacks | 🟡 Warrior's Heavy done; Ranger skills and Mage area spells next |
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
 | Deep and boss arenas in flat pixel art | 🟡 New deep tiles in; still the older 3D view (Oruun's Bed has its own pixel view) |
 | Hero, ground and scenery in our own art | ⏳ Later (free stand-in art for now) |
 | Demigods in our own art | ⏳ Not started |
 
-**Next art:** villager walking frames, stairs, monster idle, attack and hurt frames ([details](art/batch-04-integration.md)).
+**Next art:** the hero, villager walking frames, then ground and houses ([details](art/batch-05-integration.md)).
 
-**Not fully verified:** v0.42 has had a light check only; the daily and weekly runs test it further. It has not been checked on a real phone.
+**Not verified:** v0.43 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
 
 <p align="center"><img src="art/screenshots/batch-04-in-game.png" alt="Version 0.42: the village, the deep and a fight with the new art" width="100%"></p>
 
