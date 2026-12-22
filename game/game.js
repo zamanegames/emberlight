@@ -2807,7 +2807,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.50: the Ranger's pinning shot. Prototype version 0.50.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.50: the Ranger's pinning shot. Prototype version 0.51.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3591,6 +3591,27 @@ function journalView(){const inVillage=S.back==='village',ids=Object.keys(QUESTS
   ${sec?jSection(sec[0]):''}
   ${btn('back','','Done','','go')}`;}
 
+/* Batch 11 (ChatGPT, approved by the director, 22 Dec 2026): Dark Walnut and Antique Brass. Files and stylesheet: px/b11/.
+   ui11() only labels what render() has just drawn; every rule in walnut.css hangs off #app[data-ui11]. No game rules here. */
+const UI11={map:'map',combat:'fight',scene:'story',event:'story',notice:'story',village:'story',smith:'shop',bforge:'shop',still:'shop',gifts:'shop',quests:'journal',seals:'journal'};
+const ui11ic=n=>'px/b11/icon-'+n+'.png';
+function ui11(){
+  const app=$('app');if(!app||!app.dataset||!app.querySelectorAll)return; // the bots run without a page
+  const mode=UI11[S.screen];if(mode)app.dataset.ui11=mode;else{delete app.dataset.ui11;return;}
+  app.querySelectorAll('.bar').forEach(b=>{b.classList.add('u11-meter');if(b.firstElementChild)b.firstElementChild.classList.add('u11-fill');});
+  const st=$('stats'),icon=(el,n)=>{if(el&&!el.querySelector('.u11-icon'))el.insertAdjacentHTML('afterbegin','<img class="u11-icon" alt="" src="'+ui11ic(n)+'"> ');};
+  const nums=[...st.querySelectorAll(':scope>span.num')];
+  for(const e of nums)if(/\bpot$/.test(e.textContent))e.classList.add('u11-pot');else if(e.classList.contains('g'))e.classList.add('u11-gold');else if(e.classList.contains('stir'))e.classList.add('u11-seals');else e.classList.add('u11-atk');
+  icon(st.querySelector('#hpt'),'heart');icon(st.querySelector('.u11-gold'),'coin');icon(st.querySelector('.u11-pot'),'pot');icon(st.querySelector('.u11-seals'),'seal');
+  if(mode!=='fight')return;
+  const grid=$('main').querySelector('.grid'),q=a=>grid&&grid.querySelector('[data-a="'+a+'"]');
+  const strike=q('strike'),guard=q('guard');if(strike)grid.prepend(...[strike,guard].filter(Boolean)); // Strike and Guard first, on screen and for a screen reader
+  const set=(b,n)=>{const i=b&&b.querySelector('img.ic');if(i)i.src=ui11ic(n);};
+  if(strike&&S.wield[S.style]==='axe')set(strike,'axe');
+  if(guardWay()!=='aim')set(guard,'guard');
+  set(q('heavy'),'heavy');set(q('potion'),'pot');set(grid&&grid.querySelector('[data-a="bag"]:not(.go)'),'pot');set(grid&&grid.querySelector('[data-a="bag"].go'),'back');set(q('retreat'),'back');
+}
+
 if(typeof window!=='undefined'&&window.ART&&ART.img.jerkin)ITEM.jerkin.icon='i_jerkin'; // ChatGPT art
 if(typeof window!=='undefined'&&window.ART){const old=tileCanvas,I=ART.img; // ChatGPT art: ChatGPT's cave floor, wall face, wall top and stairs
   tileCanvas=function(type,v,nb,f){const im=type==='cave'&&v>=5?I['b5:glow-moss-'+(v-4)]:type==='cave'?I[v===1?'slate-b':v===4?'fracture':'slate']:type==='cavewall'?I.wall:type==='cavetop'?I['wall-top']:type==='down'?I.descent:type==='stairs'?I['b5:ascent']:null; // the way up keeps its light steps: the batch has no 'up' stairs
@@ -3646,6 +3667,7 @@ function render(){
   $('snd').firstElementChild.textContent=audio.isOn()?'Sound':'Muted';
   if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings
   if(S.screen==='combat'&&lastScr!=='combat'&&S.c)fightIntro(S.c);lastScr=S.screen; // v0.11: every fight opens with a wipe; bosses with their own intro
+  ui11(); // batch 11: before anything is measured or drawn
   audio.setMode(S.screen==='combat'?'fight':'calm');audio.setStir((S.stir||0)/100);
   fitFight(); // v0.50: the picture gives way so every fight button stays on screen (classes.js)
   if(world)world.sync();
@@ -4041,7 +4063,7 @@ function buildWorld(){
   // v0.32 (living world): a villager within 3 tiles says one short line over their head, at most one every 4 turns (people.js barkLine)
   let bark=null,barkT=-99,barkLast='';
   function sayBark(){if(S.screen!=='map'||S.L!=='s'||window.NOFX||S.turn>=barkT&&S.turn-barkT<4)return;let bi=-1,bd=4;vPos.forEach((p,i)=>{const d=Math.max(Math.abs(p[0]-S.px),Math.abs(p[1]-S.pz));if(d<bd&&vCards[i]&&vCards[i].visible){bd=d;bi=i;}});if(bi<0)return;
-    const t=barkLine(barkLast);if(!t)return;barkLast=t;barkT=S.turn;if(bark)bark.el.remove();const el=document.createElement('span');el.className='bark';el.textContent=t;$('fxl').appendChild(el);bark={el,i:bi,until:performance.now()+3600};sfx('bark');setTimeout(()=>{if(bark&&bark.el===el){el.remove();bark=null;}},3600);}
+    const t=barkLine(barkLast);if(!t)return;barkLast=t;barkT=S.turn;if(bark)bark.el.remove();const el=document.createElement('span');el.className='bark u11-talk';el.dataset.tail='';el.textContent=t;$('fxl').appendChild(el);bark={el,i:bi,until:performance.now()+3600};sfx('bark');setTimeout(()=>{if(bark&&bark.el===el){el.remove();bark=null;}},3600);}
   // v0.35 (smarter monsters, behaviour 2): the one a hurt monster called walks in with a red count over its head and a red trail ahead of it
   let callEl=null;
   function placeCall(ms){const c=S.c,i=c&&c.called>=0&&S.screen==='combat'?c.called:-1,m=i>=0?mobs[i]:null,o=i>=0?S.mobs[i]:null;
@@ -4053,7 +4075,8 @@ function buildWorld(){
   function placeBark(){if(!bark)return;const m=vCards[bark.i];if(!m||!m.visible||S.screen!=='map'){bark.el.style.display='none';return;}const v=m.userData.base.clone();v.y+=m.userData.size*1.05;v.project(cam);const vw=$('view').clientWidth,vh=$('view').clientHeight;
     let x=(v.x+1)/2*vw,y=(1-v.y)/2*vh;{const h=hero.userData.base.clone();h.y+=hero.userData.size*.5;h.project(cam);const hx=(h.x+1)/2*vw,hy=(1-h.y)/2*vh,bh=bark.el.offsetHeight||50; // never cover the hero: step the bubble sideways
       if(Math.abs(x-hx)<95&&hy<y+10&&hy>y-bh-40)x=hx+(x>=hx?1:-1)*110;}
-    bark.el.style.display='';bark.el.style.left=Math.max(82,Math.min(vw-82,x))+'px';bark.el.style.top=Math.max(60,y)+'px';}
+    bark.el.style.display='';const bl=Math.max(100,Math.min(vw-100,x)),bw=bark.el.offsetWidth||150;bark.el.style.left=bl+'px';bark.el.style.setProperty('--speaker-x',Math.max(20,Math.min(bw-20,x-bl+bw/2))-12+12+'px'); // the tail points at whoever speaks
+    bark.el.style.top=Math.max(60,y)+'px';}
   // v0.24: landmarks raised from seal relics stand round the square; the Moth lantern glows at night
   const mCards=Object.keys(MARK).map(k=>{const [c,r]=MARK[k].at,m=card(MARK[k].spr,k==='aldous'?2.1:k==='vessa'?1.75:k==='brakka'?1.25:1.35);m.userData.base.copy(at('s',c,r));m.userData.kind='house';m.userData.L='s';m.userData.mk=k;m.userData.cr=[c,r];m.visible=false;
     if(k==='vessa'){const gl=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));gl.rotation.x=-Math.PI/2;gl.renderOrder=3;gl.visible=false;scene.add(gl);m.userData.glow=gl;}return m;});

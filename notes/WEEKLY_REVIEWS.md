@@ -16,6 +16,13 @@ current project context, and completed work.
 
 Scores are out of 10 against the best game in each genre, averaged over 11 areas.
 
+## Review 5, 22 Dec 2026: average 6.7 (was 6.5)
+
+- **Shipped:** the Warrior's Heavy, art batches 02 to 09, the art list, the new title screen.
+- **Progress:** fight feel and living world up a point.
+- **Open problems:** the cut-off Retreat button (fixed in v0.50); classes still uneven.
+- **Theme:** the same pool, after a version test.
+
 ## Review 4, 21 Dec 2026: average 6.5 (was 6.1)
 
 - **Shipped:** three monster behaviours, five secrets, Aldous's falling bell, lighter monster health, a series of clean-ups.

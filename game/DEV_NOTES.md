@@ -265,3 +265,8 @@ index.html loads art-load.js, which loads px/art/*.png and then game.js. Keep bo
 - px.js scenery(): surface props and landmarks from B8, older drawing as fallback.
 - Do not put `//` comments in the middle of px.js lines (it blanked the view in v0.45). After art changes, open the game once and check for page errors.
 
+
+## Batch 11 interface (v0.51)
+- ui11.js runs inside render() before anything is measured; it sets #app[data-ui11] (map, fight, story, shop, journal) and only labels and reorders what render() drew. The title and character creation have no data-ui11 and keep their own look.
+- px/b11/walnut.css is ChatGPT's file, unchanged, loaded after the page's first style block; our fitting rules are in shell.html, style#ui11fit.
+- The older batch 04 button frames (art-ui.js) skip data-ui11 screens.

@@ -120,3 +120,9 @@ assets, code, or other relevant files.
 
 ## 2026-12-22 (Claude): one main chat
 The "Emberlight Game Master" chat now builds requested changes and art, and copies the daily builds to this repository (scheduled runs can read it but not push). Both scheduled tasks were updated to match. Added docs/ART_SLOTS.md. No game change; live game and repository are both v0.49.
+
+## 2026-12-22, evening
+
+- **Focus / task:** v0.50 (daily run) saved to GitHub; art batch 11 built in as v0.51.
+- **Progress / outcome:** walnut and brass interface live; quick check passes. Art by ChatGPT, integration by Claude. Report: [`art/batch-11-integration.md`](../art/batch-11-integration.md).
+- **Next:** the other heroes (art); Corve's fire arrow (development).

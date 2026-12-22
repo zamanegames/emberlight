@@ -1,6 +1,6 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v049.png" alt="Version 0.49: the new title screen, Emberfall village, the crossing gate, the Sunken Chapel graves and the village at dusk" width="100%"></p>
-<p align="center"><sub>Version 0.46, captured from the game.</sub></p>
+<p align="center"><img src="art/showcase/game-v051-walnut.png" alt="Version 0.51: the walnut and brass interface on the map, in a fight and in the village" width="100%"></p>
+<p align="center"><sub>Versions 0.47 and 0.51, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.49** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.51** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.49)
+## Where we are now (22 December 2026, v0.51)
 
 | Area | Status |
 |---|---|
@@ -51,6 +51,8 @@
 | Flat arenas for Vessa, Hob and Cinder, with animated lamps, pools and coals, and a redrawn hedge (batch 09) | 🟡 In the game, not yet play-tested ([09](art/batch-09-integration.md)) |
 | Art list: new drawings drop in by slot, with no code changes (v0.48) | 🟡 Built; no real delivery through it yet |
 | Title screen "Emberfall at Dusk" (v0.49) | 🟡 In the game, both button states captured; not checked on a phone |
+| The Ranger's Pinning shot (v0.50) | ✅ Full test passed |
+| Dark Walnut and Antique Brass interface (v0.51) | 🟡 In the game, quick test passed; not checked on a phone |
 | Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
 
