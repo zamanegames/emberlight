@@ -5,7 +5,7 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | Path | What |
 |---|---|
 | `index.html`, `game.js` | The built game. Open `index.html` in a browser; it needs `px/` beside it. |
-| `px/` | Pixel art used by the surface view, with `px/CREDITS.txt` (credits must ship with the game). |
+| `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
 | `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, finds, classes, journal, world. `px.js` is a readable copy of the PX module that lives inside `world.js`. |
 | `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `pxshot.py` (screenshots of the pixel-art view). |
 | `DEV_NOTES.md`, `CHANGELOG.md` | The developer notes and the change history. |
@@ -30,5 +30,7 @@ python3 pxshot.py shots/px
 - `window.NOPX=1` shows the old 3D surface for comparison.
 
 ## Art licence status
+
+Our own art (`px/emberfall.png`, from ChatGPT, see `../art/`) is ours to use.
 
 All scenery (ground, trees, plants, rocks, mushrooms, houses) and the archer hero are usable commercially, including on app stores, with credit (OGA-BY 3.0). The axe, the mage's robe and long hair, and the graves, statues and campfire are CC-BY-SA 3.0 / GPL 3.0 only, and are marked to be replaced before an app-store release (see Open questions in `notes/QUESTIONS_AND_DECISIONS.md`).
