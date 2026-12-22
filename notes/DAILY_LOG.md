@@ -87,3 +87,8 @@ assets, code, or other relevant files.
 - **Claude (integration):** built batch 06 into the game, live artifact and repository. Build and file checks only, no gameplay runs. Report: `art/batch-06-integration.md`.
 - **Next:** daily run should open the surface map as a male Warrior (walk, fight, cross the bridge) on v0.44 and fix what is broken.
 
+## 2026-12-22: art batch 07, the underground (v0.45)
+
+- **Claude (integration):** the Deep and the champion dens now use the flat view. Build and file checks only. Report: `art/batch-07-integration.md`.
+- **Next:** daily run should walk the Deep, fight there, and fight one crowned champion on v0.45 and fix what is broken. Check coals and high rock in surface fights.
+

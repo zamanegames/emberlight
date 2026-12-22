@@ -2812,7 +2812,7 @@ const V={
   <p class="gold">Melee beats ranged. Ranged beats magic. Magic beats melee.</p>
   <p class="stir">Beat a demigod and you take what it fought with.</p>
   <div class="cast">${['hero_warrior','hero_mage','herob_ranger','vessa','rust','oruun'].map(n=>`<img alt="" src="${url(n)}">`).join('')}</div>
-  <p class="dim">Emberlight: the first valley. Prototype version 0.44.</p>
+  <p class="dim">Emberlight: the first valley. Prototype version 0.45.</p>
   <div class="stack">${btn('new','','Begin','','go')}${saved?btn('continue','','Continue','','go'):''}${soundBtn()}</div></div>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4636,6 +4636,50 @@ function buildWorld(){
     function drawAir(t){const ph=STILL?0:Math.floor(t/.18);
       const ff=B6.fireflies;if(ff&&NK>0){g.globalAlpha=Math.min(1,NK);for(const s of shore)if(s.n==='sedge'&&onScreen(s.c,s.r)&&hsh(s.c,s.r,66)<.45)cellOf(ff,(ph+s.r)%8,64,64,s.c*TS-16-camX,s.r*TS-24-camY);g.globalAlpha=1;}
       const lf=B6['falling-leaf'];if(lf)for(const p of props)if(p.f==='tree'&&onScreen(p.c,p.r)&&(isW(p.c+1,p.r)||isW(p.c-1,p.r)||isW(p.c,p.r+1))){const f=once(t,p.c,p.r,9,14);if(f>=0)cellOf(lf,f,32,32,p.c*TS-camX,p.r*TS-28+f*4-camY);}}
+    /* ---- batch 07 (ChatGPT, 22 Dec): the Deep and the champions' dens in the flat view, px/b7/. Art only: layout, sight and rules stay in the game's own code. ---- */
+    const B7={},B7N=["greywing-stone","greywing-wall","greywing-props","greywing-arch","greywing-den","bloated-stone","bloated-wall","bloated-props","bloated-arch","bloated-den","bramblejack-stone","bramblejack-wall","bramblejack-props","bramblejack-arch","bramblejack-den","cairn-stone","cairn-wall","cairn-props","cairn-arch","cairn-den","gravedigger-stone","gravedigger-wall","gravedigger-props","gravedigger-arch","gravedigger-den","weaver-stone","weaver-wall","weaver-props","weaver-arch","weaver-den","deep-stone","deep-wall","flame","feature-coals","feature-shard","feature-rock","deep-crystal","deep-water","deep-trim","tactics"];
+    if(!window.NOFX)B7N.forEach(n=>{const i=new Image();i.onload=()=>{B7[n]=i;};i.src='px/b7/'+n+'.png';});
+    const DEEPNEED=['deep-stone','deep-wall','deep-trim','deep-water','deep-crystal','tactics','feature-coals','feature-shard','feature-rock'];
+    const DEEPB5=['ascent','glow-moss-1','glow-moss-2','glow-moss-3','deep-column','deep-rock','deep-mushrooms','deep-web-gate','deep-rubble'];
+    /* is everything there for this place? 'deep', or a champion's key. If not, the game keeps the older 3D view. */
+    const can=k=>k==='deep'?DEEPNEED.every(n=>B7[n])&&!!window.ART&&DEEPB5.every(n=>ART.img['b5:'+n])
+      :!!(B7[k+'-den']&&B7[k+'-arch']&&B7.flame&&B7.tactics&&B7['feature-coals']&&B7['feature-shard']&&B7['feature-rock']);
+    const TD=(c,r)=>(c<0||r<0||c>=W||r>=HH)?'#':MAPS.d[r][c];
+    const open_=(c,r)=>TD(c,r)!=='#';
+    function deepGone(c,r){const lay=LAY.d;return !!(lay&&lay.gated.find(q=>q.c===c&&q.r===r&&q.gone));}
+    const strip=(img,i,x,y)=>g.drawImage(img,i*32,0,32,32,Math.round(x),Math.round(y),32,32);
+    /* floors, walls and water, drawn each frame (only what is on screen) */
+    function drawDeepGround(t,c0,c1,r0,r1){const ph=STILL?0:Math.floor(t/.18);
+      for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=TD(c,r),x=c*TS-camX,y=r*TS-camY,h=hsh(c,r,81);
+        if(k==='#'){const face=r+1<HH&&open_(c,r+1);
+          if(face)strip(B7['deep-wall'],h<.06?2:h<.11?3:1,x,y);
+          else{strip(B7['deep-wall'],0,x,y);g.fillStyle='rgba(4,5,12,.6)';g.fillRect(x,y,TS,TS);}
+          if(h>.9&&(open_(c-1,r)||open_(c+1,r)||open_(c,r-1)||face))strip(B7['deep-trim'],Math.floor(hsh(c,r,82)*4),x,y);
+          continue;}
+        if(k==='~'){const im=B7['deep-water'];strip(im,ph%(im.width/32),x,y);continue;}
+        strip(B7['deep-stone'],h<.06?2:h<.53?0:1,x,y);
+        if(k===':'&&hsh(c,r,83)<.25)g.drawImage(ART.img['b5:glow-moss-'+(1+(c*7+r*13)%3)],x,y,TS,TS);
+        if(k==='^')g.drawImage(ART.img['b5:ascent'],x,y,TS,TS);}}
+    const DEEPUP={c:'deep-column',o:'deep-rock',m:'deep-mushrooms',W:'deep-web-gate',R:'deep-rubble'};
+    function deepProps(c0,c1,r0,r1){const L=[];for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=TD(c,r);
+      if(k==='C'||DEEPUP[k]&&!((k==='W'||k==='R')&&deepGone(c,r)))L.push([r*TS+28,5,{c,r,k}]);}return L;}
+    function drawDeepProp(p,t){const x=p.c*TS+16-camX,y=p.r*TS+32-camY;
+      if(p.k==='C'){const im=B7['deep-crystal'];strip(im,STILL?0:(Math.floor(t/.18)+p.c)%(im.width/32),x-16,y-32);return;}
+      const im=ART.img['b5:'+DEEPUP[p.k]];g.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height));}
+    /* a fight's live features: coals, the high rock, the ember shard. Spent ones are not drawn. */
+    const FEATART={coals:'feature-coals',rock:'feature-rock',shard:'feature-shard'};
+    function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
+      for(const f of F){const im=!f.used&&B7[FEATART[f.k]];if(!im)continue;strip(im,STILL?0:Math.floor(t/.14)%(im.width/32),f.c*TS-camX,f.r*TS-camY);}}
+    /* the den: one painted plate 15x10 tiles at map cell 9,11, the arch over its north wall and two braziers */
+    function drawDen(key,t){const X=9*TS-camX,Y=11*TS-camY,fl=B7.flame;
+      g.drawImage(B7[key+'-den'],X,Y);g.drawImage(B7[key+'-arch'],X+208,Y-32);
+      for(const col of [4,10])strip(fl,STILL?0:Math.floor(t/.12)%(fl.width/32),X+col*TS,Y);}
+    /* move and danger tiles as corner marks: danger first, then where you can step */
+    function drawMarks(){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,im=B7.tactics;
+      for(let i=0;i<p.length;i+=12){const x=Math.floor(p[i])*TS-camX,y=Math.floor(p[i+2])*TS-camY;if(x<-TS||y<-TS||x>BW||y>BH)continue;
+        const G=cl[i+1],B=cl[i+2],move=B>.5||G>.35&&G<.6,danger=G<.6;
+        if(danger)strip(im,1,x,y);if(move)strip(im,0,x,y);}}
+    let lastLayer=null;
     /* ---- ground: dirt everywhere, sand in the quarry, grass and water blended over it (LPC 3x3 + inner corners) ---- */
     function autotile(c,same,ox,oy,ix,iy,isz,fills,I,J){I=I||IMG.terrain;J=J||I;
       for(let y=0;y<HH;y++)for(let x=0;x<W;x++){if(!same(x,y))continue;
@@ -4819,14 +4863,17 @@ function buildWorld(){
     cv.addEventListener('click',e=>{if(!on)return;const [c,r]=tile(e);
       if(S.screen==='combat'){if(!busy)act('cmove',c+','+r);return;}
       if(S.screen!=='map'||busy||worldBusy)return;audio.unlock();
-      if(tileAt('s',c,r)==='G'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<=1){act('seals');return;}
+      if(S.L==='s'&&tileAt('s',c,r)==='G'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<=1){act('seals');return;}
       if(tapTile(c,r)){tapFx={c,r,t:0};sfx('ui');}else status();});
     let tapFx=null;
     /* ---- the frame ---- */
-    let lastHX=null,lastHY=null,clock=0;
+    let lastHX=null,lastHY=null,clock=0,lastKey=null;
     function draw(ms,dt,hu,F,fight){const t=ms/1000;clock=t;const vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
       if(!ground){ground=buildGround();props=buildProps();buildWater();}
-      const nh=Math.round(BW*vh/vw);if(nh!==BH){BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
+      const den=S.L.slice(0,2)==='A_',deep=S.L==='d',surf=!den&&!deep,dkey=den&&(S.c&&S.c.key||lastKey);if(dkey)lastKey=dkey;
+      if(den&&!(dkey&&can(dkey)))return;
+      if(S.L!==lastLayer){lastLayer=S.L;camOk=false;lastHX=null;ps=[];projs=[];arcs=[];rings=[];charge=0;tapFx=null;}
+      const nw=den?Math.max(480,Math.ceil(352*vw/vh)):384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
       // where things are
       const tx_=hu.base.x*TS,ty_=(hu.base.z+.1)*TS;if(lastHX===null||Math.hypot(tx_-H.x,ty_-H.y)>200){H.x=tx_;H.y=ty_;}
@@ -4837,39 +4884,44 @@ function buildWorld(){
       let fx_=H.x,fy_=H.y-16;if(fight&&F){fx_=(H.x+F.userData.base.x*TS)/2;fy_=(H.y+(F.userData.base.z+.1)*TS)/2-10;}
       const tcx=Math.max(0,Math.min(W*TS-BW,fx_-BW/2)),tcy=Math.max(0,Math.min(HH*TS-BH,fy_-BH/2));
       if(!camOk){camX=tcx;camY=tcy;camOk=true;}camX+=(tcx-camX)*Math.min(1,dt*6);camY+=(tcy-camY)*Math.min(1,dt*6);
+      if(den){camX=528-BW/2;camY=496-BH/2;} // the plate and its crest, centred
       const cX=Math.round(camX),cY=Math.round(camY);camX=cX;camY=cY;
       const c0=Math.max(0,Math.floor(camX/TS)-1),c1=Math.min(W-1,Math.ceil((camX+BW)/TS)+1),r0=Math.max(0,Math.floor(camY/TS)-1),r1=Math.min(HH-1,Math.ceil((camY+BH)/TS)+4);
       // ground
-      g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,BW,BH);
-      g.drawImage(ground,camX,camY,BW,BH,0,0,BW,BH);
+      g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=den?'#0b0d1a':'#000';g.fillRect(0,0,BW,BH);
+      if(den)drawDen(dkey,t);else if(deep)drawDeepGround(t,c0,c1,r0,r1);else g.drawImage(ground,camX,camY,BW,BH,0,0,BW,BH);
+      if(!surf)drawFeats(t);
       NK=Math.max(0,Math.min(1,(.95-light())/.5));
-      if(have('river-47','lake-47','marsh-47'))drawWater(t);
-      else for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const tt=T(c,r);if(tt!=='~'&&tt!=='F')continue;const x0=c*TS-camX,y0=r*TS-camY;
+      if(surf&&have('river-47','lake-47','marsh-47'))drawWater(t);
+      else if(surf)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const tt=T(c,r);if(tt!=='~'&&tt!=='F')continue;const x0=c*TS-camX,y0=r*TS-camY;
         const god=tt==='~'&&((c-16)/5.5)**2+((r-3)/2)**2<1;
         for(let n=0;n<2;n++){if(Math.sin(t*2.6+c*1.3+r*2.1+n*2)>.55){g.fillStyle=god?'rgba(230,200,255,.8)':'rgba(200,235,240,.55)';g.fillRect(x0+4+Math.floor(hsh(c,r,n)*20),y0+6+n*12,4+n*2,1);}}
         if(god&&hsh(c,r,Math.floor(t*2))>.8){g.fillStyle='#fff';g.fillRect(x0+Math.floor(hsh(c,r,40)*30),y0+Math.floor(hsh(c,r,41)*30),1,1);}}
       // the dream
-      if(S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
+      if(surf&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
       // a fight: the ground outside the arena sinks into shadow (the 3D stage mesh), then move and danger tiles (the overlay mesh)
       if(stage.visible&&stGeo.attributes.position){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;g.fillStyle=dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
-      if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
+      if(!surf&&ov.visible&&ovGeo.attributes.position)drawMarks();
+      else if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
         const k=i/3,rr=cl[k*3]*255|0,gg=cl[k*3+1]*255|0,bb=cl[k*3+2]*255|0;g.fillStyle=`rgba(${rr},${gg},${bb},.13)`;g.fillRect(x0+2,y0+2,x1-x0-4,y2-y0-4);g.fillStyle=`rgba(${rr},${gg},${bb},${(.8*pulse).toFixed(2)})`;const w_=x1-x0,h_=y2-y0;for(const[a,b,cw,ch]of[[2,2,6,1],[2,2,1,6],[w_-8,2,6,1],[w_-3,2,1,6],[2,h_-3,6,1],[2,h_-8,1,6],[w_-8,h_-3,6,1],[w_-3,h_-8,1,6]])g.fillRect(x0+a,y0+b,cw,ch);}}
       if(tapFx){tapFx.t+=dt;const k=tapFx.t/.5;if(k>=1)tapFx=null;else{g.strokeStyle=`rgba(255,240,190,${(1-k).toFixed(2)})`;g.beginPath();g.ellipse(tapFx.c*TS+16-camX,tapFx.r*TS+20-camY,6+k*10,3+k*5,0,0,7);g.stroke();}}
       // the goal: a soft gold beam
       const goal=!fight&&S.screen==='map'?nextGoal():null;
-      if(goal&&goal.L==='s'){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
+      if(goal&&goal.L===S.L){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
       NK=Math.max(0,Math.min(1,(.95-light())/.5));
       // back to front
       const L=[];
-      for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
-      for(const m of CARDS){if(!m.visible||m===hero||m.userData.L&&m.userData.L!=='s')continue;const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
+      if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
+      for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
+        if(!surf&&featM.indexOf(m)>=0&&FEATART[m.userData.k])continue; // drawn flat by drawFeatsconst y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
         if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
         L.push([y,1,m]);}
-      for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
+      if(deep)L.push(...deepProps(c0,c1,r0,r1+2));
+      if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1)cardDraw(e[2]);else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1)cardDraw(e[2]);else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
       g.globalAlpha=.38;heroDraw(t,dt,hu,true);if(fight&&F&&F.visible)cardDraw(F,0,true);g.globalAlpha=1; // seen through roofs and trees
       // temper badges and "has news" marks over heads
       for(let i=0;i<badges.length;i++){const b=badges[i],m=mobs[i];if(!b.visible||!m||!b.material.map)continue;const im=b.material.map.image,x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-m.userData.size*32*1.1-12;g.drawImage(im,0,0,im.width,im.height,Math.round(x-8),Math.round(y),16,16);}
@@ -4882,7 +4934,7 @@ function buildWorld(){
           g.fillStyle='rgba(255,236,170,.45)';g.beginPath();g.ellipse(x,y,9,3.5,0,0,7);g.fill();g.drawImage(ask,0,0,ask.width,ask.height,Math.round(x-9),Math.round(y-62+Math.sin(t*3)*3),18,18);}
         g.globalCompositeOperation='lighter';
         for(const gm of gCardsF){if(!gm.visible)continue;const x=gm.position.x*TS-camX,y=gm.position.z*TS-camY,k=.6+.4*Math.abs(Math.sin(t*2.2+gm.position.x)),sz=Math.round(14*k+6);g.globalAlpha=.55+.45*k;g.drawImage(gl,0,0,gl.width,gl.height,Math.round(x-sz/2),Math.round(y-18-sz/2),sz,sz);}
-        for(const id in sCards){const m=sCards[id];if(!m.visible||SECRETS[id].L!=='s')continue;const x=m.position.x*TS-camX,y=m.position.z*TS-camY,tw=Math.sin(t*1.4+m.position.x),sz=Math.round(16+3*tw);g.globalAlpha=.8+.2*tw;glow(g,x,y-18,14,'240,208,96',.5);g.drawImage(gl,0,0,gl.width,gl.height,Math.round(x-sz/2),Math.round(y-18-sz/2),sz,sz);}
+        for(const id in sCards){const m=sCards[id];if(!m.visible||SECRETS[id].L!==S.L)continue;const x=m.position.x*TS-camX,y=m.position.z*TS-camY,tw=Math.sin(t*1.4+m.position.x),sz=Math.round(16+3*tw);g.globalAlpha=.8+.2*tw;glow(g,x,y-18,14,'240,208,96',.5);g.drawImage(gl,0,0,gl.width,gl.height,Math.round(x-sz/2),Math.round(y-18-sz/2),sz,sz);}
         g.globalAlpha=1;g.globalCompositeOperation='source-over';}
       // the 3D particles, flat
       const yRef=hu.base.y;
@@ -4899,8 +4951,10 @@ function buildWorld(){
       for(const r of rings){r.t+=dt/r.d;if(r.t<0)continue;const k=Math.min(1,r.t),x=r.x-camX,y=r.y-camY;g.strokeStyle=`rgba(${r.col},${(1-k).toFixed(2)})`;g.lineWidth=3*(1-k)+1;g.beginPath();g.ellipse(x,y,4+k*r.r,2+k*r.r*.45,0,0,7);g.stroke();}
       rings=rings.filter(r=>r.t<1);g.lineWidth=1;
       if(charge>0){charge=Math.max(0,charge-dt);const k=charge/.6,x=H.x-camX,y=H.y-camY;g.globalCompositeOperation='lighter';glow(g,x,y-22,26+18*(1-k),'255,190,80',.75*k+.2);g.globalCompositeOperation='source-over';g.strokeStyle=`rgba(255,214,120,${(.4+.6*k).toFixed(2)})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,8+18*k,3+8*k,0,0,7);g.stroke();g.lineWidth=1;}
+      const night=surf?light()<.9:!den;
+      if(surf){
       // light: the time of day, the hero's lantern at dusk and night, lit Emberlights, Emberfall's windows, kilns and fires
-      const lt=light(),GR=grade(lt),amb=`rgb(${GR.map(v=>Math.max(0,Math.min(255,Math.round(v*235)))).join(',')})`,night=lt<.9;
+      const lt=light(),GR=grade(lt),amb=`rgb(${GR.map(v=>Math.max(0,Math.min(255,Math.round(v*235)))).join(',')})`,unused=0;
       lg.globalCompositeOperation='source-over';lg.fillStyle=amb;lg.fillRect(0,0,BW,BH);lg.globalCompositeOperation='lighter';
       const fl=1+Math.sin(t*13)*.05+Math.sin(t*7.3)*.05,nk=Math.max(0,(.95-lt)/.5);
       if(nk>0){glow(lg,H.x-camX,H.y-20-camY,70*fl,'255,190,120',.75*Math.min(1,nk));
@@ -4914,12 +4968,17 @@ function buildWorld(){
       g.globalCompositeOperation='multiply';g.drawImage(lmc,0,0);g.globalCompositeOperation='lighter';
       if(nk>0){BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(g,c*TS+16-camX,r*TS-camY,26*fl,'255,130,40',.4*Math.min(1,nk));});
         }
+      }
+      else if(deep){lg.globalCompositeOperation='source-over';lg.fillStyle='rgb(112,116,156)';lg.fillRect(0,0,BW,BH);lg.globalCompositeOperation='lighter';
+        glow(lg,H.x-camX,H.y-20-camY,150+Math.sin(t*9)*4,'255,190,120',.8);
+        for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=TD(c,r);if(k==='C'||k==='m')glow(lg,c*TS+16-camX,r*TS+14-camY,56,k==='C'?'150,190,255':'200,140,235',.6);}
+        g.globalCompositeOperation='multiply';g.drawImage(lmc,0,0);g.globalCompositeOperation='lighter';}
       for(const p of ps){p.age+=dt;p.vx*=.95;p.vy=p.vy*.95+40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}ps=ps.filter(p=>p.age<p.life);
       for(const p of ps){g.globalAlpha=Math.max(0,1-p.age/p.life);g.fillStyle=p.c;g.fillRect(Math.round(p.x-camX),Math.round(p.y-camY),p.s,p.s);}g.globalAlpha=1;
       g.globalCompositeOperation='source-over';
-      drawAir(t);
+      if(surf)drawAir(t);
       // fog of war: what you haven't seen is dark, with soft edges
-      const seen=S.seen&&S.seen.s;if(seen){const id=fogx.createImageData(W,HH);for(let i=0;i<W*HH;i++){id.data[i*4+3]=seen[i]==='1'?0:255;}fogx.putImageData(id,0,0);
+      const seen=S.seen&&S.seen[S.L];if(seen){const id=fogx.createImageData(W,HH);for(let i=0;i<W*HH;i++){id.data[i*4+3]=seen[i]==='1'?0:255;}fogx.putImageData(id,0,0);
         g.save();g.imageSmoothingEnabled=true;g.drawImage(fogc,0,0,W,HH,-camX-TS/2,-camY-TS/2,W*TS,HH*TS);g.drawImage(fogc,0,0,W,HH,-camX+TS/2,-camY+TS/2,W*TS,HH*TS);g.restore();g.imageSmoothingEnabled=false;}
       // vignette
       const v=g.createRadialGradient(BW/2,BH/2,BH*.3,BW/2,BH/2,BH*.75);v.addColorStop(0,'rgba(8,4,10,0)');v.addColorStop(1,`rgba(8,4,10,${night?.5:.3})`);g.fillStyle=v;g.fillRect(0,0,BW,BH);
@@ -4932,14 +4991,14 @@ function buildWorld(){
       cam.projectionMatrix.set(ax,0,0,-2*camX/BW-1, 0,ay,-ay,1+2*camY/BH-ay*.1-ay*yRef, 0,0,0,0, 0,0,0,1);
     }
     function glow(x,cx,cy,r,col,a){if(a<=0||r<=0)return;const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(cx-r,cy-r,r*2,r*2);}
-    return {draw,ev,set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
+    return {draw,ev,can,set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
   })();
   function frame(ms){
     requestAnimationFrame(frame);
     const raw=ms-last,dt=Math.min(.05,raw/1000);last=ms;if(raw>0&&raw<500)fpsAvg=fpsAvg*.95+(1000/raw)*.05;
     const fight=(S.screen==='combat'||busy)&&arena,map=S.screen==='map'&&!fight;
     V2.set(!!fight&&S.L==='A_oruun'&&!window.NO2D);
-    PX.set((!!fight||map)&&S.L==='s'&&!window.NO2D&&!window.NOPX);
+    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&S.L==='A_den'&&PX.can(arena.key))); // batch 07: the Deep and the dens join the flat view
     if(!fight&&!map)return;
     if(stopT>0&&!still){stopT-=raw/1000;hero.material.userData.uf.value=hero.userData.white>0?1:0;if(V2.on)V2.draw(ms,0,hero,foeMesh());else if(PX.on)PX.draw(ms,0,hero.userData,foeMesh(),fight);else PP.draw(still?0:ms);return;} // freeze frame on impact
     const L=S.L,lay=LAY[L],tick=Math.floor(ms/330);

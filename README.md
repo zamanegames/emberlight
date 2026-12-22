@@ -1,4 +1,5 @@
-<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps on a phone (v0.41 screens): title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
+<p align="center"><img src="art/showcase/game-v041.png" alt="Oruun Sleeps on a phone (historical v0.41 screens): title screen, Emberfall village, a champion fight and a fight on the map" width="100%"></p>
+<p align="center"><sub>Historical screens from v0.41; the game has changed since.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -29,9 +30,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.44** (22 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.45** (22 December 2026). No deadline |
 
-## Where we are now (22 December 2026, v0.44)
+## Where we are now (22 December 2026, v0.45)
 
 | Area | Status |
 |---|---|
@@ -44,13 +45,14 @@
 | Male Warrior, ground, water, bridge, shore details, villager walks (batch 06) | 🟡 In the game, not yet play-tested ([06](art/batch-06-integration.md)) |
 | Class special attacks | 🟡 Warrior's Heavy done; Ranger skills and Mage area spells next |
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
-| Deep and boss arenas in flat pixel art | 🟡 New deep tiles in; still the older 3D view (Oruun's Bed has its own pixel view) |
+| Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
+| Demigod arenas in flat pixel art | ⏳ Still the older 3D view (Oruun's Bed has its own pixel view) |
 | Other five heroes and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | Demigods in our own art | ⏳ Not started |
 
-**Next art:** feedback on the male Warrior, then the other five heroes ([details](art/batch-06-integration.md)).
+**Next art:** demigods, fight effects and remaining stand-in scenery (batch 08).
 
-**Not verified:** v0.44 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
+**Not verified:** v0.45 has had build checks only; the daily and weekly runs test it. It has not been checked on a real phone.
 
 <p align="center"><img src="art/screenshots/batch-04-in-game.png" alt="Version 0.42: the village, the deep and a fight with the new art" width="100%"></p>
 
