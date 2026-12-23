@@ -1,6 +1,6 @@
 #!/bin/bash
 # One-command version check. Usage: bash check.sh quick | full | class <warrior|ranger|mage>
-# quick (about 1 min): after every change and before every publish. full (about 8 min): the version test, at the start of a run and on the final build.
+# quick (about 1 min): after every change and before every publish. full (about 10 min; since v0.64 it also plays Cinder and the Twin 10 turns with each class: fightthru): the version test, at the start of a run and on the final build.
 # Runs two lanes at a time (2 cores), writes every log to out/<mode>/, prints one summary. Start it with nohup ... & and read out/<mode>/SUMMARY.txt.
 cd "$(dirname "$0")"; M=${1:-quick}; O=out/$M; rm -rf $O; mkdir -p $O
 r(){ n=$1; shift; s=$(date +%s); "$@" > $O/$n.txt 2>&1; c=$?; echo "$n exit $c $(( $(date +%s)-s ))s" >> $O/times.txt; }
@@ -8,7 +8,7 @@ r syntax node --check game.js
 case $M in
 quick) (r sim node sim.js 2; r fights node fights.js 2)& (r views python3 viewcheck.py $O/views)& ;;
 full)  (r sim node sim.js 24; for c in warrior ranger mage; do r sim_$c node sim.js 24 $c; done; r slow node sim.js 10 slow; r vslow node sim.js 6 vslow; r nobuild node sim.js 12 nobuild; r gentle node sim.js 6 gentle; r nightmare node sim.js 6 nightmare; r fights node fights.js 10)&
-       (r views python3 viewcheck.py $O/views; r firstplay python3 firstplay.py; r smoke python3 smoke.py)& ;;
+       (r views python3 viewcheck.py $O/views; r firstplay python3 firstplay.py; r smoke python3 smoke.py; r fightthru python3 arena50.py . $O/arena cinder,twin 10)& ;;
 class) r sim_$2 node sim.js 24 $2; ;;
 esac
 wait
@@ -18,9 +18,11 @@ wait
   [ -f $O/firstplay.txt ] && grep -H 'ERRORS' $O/firstplay.txt
   [ -f $O/smoke.txt ] && grep -hE 'ERRORS|FOLD CHECK' $O/smoke.txt | sort -u | cut -c1-400
   grep -hE '^FAIL|VIEWS PASS' $O/views.txt 2>/dev/null
+  grep -h '^FIGHTTHRU' $O/fightthru.txt 2>/dev/null
   # one verdict line
   B=""; grep -q 'exit [1-9]' $O/times.txt && B="$B $(grep 'exit [1-9]' $O/times.txt | cut -d' ' -f1 | paste -sd,)"
   for f in firstplay smoke; do [ -f $O/$f.txt ] && ! grep -q 'ERRORS: none' $O/$f.txt && B="$B $f"; done
   grep -q 'FOLD CHECK.*FAIL' $O/smoke.txt 2>/dev/null && B="$B fold"
+  [ -f $O/fightthru.txt ] && ! grep -q '^FIGHTTHRU PASS' $O/fightthru.txt && B="$B fightthru"
   [ -z "$B" ] && echo "VERDICT PASS (now judge the numbers against the targets and LOOK at views.png)" || echo "VERDICT FAIL:$B"; } > $O/SUMMARY.txt
 cat $O/SUMMARY.txt

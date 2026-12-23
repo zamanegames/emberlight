@@ -554,8 +554,8 @@ function buildWorld(){
       const C=S.c,L=S.L,R=cReach(),pos=[],col=[],idx=[],it=intent();
       const uv=[],add=(k,cl,i,sol)=>{const c=k%W,r=Math.floor(k/W),y=hgt(L,c,r)*YS+.05,n=pos.length/3;pos.push(c+i,y,r+i,c+1-i,y,r+i,c+1-i,y,r+1-i,c+i,y,r+1-i);for(let j=0;j<4;j++)col.push(...cl);uv.push(...ovUV(1,sol));idx.push(n,n+3,n+2,n,n+2,n+1);};
       // where the foe can strike from next turn
-      const fd={},q=[[C.fx,C.fz]];fd[C.fz*W+C.fx]=0;
-      while(q.length){const [c,r]=q.shift(),k=r*W+c;if(fd[k]>=foeSpd())continue;for(const [a,b] of DIRS){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in fd||!inArena(cc,rr))continue;fd[n]=fd[k]+1;q.push([cc,rr]);}}
+      const fd={},q=[[C.fx,C.fz]];fd[C.fz*W+C.fx]=0;const fsp=C.rooted>0?0:foeSpd(); // v0.64: a netted (rooted) foe cannot step: red only within its reach
+      while(q.length){const [c,r]=q.shift(),k=r*W+c;if(fd[k]>=fsp)continue;for(const [a,b] of DIRS){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in fd||!inArena(cc,rr))continue;fd[n]=fd[k]+1;q.push([cc,rr]);}}
       const danger=new Set();if(needsRange(it.t))for(const k in fd){const c=k%W,r=(k/W)|0,rg=foeReach(it.style);for(let dr=-rg;dr<=rg;dr++)for(let dc=-rg;dc<=rg;dc++){if(Math.abs(dc)+Math.abs(dr)>rg)continue;const cc=c+dc,rr=r+dr;if(inArena(cc,rr)&&(Math.abs(dc)+Math.abs(dr)<=1||sight(L,c,r,cc,rr)))danger.add(rr*W+cc);}}
       const E=C.ar+4,sp=[],sc=[],si=[]; // v0.15: the fight is a lit stage: the ground beyond the arena sinks into shadow
       const dark=(k,cl)=>{const c=k%W,r=Math.floor(k/W),y=hgt(L,c,r)*YS+.06,n=sp.length/3;sp.push(c,y,r,c+1,y,r,c+1,y,r+1,c,y,r+1);for(let j=0;j<4;j++)sc.push(...cl);si.push(n,n+3,n+2,n,n+2,n+1);};

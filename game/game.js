@@ -2832,7 +2832,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.63.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.64.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4430,8 +4430,8 @@ function buildWorld(){
       const C=S.c,L=S.L,R=cReach(),pos=[],col=[],idx=[],it=intent();
       const uv=[],add=(k,cl,i,sol)=>{const c=k%W,r=Math.floor(k/W),y=hgt(L,c,r)*YS+.05,n=pos.length/3;pos.push(c+i,y,r+i,c+1-i,y,r+i,c+1-i,y,r+1-i,c+i,y,r+1-i);for(let j=0;j<4;j++)col.push(...cl);uv.push(...ovUV(1,sol));idx.push(n,n+3,n+2,n,n+2,n+1);};
       // where the foe can strike from next turn
-      const fd={},q=[[C.fx,C.fz]];fd[C.fz*W+C.fx]=0;
-      while(q.length){const [c,r]=q.shift(),k=r*W+c;if(fd[k]>=foeSpd())continue;for(const [a,b] of DIRS){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in fd||!inArena(cc,rr))continue;fd[n]=fd[k]+1;q.push([cc,rr]);}}
+      const fd={},q=[[C.fx,C.fz]];fd[C.fz*W+C.fx]=0;const fsp=C.rooted>0?0:foeSpd(); // v0.64: a netted (rooted) foe cannot step: red only within its reach
+      while(q.length){const [c,r]=q.shift(),k=r*W+c;if(fd[k]>=fsp)continue;for(const [a,b] of DIRS){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in fd||!inArena(cc,rr))continue;fd[n]=fd[k]+1;q.push([cc,rr]);}}
       const danger=new Set();if(needsRange(it.t))for(const k in fd){const c=k%W,r=(k/W)|0,rg=foeReach(it.style);for(let dr=-rg;dr<=rg;dr++)for(let dc=-rg;dc<=rg;dc++){if(Math.abs(dc)+Math.abs(dr)>rg)continue;const cc=c+dc,rr=r+dr;if(inArena(cc,rr)&&(Math.abs(dc)+Math.abs(dr)<=1||sight(L,c,r,cc,rr)))danger.add(rr*W+cc);}}
       const E=C.ar+4,sp=[],sc=[],si=[]; // v0.15: the fight is a lit stage: the ground beyond the arena sinks into shadow
       const dark=(k,cl)=>{const c=k%W,r=Math.floor(k/W),y=hgt(L,c,r)*YS+.06,n=sp.length/3;sp.push(c,y,r,c+1,y,r,c+1,y,r+1,c,y,r+1);for(let j=0;j<4;j++)sc.push(...cl);si.push(n,n+3,n+2,n,n+2,n+1);};

@@ -238,6 +238,7 @@ The director works on the look of the game live with a separate visuals agent; t
 28. (v0.50) A fight log line that ends in "cannot reach you" or "moves to reach you" stops the bot guarding a big blow (sim.js reads it as a foe that never arrives). Word a new holding rule differently ("stays where it is"), or the bot stops guarding and the numbers move for the wrong reason.
 29. (v0.50) The bot's falls swing mostly with the Twin: a lost Twin fight repeats, so one game can add 4 or 5 falls. Judge a class change on two or more 24-game runs against a control copy with the new rule switched off in sim.js.
 30. (v0.50) In smoke and capture steps, read a button's state after the turn's animation (wait about 2 s): act() renders the panel only when the effects have played.
+31. (v0.64) Before tuning a class, read how its falls begin AND in which fight of the game: `node sim.js 24 ranger deaths` showed 20 falls a run at level 1 with no kills, the bot's route (an Emberlight by the quarry before its first kill), not the class. A forced test (one fight, one class, 40 times; tools in the run's notes) tells a lost fight from a bad route in a minute.
 
 ## Visuals live, 22 Dec 2026: the pixel-art view (PX in world.js)
 The director chose the "new look" prototype. The surface map and fights on the surface are now drawn by PX, a flat 2D pixel-art renderer, instead of the 3D view. The deep and the boss arenas still use the 3D view (Oruun's Bed keeps V2). Art files are in px/ (credits in px/CREDITS.txt: they must ship with the game and be shown on a credits screen).
@@ -316,3 +317,11 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - walnut.css uses an id inside :is(), so a rule that must beat it needs `#app[data-ui11] #main ...`.
 - fitFight lets an arena picture grow into free space (c.fitH), and shrinks it again if the text grows.
 - tools/menus.py photographs every menu at 390x800 with a mid-game save.
+
+## v0.64: classes, part 1 (review 4 plan item 2)
+- sim.js: the bot wins its first monster fight near home before it walks to the Emberlights (FIRST=0 switches it off). The Ranger's 0.8 falls a game at level 1 (a charging Stone-kin by the quarry, a bow that does 2 to 4 to stone) were this route; a player follows the gold Next line. Ranger 2.5 to about 1.5 falls a game; the rest is mostly the Twin, a stone foe that shrugs off arrows (21 tries for 11 wins, Mage 12 for 12).
+- Tried and left out: kiting weight for the bot's Ranger (worse: a 9x9 arena corners it), guarding a blow a potion cannot outheal (no steady change within the Twin's swing).
+- The Mage: under a quarter health half as often as the Warrior (27 against 53 times in 24 games), carries 7 to 10 potions by mid-game because it seldom drinks, and beats the Twin in 11 turns with 84% left. Question 19.
+- sim.js: three trips on one stair in one turn make the bot wait a turn (the rare freeze at d 30,11; not seen in 120 games this morning). The summary prints "stair waits" when it happens.
+- world.js overlay: a netted foe (rooted) cannot step, so its red danger tiles are its reach only.
+- check.sh full plays Cinder and the Twin 10 turns with each class (arena50.py DIR OUT bosses turns) and fails on any button below 800 px: `fightthru`.
