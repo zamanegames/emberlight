@@ -343,7 +343,7 @@ const EN={
   tell:'Her prism catches whatever you strike with and throws it back at you for two turns.',fall:'"Look at that. A crack all the way through. Take the light; it was only borrowed."'},
  oruun:{name:'Oruun, the Sleeper',kind:'God of dreams',spr:'oruun',style:'magic',body:'dream',hp:320,atk:12,def:3,boss:true,gift:'dream',
   say:['The lake stands up. It has a face, and the face is asleep, and it is turned toward you anyway.','"Whose dream are you?"'],
-  tell:'He dreams at you first. Then he wakes into his children: first the ones that fight up close, then the ones that fight from afar, then the ones that fight with spells. Each time, he changes how he fights. You will need all three ways yourself.',fall:''},
+  tell:'He dreams at you first. Then he wakes into his children: first the ones that fight up close, then the ones that fight from afar, then the ones that fight with spells. Each time he weaves their tricks into one of his own. You learned every one of them already; he does them all at once.',fall:''},
  mothling:{name:'Mothling',kind:'Brood of the Moth-Mother',spr:'mothling',style:'magic',body:'wing',hp:16,atk:4,def:0,pat:['hit','hit','heavy'],xp:4,gold:4,mob:true,spd:4,sense:5},
  bogspawn:{name:'Bog-spawn',kind:'Brood of the Drowned Son',spr:'bogspawn',style:'ranged',body:'fluid',hp:22,atk:5,def:0,pat:['hit','heavy','hit'],xp:5,gold:5,mob:true,spd:2,sense:4},
  stonekin:{name:'Stone-kin',kind:'Brood of the Quarry',spr:'stonekin',style:'melee',body:'stone',hp:30,atk:6,def:2,pat:['hit','hit','heavy'],xp:7,gold:8,mob:true,spd:2,sense:4},
@@ -772,7 +772,7 @@ const PHASE=[null,{style:'magic',pat:['hit','sleep','heavy','hit']},{style:'mele
  {style:'ranged',pat:['pin','undertow','storm','web','hit']},{style:'magic',pat:['veil','kindle','quake','prism','heavy']}];
 const PHASENAME=['','','his children of the blade','his children of the bow and the spit','his children of the spell'];
 function startFight(key,node,mob,charge){
-  kidClear();
+  if(S.mobs)S.mobs.forEach(m=>{if(m.kid)m.alive=false;}); // v0.60's lake children, gone since v0.61
   const e=EN[key],bonus=e.boss?0:e.mob?[0,1,2][band()]:[0,2,3][band()];
   const grow=e.boss||(e.mob&&!e.champ)?0:sealsDone();
   // v0.08: demigods hit harder (+1 for the first, up to +3 from the third) and grow faster with every broken seal
@@ -987,10 +987,10 @@ function stepIn(){ // walk to the nearest striking tile before a Strike that is 
   C.ap-=cReach().d[k];C.hx=k%W;C.hz=(k/W)|0;sfx('st_'+groundOf(S.L,C.hx,C.hz));fx('hmove','hero',[C.hx,C.hz]);fxT+=280;arrive();return true;
 }
 function canHit(kind,hx,hz){ // '' if you can use this from (hx,hz), otherwise why not
-  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const kd=kind==='strike'&&kidFirst(hx,hz),tx=kd?kd.c:C.fx,tz=kd?kd.r:C.fz,d=mdist(hx,hz,tx,tz);let hi; // v0.60: a strike meets his child first
+  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const d=mdist(hx,hz,C.fx,C.fz);let hi;
   if(kind==='strike')hi=RANGE[weapon().style][1];else if(SKRANGE[kind])hi=SKRANGE[kind];else if(BREW[kind]&&BREW[kind].range)hi=BREW[kind].range;else return '';
   if(d>hi)return 'Out of range: '+d+' tiles away, reach '+hi;
-  if(d>1&&!sight(S.L,hx,hz,tx,tz))return 'Something blocks your line of sight';
+  if(d>1&&!sight(S.L,hx,hz,C.fx,C.fz))return 'Something blocks your line of sight';
   return '';
 }
 const posMult=style=>{const C=S.c;if(!C)return 1;let m=1;if(style==='ranged'&&dist()<=1)m*=.5;if(style!=='melee'&&tileH(S.L,C.hx,C.hz)>=tileH(S.L,C.fx,C.fz)+.5)m*=1.2;if(featAt(C.hx,C.hz)==='rock')m*=1.25;return m;}; // v0.23: shown as one bonus, high ground (numbers as v0.22)
@@ -1058,7 +1058,7 @@ const SETS={lamp:{name:"Lamplighter's set",pieces:['lampcoat','lantern'],text:'K
 const setOn=k=>SETS[k].pieces.every(worn);
 const setLine=k=>{const I=ITEM[k],X=I&&I.set&&SETS[I.set];if(!X)return '';const n=X.pieces.filter(worn).length;return ' <span class="setl'+(n===X.pieces.length?' on':'')+'">'+X.name+' ('+n+' of '+X.pieces.length+' worn): '+X.text+'</span>';};
 function strikeFoe(d,msg,o){
-  const c=S.c;o=o||{};if(kidTakes(d,o))return; // v0.60: his child steps into it
+  const c=S.c;o=o||{};
   if(!o.ranged){fx('lunge','hero');if(o.touch)fx('slash','foe',wtype(weapon(),fbody()));}
   {const hs=o.magic?'magic':o.touch?'melee':o.ranged&&!o.sure?'ranged':''; // v0.33: what style this blow is, for her prism
    if(prismHits(hs)){const pn=paneBy();
@@ -1120,7 +1120,7 @@ function playerAct(a,v){
       if(rb&&!c.ambush){rb.k='trodden';c.ambush=true;c.log.push('<span class="gold">Out of the reeds.</span> He is watching the water; you come at him from somewhere else.');fx('mark','hero','opening');} }
     if(w.style==='melee'&&c.riposte&&c.key==='rust'&&!c.colourwise&&colourIn()){const cl=colourIn();c.riposte=false;c.brace=0;c.colourwise=true;cl.k='colours0'; // v0.32: he will not cut at his own colours, once
       c.log.push('<span class="gold">He sees his own colours over you</span> and checks his blade. Yours goes in. Then he looks closer, and cuts the standard down.');fx('mark','foe','colours');fxT+=320;}
-    if(w.style==='melee'&&c.riposte&&!kidFirst()){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
+    if(w.style==='melee'&&c.riposte){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
@@ -1249,15 +1249,14 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
   const c=S.c;if(!EN[c.key].boss||c.hp<=0)return false;
   const want=c.hp<=c.maxHp*.25?4:c.hp<=c.maxHp*.5?3:c.hp<=c.maxHp*.75?2:1;
   if(want<=c.phase)return false;
-  c.phase=want;c.i=0;c.brace=0;c.veil=false;c.briar=0;c.riposte=false;c.prism=0;fxT+=200;fx('roar','foe');
+  c.atk+=WAKEATK*(want-c.phase);c.phase=want;c.i=0;c.brace=0;c.veil=false;c.briar=0;c.riposte=false;c.prism=0;fxT+=200;fx('roar','foe');
   c.log.push('He wakes a little further, into '+PHASENAME[want]+'. He fights '+STYLE[PHASE[want].style].name.toLowerCase()+' now.');
-  kidCall(); // v0.60 (answer 89)
   return true;
 }
 function endTurn(){
   const c=S.c;
-  kidTurn();
-  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
+  godTurn(); // v0.61 (oruun.js)
+  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
@@ -1278,7 +1277,7 @@ function questKill(kind,lines){
   }
 }
 function win(){
-  const c=S.c,e=EN[c.key];c.hp=0;kidClear();fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
+  const c=S.c,e=EN[c.key];c.hp=0;fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
   if(e.boss){S.powers.push('dream');S.end='win';S.screen='ending';return;}
   const T=TEMPER[c.tr]||null,rew=T?T.rew:1,xpG=Math.round(e.xp*rew);
   const gold=Math.round(e.gold*[1,1.5,2][band()]*rew);
@@ -1797,7 +1796,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.60.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.61.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1959,7 +1958,7 @@ const r=rarOf(k);
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
   const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],
     c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],thenMove()&&!c.stun&&['Then: '+(THENN[thenMove()]||thenMove()),'m'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
-    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),kidChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
+    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
   const reachTxt=needsRange(it.t)&&!c.stun?(foeCanHit(it.style,c.fx,c.fz)||it.t==='toll'&&tollFar()&&dist()<=2?' <span class="bad">It can reach you.</span>':' <span class="dim">It must move to reach you.</span>'):'';
   const sw=canHit('strike'),nb=brewCount(),ap=sw?approachTile('strike'):-1,apd=ap>=0?mdist(c.hx,c.hz,ap%W,(ap/W)|0):0;

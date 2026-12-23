@@ -57,15 +57,15 @@ const bellChip=()=>{const c=S.c;return c&&c.bellAt?[bellZone(c.hx,c.hz)?'Bell fa
 
 /* ---------- v0.60 (answers 85 to 89): the arenas turn on you. Each is warned the turn before by a chip, a look, a sound and red tiles.
    c.omen={k,c,r}: what is coming at the start of its next turn. 'reeds' Corve's fire arrow, 'coal' Cinder's raked coal, 'pillar' the
-   Twin breaks the pillar beside you before its echo, 'kid' a child of Oruun climbs out of the lake. c.fires: tiles that burn, n rounds left. */
+   Twin breaks the pillar beside you before its echo, 'god' one of Oruun's weaves (oruun.js). c.fires: tiles that burn (k 'thorn': thorns), n rounds left. */
 const cheb=(a,b,c,d)=>Math.max(Math.abs(a-c),Math.abs(b-d));
-const omenHits=(o,x,z)=>o.k==='reeds'?mdist(x,z,o.c,o.r)<=1:o.k==='coal'?cheb(x,z,o.c,o.r)<=1:o.k==='kid'?x===o.c&&z===o.r:false;
+const omenHits=(o,x,z)=>o.k==='reeds'?mdist(x,z,o.c,o.r)<=1:o.k==='coal'?cheb(x,z,o.c,o.r)<=1:o.k==='god'?weaveHits(o,x,z):false;
 const omenZone=(x,z)=>{const c=S.c;return !!(c&&c.omen)&&omenHits(c.omen,x,z);};
 const fireAt=(x,z)=>{const c=S.c;return !!(c&&c.fires)&&c.fires.some(f=>f.c===x&&f.r===z);};
 const hotZone=(x,z)=>bellZone(x,z)||omenZone(x,z)||fireAt(x,z);
 const omenChip=()=>{const c=S.c;if(!c)return null;const o=c.omen;
-  if(o)return o.k==='pillar'?['Pillar will break','b']:o.k==='kid'?['A child climbs out next turn','b']:[(o.k==='reeds'?'Fire arrow: ':'Coal comes for you: ')+(omenHits(o,c.hx,c.hz)?'leave the red':'keep off the red'),'b'];
-  return fireAt(c.hx,c.hz)?['In the fire!','b']:null;};
+  if(o)return o.k==='pillar'?['Pillar will break','b']:o.k==='god'?weaveChip():[(o.k==='reeds'?'Fire arrow: ':'Coal comes for you: ')+(omenHits(o,c.hx,c.hz)?'leave the red':'keep off the red'),'b'];
+  const q=c.fires&&c.fires.find(f=>f.c===c.hx&&f.r===c.hz);return q?[q.k==='thorn'?'In the thorns!':'In the fire!','b']:null;};
 function omenSet(t){ // after its plain blow
   const c=S.c;if(!c||c.omen||!c.arena||!c.feat||c.hp<=0||S.hp<=0||t!=='hit'&&!(t==='heavy'&&c.key==='corve'))return;
   const near=(k,d)=>c.feat.filter(f=>f.k===k&&!f.used&&mdist(f.c,f.r,c.hx,c.hz)<=d).sort((a,b)=>mdist(a.c,a.r,c.hx,c.hz)-mdist(b.c,b.r,c.hx,c.hz))[0];
@@ -75,7 +75,7 @@ function omenSet(t){ // after its plain blow
   c.log.push(k==='reeds'?'<span class="bad">He lights an arrow and sights on the reeds nearest you.</span> They burn next turn: keep off the red.':k==='coal'?'<span class="bad">The coal by you glows white and hisses.</span> She rakes it at you next turn: keep off the red.':'<span class="bad">A crack of light runs up the pillar beside you.</span> It breaks before the echo: find another, or guard.');}
 function omenFall(){ // the start of its next turn
   const c=S.c,o=c.omen,f=c.feat.find(f=>f.c===o.c&&f.r===o.r);c.omen=null;
-  if(o.k==='kid')return kidRise(o);
+  if(o.k==='god')return weaveFall(o);if(o.k==='kid')return;
   if(o.k==='pillar'){if(f&&f.k==='pillar'){f.k='rubble';fx('omenfall','hero',[o.c,o.r,'pillar']);fxT+=420;c.log.push('<span class="bad">The pillar comes down</span> before the echo.');}return;}
   const hit=omenHits(o,c.hx,c.hz);fx('omenfall','hero',[o.c,o.r,o.k]);fxT+=420;
   c.fires=(c.fires||[]).filter(q=>!omenHits(o,q.c,q.r));
@@ -87,7 +87,7 @@ function omenFall(){ // the start of its next turn
 const wetFloor=(x,z)=>featAt(x,z)==='pool'||groundOf(S.L,x,z)==='water';
 function fireTurn(){ // from groundTurn: the end of the round
   const c=S.c;
-  if(fireAt(c.hx,c.hz)&&S.hp>0&&!c.scorch){const b=burnOnYou();S.hp-=b;c.pburn=Math.max(c.pburn,1);c.log.push('You stand in the fire: '+b+'.');fx('burn','hero',b);fxT+=200;}
+  if(fireAt(c.hx,c.hz)&&S.hp>0&&!c.scorch){const b=burnOnYou(),th=c.fires.find(f=>f.c===c.hx&&f.r===c.hz).k==='thorn';S.hp-=b;if(!th)c.pburn=Math.max(c.pburn,1);c.log.push(th?'Brakka\'s thorns tear you: '+b+'.':'You stand in the fire: '+b+'.');fx(th?'hit':'burn','hero',b);fxT+=200;}
   c.scorch=false;
   if(c.fires&&c.fires.length){c.fires.forEach(f=>f.n--);c.fires=c.fires.filter(f=>f.n>0);if(!c.fires.length)c.feat.forEach(f=>{if(f.k==='burning')f.k='burnt';});}
   if(c.key==='hob'&&c.arena&&c.hp>0&&S.hp>0){const f=c.feat.find(f=>f.k==='pool'&&f.c===c.hx&&f.r===c.hz);
@@ -95,33 +95,6 @@ function fireTurn(){ // from groundTurn: the end of the round
       c.log.push('<span class="bad">The water sinks away from under you.</span> '+(h>0?'He has drunk it from below: +'+h+'. ':'')+'That pool is dry.');}}}
 const DRINK=6;
 
-/* Oruun's children (answer 89): one climbs out as he wakes at 75, 50 and 25%. It keeps itself between you and him and takes any blow aimed at
-   him while it stands nearer to you than he does. Work round it, kill it, or use what goes over it (lightning, quakes, a falling bell).
-   It lives in S.mobs as one entry marked kid, so the arena treats it as a body in the way and the world draws it. */
-const KID={hp:40,step:16,spd:4,atk:1.2};
-const kidMob=()=>S.mobs&&S.mobs.find(m=>m.kid&&m.alive)||null;
-const kidClear=()=>{if(S.mobs)S.mobs.forEach(m=>{if(m.kid)m.alive=false;});};
-const kidOn=()=>{const c=S.c;return c&&c.kid&&c.kid.hp>0?kidMob():null;};
-const kidFirst=(x,z)=>{const c=S.c,m=kidOn();if(!m)return null;if(x===undefined){x=c.hx;z=c.hz;}return mdist(m.c,m.r,x,z)<mdist(c.fx,c.fz,x,z)?m:null;};
-const kidChip=()=>{const c=S.c,m=kidOn();return m?[(kidFirst()?'Child shields him: ':'Child beside him: ')+c.kid.hp,kidFirst()?'b':'n']:null;};
-function kidSpot(){const c=S.c;let b=null,bd=1e9;for(let z=c.az-c.ar;z<=c.az+c.ar;z++)for(let x=c.ax-c.ar;x<=c.ax+c.ar;x++){if(!inArena(x,z)||x===c.fx&&z===c.fz||x===c.hx&&z===c.hz)continue;const v=mdist(x,z,c.fx,c.fz)+(mdist(x,z,c.hx,c.hz)<2?4:0)+z*.1;if(v<bd){bd=v;b=[x,z];}}return b;}
-function kidCall(){const c=S.c;if(!c.arena)return;const p=kidSpot();if(!p)return;c.omen={k:'kid',c:p[0],r:p[1]};fxT+=300;fx('omen','foe',[p[0],p[1],'kid']);fxT+=300;
-  c.log.push('<span class="bad">Something stirs in the lake beside him.</span> One of his children climbs out next turn, and it will stand in front of him.');}
-function kidRise(o){const c=S.c;if(o.c===c.hx&&o.r===c.hz||o.c===c.fx&&o.r===c.fz||!inArena(o.c,o.r)){const p=kidSpot();if(!p)return;o.c=p[0];o.r=p[1];}
-  let m=S.mobs.find(m=>m.kid);if(!m){m={k:'nightmare',kid:true,once:true,tr:'',dead:0};S.mobs.push(m);}
-  const hp=KID.hp+KID.step*((c.phase||2)-2);c.kid={hp,max:hp,fresh:true};Object.assign(m,{L:S.L,c:o.c,r:o.r,hc:o.c,hr:o.r,alive:true});S.flags.kids=(S.flags.kids||0)+1;
-  fx('omenfall','foe',[o.c,o.r,'kid']);fxT+=520;c.log.push('<span class="bad">A child of the dream climbs out</span> and puts itself between you and him.');}
-function kidHurt(d,why){const c=S.c,m=kidOn();if(!m)return;c.kid.hp=Math.max(0,c.kid.hp-d);const dead=c.kid.hp<=0;fx('kidhit','hero',[m.c,m.r,d,dead]);fxT+=160;
-  if(dead){m.alive=false;S.flags.kidsDown=(S.flags.kidsDown||0)+1;}c.log.push((why||'His child takes the blow: ')+d+'.'+(dead?' <span class="gold">It comes apart like smoke.</span> He stands alone.':''));}
-function kidTakes(d,o){const c=S.c;if(o.sure||!kidFirst())return false;kidHurt(d);c.veilMiss=true;c.lastBlow=0;
-  if(c.bt&&c.hp>0){const s=Math.max(1,Math.round(d*BURST.share));c.hp=Math.max(0,c.hp-s);fx('hit','foe',s);c.log.push('<span class="gold">Spellburst:</span> it washes over the child and into him for '+s+'.');}c.bt=0;return true;}
-function kidTurn(){ // the end of his turn: it steps between you, and claws if you are beside it
-  const c=S.c,m=kidOn();if(!m||c.hp<=0||S.hp<=0)return;if(c.kid.fresh)c.kid.fresh=false;
-  const score=(x,z)=>{const dh=mdist(x,z,c.hx,c.hz),df=mdist(x,z,c.fx,c.fz);return (dh<mdist(c.fx,c.fz,c.hx,c.hz)?0:6)+dh+Math.max(0,df-2)*3;};
-  const d={},q=[[m.c,m.r]];d[m.r*W+m.c]=0;let b=[m.c,m.r],bs=score(m.c,m.r);
-  while(q.length){const [x,z]=q.shift(),k=z*W+x;if(d[k]>=KID.spd)continue;for(const [a,y] of DIRS4){const cc=x+a,rr=z+y,n=rr*W+cc;if(n in d||!inArena(cc,rr)||cc===c.hx&&rr===c.hz||cc===c.fx&&rr===c.fz)continue;d[n]=d[k]+1;q.push([cc,rr]);const s=score(cc,rr);if(s<bs-.01){bs=s;b=[cc,rr];}}}
-  m.c=b[0];m.r=b[1];
-  if(mdist(m.c,m.r,c.hx,c.hz)<=1){const dm=Math.max(3,Math.round(c.atk*KID.atk*(c.guard?.5:1))-S.def);fxT+=260;S.hp-=dm;fx('kidclaw','hero',[m.c,m.r]);fx('hit','hero',dm);fxT+=160;c.log.push('<span class="bad">His child claws you</span> for '+dm+(c.guard?' through your guard.':'.'));}}
 
 /* ---------- v0.35 (weekly review 3, plan item 1, behaviour 2): it calls its brood ----------
    A hurt brood monster (80% health or less since v0.56, 60% before: it almost always fell before help came; still above the runner's 30%) with another of its own kind within CALLR tiles spends its

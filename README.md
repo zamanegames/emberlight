@@ -1,5 +1,7 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/arenas-v060.png" alt="Version 0.60: six of the nine repainted arenas, burning reeds, a raked coal, and a child of Oruun shielding him" width="100%"></p>
+<p align="center"><img src="art/showcase/oruun-v061.png" alt="Version 0.61: Oruun weaves the tricks of his twelve children, the demigods, who appear beside him" width="100%"></p>
+<p align="center"><sub>Oruun fights with everything his children taught you, captured from version 0.61.</sub></p>
+<p align="center"><img src="art/showcase/arenas-v060.png" alt="Version 0.60: six of the nine repainted arenas, burning reeds and a raked coal" width="100%"></p>
 <p align="center"><sub>Repainted arenas and the new boss moves, captured from version 0.60.</sub></p>
 <p align="center"><img src="art/showcase/oruun-v059.png" alt="Version 0.59: Oruun wakes behind the arena, stage by stage, and the ending screen" width="100%"></p>
 <p align="center"><sub>The last fight, captured from version 0.59.</sub></p>
@@ -37,9 +39,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.60** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.61** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.60)
+## Where we are now (23 December 2026, v0.61)
 
 | Area | Status |
 |---|---|
@@ -52,7 +54,7 @@
 | Male Warrior, ground, water, bridge, shore details, villager walks (batch 06) | 🟡 In the game, not yet play-tested ([06](art/batch-06-integration.md)) |
 | Class special attacks: Warrior's Heavy, Ranger's Pinning shot, Mage's Spellburst | ✅ All three in the game (v0.56) |
 | Character, path and talent screens in Dark Walnut and Antique Brass (v0.56) | 🟡 In the game; not checked on a phone |
-| Boss moves that use the arena: Corve's fire arrow, Cinder's raked coal, the Twin breaking a pillar, Hob's drying pool, Oruun's children (v0.60) | ✅ Full balance test and browser tests passed; not checked on a phone |
+| Boss moves that use the arena: Corve's fire arrow, Cinder's raked coal, the Twin breaking a pillar, Hob's drying pool (v0.60); Oruun weaves the tricks of all twelve demigods (v0.61) | ✅ Full balance test and browser tests passed; not checked on a phone |
 | Nine repainted arenas and eight changing features (batch 14, v0.60) | 🟡 In the game; not checked on a phone ([14](art/batch-14-integration.md)) |
 | Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
 | Vessa, Hob and Cinder with animation, fight effects, monster attacks, village and nature scenery, earned landmarks (batch 08) | 🟡 In the game, not yet play-tested ([08](art/batch-08-integration.md)) |

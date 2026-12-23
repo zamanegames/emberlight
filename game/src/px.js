@@ -164,12 +164,13 @@
     const FEATART={coals:'feature-coals',rock:'feature-rock',shard:'feature-shard'};
     /* v0.60: how a feature looks while a fight changes it: [first look, how long it plays in ms (0: until the state ends), then this look] */
     const LOOK=new WeakMap(),CRACKING=['pillar-cracking',0],LOOKS={'reeds!':['reeds-warn',0],burning:['reeds-burning',0],burnt:['reeds-burnt',0],'pillar!':CRACKING,rubble:['pillar-cracking',200,'pillar-broken'],pooldry:['pool-draining',420,'pool-dry'],'coals!':['coal-hot',0]};
-    function featLook(f){const o=S.c.omen,k=f.k+(o&&o.k!=='kid'&&o.c===f.c&&o.r===f.r?'!':'');let L=LOOK.get(f);if(!L||L.k!==k){L={k,t:clock*1000,n:LOOKS[k],once:k==='reeds!'};LOOK.set(f,L);}return L;}
+    function featLook(f){const o=S.c.omen,k=f.k+(o&&o.k!=='god'&&o.c===f.c&&o.r===f.r?'!':'');let L=LOOK.get(f);if(!L||L.k!==k){L={k,t:clock*1000,n:LOOKS[k],once:k==='reeds!'};LOOK.set(f,L);}return L;}
     function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
       const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){if(f.used)continue;const L=featLook(f),d=t*1000-L.t,a=(L.n&&L.n[0]&&(!L.n[1]||d<L.n[1])&&featOf(bk,L.n[0]))||(L.n&&L.n[2]&&featOf(bk,L.n[2]))||featOf(bk,f.k);
         if(a){const n=Math.max(1,Math.floor(a.i.width/32)),hold=L.n&&L.n[1]&&d<L.n[1],i=STILL?0:hold?Math.min(n-1,Math.floor(d/(L.n[1]/n))):L.once?Math.min(n-1,Math.floor(d/a.ms)):L.n===CRACKING?Math.floor(t*5)%3:Math.floor(t*1000/a.ms)%n;
           g.drawImage(a.i,i*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}}
       for(const q of S.c.fires||[]){if(S.c.feat.some(f=>f.k==='burning'&&f.c===q.c&&f.r===q.r))continue;const x=q.c*TS-camX,y=q.r*TS-camY; // v0.60: ground on fire
+        if(q.k==='thorn'){const th=featOf('brakka','hedge');if(th)g.drawImage(th.i,0,0,32,th.i.height,Math.round(x),Math.round(y+32-th.i.height),32,th.i.height);continue;}
         g.fillStyle='rgba(60,16,6,.45)';g.beginPath();g.ellipse(x+16,y+20,14,9,0,0,7);g.fill();g.globalCompositeOperation='lighter';glow(g,x+16,y+16,20,'255,110,30',.4);g.globalCompositeOperation='source-over';
         for(let i=0;i<5;i++){const fx0=x+4+i*6,ph=t*9+i*2.1+q.c*3+q.r,h=(6+4*Math.sin(ph)+(i%2?4:0))|0,by=y+(i%2?27:22);for(let j=0;j<h;j++){const w=Math.max(1,Math.round((1-j/h)*5));g.fillStyle=j<h*.35?'#ffe890':j<h*.7?'#ff9a30':'#e04820';g.fillRect(Math.round(fx0-w/2+Math.sin(ph+j*.4)),by-j,w,1);}}}
       return;}
@@ -387,7 +388,26 @@
       g.strokeStyle='#2a1c10';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();g.strokeStyle='#d8b878';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();
       g.fillStyle='#f0e8d8';g.fillRect(x+7,y-27,3,6);g.fillRect(x+11,y-26,3,6);g.fillStyle='#9ae070';g.fillRect(x+9,y-22,2,3);g.lineWidth=1;g.globalAlpha=1;}
     function fpos(){const F=foeMesh();return F?[F.userData.base.x*TS,(F.userData.base.z+.1)*TS,F.userData.size]:[H.x,H.y,1];}
+    /* v0.61: Oruun's weaves on the floor, and the demigods whose tricks he is using, standing in the lake air on both sides of him */
+    let ghostA=0,ghostK=[],bolts=[];
+    function drawWeave(t,dt){const o=S.c&&S.c.omen,G=godGhosts();if(G.length)ghostK=G;ghostA+=((G.length?1:0)-ghostA)*Math.min(1,dt*5);
+      if(ghostA>.03)ghostK.forEach((k,i)=>{const a=window.ART&&ART.anim[k]&&ART.anim[k].idle;if(!a||!a.img)return;const cell=a.cell,n=a.n||Math.floor(a.img.width/cell)||4,f=STILL?0:Math.floor(t*1000/a.ms+i)%n,side=i%2?1:-1,row=i>>1;
+        const x=16.5*TS+side*(ghostK.length>4?[150,205,120,175][row]:[128,190][row])-camX,y=(16-(ARENAS.oruun.rows.length>>1))*TS+[84,140,196,230][row]-camY+Math.sin(t*1.3+i)*3;
+        glow(g,x,y-40,52,'170,90,240',.4*ghostA);g.globalAlpha=ghostA*(.62+.12*Math.sin(t*2+i));g.save();g.translate(Math.round(x),0);g.scale(-side,1);g.drawImage(a.img,f*cell,0,cell,cell,-cell/2,Math.round(y-cell),cell,cell);g.restore();g.globalAlpha=1;});
+      if(!o||o.k!=='god')return;
+      for(const p of o.parts){const pool=(p.k==='flood'||p.k==='spill')&&featOf('hob','pool');
+        if(p.k==='lull'){for(const q of p.quiet||[]){const x=q[0]*TS+16-camX,y=q[1]*TS+17-camY,pu=.6+.4*Math.sin(t*4+q[0]);g.globalCompositeOperation='lighter';glow(g,x,y,26,'255,230,150',.5*pu+.2);g.globalCompositeOperation='source-over';g.fillStyle='#fff4c0';for(const [a,b,w,h] of [[-1,-9,2,18],[-9,-1,18,2],[-4,-4,8,8]])g.fillRect(Math.round(x+a),Math.round(y+b),w,h);}continue;}
+        if(p.k==='bell'||p.k==='echo'){const x=(p.at[0]+.5)*TS-camX,y=(p.at[1]+.6)*TS-camY,r=30+6*Math.sin(t*6);g.fillStyle='rgba(6,2,12,.45)';g.beginPath();g.ellipse(x,y,r,r*.55,0,0,7);g.fill();g.strokeStyle=p.k==='echo'?'rgba(232,216,255,.8)':'rgba(255,210,110,.8)';g.lineWidth=1;g.stroke();continue;}
+        for(const q of p.t){const x=q[0]*TS-camX,y=q[1]*TS-camY;
+          if(pool){g.globalAlpha=.8;g.drawImage(pool.i,(STILL?0:Math.floor(t*1000/pool.ms+q[0])%Math.max(1,Math.floor(pool.i.width/32)))*32,0,32,pool.i.height,Math.round(x),Math.round(y+32-pool.i.height),32,pool.i.height);g.globalAlpha=1;
+            if(!STILL&&hsh(q[0],q[1],Math.floor(t*7))>.8){g.fillStyle='#e8fbff';g.fillRect(Math.round(x+6+hsh(q[0],q[1],Math.floor(t*7)+1)*20),Math.round(y+8+hsh(q[1],q[0],Math.floor(t*7))*16),3,1);}}
+          else{const pu=.55+.45*Math.sin(t*6+q[0]+q[1]);for(let i=0;i<8;i++){const a=hsh(q[0]*9+i,q[1],5)*8-4,b=hsh(q[0],q[1]*9+i,6)*8-4;g.fillStyle='#120604';g.fillRect(Math.round(x+i*4),Math.round(y+15+a),5,3);g.fillRect(Math.round(x+15+b),Math.round(y+i*4),3,5);g.fillStyle=`rgba(255,150,50,${pu.toFixed(2)})`;g.fillRect(Math.round(x+i*4),Math.round(y+16+a),4,1);g.fillRect(Math.round(x+16+b),Math.round(y+i*4),1,4);}}}}}
+    function drawBolts(dt){if(!bolts.length)return;g.globalCompositeOperation='lighter';for(const b of bolts){b.t+=dt/.5;if(b.t<0||b.t>=1||Math.floor(b.t*9)%3===2)continue;const x=b.x-camX,y=b.y-camY;let px=x+(hsh(b.x,b.y,1)-.5)*30,py=y-170;g.strokeStyle=`rgba(190,235,255,${(1-b.t).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.moveTo(px,py);for(let i=1;i<=8;i++){px=i===8?x:x+(hsh(b.x+i,b.y,Math.floor(b.t*9))-.5)*26;py=y-170+i*21.2;g.lineTo(px,py);}g.stroke();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();glow(g,x,y,26,'170,225,255',(1-b.t));}
+      g.globalCompositeOperation='source-over';g.lineWidth=1;bolts=bolts.filter(b=>b.t<1);}
     function ev(f){if(!on)return;const F=fpos();ev13(f);
+      if(f.type==='weavefall'){const k=f.val.k;shake=Math.max(shake,k==='lull'?5:11);flash=Math.max(flash,k==='flood'||k==='spill'?.4:.2);if(k==='flood'||k==='spill')f.val.t.forEach((p,i)=>{if(i%2===0)bolts.push({x:(p[0]+.5)*TS,y:(p[1]+.6)*TS,t:-(i%5)*.12});});
+        else if(k==='bell'||k==='echo'){const x=(f.val.at[0]+.5)*TS,y=(f.val.at[1]+.6)*TS;rings.push({x,y,t:-.4,d:.55,r:60,col:k==='echo'?'232,216,255':'255,210,110'});rings.push({x,y,t:-.6,d:.55,r:38,col:'255,255,255'});}
+        else if(k==='lull')rings.push({x:F[0],y:F[1],t:0,d:.9,r:230,col:'220,132,230'});}
       if(f.who==='hero'&&(f.type==='windup'||f.type==='lunge')&&H.act<0){H.act=0;const dx=F[0]-H.x,dy=F[1]-H.y;H.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2);}
       if(f.type==='shoot'&&!FX8.shot(f.val,f.who)){const me=f.who==='hero',a=me?[H.x,H.y-30]:[F[0],F[1]-F[2]*20],b=me?[F[0],F[1]-F[2]*18]:[H.x,H.y-26];projs.push({k:f.val,x0:a[0],y0:a[1],x1:b[0],y1:b[1],t:0,d:f.val==='arrow'||f.val==='stone'?.16:.26});}
       if(f.type==='slash'&&!FX8.has('slash')){const me=f.who==='hero';const tg=me?[F[0],F[1]-F[2]*16]:[H.x,H.y-24];arcs.push({x:tg[0],y:tg[1],t:0,dir:me?(H.x<F[0]?1:-1):(F[0]<H.x?1:-1)});}
@@ -462,6 +482,7 @@
       if(!surf&&ov.visible&&ovGeo.attributes.position)drawMarks();
       else if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
         const k=i/3,rr=cl[k*3]*255|0,gg=cl[k*3+1]*255|0,bb=cl[k*3+2]*255|0;g.fillStyle=`rgba(${rr},${gg},${bb},.13)`;g.fillRect(x0+2,y0+2,x1-x0-4,y2-y0-4);g.fillStyle=`rgba(${rr},${gg},${bb},${(.8*pulse).toFixed(2)})`;const w_=x1-x0,h_=y2-y0;for(const[a,b,cw,ch]of[[2,2,6,1],[2,2,1,6],[w_-8,2,6,1],[w_-3,2,1,6],[2,h_-3,6,1],[2,h_-8,1,6],[w_-8,h_-3,6,1],[w_-3,h_-8,1,6]])g.fillRect(x0+a,y0+b,cw,ch);}}
+      if(fight&&S.L==='A_oruun')drawWeave(t,dt); // v0.61
       draw13(dt,true); // v0.58: rings on the ground, under the figures
       if(tapFx){tapFx.t+=dt;const k=tapFx.t/.5;if(k>=1)tapFx=null;else{g.strokeStyle=`rgba(255,240,190,${(1-k).toFixed(2)})`;g.beginPath();g.ellipse(tapFx.c*TS+16-camX,tapFx.r*TS+20-camY,6+k*10,3+k*5,0,0,7);g.stroke();}}
       // the goal: a soft gold beam
@@ -481,8 +502,8 @@
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];if(fight&&S.mobs[mobs.indexOf(m)]&&S.mobs[mobs.indexOf(m)].kid){const x=m.userData.base.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;g.globalCompositeOperation='lighter';glow(g,x,y-14,34,'220,120,255',.5+.12*Math.sin(t*4));g.globalCompositeOperation='source-over';} // v0.60: Oruun's child glows
-        const o=fight&&F&&m!==F&&near(m,F)&&!((S.mobs[mobs.indexOf(m)]||{}).kid);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];const o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      if(fight&&S.L==='A_oruun')drawBolts(dt);
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
         const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;

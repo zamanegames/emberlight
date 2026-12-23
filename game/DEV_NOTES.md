@@ -302,3 +302,9 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - px.js LOOKS maps a feature's state to its art slot: [first look, ms, next look]. A new changing feature needs one line there and its slot in dropart.py.
 - Why the Twin swings: his echo repeats his last blow at double, so the echo of a heavy blow does about 90 of 120 health, and nothing beside a pillar. All but one of the 12 falls counted there were that blow. So he breaks a pillar only while all four stand. Whether to change the echo is question 18.
 - tools/bossmoves.py films all five moves at 390x800.
+
+## v0.61: Oruun weaves (src/oruun.js)
+- WEAVE (names, which demigods, texts), WEAVES (which weave in which stage), GODEVERY (turns between), WAKEATK. godTurn (from endTurn) picks, weavePart shapes the tiles, weaveSet warns and keeps one reachable tile safe, weaveFall lands it. c.nextW is a second half that follows at once. c.fires entries carry k: fire or thorn.
+- px.js: drawWeave (floor marks and the demigods' ghosts, from their own idle sheets), drawBolts, weavefall in ev(). world.js: weave and weavefall particles and sounds.
+- The kid code of v0.60 is gone; startFight still switches off one left in an old save.
+- The bot dodges every weave, so its health only shows the ordinary blows. A person will be hit more.

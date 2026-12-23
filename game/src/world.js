@@ -558,8 +558,8 @@ function buildWorld(){
       const E=C.ar+4,sp=[],sc=[],si=[]; // v0.15: the fight is a lit stage: the ground beyond the arena sinks into shadow
       const dark=(k,cl)=>{const c=k%W,r=Math.floor(k/W),y=hgt(L,c,r)*YS+.06,n=sp.length/3;sp.push(c,y,r,c+1,y,r,c+1,y,r+1,c,y,r+1);for(let j=0;j<4;j++)sc.push(...cl);si.push(n,n+3,n+2,n,n+2,n+1);};
       for(let r=C.az-E;r<=C.az+E;r++)for(let c=C.ax-E;c<=C.ax+E;c++){if(c<0||r<0||c>=W||r>=HH)continue;const k=r*W+c,o=Math.max(Math.abs(c-C.ax),Math.abs(r-C.az));
-        if(!inArena(c,r)){const kd=kidOn();if(kd&&kd.c===c&&kd.r===r)continue;if(!((c===C.hx&&r===C.hz)||(c===C.fx&&r===C.fz)))dark(k,o>C.ar+1?[0,0,.02]:[.05,.03,.1]);continue;}
-        if(hotZone(c,r)){add(k,[1,.18,.06],.03,1);continue;} // v0.34: where the cut bell will fall, plain red
+        if(!inArena(c,r)){if(!((c===C.hx&&r===C.hz)||(c===C.fx&&r===C.fz)))dark(k,o>C.ar+1?[0,0,.02]:[.05,.03,.1]);continue;}
+        if(hotZone(c,r)){add(k,[1,.18,.06],.03,1);if(k in R.d&&k!==C.hz*W+C.hx)add(k,[.7,.92,1],.04);continue;} // v0.34: where the cut bell will fall, plain red
         if(k in R.d&&k!==C.hz*W+C.hx)add(k,featAt(c,r)==='coals'?[1,.4,.15]:danger.has(k)?[1,.55,.4]:[.7,.92,1],.04);else if(danger.has(k))add(k,[.85,.2,.15],.18);}
       ovGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ovGeo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));ovGeo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ovGeo.setIndex(idx);ovGeo.computeBoundingSphere();ov.visible=true;
       stGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stGeo.setAttribute('color',new THREE.Float32BufferAttribute(sc,3));stGeo.setIndex(si);stGeo.computeBoundingSphere();stage.visible=true;return;
@@ -677,7 +677,7 @@ function buildWorld(){
       chests.forEach((m,i)=>m.visible=m.userData.L===L&&!S.loot[i]);
       frags.forEach((m,i)=>m.visible=m.userData.L===L&&!S.frags[i]&&S.seen[L][FRAGS[i][2]*W+FRAGS[i][1]]==='1');
       ensureMobs();
-      mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&(o.kid||S.seen[L][o.r*W+o.c]==='1')&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
+      mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&S.seen[L][o.r*W+o.c]==='1'&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
       bldCards.forEach(m=>{const l=bld(m.userData.bk),[c,r]=m.userData.cr;m.visible=L==='s'&&l>0&&S.seen.s[r*W+c]==='1';if(m.userData.bk==='wall')m.material.map=wallTex[l>=2?1:0];});
       {const gs=S.guards||[],on=manned();gs.forEach((g,i)=>{gCard(i).visible=L==='s'&&g.up&&on&&S.seen.s[g.r*W+g.c]==='1';});for(let i=gs.length;i<gCards.length;i++)gCards[i].visible=false;}
       hCards.forEach((m,i)=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&i<homes()&&S.seen.s[r*W+c]==='1';m.material.map=homeTex[homesLit()?0:1];}); // v0.23
@@ -830,12 +830,16 @@ function buildWorld(){
     else if(f.type==='woven'){const q=at(S.L,f.val[0],f.val[1]);q.y+=1.2;emit(q,{n:30,colors:['#fff0c0','#ffd860','#ffffff'],speed:1.6,up:1.6,life:.6,size:.12,spread:.4});emit(q,{n:18,colors:['#e8e4f0','#c8c0d8','#a8a0b8'],speed:.6,up:-1.2,life:1.2,size:.1,spread:.6});number(tgt,'the light burns it!','#ffe8a0','tag',44);sfx('woven');} // v0.30: her thread burns in the shaft; the well is spun shut
     else if(f.type==='echoed'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.8;emit(q,{n:26,colors:['#a8a49c','#d8d0c0','#6e6a64','#e8d8ff'],speed:2.8,up:1,life:.7,size:.15,grav:-6});emit(q,{n:12,colors:['#e8d8ff','#ffffff'],ring:.7,speed:1.4,life:.5,size:.18,grow:1.4,alpha:.7});shake=Math.max(shake,.5);number(tgt,'the stone takes it!','#cfe4f0','tag',44);} // v0.25
     else if(f.type==='omen'){const k=f.val[2],q=at(S.L,f.val[0],f.val[1]);q.y+=k==='pillar'?.9:.4;emit(q,{n:22,colors:k==='pillar'?['#fff0b0','#ffd860','#ffffff']:k==='kid'?['#dc84e6','#7a48b0','#f0c0ff']:['#fff0b0','#ff9a3a','#e04a2a'],speed:.7,up:1.1,life:.9,size:.1,spread:.4});shake=Math.max(shake,k==='pillar'?.4:.2); // v0.60: the warning
-      number(tgt,{reeds:'fire arrow!',coal:'a coal wakes!',pillar:'the pillar cracks!',kid:'a child stirs!'}[k],'#ffb060','tag',40);sfx({reeds:'reedwarn',coal:'coalhiss',pillar:'pillarcrack',kid:'kidstir'}[k]);}
+      number(tgt,{reeds:'fire arrow!',coal:'a coal wakes!',pillar:'the pillar cracks!'}[k],'#ffb060','tag',40);sfx({reeds:'reedwarn',coal:'coalhiss',pillar:'pillarcrack'}[k]);}
     else if(f.type==='omenfall'){const k=f.val[2],q=at(S.L,f.val[0],f.val[1]);q.y+=.3;emit(q,{n:k==='kid'?26:44,colors:k==='pillar'?['#a8a49c','#d8d0c0','#6e6a64']:k==='kid'?['#dc84e6','#7a48b0','#3a2a5a','#ffffff']:['#fff0b0','#ff9a3a','#e04a2a','#5a4038'],ring:k==='pillar'?.5:1.1,speed:2.2,up:k==='pillar'?.8:1.6,life:.8,size:.15,grav:k==='pillar'?-6:-1});shake=Math.max(shake,k==='kid'?.35:.6);
-      sfx({reeds:'reedfire',coal:'boom',pillar:'pillarfall',kid:'kidrise'}[k]);}
+      sfx({reeds:'reedfire',coal:'boom',pillar:'pillarfall'}[k]);}
     else if(f.type==='pooldry'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.1;emit(q,{n:26,colors:['#6ad0c8','#3a8a90','#c8f0ec'],ring:.8,speed:-.6,up:.1,life:.8,size:.1});number(hero,'the pool runs dry!','#8ad0d8','tag',44);sfx('pooldry');}
-    else if(f.type==='kidhit'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.6;emit(q,{n:f.val[3]?46:16,colors:['#dc84e6','#7a48b0','#ffffff'],speed:f.val[3]?2.4:1.4,up:.8,life:f.val[3]?1:.5,size:.13});const km=mobs[S.mobs.findIndex(m=>m.kid)];if(km){km.userData.flash=1;number(km,'-'+f.val[2],'#f0c0ff');if(f.val[3])number(km,'gone!','#ffe8a0','tag',44);}sfx(f.val[3]?'shatter':'h_crush');}
-    else if(f.type==='kidclaw'){const km=mobs[S.mobs.findIndex(m=>m.kid)];if(km)km.userData.lunge=1;}
+    else if(f.type==='weave'){u.tell=1;u.sq=-.7;shake=Math.max(shake,.4);const T=f.val.t;for(let n=0;n<Math.min(26,T.length);n++){const p=T[Math.floor(n*T.length/Math.min(26,T.length))],q=at(S.L,p[0],p[1]);q.y+=.1;emit(q,{n:2,colors:['#dc84e6','#7a48b0','#f0c0ff'],speed:.3,up:1.3,life:.9,size:.1,spread:.6});} // v0.61: Oruun weaves
+      number(tgt,WEAVE[f.val.ks[f.val.ks.length-1]].tell,'#f0b0ff','big',30);f.val.ks.forEach((k,i)=>setTimeout(()=>sfx({lull:'sleep',bell:'gong',echo:'echo',flood:'floodrise',spill:'floodrise',glass:'pillarcrack'}[k]),i*180));}
+    else if(f.type==='weavefall'){const k=f.val.k,T=f.val.t;shake=Math.max(shake,k==='lull'?.35:.75);
+      if(k==='bell'||k==='echo'){const q=at(S.L,f.val.at[0],f.val.at[1]),from=q.clone();from.y+=6;bell.visible=true;bell.userData.base.copy(from);bellDrop={t:0,from,to:q.clone().setY(q.y+.35),mid:q.clone().setY(q.y+.3)};sfx('bellfall');}else sfx({lull:'sleep',flood:'storm',spill:'storm',glass:'reedfire'}[k]);
+      const C1={lull:['#dc84e6','#7a48b0','#f0c0ff'],bell:['#8a7a68','#b8a890','#6a8a3a'],echo:['#e8d8ff','#b8a0e0','#ffffff'],flood:['#ffffff','#a8e8ff','#5ab0d0'],spill:['#ffffff','#a8e8ff','#5ab0d0'],glass:['#fff0b0','#ff9a3a','#e04a2a']}[k];
+      setTimeout(()=>T.forEach((p,n)=>{if(T.length>40&&n%2)return;const q=at(S.L,p[0],p[1]);q.y+=.15;emit(q,{n:3,colors:C1,speed:1,up:1.5,life:.6,size:.13,spread:.5});}),k==='bell'||k==='echo'?220:0);}
     else if(f.type==='ropecut'){const q=at(S.L,f.val[0],f.val[1]);q.y+=2.3;u.sq=1.2;emit(q,{n:18,colors:['#b8a890','#8a7a68','#e07a6a'],speed:1.3,up:-.3,life:1,size:.08,grav:-5});emit(mid,{n:10,colors:['#e07a6a','#ffd0c0'],ring:.6,speed:1.4,life:.5,size:.12});shake=Math.max(shake,.3);number(tgt,'he cuts a rope!','#e07a6a','tag',40);sfx('ropecut');} // v0.34 (answer 79): Aldous hacks at a bell rope
     else if(f.type==='bellfall'){const q=at(S.L,f.val[0],f.val[1]),from=q.clone();from.y+=6;bell.visible=true;bell.userData.base.copy(from);bellDrop={t:0,from,to:q.clone().setY(q.y+.35),mid:q.clone().setY(q.y+.3)};sfx('bellfall');setTimeout(()=>{emit(q,{n:26,colors:['#8a7a68','#b8a890','#5a4a3a'],ring:1.4,speed:2.6,up:.5,life:.7,size:.16,grav:-5});},230);} // v0.34: its bell comes down
     else if(f.type==='ropebell'){const q=at(S.L,f.val[0],f.val[1]);q.y+=1.2;bell.visible=false;bellDrop=null;u.flash=1;u.sq=.9;shake=Math.max(shake,.7); // v0.28: the tower's bell answers his

@@ -118,3 +118,8 @@ Link to related work where useful.
 
 - **Answer / decision:** The director agreed to all three suggestions: the Warrior's Heavy keeps its price; a weekly review run less than 4 days after the last one only tests and keeps the plan; one Ranger special is enough for now.
 - **Impact / follow-up:** No game change. The weekly scheduled task has the new short-week rule.
+
+### 2026-12-23: The demigods are Oruun's children
+
+- **Answer / decision:** The director: Oruun has no other children in the fight; he uses the mechanics of his demigods, combined into complex mechanics of his own. The game may be difficult.
+- **Impact / follow-up:** The lake children of v0.60 were removed and replaced in v0.61. No art is needed for them.

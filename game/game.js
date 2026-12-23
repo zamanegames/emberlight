@@ -146,8 +146,7 @@ const audio=(()=>{
     pillarcrack(t){noise(t,.05,.5,2400,900,3);noise(t+.18,.05,.4,2000,800,3);noise(t+.25,.7,.35,260,140,1,'lowpass');tone(70,t+.2,.7,'sawtooth',.08,52);},
     pillarfall(t){noise(t,.7,.7,700,90,1,'lowpass');for(let i=0;i<5;i++)noise(t+.15+i*.09,.06,.35,900,400,2);},
     pooldry(t){tone(420,t,.7,'sine',.2,90);noise(t,.8,.28,1400,250,2);tone(160,t+.55,.25,'sine',.2,60);},
-    kidstir(t){tone(110,t,.9,'sine',.22,150);tone(165,t+.1,.8,'triangle',.1,220);noise(t,.8,.15,500,900,2);},
-    kidrise(t){noise(t,.5,.35,300,1600,1);tone(130,t+.1,.6,'sawtooth',.1,260);tone(620,t+.3,.5,'sine',.1,410);},
+    floodrise(t){noise(t,1,.4,200,900,1,'lowpass');for(let i=0;i<5;i++)tone(220+i*70,t+.1+i*.12,.16,'sine',.12,330+i*90);}, // v0.61: Hob's water comes up
     bellfall(t){noise(t,.25,.12,600,2600,1,'bandpass');[1,1.48,2.01,2.63].forEach((m,i)=>tone(73*m,t+.24,1.4/(i+1),'sine',.34/(i+1)));noise(t+.24,.3,.5,900,200,1,'lowpass');}, // v0.34: a bell drops and strikes stone
     shields(t){[0,.1].forEach((d,i)=>noise(t+d,.06,.28,420-i*80,180,2,'lowpass'));noise(t+.16,.22,.12,2600,1200,1.5,'bandpass');tone(262,t+.18,.22,'square',.03,196);}, // v0.36: a brood-mate steps in front of the hurt one: footfalls and a scrape (an effect, not music)
     clear(t){tone(523,t,.1,'triangle',.07);tone(784,t+.07,.16,'triangle',.06);}, // v0.34: you were out of the way
@@ -1378,7 +1377,7 @@ const EN={
   tell:'Her prism catches whatever you strike with and throws it back at you for two turns.',fall:'"Look at that. A crack all the way through. Take the light; it was only borrowed."'},
  oruun:{name:'Oruun, the Sleeper',kind:'God of dreams',spr:'oruun',style:'magic',body:'dream',hp:320,atk:12,def:3,boss:true,gift:'dream',
   say:['The lake stands up. It has a face, and the face is asleep, and it is turned toward you anyway.','"Whose dream are you?"'],
-  tell:'He dreams at you first. Then he wakes into his children: first the ones that fight up close, then the ones that fight from afar, then the ones that fight with spells. Each time, he changes how he fights. You will need all three ways yourself.',fall:''},
+  tell:'He dreams at you first. Then he wakes into his children: first the ones that fight up close, then the ones that fight from afar, then the ones that fight with spells. Each time he weaves their tricks into one of his own. You learned every one of them already; he does them all at once.',fall:''},
  mothling:{name:'Mothling',kind:'Brood of the Moth-Mother',spr:'mothling',style:'magic',body:'wing',hp:16,atk:4,def:0,pat:['hit','hit','heavy'],xp:4,gold:4,mob:true,spd:4,sense:5},
  bogspawn:{name:'Bog-spawn',kind:'Brood of the Drowned Son',spr:'bogspawn',style:'ranged',body:'fluid',hp:22,atk:5,def:0,pat:['hit','heavy','hit'],xp:5,gold:5,mob:true,spd:2,sense:4},
  stonekin:{name:'Stone-kin',kind:'Brood of the Quarry',spr:'stonekin',style:'melee',body:'stone',hp:30,atk:6,def:2,pat:['hit','hit','heavy'],xp:7,gold:8,mob:true,spd:2,sense:4},
@@ -1807,7 +1806,7 @@ const PHASE=[null,{style:'magic',pat:['hit','sleep','heavy','hit']},{style:'mele
  {style:'ranged',pat:['pin','undertow','storm','web','hit']},{style:'magic',pat:['veil','kindle','quake','prism','heavy']}];
 const PHASENAME=['','','his children of the blade','his children of the bow and the spit','his children of the spell'];
 function startFight(key,node,mob,charge){
-  kidClear();
+  if(S.mobs)S.mobs.forEach(m=>{if(m.kid)m.alive=false;}); // v0.60's lake children, gone since v0.61
   const e=EN[key],bonus=e.boss?0:e.mob?[0,1,2][band()]:[0,2,3][band()];
   const grow=e.boss||(e.mob&&!e.champ)?0:sealsDone();
   // v0.08: demigods hit harder (+1 for the first, up to +3 from the third) and grow faster with every broken seal
@@ -2022,10 +2021,10 @@ function stepIn(){ // walk to the nearest striking tile before a Strike that is 
   C.ap-=cReach().d[k];C.hx=k%W;C.hz=(k/W)|0;sfx('st_'+groundOf(S.L,C.hx,C.hz));fx('hmove','hero',[C.hx,C.hz]);fxT+=280;arrive();return true;
 }
 function canHit(kind,hx,hz){ // '' if you can use this from (hx,hz), otherwise why not
-  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const kd=kind==='strike'&&kidFirst(hx,hz),tx=kd?kd.c:C.fx,tz=kd?kd.r:C.fz,d=mdist(hx,hz,tx,tz);let hi; // v0.60: a strike meets his child first
+  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const d=mdist(hx,hz,C.fx,C.fz);let hi;
   if(kind==='strike')hi=RANGE[weapon().style][1];else if(SKRANGE[kind])hi=SKRANGE[kind];else if(BREW[kind]&&BREW[kind].range)hi=BREW[kind].range;else return '';
   if(d>hi)return 'Out of range: '+d+' tiles away, reach '+hi;
-  if(d>1&&!sight(S.L,hx,hz,tx,tz))return 'Something blocks your line of sight';
+  if(d>1&&!sight(S.L,hx,hz,C.fx,C.fz))return 'Something blocks your line of sight';
   return '';
 }
 const posMult=style=>{const C=S.c;if(!C)return 1;let m=1;if(style==='ranged'&&dist()<=1)m*=.5;if(style!=='melee'&&tileH(S.L,C.hx,C.hz)>=tileH(S.L,C.fx,C.fz)+.5)m*=1.2;if(featAt(C.hx,C.hz)==='rock')m*=1.25;return m;}; // v0.23: shown as one bonus, high ground (numbers as v0.22)
@@ -2093,7 +2092,7 @@ const SETS={lamp:{name:"Lamplighter's set",pieces:['lampcoat','lantern'],text:'K
 const setOn=k=>SETS[k].pieces.every(worn);
 const setLine=k=>{const I=ITEM[k],X=I&&I.set&&SETS[I.set];if(!X)return '';const n=X.pieces.filter(worn).length;return ' <span class="setl'+(n===X.pieces.length?' on':'')+'">'+X.name+' ('+n+' of '+X.pieces.length+' worn): '+X.text+'</span>';};
 function strikeFoe(d,msg,o){
-  const c=S.c;o=o||{};if(kidTakes(d,o))return; // v0.60: his child steps into it
+  const c=S.c;o=o||{};
   if(!o.ranged){fx('lunge','hero');if(o.touch)fx('slash','foe',wtype(weapon(),fbody()));}
   {const hs=o.magic?'magic':o.touch?'melee':o.ranged&&!o.sure?'ranged':''; // v0.33: what style this blow is, for her prism
    if(prismHits(hs)){const pn=paneBy();
@@ -2155,7 +2154,7 @@ function playerAct(a,v){
       if(rb&&!c.ambush){rb.k='trodden';c.ambush=true;c.log.push('<span class="gold">Out of the reeds.</span> He is watching the water; you come at him from somewhere else.');fx('mark','hero','opening');} }
     if(w.style==='melee'&&c.riposte&&c.key==='rust'&&!c.colourwise&&colourIn()){const cl=colourIn();c.riposte=false;c.brace=0;c.colourwise=true;cl.k='colours0'; // v0.32: he will not cut at his own colours, once
       c.log.push('<span class="gold">He sees his own colours over you</span> and checks his blade. Yours goes in. Then he looks closer, and cuts the standard down.');fx('mark','foe','colours');fxT+=320;}
-    if(w.style==='melee'&&c.riposte&&!kidFirst()){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
+    if(w.style==='melee'&&c.riposte){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
@@ -2284,15 +2283,14 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
   const c=S.c;if(!EN[c.key].boss||c.hp<=0)return false;
   const want=c.hp<=c.maxHp*.25?4:c.hp<=c.maxHp*.5?3:c.hp<=c.maxHp*.75?2:1;
   if(want<=c.phase)return false;
-  c.phase=want;c.i=0;c.brace=0;c.veil=false;c.briar=0;c.riposte=false;c.prism=0;fxT+=200;fx('roar','foe');
+  c.atk+=WAKEATK*(want-c.phase);c.phase=want;c.i=0;c.brace=0;c.veil=false;c.briar=0;c.riposte=false;c.prism=0;fxT+=200;fx('roar','foe');
   c.log.push('He wakes a little further, into '+PHASENAME[want]+'. He fights '+STYLE[PHASE[want].style].name.toLowerCase()+' now.');
-  kidCall(); // v0.60 (answer 89)
   return true;
 }
 function endTurn(){
   const c=S.c;
-  kidTurn();
-  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
+  godTurn(); // v0.61 (oruun.js)
+  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
@@ -2313,7 +2311,7 @@ function questKill(kind,lines){
   }
 }
 function win(){
-  const c=S.c,e=EN[c.key];c.hp=0;kidClear();fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
+  const c=S.c,e=EN[c.key];c.hp=0;fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
   if(e.boss){S.powers.push('dream');S.end='win';S.screen='ending';return;}
   const T=TEMPER[c.tr]||null,rew=T?T.rew:1,xpG=Math.round(e.xp*rew);
   const gold=Math.round(e.gold*[1,1.5,2][band()]*rew);
@@ -2832,7 +2830,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.60.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.61.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -2994,7 +2992,7 @@ const r=rarOf(k);
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
   const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],
     c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],thenMove()&&!c.stun&&['Then: '+(THENN[thenMove()]||thenMove()),'m'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
-    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),kidChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
+    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
   const reachTxt=needsRange(it.t)&&!c.stun?(foeCanHit(it.style,c.fx,c.fz)||it.t==='toll'&&tollFar()&&dist()<=2?' <span class="bad">It can reach you.</span>':' <span class="dim">It must move to reach you.</span>'):'';
   const sw=canHit('strike'),nb=brewCount(),ap=sw?approachTile('strike'):-1,apd=ap>=0?mdist(c.hx,c.hz,ap%W,(ap/W)|0):0;
@@ -3313,15 +3311,15 @@ const bellChip=()=>{const c=S.c;return c&&c.bellAt?[bellZone(c.hx,c.hz)?'Bell fa
 
 /* ---------- v0.60 (answers 85 to 89): the arenas turn on you. Each is warned the turn before by a chip, a look, a sound and red tiles.
    c.omen={k,c,r}: what is coming at the start of its next turn. 'reeds' Corve's fire arrow, 'coal' Cinder's raked coal, 'pillar' the
-   Twin breaks the pillar beside you before its echo, 'kid' a child of Oruun climbs out of the lake. c.fires: tiles that burn, n rounds left. */
+   Twin breaks the pillar beside you before its echo, 'god' one of Oruun's weaves (oruun.js). c.fires: tiles that burn (k 'thorn': thorns), n rounds left. */
 const cheb=(a,b,c,d)=>Math.max(Math.abs(a-c),Math.abs(b-d));
-const omenHits=(o,x,z)=>o.k==='reeds'?mdist(x,z,o.c,o.r)<=1:o.k==='coal'?cheb(x,z,o.c,o.r)<=1:o.k==='kid'?x===o.c&&z===o.r:false;
+const omenHits=(o,x,z)=>o.k==='reeds'?mdist(x,z,o.c,o.r)<=1:o.k==='coal'?cheb(x,z,o.c,o.r)<=1:o.k==='god'?weaveHits(o,x,z):false;
 const omenZone=(x,z)=>{const c=S.c;return !!(c&&c.omen)&&omenHits(c.omen,x,z);};
 const fireAt=(x,z)=>{const c=S.c;return !!(c&&c.fires)&&c.fires.some(f=>f.c===x&&f.r===z);};
 const hotZone=(x,z)=>bellZone(x,z)||omenZone(x,z)||fireAt(x,z);
 const omenChip=()=>{const c=S.c;if(!c)return null;const o=c.omen;
-  if(o)return o.k==='pillar'?['Pillar will break','b']:o.k==='kid'?['A child climbs out next turn','b']:[(o.k==='reeds'?'Fire arrow: ':'Coal comes for you: ')+(omenHits(o,c.hx,c.hz)?'leave the red':'keep off the red'),'b'];
-  return fireAt(c.hx,c.hz)?['In the fire!','b']:null;};
+  if(o)return o.k==='pillar'?['Pillar will break','b']:o.k==='god'?weaveChip():[(o.k==='reeds'?'Fire arrow: ':'Coal comes for you: ')+(omenHits(o,c.hx,c.hz)?'leave the red':'keep off the red'),'b'];
+  const q=c.fires&&c.fires.find(f=>f.c===c.hx&&f.r===c.hz);return q?[q.k==='thorn'?'In the thorns!':'In the fire!','b']:null;};
 function omenSet(t){ // after its plain blow
   const c=S.c;if(!c||c.omen||!c.arena||!c.feat||c.hp<=0||S.hp<=0||t!=='hit'&&!(t==='heavy'&&c.key==='corve'))return;
   const near=(k,d)=>c.feat.filter(f=>f.k===k&&!f.used&&mdist(f.c,f.r,c.hx,c.hz)<=d).sort((a,b)=>mdist(a.c,a.r,c.hx,c.hz)-mdist(b.c,b.r,c.hx,c.hz))[0];
@@ -3331,7 +3329,7 @@ function omenSet(t){ // after its plain blow
   c.log.push(k==='reeds'?'<span class="bad">He lights an arrow and sights on the reeds nearest you.</span> They burn next turn: keep off the red.':k==='coal'?'<span class="bad">The coal by you glows white and hisses.</span> She rakes it at you next turn: keep off the red.':'<span class="bad">A crack of light runs up the pillar beside you.</span> It breaks before the echo: find another, or guard.');}
 function omenFall(){ // the start of its next turn
   const c=S.c,o=c.omen,f=c.feat.find(f=>f.c===o.c&&f.r===o.r);c.omen=null;
-  if(o.k==='kid')return kidRise(o);
+  if(o.k==='god')return weaveFall(o);if(o.k==='kid')return;
   if(o.k==='pillar'){if(f&&f.k==='pillar'){f.k='rubble';fx('omenfall','hero',[o.c,o.r,'pillar']);fxT+=420;c.log.push('<span class="bad">The pillar comes down</span> before the echo.');}return;}
   const hit=omenHits(o,c.hx,c.hz);fx('omenfall','hero',[o.c,o.r,o.k]);fxT+=420;
   c.fires=(c.fires||[]).filter(q=>!omenHits(o,q.c,q.r));
@@ -3343,7 +3341,7 @@ function omenFall(){ // the start of its next turn
 const wetFloor=(x,z)=>featAt(x,z)==='pool'||groundOf(S.L,x,z)==='water';
 function fireTurn(){ // from groundTurn: the end of the round
   const c=S.c;
-  if(fireAt(c.hx,c.hz)&&S.hp>0&&!c.scorch){const b=burnOnYou();S.hp-=b;c.pburn=Math.max(c.pburn,1);c.log.push('You stand in the fire: '+b+'.');fx('burn','hero',b);fxT+=200;}
+  if(fireAt(c.hx,c.hz)&&S.hp>0&&!c.scorch){const b=burnOnYou(),th=c.fires.find(f=>f.c===c.hx&&f.r===c.hz).k==='thorn';S.hp-=b;if(!th)c.pburn=Math.max(c.pburn,1);c.log.push(th?'Brakka\'s thorns tear you: '+b+'.':'You stand in the fire: '+b+'.');fx(th?'hit':'burn','hero',b);fxT+=200;}
   c.scorch=false;
   if(c.fires&&c.fires.length){c.fires.forEach(f=>f.n--);c.fires=c.fires.filter(f=>f.n>0);if(!c.fires.length)c.feat.forEach(f=>{if(f.k==='burning')f.k='burnt';});}
   if(c.key==='hob'&&c.arena&&c.hp>0&&S.hp>0){const f=c.feat.find(f=>f.k==='pool'&&f.c===c.hx&&f.r===c.hz);
@@ -3351,33 +3349,6 @@ function fireTurn(){ // from groundTurn: the end of the round
       c.log.push('<span class="bad">The water sinks away from under you.</span> '+(h>0?'He has drunk it from below: +'+h+'. ':'')+'That pool is dry.');}}}
 const DRINK=6;
 
-/* Oruun's children (answer 89): one climbs out as he wakes at 75, 50 and 25%. It keeps itself between you and him and takes any blow aimed at
-   him while it stands nearer to you than he does. Work round it, kill it, or use what goes over it (lightning, quakes, a falling bell).
-   It lives in S.mobs as one entry marked kid, so the arena treats it as a body in the way and the world draws it. */
-const KID={hp:40,step:16,spd:4,atk:1.2};
-const kidMob=()=>S.mobs&&S.mobs.find(m=>m.kid&&m.alive)||null;
-const kidClear=()=>{if(S.mobs)S.mobs.forEach(m=>{if(m.kid)m.alive=false;});};
-const kidOn=()=>{const c=S.c;return c&&c.kid&&c.kid.hp>0?kidMob():null;};
-const kidFirst=(x,z)=>{const c=S.c,m=kidOn();if(!m)return null;if(x===undefined){x=c.hx;z=c.hz;}return mdist(m.c,m.r,x,z)<mdist(c.fx,c.fz,x,z)?m:null;};
-const kidChip=()=>{const c=S.c,m=kidOn();return m?[(kidFirst()?'Child shields him: ':'Child beside him: ')+c.kid.hp,kidFirst()?'b':'n']:null;};
-function kidSpot(){const c=S.c;let b=null,bd=1e9;for(let z=c.az-c.ar;z<=c.az+c.ar;z++)for(let x=c.ax-c.ar;x<=c.ax+c.ar;x++){if(!inArena(x,z)||x===c.fx&&z===c.fz||x===c.hx&&z===c.hz)continue;const v=mdist(x,z,c.fx,c.fz)+(mdist(x,z,c.hx,c.hz)<2?4:0)+z*.1;if(v<bd){bd=v;b=[x,z];}}return b;}
-function kidCall(){const c=S.c;if(!c.arena)return;const p=kidSpot();if(!p)return;c.omen={k:'kid',c:p[0],r:p[1]};fxT+=300;fx('omen','foe',[p[0],p[1],'kid']);fxT+=300;
-  c.log.push('<span class="bad">Something stirs in the lake beside him.</span> One of his children climbs out next turn, and it will stand in front of him.');}
-function kidRise(o){const c=S.c;if(o.c===c.hx&&o.r===c.hz||o.c===c.fx&&o.r===c.fz||!inArena(o.c,o.r)){const p=kidSpot();if(!p)return;o.c=p[0];o.r=p[1];}
-  let m=S.mobs.find(m=>m.kid);if(!m){m={k:'nightmare',kid:true,once:true,tr:'',dead:0};S.mobs.push(m);}
-  const hp=KID.hp+KID.step*((c.phase||2)-2);c.kid={hp,max:hp,fresh:true};Object.assign(m,{L:S.L,c:o.c,r:o.r,hc:o.c,hr:o.r,alive:true});S.flags.kids=(S.flags.kids||0)+1;
-  fx('omenfall','foe',[o.c,o.r,'kid']);fxT+=520;c.log.push('<span class="bad">A child of the dream climbs out</span> and puts itself between you and him.');}
-function kidHurt(d,why){const c=S.c,m=kidOn();if(!m)return;c.kid.hp=Math.max(0,c.kid.hp-d);const dead=c.kid.hp<=0;fx('kidhit','hero',[m.c,m.r,d,dead]);fxT+=160;
-  if(dead){m.alive=false;S.flags.kidsDown=(S.flags.kidsDown||0)+1;}c.log.push((why||'His child takes the blow: ')+d+'.'+(dead?' <span class="gold">It comes apart like smoke.</span> He stands alone.':''));}
-function kidTakes(d,o){const c=S.c;if(o.sure||!kidFirst())return false;kidHurt(d);c.veilMiss=true;c.lastBlow=0;
-  if(c.bt&&c.hp>0){const s=Math.max(1,Math.round(d*BURST.share));c.hp=Math.max(0,c.hp-s);fx('hit','foe',s);c.log.push('<span class="gold">Spellburst:</span> it washes over the child and into him for '+s+'.');}c.bt=0;return true;}
-function kidTurn(){ // the end of his turn: it steps between you, and claws if you are beside it
-  const c=S.c,m=kidOn();if(!m||c.hp<=0||S.hp<=0)return;if(c.kid.fresh)c.kid.fresh=false;
-  const score=(x,z)=>{const dh=mdist(x,z,c.hx,c.hz),df=mdist(x,z,c.fx,c.fz);return (dh<mdist(c.fx,c.fz,c.hx,c.hz)?0:6)+dh+Math.max(0,df-2)*3;};
-  const d={},q=[[m.c,m.r]];d[m.r*W+m.c]=0;let b=[m.c,m.r],bs=score(m.c,m.r);
-  while(q.length){const [x,z]=q.shift(),k=z*W+x;if(d[k]>=KID.spd)continue;for(const [a,y] of DIRS4){const cc=x+a,rr=z+y,n=rr*W+cc;if(n in d||!inArena(cc,rr)||cc===c.hx&&rr===c.hz||cc===c.fx&&rr===c.fz)continue;d[n]=d[k]+1;q.push([cc,rr]);const s=score(cc,rr);if(s<bs-.01){bs=s;b=[cc,rr];}}}
-  m.c=b[0];m.r=b[1];
-  if(mdist(m.c,m.r,c.hx,c.hz)<=1){const dm=Math.max(3,Math.round(c.atk*KID.atk*(c.guard?.5:1))-S.def);fxT+=260;S.hp-=dm;fx('kidclaw','hero',[m.c,m.r]);fx('hit','hero',dm);fxT+=160;c.log.push('<span class="bad">His child claws you</span> for '+dm+(c.guard?' through your guard.':'.'));}}
 
 /* ---------- v0.35 (weekly review 3, plan item 1, behaviour 2): it calls its brood ----------
    A hurt brood monster (80% health or less since v0.56, 60% before: it almost always fell before help came; still above the runner's 30%) with another of its own kind within CALLR tiles spends its
@@ -3507,6 +3478,74 @@ const firstLine=t=>{const x=String(t).replace(/<[^>]+>/g,''),i=x.search(/[.!?](\
 function giftCard(ic,tag,name,desc,foot,cl,sh){const short=sh||firstLine(desc),more=short!==String(desc).replace(/<[^>]+>/g,'')||!!foot;
   return '<details class="gift'+(cl?' '+cl:'')+'"><summary><img alt="" src="'+url(ic)+'"><div><small>'+tag+'</small><b>'+name+'</b><span>'+short+'</span></div>'+(more?'<i class="gmore">more</i>':'')+'</summary>'
     +(more?'<div class="gfull"><span>'+desc+'</span>'+(foot?'<em>'+foot+'</em>':'')+'</div>':'')+'</details>';}
+
+/* ---------- v0.61 (the director, 23 Dec: the demigods ARE his children): Oruun fights with everything they fought you with, woven together.
+   One great move ("weave") every few turns, always warned the turn before. c.omen={k:'god',parts:[{k,t:[[x,z]..]}],quiet?} lands at the start
+   of his next turn; some weaves have a second half that is warned as the first one lands.
+     stage 1, the sleeper    lull   the dream closes over the whole bed; only the quiet stars are safe
+     stage 2, the blade      bell   Aldous's bell on you, Brakka's thorns where it fell, then the Twin's echo of it on you again; the Rust Knight's guard while it hangs
+     stage 3, bow and spit   flood  Hob's water rises, Silk's thread slows you, Skarn's lightning runs through the water; then it spills outward, and Corve sights on you
+     stage 4, the spell      glass  Gorm cracks the floor through you, Nhal mirrors the cracks, Cinder's fire fills them, and Vessa's dust carries him elsewhere;
+                                    then glass together with bell, then glass together with flood
+   There is always at least one safe tile you can reach. */
+const WEAVE={
+ lull:{who:['oruun'],chip:'Lullaby',tell:'quiet!',say:'<span class="bad">The whole lake breathes in.</span> The dream closes over his bed: only the quiet stars are safe.'},
+ bell:{who:['aldous','brakka','rust','twin'],chip:'Echoing bell',tell:'four voices!',say:'<span class="bad">Aldous\'s bell swings out of the dark over you</span>, and he waits behind the Rust Knight\'s guard. Where it lands, Brakka\'s thorns. And then the Twin says it again.'},
+ echo:{who:['twin','aldous'],chip:'The echo',tell:'...again!',say:'<span class="bad">The Twin says it back:</span> the bell is over you again.'},
+ flood:{who:['hob','silk','skarn','corve'],chip:'Drowned storm',tell:'the water rises!',say:'<span class="bad">Hob\'s water comes up through the stones</span> and Silk\'s thread is round your ankles: 1 move less. Skarn is already gathering. Get out of the water.'},
+ spill:{who:['skarn','corve'],chip:'The storm spills',tell:'it spreads!',say:'<span class="bad">The water spills outward</span>, and Corve has sighted on you. The ground it left is dry: go back in.'},
+ glass:{who:['gorm','nhal','cinder','vessa'],chip:'Burning glass',tell:'the floor cracks!',say:'<span class="bad">Gorm\'s roots crack the floor under you</span>, Nhal shows the cracks their mirror, and Cinder\'s fire is coming up through all of them.'}};
+const WEAVES=[null,['lull'],['bell'],['flood'],['glass'],['glass','bell'],['glass','flood']];
+const GODEVERY=[0,3,2,2,1]; // turns between weaves, by stage
+const WAKEATK=4; // he hits harder each time he wakes a little further
+const godTile=(x,z)=>{const c=S.c;return inArena(x,z)||x===c.hx&&z===c.hz||x===c.fx&&z===c.fz;};
+const godAll=ok=>{const c=S.c,t=[];for(let z=c.az-c.ar;z<=c.az+c.ar;z++)for(let x=c.ax-c.ar;x<=c.ax+c.ar;x++)if(godTile(x,z)&&ok(x,z))t.push([x,z]);return t;};
+function godReach(){ // where you can stand when it lands: this turn's steps, less Silk's thread
+  const c=S.c,mv=Math.max(1,cMove()-(c.legs||0)),d={},q=[[c.hx,c.hz]],out=[[c.hx,c.hz]];d[c.hz*W+c.hx]=0;
+  while(q.length){const [x,z]=q.shift(),k=z*W+x;if(d[k]>=mv)continue;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=rr*W+cc;if(n in d||!inArena(cc,rr)||cc===c.fx&&rr===c.fz)continue;d[n]=d[k]+1;q.push([cc,rr]);out.push([cc,rr]);}}
+  return out;}
+function weavePart(k,mem){const c=S.c,near=(p,r)=>godAll((x,z)=>p.some(q=>mdist(x,z,q[0],q[1])<=r)),h=[c.hx,c.hz];
+  if(k==='lull'){const R=godReach().filter(p=>mdist(p[0],p[1],...h)>=2&&!fireAt(p[0],p[1])),a=R.length?R[Math.floor(Math.random()*R.length)]:h,far=godAll((x,z)=>mdist(x,z,a[0],a[1])>=5&&!(x===c.fx&&z===c.fz)),b=far.length?far[Math.floor(Math.random()*far.length)]:a;
+    const quiet=near([a],0).concat(b===a?[]:near([b],1));return {k,t:godAll((x,z)=>!quiet.some(q=>q[0]===x&&q[1]===z)),quiet};}
+  if(k==='bell'||k==='echo')return {k,at:h,t:godAll((x,z)=>cheb(x,z,...h)<=1)};
+  if(k==='flood'){const P=[h],o=godAll((x,z)=>mdist(x,z,...h)>=3&&mdist(x,z,...h)<=5);for(let n=0;n<2&&o.length;n++){const p=o.splice(Math.floor(Math.random()*o.length),1)[0];P.push(p);}return {k,at:h,from:P,t:near(P,1)};}
+  if(k==='spill'){const F=(mem&&mem.from)||[h],was=(mem&&mem.t)||[],ring=near(F,2).filter(p=>!was.some(q=>q[0]===p[0]&&q[1]===p[1])),me=near([h],1).filter(p=>!ring.some(q=>q[0]===p[0]&&q[1]===p[1])&&!was.some(q=>q[0]===p[0]&&q[1]===p[1]));return {k,at:h,t:ring.concat(me)};}
+  const mx=2*c.ax-c.hx,mz=2*c.az-c.hz;return {k,at:h,t:godAll((x,z)=>x===c.hx||z===c.hz||x===mx||z===mz)};}
+function weaveSet(ks,mem){const c=S.c;if(!c||c.hp<=0||S.hp<=0)return;
+  if(ks.includes('flood'))c.legs=1;
+  const parts=ks.map(k=>weavePart(k,mem)),hot=(x,z)=>fireAt(x,z)||parts.some(p=>p.t.some(q=>q[0]===x&&q[1]===z)),R=godReach();
+  if(R.every(p=>hot(p[0],p[1]))){const L=R.filter(p=>!fireAt(p[0],p[1])),P=L.length?L:R,s=P.sort((a,b)=>mdist(b[0],b[1],c.hx,c.hz)-mdist(a[0],a[1],c.hx,c.hz))[0]; // always a way out
+    parts.forEach(p=>{p.t=p.t.filter(q=>!(q[0]===s[0]&&q[1]===s[1]));});if(c.fires)c.fires=c.fires.filter(f=>!(f.c===s[0]&&f.r===s[1]));}
+  c.omen={k:'god',c:c.hx,r:c.hz,parts,ks};S.flags.weaves=(S.flags.weaves||0)+1;
+  if(ks.includes('bell'))c.brace=4;
+  fxT+=260;fx('weave','foe',{ks,t:[].concat(...parts.map(p=>p.t))});fxT+=420;ks.forEach(k=>c.log.push(WEAVE[k].say));}
+const weaveHits=(o,x,z)=>o.parts.some(p=>p.t.some(q=>q[0]===x&&q[1]===z));
+function weaveFall(o){const c=S.c,hits=o.parts.filter(p=>p.t.some(q=>q[0]===c.hx&&q[1]===c.hz));let next=[],mem=null;
+  c.brace=0;
+  for(const p of o.parts){fx('weavefall','foe',{k:p.k,t:p.t,at:p.at});fxT+=p===o.parts[0]?460:260;
+    if(p.k==='bell'||p.k==='glass'){const kind=p.k==='bell'?'thorn':'fire';for(const [x,z] of p.t){if(x===c.fx&&z===c.fz)continue;c.fires=(c.fires||[]).filter(f=>!(f.c===x&&f.r===z));c.fires.push({c:x,r:z,n:3,k:kind});}}
+    if(p.k==='bell')next.push('echo');if(p.k==='flood'){next.push('spill');mem=p;}}
+  if(hits.length){const d=Math.max(4,Math.round((c.atk+12+5*(hits.length-1))*(c.guard?.6:1))-S.def),k=hits[0].k;S.hp-=d;c.scorch=true;S.flags.woven=(S.flags.woven||0)+1;fx('hit','hero',d);fxT+=220;
+    c.log.push('<span class="bad">'+({lull:'The dream closes over you',bell:'The bell comes down on you',echo:'The echo comes down on you',flood:'The lightning finds you in the water',spill:'The storm finds you',glass:'The fire comes up under you'})[k]+'</span> for '+d+(c.guard?' through your guard.':'.'));
+    if(hits.some(p=>p.k==='glass')){c.pburn=Math.max(c.pburn,2);c.log.push('You are burning.');}
+    if(hits.some(p=>p.k==='spill')&&!worn('weavershawl')){c.pinned=Math.max(c.pinned,2);c.log.push('Corve\'s arrow has you by the boot: no style change next turn.');}
+    if(hits.some(p=>p.k==='lull')){c.legs=1;c.log.push('Half asleep: 1 move less.');}}
+  else c.log.push('<span class="gold">It lands where you were not.</span>');
+  if(S.hp<=0)return;
+  if(o.ks.includes('glass')){const L=godAll((x,z)=>inArena(x,z)&&!fireAt(x,z)&&!(x===c.hx&&z===c.hz)&&mdist(x,z,c.hx,c.hz)>=2&&mdist(x,z,c.hx,c.hz)<=4&&mdist(x,z,c.fx,c.fz)>=3);
+    if(L.length){const p=L[Math.floor(Math.random()*L.length)];fx('dust','foe');c.fx=p[0];c.fz=p[1];fxT+=260;fx('dust','foe');c.log.push('He goes out like Vessa, in a breath of dust, and steps out of it somewhere else.');}}
+  if(next.length)c.nextW={ks:next,mem};}
+function godTurn(){ // the end of each of his turns
+  const c=S.c;if(!c||!EN[c.key].boss||!c.arena||c.hp<=0||S.hp<=0)return;
+  if(c.omen)return;
+  if(c.nextW){const n=c.nextW;c.nextW=null;weaveSet(n.ks,n.mem);return;}
+  const ph=c.phase||1;c.gt=(c.gt||0)+1;if(c.gph!==ph){c.gph=ph;c.gt=99;}
+  if(c.gt<GODEVERY[ph]||ph===1&&c.rounds<1)return;c.gt=0;
+  let ks=WEAVES[ph];if(ph===4){c.g4=(c.g4||0)+1;ks=WEAVES[c.g4===1?4:c.g4%2?6:5];}
+  weaveSet(ks);}
+const weaveChip=()=>{const c=S.c,o=c&&c.omen;if(!o||o.k!=='god')return null;const in_=weaveHits(o,c.hx,c.hz);
+  return [o.ks.map((k,i)=>i?{bell:'bell',flood:'storm'}[k]:WEAVE[k].chip).join(' + ')+': '+(o.ks[0]==='lull'?(in_?'reach a quiet star':'stay on the star'):in_?'leave the red':'keep off the red'),'b'];};
+const godGhosts=()=>{const c=S.c;return c&&c.omen&&c.omen.k==='god'?[...new Set([].concat(...c.omen.ks.map(k=>WEAVE[k].who)))].filter(k=>k!=='oruun'):[];};
 
 /* ---------- v0.34 (weekly review 3, plan item 4; Missing 4, "things to find"): secrets and side paths ----------
    A secret is not on the map and not in the Journal until you find it. When you walk within a few tiles of one, the ground there gives
@@ -4292,8 +4331,8 @@ function buildWorld(){
       const E=C.ar+4,sp=[],sc=[],si=[]; // v0.15: the fight is a lit stage: the ground beyond the arena sinks into shadow
       const dark=(k,cl)=>{const c=k%W,r=Math.floor(k/W),y=hgt(L,c,r)*YS+.06,n=sp.length/3;sp.push(c,y,r,c+1,y,r,c+1,y,r+1,c,y,r+1);for(let j=0;j<4;j++)sc.push(...cl);si.push(n,n+3,n+2,n,n+2,n+1);};
       for(let r=C.az-E;r<=C.az+E;r++)for(let c=C.ax-E;c<=C.ax+E;c++){if(c<0||r<0||c>=W||r>=HH)continue;const k=r*W+c,o=Math.max(Math.abs(c-C.ax),Math.abs(r-C.az));
-        if(!inArena(c,r)){const kd=kidOn();if(kd&&kd.c===c&&kd.r===r)continue;if(!((c===C.hx&&r===C.hz)||(c===C.fx&&r===C.fz)))dark(k,o>C.ar+1?[0,0,.02]:[.05,.03,.1]);continue;}
-        if(hotZone(c,r)){add(k,[1,.18,.06],.03,1);continue;} // v0.34: where the cut bell will fall, plain red
+        if(!inArena(c,r)){if(!((c===C.hx&&r===C.hz)||(c===C.fx&&r===C.fz)))dark(k,o>C.ar+1?[0,0,.02]:[.05,.03,.1]);continue;}
+        if(hotZone(c,r)){add(k,[1,.18,.06],.03,1);if(k in R.d&&k!==C.hz*W+C.hx)add(k,[.7,.92,1],.04);continue;} // v0.34: where the cut bell will fall, plain red
         if(k in R.d&&k!==C.hz*W+C.hx)add(k,featAt(c,r)==='coals'?[1,.4,.15]:danger.has(k)?[1,.55,.4]:[.7,.92,1],.04);else if(danger.has(k))add(k,[.85,.2,.15],.18);}
       ovGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ovGeo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));ovGeo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ovGeo.setIndex(idx);ovGeo.computeBoundingSphere();ov.visible=true;
       stGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stGeo.setAttribute('color',new THREE.Float32BufferAttribute(sc,3));stGeo.setIndex(si);stGeo.computeBoundingSphere();stage.visible=true;return;
@@ -4411,7 +4450,7 @@ function buildWorld(){
       chests.forEach((m,i)=>m.visible=m.userData.L===L&&!S.loot[i]);
       frags.forEach((m,i)=>m.visible=m.userData.L===L&&!S.frags[i]&&S.seen[L][FRAGS[i][2]*W+FRAGS[i][1]]==='1');
       ensureMobs();
-      mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&(o.kid||S.seen[L][o.r*W+o.c]==='1')&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
+      mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&S.seen[L][o.r*W+o.c]==='1'&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
       bldCards.forEach(m=>{const l=bld(m.userData.bk),[c,r]=m.userData.cr;m.visible=L==='s'&&l>0&&S.seen.s[r*W+c]==='1';if(m.userData.bk==='wall')m.material.map=wallTex[l>=2?1:0];});
       {const gs=S.guards||[],on=manned();gs.forEach((g,i)=>{gCard(i).visible=L==='s'&&g.up&&on&&S.seen.s[g.r*W+g.c]==='1';});for(let i=gs.length;i<gCards.length;i++)gCards[i].visible=false;}
       hCards.forEach((m,i)=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&i<homes()&&S.seen.s[r*W+c]==='1';m.material.map=homeTex[homesLit()?0:1];}); // v0.23
@@ -4564,12 +4603,16 @@ function buildWorld(){
     else if(f.type==='woven'){const q=at(S.L,f.val[0],f.val[1]);q.y+=1.2;emit(q,{n:30,colors:['#fff0c0','#ffd860','#ffffff'],speed:1.6,up:1.6,life:.6,size:.12,spread:.4});emit(q,{n:18,colors:['#e8e4f0','#c8c0d8','#a8a0b8'],speed:.6,up:-1.2,life:1.2,size:.1,spread:.6});number(tgt,'the light burns it!','#ffe8a0','tag',44);sfx('woven');} // v0.30: her thread burns in the shaft; the well is spun shut
     else if(f.type==='echoed'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.8;emit(q,{n:26,colors:['#a8a49c','#d8d0c0','#6e6a64','#e8d8ff'],speed:2.8,up:1,life:.7,size:.15,grav:-6});emit(q,{n:12,colors:['#e8d8ff','#ffffff'],ring:.7,speed:1.4,life:.5,size:.18,grow:1.4,alpha:.7});shake=Math.max(shake,.5);number(tgt,'the stone takes it!','#cfe4f0','tag',44);} // v0.25
     else if(f.type==='omen'){const k=f.val[2],q=at(S.L,f.val[0],f.val[1]);q.y+=k==='pillar'?.9:.4;emit(q,{n:22,colors:k==='pillar'?['#fff0b0','#ffd860','#ffffff']:k==='kid'?['#dc84e6','#7a48b0','#f0c0ff']:['#fff0b0','#ff9a3a','#e04a2a'],speed:.7,up:1.1,life:.9,size:.1,spread:.4});shake=Math.max(shake,k==='pillar'?.4:.2); // v0.60: the warning
-      number(tgt,{reeds:'fire arrow!',coal:'a coal wakes!',pillar:'the pillar cracks!',kid:'a child stirs!'}[k],'#ffb060','tag',40);sfx({reeds:'reedwarn',coal:'coalhiss',pillar:'pillarcrack',kid:'kidstir'}[k]);}
+      number(tgt,{reeds:'fire arrow!',coal:'a coal wakes!',pillar:'the pillar cracks!'}[k],'#ffb060','tag',40);sfx({reeds:'reedwarn',coal:'coalhiss',pillar:'pillarcrack'}[k]);}
     else if(f.type==='omenfall'){const k=f.val[2],q=at(S.L,f.val[0],f.val[1]);q.y+=.3;emit(q,{n:k==='kid'?26:44,colors:k==='pillar'?['#a8a49c','#d8d0c0','#6e6a64']:k==='kid'?['#dc84e6','#7a48b0','#3a2a5a','#ffffff']:['#fff0b0','#ff9a3a','#e04a2a','#5a4038'],ring:k==='pillar'?.5:1.1,speed:2.2,up:k==='pillar'?.8:1.6,life:.8,size:.15,grav:k==='pillar'?-6:-1});shake=Math.max(shake,k==='kid'?.35:.6);
-      sfx({reeds:'reedfire',coal:'boom',pillar:'pillarfall',kid:'kidrise'}[k]);}
+      sfx({reeds:'reedfire',coal:'boom',pillar:'pillarfall'}[k]);}
     else if(f.type==='pooldry'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.1;emit(q,{n:26,colors:['#6ad0c8','#3a8a90','#c8f0ec'],ring:.8,speed:-.6,up:.1,life:.8,size:.1});number(hero,'the pool runs dry!','#8ad0d8','tag',44);sfx('pooldry');}
-    else if(f.type==='kidhit'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.6;emit(q,{n:f.val[3]?46:16,colors:['#dc84e6','#7a48b0','#ffffff'],speed:f.val[3]?2.4:1.4,up:.8,life:f.val[3]?1:.5,size:.13});const km=mobs[S.mobs.findIndex(m=>m.kid)];if(km){km.userData.flash=1;number(km,'-'+f.val[2],'#f0c0ff');if(f.val[3])number(km,'gone!','#ffe8a0','tag',44);}sfx(f.val[3]?'shatter':'h_crush');}
-    else if(f.type==='kidclaw'){const km=mobs[S.mobs.findIndex(m=>m.kid)];if(km)km.userData.lunge=1;}
+    else if(f.type==='weave'){u.tell=1;u.sq=-.7;shake=Math.max(shake,.4);const T=f.val.t;for(let n=0;n<Math.min(26,T.length);n++){const p=T[Math.floor(n*T.length/Math.min(26,T.length))],q=at(S.L,p[0],p[1]);q.y+=.1;emit(q,{n:2,colors:['#dc84e6','#7a48b0','#f0c0ff'],speed:.3,up:1.3,life:.9,size:.1,spread:.6});} // v0.61: Oruun weaves
+      number(tgt,WEAVE[f.val.ks[f.val.ks.length-1]].tell,'#f0b0ff','big',30);f.val.ks.forEach((k,i)=>setTimeout(()=>sfx({lull:'sleep',bell:'gong',echo:'echo',flood:'floodrise',spill:'floodrise',glass:'pillarcrack'}[k]),i*180));}
+    else if(f.type==='weavefall'){const k=f.val.k,T=f.val.t;shake=Math.max(shake,k==='lull'?.35:.75);
+      if(k==='bell'||k==='echo'){const q=at(S.L,f.val.at[0],f.val.at[1]),from=q.clone();from.y+=6;bell.visible=true;bell.userData.base.copy(from);bellDrop={t:0,from,to:q.clone().setY(q.y+.35),mid:q.clone().setY(q.y+.3)};sfx('bellfall');}else sfx({lull:'sleep',flood:'storm',spill:'storm',glass:'reedfire'}[k]);
+      const C1={lull:['#dc84e6','#7a48b0','#f0c0ff'],bell:['#8a7a68','#b8a890','#6a8a3a'],echo:['#e8d8ff','#b8a0e0','#ffffff'],flood:['#ffffff','#a8e8ff','#5ab0d0'],spill:['#ffffff','#a8e8ff','#5ab0d0'],glass:['#fff0b0','#ff9a3a','#e04a2a']}[k];
+      setTimeout(()=>T.forEach((p,n)=>{if(T.length>40&&n%2)return;const q=at(S.L,p[0],p[1]);q.y+=.15;emit(q,{n:3,colors:C1,speed:1,up:1.5,life:.6,size:.13,spread:.5});}),k==='bell'||k==='echo'?220:0);}
     else if(f.type==='ropecut'){const q=at(S.L,f.val[0],f.val[1]);q.y+=2.3;u.sq=1.2;emit(q,{n:18,colors:['#b8a890','#8a7a68','#e07a6a'],speed:1.3,up:-.3,life:1,size:.08,grav:-5});emit(mid,{n:10,colors:['#e07a6a','#ffd0c0'],ring:.6,speed:1.4,life:.5,size:.12});shake=Math.max(shake,.3);number(tgt,'he cuts a rope!','#e07a6a','tag',40);sfx('ropecut');} // v0.34 (answer 79): Aldous hacks at a bell rope
     else if(f.type==='bellfall'){const q=at(S.L,f.val[0],f.val[1]),from=q.clone();from.y+=6;bell.visible=true;bell.userData.base.copy(from);bellDrop={t:0,from,to:q.clone().setY(q.y+.35),mid:q.clone().setY(q.y+.3)};sfx('bellfall');setTimeout(()=>{emit(q,{n:26,colors:['#8a7a68','#b8a890','#5a4a3a'],ring:1.4,speed:2.6,up:.5,life:.7,size:.16,grav:-5});},230);} // v0.34: its bell comes down
     else if(f.type==='ropebell'){const q=at(S.L,f.val[0],f.val[1]);q.y+=1.2;bell.visible=false;bellDrop=null;u.flash=1;u.sq=.9;shake=Math.max(shake,.7); // v0.28: the tower's bell answers his
@@ -4941,12 +4984,13 @@ function buildWorld(){
     const FEATART={coals:'feature-coals',rock:'feature-rock',shard:'feature-shard'};
     /* v0.60: how a feature looks while a fight changes it: [first look, how long it plays in ms (0: until the state ends), then this look] */
     const LOOK=new WeakMap(),CRACKING=['pillar-cracking',0],LOOKS={'reeds!':['reeds-warn',0],burning:['reeds-burning',0],burnt:['reeds-burnt',0],'pillar!':CRACKING,rubble:['pillar-cracking',200,'pillar-broken'],pooldry:['pool-draining',420,'pool-dry'],'coals!':['coal-hot',0]};
-    function featLook(f){const o=S.c.omen,k=f.k+(o&&o.k!=='kid'&&o.c===f.c&&o.r===f.r?'!':'');let L=LOOK.get(f);if(!L||L.k!==k){L={k,t:clock*1000,n:LOOKS[k],once:k==='reeds!'};LOOK.set(f,L);}return L;}
+    function featLook(f){const o=S.c.omen,k=f.k+(o&&o.k!=='god'&&o.c===f.c&&o.r===f.r?'!':'');let L=LOOK.get(f);if(!L||L.k!==k){L={k,t:clock*1000,n:LOOKS[k],once:k==='reeds!'};LOOK.set(f,L);}return L;}
     function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
       const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){if(f.used)continue;const L=featLook(f),d=t*1000-L.t,a=(L.n&&L.n[0]&&(!L.n[1]||d<L.n[1])&&featOf(bk,L.n[0]))||(L.n&&L.n[2]&&featOf(bk,L.n[2]))||featOf(bk,f.k);
         if(a){const n=Math.max(1,Math.floor(a.i.width/32)),hold=L.n&&L.n[1]&&d<L.n[1],i=STILL?0:hold?Math.min(n-1,Math.floor(d/(L.n[1]/n))):L.once?Math.min(n-1,Math.floor(d/a.ms)):L.n===CRACKING?Math.floor(t*5)%3:Math.floor(t*1000/a.ms)%n;
           g.drawImage(a.i,i*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}}
       for(const q of S.c.fires||[]){if(S.c.feat.some(f=>f.k==='burning'&&f.c===q.c&&f.r===q.r))continue;const x=q.c*TS-camX,y=q.r*TS-camY; // v0.60: ground on fire
+        if(q.k==='thorn'){const th=featOf('brakka','hedge');if(th)g.drawImage(th.i,0,0,32,th.i.height,Math.round(x),Math.round(y+32-th.i.height),32,th.i.height);continue;}
         g.fillStyle='rgba(60,16,6,.45)';g.beginPath();g.ellipse(x+16,y+20,14,9,0,0,7);g.fill();g.globalCompositeOperation='lighter';glow(g,x+16,y+16,20,'255,110,30',.4);g.globalCompositeOperation='source-over';
         for(let i=0;i<5;i++){const fx0=x+4+i*6,ph=t*9+i*2.1+q.c*3+q.r,h=(6+4*Math.sin(ph)+(i%2?4:0))|0,by=y+(i%2?27:22);for(let j=0;j<h;j++){const w=Math.max(1,Math.round((1-j/h)*5));g.fillStyle=j<h*.35?'#ffe890':j<h*.7?'#ff9a30':'#e04820';g.fillRect(Math.round(fx0-w/2+Math.sin(ph+j*.4)),by-j,w,1);}}}
       return;}
@@ -5164,7 +5208,26 @@ function buildWorld(){
       g.strokeStyle='#2a1c10';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();g.strokeStyle='#d8b878';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();
       g.fillStyle='#f0e8d8';g.fillRect(x+7,y-27,3,6);g.fillRect(x+11,y-26,3,6);g.fillStyle='#9ae070';g.fillRect(x+9,y-22,2,3);g.lineWidth=1;g.globalAlpha=1;}
     function fpos(){const F=foeMesh();return F?[F.userData.base.x*TS,(F.userData.base.z+.1)*TS,F.userData.size]:[H.x,H.y,1];}
+    /* v0.61: Oruun's weaves on the floor, and the demigods whose tricks he is using, standing in the lake air on both sides of him */
+    let ghostA=0,ghostK=[],bolts=[];
+    function drawWeave(t,dt){const o=S.c&&S.c.omen,G=godGhosts();if(G.length)ghostK=G;ghostA+=((G.length?1:0)-ghostA)*Math.min(1,dt*5);
+      if(ghostA>.03)ghostK.forEach((k,i)=>{const a=window.ART&&ART.anim[k]&&ART.anim[k].idle;if(!a||!a.img)return;const cell=a.cell,n=a.n||Math.floor(a.img.width/cell)||4,f=STILL?0:Math.floor(t*1000/a.ms+i)%n,side=i%2?1:-1,row=i>>1;
+        const x=16.5*TS+side*(ghostK.length>4?[150,205,120,175][row]:[128,190][row])-camX,y=(16-(ARENAS.oruun.rows.length>>1))*TS+[84,140,196,230][row]-camY+Math.sin(t*1.3+i)*3;
+        glow(g,x,y-40,52,'170,90,240',.4*ghostA);g.globalAlpha=ghostA*(.62+.12*Math.sin(t*2+i));g.save();g.translate(Math.round(x),0);g.scale(-side,1);g.drawImage(a.img,f*cell,0,cell,cell,-cell/2,Math.round(y-cell),cell,cell);g.restore();g.globalAlpha=1;});
+      if(!o||o.k!=='god')return;
+      for(const p of o.parts){const pool=(p.k==='flood'||p.k==='spill')&&featOf('hob','pool');
+        if(p.k==='lull'){for(const q of p.quiet||[]){const x=q[0]*TS+16-camX,y=q[1]*TS+17-camY,pu=.6+.4*Math.sin(t*4+q[0]);g.globalCompositeOperation='lighter';glow(g,x,y,26,'255,230,150',.5*pu+.2);g.globalCompositeOperation='source-over';g.fillStyle='#fff4c0';for(const [a,b,w,h] of [[-1,-9,2,18],[-9,-1,18,2],[-4,-4,8,8]])g.fillRect(Math.round(x+a),Math.round(y+b),w,h);}continue;}
+        if(p.k==='bell'||p.k==='echo'){const x=(p.at[0]+.5)*TS-camX,y=(p.at[1]+.6)*TS-camY,r=30+6*Math.sin(t*6);g.fillStyle='rgba(6,2,12,.45)';g.beginPath();g.ellipse(x,y,r,r*.55,0,0,7);g.fill();g.strokeStyle=p.k==='echo'?'rgba(232,216,255,.8)':'rgba(255,210,110,.8)';g.lineWidth=1;g.stroke();continue;}
+        for(const q of p.t){const x=q[0]*TS-camX,y=q[1]*TS-camY;
+          if(pool){g.globalAlpha=.8;g.drawImage(pool.i,(STILL?0:Math.floor(t*1000/pool.ms+q[0])%Math.max(1,Math.floor(pool.i.width/32)))*32,0,32,pool.i.height,Math.round(x),Math.round(y+32-pool.i.height),32,pool.i.height);g.globalAlpha=1;
+            if(!STILL&&hsh(q[0],q[1],Math.floor(t*7))>.8){g.fillStyle='#e8fbff';g.fillRect(Math.round(x+6+hsh(q[0],q[1],Math.floor(t*7)+1)*20),Math.round(y+8+hsh(q[1],q[0],Math.floor(t*7))*16),3,1);}}
+          else{const pu=.55+.45*Math.sin(t*6+q[0]+q[1]);for(let i=0;i<8;i++){const a=hsh(q[0]*9+i,q[1],5)*8-4,b=hsh(q[0],q[1]*9+i,6)*8-4;g.fillStyle='#120604';g.fillRect(Math.round(x+i*4),Math.round(y+15+a),5,3);g.fillRect(Math.round(x+15+b),Math.round(y+i*4),3,5);g.fillStyle=`rgba(255,150,50,${pu.toFixed(2)})`;g.fillRect(Math.round(x+i*4),Math.round(y+16+a),4,1);g.fillRect(Math.round(x+16+b),Math.round(y+i*4),1,4);}}}}}
+    function drawBolts(dt){if(!bolts.length)return;g.globalCompositeOperation='lighter';for(const b of bolts){b.t+=dt/.5;if(b.t<0||b.t>=1||Math.floor(b.t*9)%3===2)continue;const x=b.x-camX,y=b.y-camY;let px=x+(hsh(b.x,b.y,1)-.5)*30,py=y-170;g.strokeStyle=`rgba(190,235,255,${(1-b.t).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.moveTo(px,py);for(let i=1;i<=8;i++){px=i===8?x:x+(hsh(b.x+i,b.y,Math.floor(b.t*9))-.5)*26;py=y-170+i*21.2;g.lineTo(px,py);}g.stroke();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();glow(g,x,y,26,'170,225,255',(1-b.t));}
+      g.globalCompositeOperation='source-over';g.lineWidth=1;bolts=bolts.filter(b=>b.t<1);}
     function ev(f){if(!on)return;const F=fpos();ev13(f);
+      if(f.type==='weavefall'){const k=f.val.k;shake=Math.max(shake,k==='lull'?5:11);flash=Math.max(flash,k==='flood'||k==='spill'?.4:.2);if(k==='flood'||k==='spill')f.val.t.forEach((p,i)=>{if(i%2===0)bolts.push({x:(p[0]+.5)*TS,y:(p[1]+.6)*TS,t:-(i%5)*.12});});
+        else if(k==='bell'||k==='echo'){const x=(f.val.at[0]+.5)*TS,y=(f.val.at[1]+.6)*TS;rings.push({x,y,t:-.4,d:.55,r:60,col:k==='echo'?'232,216,255':'255,210,110'});rings.push({x,y,t:-.6,d:.55,r:38,col:'255,255,255'});}
+        else if(k==='lull')rings.push({x:F[0],y:F[1],t:0,d:.9,r:230,col:'220,132,230'});}
       if(f.who==='hero'&&(f.type==='windup'||f.type==='lunge')&&H.act<0){H.act=0;const dx=F[0]-H.x,dy=F[1]-H.y;H.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2);}
       if(f.type==='shoot'&&!FX8.shot(f.val,f.who)){const me=f.who==='hero',a=me?[H.x,H.y-30]:[F[0],F[1]-F[2]*20],b=me?[F[0],F[1]-F[2]*18]:[H.x,H.y-26];projs.push({k:f.val,x0:a[0],y0:a[1],x1:b[0],y1:b[1],t:0,d:f.val==='arrow'||f.val==='stone'?.16:.26});}
       if(f.type==='slash'&&!FX8.has('slash')){const me=f.who==='hero';const tg=me?[F[0],F[1]-F[2]*16]:[H.x,H.y-24];arcs.push({x:tg[0],y:tg[1],t:0,dir:me?(H.x<F[0]?1:-1):(F[0]<H.x?1:-1)});}
@@ -5239,6 +5302,7 @@ function buildWorld(){
       if(!surf&&ov.visible&&ovGeo.attributes.position)drawMarks();
       else if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
         const k=i/3,rr=cl[k*3]*255|0,gg=cl[k*3+1]*255|0,bb=cl[k*3+2]*255|0;g.fillStyle=`rgba(${rr},${gg},${bb},.13)`;g.fillRect(x0+2,y0+2,x1-x0-4,y2-y0-4);g.fillStyle=`rgba(${rr},${gg},${bb},${(.8*pulse).toFixed(2)})`;const w_=x1-x0,h_=y2-y0;for(const[a,b,cw,ch]of[[2,2,6,1],[2,2,1,6],[w_-8,2,6,1],[w_-3,2,1,6],[2,h_-3,6,1],[2,h_-8,1,6],[w_-8,h_-3,6,1],[w_-3,h_-8,1,6]])g.fillRect(x0+a,y0+b,cw,ch);}}
+      if(fight&&S.L==='A_oruun')drawWeave(t,dt); // v0.61
       draw13(dt,true); // v0.58: rings on the ground, under the figures
       if(tapFx){tapFx.t+=dt;const k=tapFx.t/.5;if(k>=1)tapFx=null;else{g.strokeStyle=`rgba(255,240,190,${(1-k).toFixed(2)})`;g.beginPath();g.ellipse(tapFx.c*TS+16-camX,tapFx.r*TS+20-camY,6+k*10,3+k*5,0,0,7);g.stroke();}}
       // the goal: a soft gold beam
@@ -5258,8 +5322,8 @@ function buildWorld(){
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];if(fight&&S.mobs[mobs.indexOf(m)]&&S.mobs[mobs.indexOf(m)].kid){const x=m.userData.base.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;g.globalCompositeOperation='lighter';glow(g,x,y-14,34,'220,120,255',.5+.12*Math.sin(t*4));g.globalCompositeOperation='source-over';} // v0.60: Oruun's child glows
-        const o=fight&&F&&m!==F&&near(m,F)&&!((S.mobs[mobs.indexOf(m)]||{}).kid);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];const o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      if(fight&&S.L==='A_oruun')drawBolts(dt);
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
         const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;
