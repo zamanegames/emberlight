@@ -2,6 +2,7 @@
 <p align="center"><img src="art/showcase/demigod-arenas-v057.png" alt="Version 0.57: nine demigods in their painted arenas" width="100%"></p>
 <p align="center"><sub>Nine demigods in their own arenas, captured from version 0.57.</sub></p>
 <p align="center"><img src="art/showcase/game-v057.png" alt="Version 0.57: the character screen, the Mage's Spellburst and the Rust Knight" width="80%"></p>
+<p align="center"><img src="art/showcase/fight-effects-v058.png" alt="Version 0.58: nine of the 45 drawn fight effects" width="80%"></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -32,9 +33,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.57** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.58** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.57)
+## Where we are now (23 December 2026, v0.58)
 
 | Area | Status |
 |---|---|
@@ -58,6 +59,7 @@
 | Painted Warrior woman and Pinning shot icon (v0.52) | 🟡 In the game, quick test passed; not checked on a phone |
 | All six heroes in our own art (v0.57) | 🟡 In the game; not checked on a phone |
 | All 12 demigods and their arenas, and the champions' attacks, in our own art (v0.57) | 🟡 In the game; not checked on a phone |
+| 45 drawn fight effects (v0.58) | 🟡 In the game; not checked on a phone |
 | Oruun, his bed and his children in our own art | ⏳ Next |
 
 **Next art:** Oruun and the last fight, then the older icons and small pieces.

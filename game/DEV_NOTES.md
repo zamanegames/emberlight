@@ -285,3 +285,6 @@ First delivery through the art list (`tools/dropart.py --apply`): `art-list.js`,
 - Silk, Gorm and Nhal came with pale background between their limbs. tools/cleanmatte.py removed it in px/slots; the originals are unchanged in art/source/batch-12/complete.
 - V.create hides Skin and Hair once every class has a painted walk sheet for that body. The 3D arena view is now only a fallback (and Oruun's own view is separate).
 - The live game may hold at most 512 files. The 30 stand-in hero sheets (px/b_*.png, LPC) were removed in v0.57: all six painted heroes replace them. They stay in the git history.
+
+## v0.58: drawn fight effects (batch 13)
+px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the figures, the rest over them). One sheet, px/fx13.png, packed by `python3 fxatlas.py art/source/batch-13 px/fx13.png`; paste the printed table into FX13. A new effect: add the strip and its manifest line, pack again, and it plays for the event (or mark) of the same name. If the sheet fails to load, the older sparks and rings show.

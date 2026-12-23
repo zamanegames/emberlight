@@ -162,3 +162,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** ChatGPT's complete batch 12 (87 pictures) built in as v0.57, with a new arena camera.
 - **Progress / outcome:** every hero, demigod, arena and champion is our own art. Art by ChatGPT, integration by Claude.
 - **Next:** Oruun, his bed and his children (art and fight together); Corve's fire arrow (development).
+
+## 2026-12-23, night (6)
+
+- **Focus / task:** ChatGPT's 45 fight effects (batch 13), built in as v0.58.
+- **Progress / outcome:** every fight event has its own drawn effect. Art by ChatGPT, integration by Claude.
+- **Next:** Oruun and the last fight (art and code), Corve's fire arrow (development).
