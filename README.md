@@ -1,6 +1,6 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/oruun-v061.png" alt="Version 0.61: Oruun weaves the tricks of his twelve children, the demigods, who appear beside him" width="100%"></p>
-<p align="center"><sub>Oruun fights with everything his children taught you, captured from version 0.61.</sub></p>
+<p align="center"><img src="art/showcase/oruun-v062.png" alt="Version 0.62: Oruun weaves the tricks of his twelve children, the demigods, into attacks that cover the floor" width="100%"></p>
+<p align="center"><sub>Oruun fights with everything his children taught you, captured from version 0.62.</sub></p>
 <p align="center"><img src="art/showcase/arenas-v060.png" alt="Version 0.60: six of the nine repainted arenas, burning reeds and a raked coal" width="100%"></p>
 <p align="center"><sub>Repainted arenas and the new boss moves, captured from version 0.60.</sub></p>
 <p align="center"><img src="art/showcase/oruun-v059.png" alt="Version 0.59: Oruun wakes behind the arena, stage by stage, and the ending screen" width="100%"></p>
@@ -39,9 +39,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.61** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.62** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.61)
+## Where we are now (23 December 2026, v0.62)
 
 | Area | Status |
 |---|---|

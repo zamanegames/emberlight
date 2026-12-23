@@ -2830,7 +2830,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.61.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.62.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3489,12 +3489,12 @@ function giftCard(ic,tag,name,desc,foot,cl,sh){const short=sh||firstLine(desc),m
                                     then glass together with bell, then glass together with flood
    There is always at least one safe tile you can reach. */
 const WEAVE={
- lull:{who:['oruun'],chip:'Lullaby',tell:'quiet!',say:'<span class="bad">The whole lake breathes in.</span> The dream closes over his bed: only the quiet stars are safe.'},
- bell:{who:['aldous','brakka','rust','twin'],chip:'Echoing bell',tell:'four voices!',say:'<span class="bad">Aldous\'s bell swings out of the dark over you</span>, and he waits behind the Rust Knight\'s guard. Where it lands, Brakka\'s thorns. And then the Twin says it again.'},
- echo:{who:['twin','aldous'],chip:'The echo',tell:'...again!',say:'<span class="bad">The Twin says it back:</span> the bell is over you again.'},
- flood:{who:['hob','silk','skarn','corve'],chip:'Drowned storm',tell:'the water rises!',say:'<span class="bad">Hob\'s water comes up through the stones</span> and Silk\'s thread is round your ankles: 1 move less. Skarn is already gathering. Get out of the water.'},
- spill:{who:['skarn','corve'],chip:'The storm spills',tell:'it spreads!',say:'<span class="bad">The water spills outward</span>, and Corve has sighted on you. The ground it left is dry: go back in.'},
- glass:{who:['gorm','nhal','cinder','vessa'],chip:'Burning glass',tell:'the floor cracks!',say:'<span class="bad">Gorm\'s roots crack the floor under you</span>, Nhal shows the cracks their mirror, and Cinder\'s fire is coming up through all of them.'}};
+ lull:{chip:'Lullaby',tell:'quiet!',say:'<span class="bad">The whole lake breathes in.</span> The dream closes over his bed: only the quiet stars are safe.'},
+ bell:{chip:'Echoing bell',tell:'four voices!',say:'<span class="bad">Aldous\'s bell swings out of the dark over you</span>, and he waits behind the Rust Knight\'s guard. Where it lands, Brakka\'s thorns. And then the Twin says it again.'},
+ echo:{chip:'The echo',tell:'...again!',say:'<span class="bad">The Twin says it back:</span> the bell is over you again.'},
+ flood:{chip:'Drowned storm',tell:'the water rises!',say:'<span class="bad">Hob\'s water comes up through the stones</span> and Silk\'s thread is round your ankles: 1 move less. Skarn is already gathering. Get out of the water.'},
+ spill:{chip:'The storm spills',tell:'it spreads!',say:'<span class="bad">The water spills outward</span>, and Corve has sighted on you. The ground it left is dry: go back in.'},
+ glass:{chip:'Burning glass',tell:'the floor cracks!',say:'<span class="bad">Gorm\'s roots crack the floor under you</span>, Nhal shows the cracks their mirror, and Cinder\'s fire is coming up through all of them.'}};
 const WEAVES=[null,['lull'],['bell'],['flood'],['glass'],['glass','bell'],['glass','flood']];
 const GODEVERY=[0,3,2,2,1]; // turns between weaves, by stage
 const WAKEATK=4; // he hits harder each time he wakes a little further
@@ -3545,7 +3545,6 @@ function godTurn(){ // the end of each of his turns
   weaveSet(ks);}
 const weaveChip=()=>{const c=S.c,o=c&&c.omen;if(!o||o.k!=='god')return null;const in_=weaveHits(o,c.hx,c.hz);
   return [o.ks.map((k,i)=>i?{bell:'bell',flood:'storm'}[k]:WEAVE[k].chip).join(' + ')+': '+(o.ks[0]==='lull'?(in_?'reach a quiet star':'stay on the star'):in_?'leave the red':'keep off the red'),'b'];};
-const godGhosts=()=>{const c=S.c;return c&&c.omen&&c.omen.k==='god'?[...new Set([].concat(...c.omen.ks.map(k=>WEAVE[k].who)))].filter(k=>k!=='oruun'):[];};
 
 /* ---------- v0.34 (weekly review 3, plan item 4; Missing 4, "things to find"): secrets and side paths ----------
    A secret is not on the map and not in the Journal until you find it. When you walk within a few tiles of one, the ground there gives
@@ -5208,12 +5207,9 @@ function buildWorld(){
       g.strokeStyle='#2a1c10';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();g.strokeStyle='#d8b878';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();
       g.fillStyle='#f0e8d8';g.fillRect(x+7,y-27,3,6);g.fillRect(x+11,y-26,3,6);g.fillStyle='#9ae070';g.fillRect(x+9,y-22,2,3);g.lineWidth=1;g.globalAlpha=1;}
     function fpos(){const F=foeMesh();return F?[F.userData.base.x*TS,(F.userData.base.z+.1)*TS,F.userData.size]:[H.x,H.y,1];}
-    /* v0.61: Oruun's weaves on the floor, and the demigods whose tricks he is using, standing in the lake air on both sides of him */
-    let ghostA=0,ghostK=[],bolts=[];
-    function drawWeave(t,dt){const o=S.c&&S.c.omen,G=godGhosts();if(G.length)ghostK=G;ghostA+=((G.length?1:0)-ghostA)*Math.min(1,dt*5);
-      if(ghostA>.03)ghostK.forEach((k,i)=>{const a=window.ART&&ART.anim[k]&&ART.anim[k].idle;if(!a||!a.img)return;const cell=a.cell,n=a.n||Math.floor(a.img.width/cell)||4,f=STILL?0:Math.floor(t*1000/a.ms+i)%n,side=i%2?1:-1,row=i>>1;
-        const x=16.5*TS+side*(ghostK.length>4?[150,205,120,175][row]:[128,190][row])-camX,y=(16-(ARENAS.oruun.rows.length>>1))*TS+[84,140,196,230][row]-camY+Math.sin(t*1.3+i)*3;
-        glow(g,x,y-40,52,'170,90,240',.4*ghostA);g.globalAlpha=ghostA*(.62+.12*Math.sin(t*2+i));g.save();g.translate(Math.round(x),0);g.scale(-side,1);g.drawImage(a.img,f*cell,0,cell,cell,-cell/2,Math.round(y-cell),cell,cell);g.restore();g.globalAlpha=1;});
+    /* v0.61: Oruun's weaves on the floor. The demigods themselves are never shown here (the director, 23 Dec) */
+    let bolts=[];
+    function drawWeave(t,dt){const o=S.c&&S.c.omen;
       if(!o||o.k!=='god')return;
       for(const p of o.parts){const pool=(p.k==='flood'||p.k==='spill')&&featOf('hob','pool');
         if(p.k==='lull'){for(const q of p.quiet||[]){const x=q[0]*TS+16-camX,y=q[1]*TS+17-camY,pu=.6+.4*Math.sin(t*4+q[0]);g.globalCompositeOperation='lighter';glow(g,x,y,26,'255,230,150',.5*pu+.2);g.globalCompositeOperation='source-over';g.fillStyle='#fff4c0';for(const [a,b,w,h] of [[-1,-9,2,18],[-9,-1,18,2],[-4,-4,8,8]])g.fillRect(Math.round(x+a),Math.round(y+b),w,h);}continue;}

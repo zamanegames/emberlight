@@ -123,3 +123,4 @@ Link to related work where useful.
 
 - **Answer / decision:** The director: Oruun has no other children in the fight; he uses the mechanics of his demigods, combined into complex mechanics of his own. The game may be difficult.
 - **Impact / follow-up:** The lake children of v0.60 were removed and replaced in v0.61. No art is needed for them.
+- **Added the same night (v0.62):** the demigods do not appear in Oruun's fight; only their tricks do.

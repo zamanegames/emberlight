@@ -388,12 +388,9 @@
       g.strokeStyle='#2a1c10';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();g.strokeStyle='#d8b878';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+10,y-22);g.stroke();
       g.fillStyle='#f0e8d8';g.fillRect(x+7,y-27,3,6);g.fillRect(x+11,y-26,3,6);g.fillStyle='#9ae070';g.fillRect(x+9,y-22,2,3);g.lineWidth=1;g.globalAlpha=1;}
     function fpos(){const F=foeMesh();return F?[F.userData.base.x*TS,(F.userData.base.z+.1)*TS,F.userData.size]:[H.x,H.y,1];}
-    /* v0.61: Oruun's weaves on the floor, and the demigods whose tricks he is using, standing in the lake air on both sides of him */
-    let ghostA=0,ghostK=[],bolts=[];
-    function drawWeave(t,dt){const o=S.c&&S.c.omen,G=godGhosts();if(G.length)ghostK=G;ghostA+=((G.length?1:0)-ghostA)*Math.min(1,dt*5);
-      if(ghostA>.03)ghostK.forEach((k,i)=>{const a=window.ART&&ART.anim[k]&&ART.anim[k].idle;if(!a||!a.img)return;const cell=a.cell,n=a.n||Math.floor(a.img.width/cell)||4,f=STILL?0:Math.floor(t*1000/a.ms+i)%n,side=i%2?1:-1,row=i>>1;
-        const x=16.5*TS+side*(ghostK.length>4?[150,205,120,175][row]:[128,190][row])-camX,y=(16-(ARENAS.oruun.rows.length>>1))*TS+[84,140,196,230][row]-camY+Math.sin(t*1.3+i)*3;
-        glow(g,x,y-40,52,'170,90,240',.4*ghostA);g.globalAlpha=ghostA*(.62+.12*Math.sin(t*2+i));g.save();g.translate(Math.round(x),0);g.scale(-side,1);g.drawImage(a.img,f*cell,0,cell,cell,-cell/2,Math.round(y-cell),cell,cell);g.restore();g.globalAlpha=1;});
+    /* v0.61: Oruun's weaves on the floor. The demigods themselves are never shown here (the director, 23 Dec) */
+    let bolts=[];
+    function drawWeave(t,dt){const o=S.c&&S.c.omen;
       if(!o||o.k!=='god')return;
       for(const p of o.parts){const pool=(p.k==='flood'||p.k==='spill')&&featOf('hob','pool');
         if(p.k==='lull'){for(const q of p.quiet||[]){const x=q[0]*TS+16-camX,y=q[1]*TS+17-camY,pu=.6+.4*Math.sin(t*4+q[0]);g.globalCompositeOperation='lighter';glow(g,x,y,26,'255,230,150',.5*pu+.2);g.globalCompositeOperation='source-over';g.fillStyle='#fff4c0';for(const [a,b,w,h] of [[-1,-9,2,18],[-9,-1,18,2],[-4,-4,8,8]])g.fillRect(Math.round(x+a),Math.round(y+b),w,h);}continue;}

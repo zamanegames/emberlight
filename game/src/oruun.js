@@ -8,12 +8,12 @@
                                     then glass together with bell, then glass together with flood
    There is always at least one safe tile you can reach. */
 const WEAVE={
- lull:{who:['oruun'],chip:'Lullaby',tell:'quiet!',say:'<span class="bad">The whole lake breathes in.</span> The dream closes over his bed: only the quiet stars are safe.'},
- bell:{who:['aldous','brakka','rust','twin'],chip:'Echoing bell',tell:'four voices!',say:'<span class="bad">Aldous\'s bell swings out of the dark over you</span>, and he waits behind the Rust Knight\'s guard. Where it lands, Brakka\'s thorns. And then the Twin says it again.'},
- echo:{who:['twin','aldous'],chip:'The echo',tell:'...again!',say:'<span class="bad">The Twin says it back:</span> the bell is over you again.'},
- flood:{who:['hob','silk','skarn','corve'],chip:'Drowned storm',tell:'the water rises!',say:'<span class="bad">Hob\'s water comes up through the stones</span> and Silk\'s thread is round your ankles: 1 move less. Skarn is already gathering. Get out of the water.'},
- spill:{who:['skarn','corve'],chip:'The storm spills',tell:'it spreads!',say:'<span class="bad">The water spills outward</span>, and Corve has sighted on you. The ground it left is dry: go back in.'},
- glass:{who:['gorm','nhal','cinder','vessa'],chip:'Burning glass',tell:'the floor cracks!',say:'<span class="bad">Gorm\'s roots crack the floor under you</span>, Nhal shows the cracks their mirror, and Cinder\'s fire is coming up through all of them.'}};
+ lull:{chip:'Lullaby',tell:'quiet!',say:'<span class="bad">The whole lake breathes in.</span> The dream closes over his bed: only the quiet stars are safe.'},
+ bell:{chip:'Echoing bell',tell:'four voices!',say:'<span class="bad">Aldous\'s bell swings out of the dark over you</span>, and he waits behind the Rust Knight\'s guard. Where it lands, Brakka\'s thorns. And then the Twin says it again.'},
+ echo:{chip:'The echo',tell:'...again!',say:'<span class="bad">The Twin says it back:</span> the bell is over you again.'},
+ flood:{chip:'Drowned storm',tell:'the water rises!',say:'<span class="bad">Hob\'s water comes up through the stones</span> and Silk\'s thread is round your ankles: 1 move less. Skarn is already gathering. Get out of the water.'},
+ spill:{chip:'The storm spills',tell:'it spreads!',say:'<span class="bad">The water spills outward</span>, and Corve has sighted on you. The ground it left is dry: go back in.'},
+ glass:{chip:'Burning glass',tell:'the floor cracks!',say:'<span class="bad">Gorm\'s roots crack the floor under you</span>, Nhal shows the cracks their mirror, and Cinder\'s fire is coming up through all of them.'}};
 const WEAVES=[null,['lull'],['bell'],['flood'],['glass'],['glass','bell'],['glass','flood']];
 const GODEVERY=[0,3,2,2,1]; // turns between weaves, by stage
 const WAKEATK=4; // he hits harder each time he wakes a little further
@@ -64,4 +64,3 @@ function godTurn(){ // the end of each of his turns
   weaveSet(ks);}
 const weaveChip=()=>{const c=S.c,o=c&&c.omen;if(!o||o.k!=='god')return null;const in_=weaveHits(o,c.hx,c.hz);
   return [o.ks.map((k,i)=>i?{bell:'bell',flood:'storm'}[k]:WEAVE[k].chip).join(' + ')+': '+(o.ks[0]==='lull'?(in_?'reach a quiet star':'stay on the star'):in_?'leave the red':'keep off the red'),'b'];};
-const godGhosts=()=>{const c=S.c;return c&&c.omen&&c.omen.k==='god'?[...new Set([].concat(...c.omen.ks.map(k=>WEAVE[k].who)))].filter(k=>k!=='oruun'):[];};

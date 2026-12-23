@@ -304,7 +304,7 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - tools/bossmoves.py films all five moves at 390x800.
 
 ## v0.61: Oruun weaves (src/oruun.js)
-- WEAVE (names, which demigods, texts), WEAVES (which weave in which stage), GODEVERY (turns between), WAKEATK. godTurn (from endTurn) picks, weavePart shapes the tiles, weaveSet warns and keeps one reachable tile safe, weaveFall lands it. c.nextW is a second half that follows at once. c.fires entries carry k: fire or thorn.
-- px.js: drawWeave (floor marks and the demigods' ghosts, from their own idle sheets), drawBolts, weavefall in ev(). world.js: weave and weavefall particles and sounds.
+- WEAVE (names and texts), WEAVES (which weave in which stage), GODEVERY (turns between), WAKEATK. godTurn (from endTurn) picks, weavePart shapes the tiles, weaveSet warns and keeps one reachable tile safe, weaveFall lands it. c.nextW is a second half that follows at once. c.fires entries carry k: fire or thorn.
+- px.js: drawWeave (floor marks only; the demigods never appear in his fight, the director, v0.62), drawBolts, weavefall in ev(). world.js: weave and weavefall particles and sounds.
 - The kid code of v0.60 is gone; startFight still switches off one left in an old save.
 - The bot dodges every weave, so its health only shows the ordinary blows. A person will be hit more.
