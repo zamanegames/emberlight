@@ -1,6 +1,6 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v052-warrior-woman.png" alt="Version 0.52: the painted Warrior woman on the create screen, the fight intro, the map and in a fight, and the new Pinning shot icon" width="100%"></p>
-<p align="center"><sub>Version 0.52, captured from the game.</sub></p>
+<p align="center"><img src="art/showcase/game-v054-ranger-woman.png" alt="Version 0.54: the painted Ranger woman on the create screen, the path screen, the map and in a fight" width="100%"></p>
+<p align="center"><sub>Version 0.54, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.53** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.54** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.53)
+## Where we are now (23 December 2026, v0.54)
 
 | Area | Status |
 |---|---|
@@ -57,7 +57,7 @@
 | Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
 | The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
 
-**Next art:** the Ranger and Mage heroes (both Warriors are in), then the character and class screens. Corve (batch 10) is on hold.
+**Next art:** the Ranger man and both Mages (both Warriors and the Ranger woman are in), then the character and class screens. Corve (batch 10) is on hold.
 
 **Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
 

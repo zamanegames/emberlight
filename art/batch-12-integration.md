@@ -21,3 +21,8 @@ Painted heroes have one skin and hair colour. The skin and hair buttons on the c
 
 ## Walk fix (v0.53, 23 Dec 2026)
 Source, unchanged: `art/source/batch-12/walk-fix/`. Only `hero/warrior/f/walk` changed: down row grip moved from x21 to x18; side rows frames 1, 2, 8 redrawn with the free hand behind the body. The side hand problem is gone and most down-row frames leave the face clear. Still left: down row, frames 1, 2 and 8 (counted from 0), the axe head touches the left side of the mouth; about 2 px lower (y 38 to 40) should clear it. Checked with one axe overlay sheet and `check.sh quick` (PASS).
+
+## Ranger woman (v0.54, 23 Dec 2026)
+Source, unchanged: `art/source/batch-12/ranger-f/`. All five sheets passed the slot check and load through the art list. Checked with a live-bow overlay of every shoot and walk frame, one sheet each for slash, spellcast and hurt, screenshots, and `check.sh quick` (PASS). The bow meets her hand in all four directions; no face overlap at frames 6 to 9.
+
+Found: in the left and right rows the face and back are cut in a straight vertical line (the figure is limited to x 25 to 40 of the cell). The Warrior woman's and the Warrior man's side rows are the same.
