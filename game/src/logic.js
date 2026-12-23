@@ -788,6 +788,7 @@ function startFight(key,node,mob,charge){
     guard:false,poise:false,pveil:false,ambush:false,bell:false,pburn:0,pinned:0,webbed:0,pripo:false,rooted:0,bag:false,last:null,cd:{},named:false,
     charge:charge==='hero',foeCharge:charge==='foe'||(!!T&&m.tr==='swift'&&charge!=='hero'),ap:cMove(),ar:4,
     log:[charge==='hero'?'You charge the '+(m?mobName(m):e.name)+'. Your first blow lands harder.':charge==='foe'?'The '+(m?mobName(m):e.name)+' charges you. Its first blow lands harder.':e.boss?'The Stir is '+STEPS[stepOf()].name+'. He has noticed you.':e.mob?e.name+' will not let you pass.':'']}; /* v0.35 (review 3 cut 2): a demigod's opener is its intro and its card, not a log line */
+  if(hurtOf(m)){S.c.hp=Math.max(1,S.c.hp-m.hurt);m.hurt=0;S.c.log.push('<span class="gold">Your burst marked it:</span> it starts hurt.');} // v0.56: the Mage's Spellburst
   if(bonus)S.c.log.push('<span style="color:'+STEPS[stepOf()].col+'">The Stir is '+STEPS[stepOf()].name+'.</span> His children are tougher and hit harder.');
   if(fed)S.c.log.push('It stands in the dream, and the dream feeds it: +2 attack.');
   if(e.champ)S.c.log.push('A crowned champion. '+e.tell.split('. ')[0].replace(/\.?$/,'.')+(over?' <span class="bad">It has grown while it waited for you.</span>':''));
@@ -1088,7 +1089,7 @@ function gift(g){
   else if(g==='quake'){const d=quakeDmg();c.brace=0;c.briar=0;strikeFoe(d,'The ground comes up under it for #.',{sure:true,ranged:true,magic:true,fx:'boom'});}
 }
 function playerAct(a,v){
-  const c=S.c;if(!c)return;fxT=0;if(a==='heavy'){if(!heavyOk())return;c.hv=1;a='strike';}else if(a==='pin'){if(!pinOk())return;c.pn=1;a='strike';} // v0.40: the Warrior's Heavy (classes.js)
+  const c=S.c;if(!c)return;fxT=0;c.hv=c.pn=c.bt=0;if(a==='heavy'){if(!heavyOk())return;c.hv=1;a='strike';}else if(a==='pin'){if(!pinOk())return;c.pn=1;a='strike';}else if(a==='burst'){if(!burstOk())return;c.bt=1;a='strike';} // v0.40: the Warrior's Heavy (classes.js)
   if(a==='retreat'){
     if(S.woke||EN[c.key].boss)return;
     const it=intent(),hit=it.dmg&&foeCanHit(it.style,c.fx,c.fz)?it.dmg:0;S.hp-=hit;S.c=null;
@@ -1110,7 +1111,7 @@ function playerAct(a,v){
     if(c.snared>0&&c.hp>0){c.stun=true;c.log.push('Snared, it cannot get clear. It is stunned.');fx('stun','foe');}
     if(c.hp<=0)return win();fxT+=420;}
   if(a==='strike'){const w=weapon(),ty=strikeType(w),m=mult(w.style,ty),braced=c.brace>0,ce=comboEff(w.style),wm=webMult(w.style),bs=w.style==='melee'&&wm>1,sg=w.style!=='melee'&&c.sigil,sb=w.style==='ranged'&&hasT('s4')&&ty!==wtype(w,fbody()),fg=w.style==='melee'&&c.forge;
-    if(c.hv)heavyUp();if(c.pn)pinUp();fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
+    if(c.hv)heavyUp();if(c.pn)pinUp();if(c.bt)burstUp();fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
     { // v0.26: a reed bed on Corve's isle hides you once, either way round: his shot loses you, or you shoot out of it and he never saw you coming
       const rb=c.key==='corve'?reedsIn():null;
       if(rb&&!c.ambush){rb.k='trodden';c.ambush=true;c.log.push('<span class="gold">Out of the reeds.</span> He is watching the water; you come at him from somewhere else.');fx('mark','hero','opening');} }
@@ -1120,10 +1121,10 @@ function playerAct(a,v){
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
-      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
+      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));c.burstD=d;const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
       if(fg){c.forge=false;const h=Math.min(2,S.maxHp-S.hp);S.hp+=h;}
       const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(cm>1?' <span class="gold">'+(comboKey(w.style)?TALENT[comboKey(w.style)].name:'Lamplighter')+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
-      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.poise=false;heavyAfter();pinAfter();
+      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.poise=false;heavyAfter();pinAfter();burstAfter();
       if(w.snare&&c.hp>0)c.snared=Math.max(c.snared,2);
       if(!c.veilMiss&&c.hp>0){wpnRule(w,braced);if(c.waim)wardAim();}c.waim=0; // v0.39: the warden's bow-ring
       if(!c.veilMiss&&c.hp>0&&ty==='fire')burnHedge();
@@ -1507,7 +1508,7 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   stirTurn(out);
   if(S.end==='fallen'){S.screen='ending';render();return;}
   const wasNight=night();
-  S.mobs.forEach(m=>{if(!m.alive&&!m.once&&S.turn-m.dead>=40&&(m.L!==S.L||Math.abs(m.hc-S.px)+Math.abs(m.hr-S.pz)>7)){m.alive=true;m.c=m.hc;m.r=m.hr;rollTemper(m);}});
+  S.mobs.forEach(m=>{if(!m.alive&&!m.once&&S.turn-m.dead>=40&&(m.L!==S.L||Math.abs(m.hc-S.px)+Math.abs(m.hr-S.pz)>7)){m.alive=true;m.hurt=0;m.c=m.hc;m.r=m.hr;rollTemper(m);}});
   // plan every monster's move
   const occ=new Set(S.mobs.filter(m=>m.alive).map(m=>m.L+m.r*W+m.c));
   const moves=[];
@@ -1635,7 +1636,7 @@ function act(a,v){
   else if(a==='take'){const q=S.quests[v];if(!q||q.st!==0)return;q.st=1;q.n=0;}
   else if(a==='map'){if(backToMap())return;}
   else if(a==='rest'){S.hp=S.maxHp;const h=hour(),n=((31-h)%24)||24,s0=S.stir,ro=[];for(let i=0;i<n;i++){S.turn++;stirTurn(ro);if(S.end)break;}
-    S.mobs.forEach(m=>{if(!m.alive&&!m.once){m.alive=true;m.c=m.hc;m.r=m.hr;rollTemper(m);}});S.msg='You sleep until morning. The monsters are back. The Stir went '+(S.stir>=s0?'up '+(S.stir-s0):'down '+(s0-S.stir))+' in the night: '+S.stir+', '+STEPS[stepOf()].name+'.';
+    S.mobs.forEach(m=>{m.hurt=0;if(!m.alive&&!m.once){m.alive=true;m.c=m.hc;m.r=m.hr;rollTemper(m);}});S.msg='You sleep until morning. The monsters are back. The Stir went '+(S.stir>=s0?'up '+(S.stir-s0):'down '+(s0-S.stir))+' in the night: '+S.stir+', '+STEPS[stepOf()].name+'.';
     if(S.end==='fallen'){S.screen='ending';render();return;}}
   else if(a==='shrine'){const g=shrineCost();if(S.gold<g)return;S.gold-=g;S.flags.offer=(S.flags.offer||0)+1;addStir(-10,null,'shrine');sfx('stepdown');}
   else if(a==='stirup'){addStir(10);sfx('stir');}
@@ -1643,7 +1644,7 @@ function act(a,v){
   else if(a==='mark'){const [k,m]=String(v).split(':');if(!(k==='armour'?setAMark(m):setWMark(k,m)))return;sfx('forge');setTimeout(()=>sfx('build'),260);}
   else if(a==='buy'){if(S.gold<12)return;S.gold-=12;S.potions++;}
   else if(a==='title'){S={screen:'title'};}
-  else if(was){if((a==='strike'||a==='heavy'||a==='pin')&&!stepIn()){render();return;}playerAct(a,v);}
+  else if(was){if((a==='strike'||a==='heavy'||a==='pin'||a==='burst')&&!stepIn()){render();return;}playerAct(a,v);}
   if(was&&FXQ.length&&!window.NOFX){
     const q=FXQ;
     if(world)world.play(q);else q.forEach(f=>setTimeout(()=>applyFx(f),f.t));
@@ -1789,12 +1790,12 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.50: the Ranger's pinning shot. Prototype version 0.55.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.56.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
   return `<div class="panel"><h2>Who are you?</h2><p class="dim">How Emberfall will know you. Your path comes next.</p></div>
-  <div class="panel looks"><div class="lkpre">${Object.keys(CLASS).map(k=>`${heroPic(CLASS[k].style,k,'class="hp"',lk)}`).join('')}</div>
+  <div class="panel looks"><div class="lkpre">${Object.keys(CLASS).map(k=>`<figure class="lkf">${heroPic(CLASS[k].style,k,'class="hp"',lk)}<figcaption>${CLASS[k].name}</figcaption></figure>`).join('')}</div>
   <label class="lkname">Name <input id="hname" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your name" value="${S.name||''}"></label>
   <div class="lkrow"><span>Body</span>${Object.keys(LOOK.sex).map(k=>`<button data-a="look" data-v="sex:${k}" class="lks${lk.sex===k?' on':''}" aria-pressed="${lk.sex===k}">${LOOK.sex[k]}</button>`).join('')}</div>
   <div class="lkrow"><span>Skin</span>${LOOK.skin.map((c,i)=>sw('skin',i,c[0],c[1])).join('')}</div>
@@ -1808,26 +1809,26 @@ const V={
  talents(){ // v0.20: the talent web (talent-tree.md). One board, three corners, three bridges, the heart. Tap a node to see it, tap again to learn
   const pts=S.tp||0,sel=TALENT[S.tsel]?S.tsel:null,ks=Object.keys(TALENT),R=k=>REGION[TALENT[k].path].col,drawn={};
   const lines=ks.map(k=>TALENT[k].links.map(j=>{const id=[k,j].sort().join();if(drawn[id]||!TALENT[j])return '';drawn[id]=1;const [x1,y1]=TALENT[k].at,[x2,y2]=TALENT[j].at,on=hasT(k)&&hasT(j),half=hasT(k)||hasT(j);
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?R(hasT(k)?k:j):half?'#8a7a5a':'#3a3226'}" stroke-width="${on?5:3}"${half&&!on?' stroke-dasharray="6 5"':''}/>`;}).join('')).join('');
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?R(hasT(k)?k:j):half?'#b08050':'#5a4030'}" stroke-width="${on?5:3}"${half&&!on?' stroke-dasharray="6 5"':''}/>`;}).join('')).join('');
   // v0.22: tap a node you cannot reach yet and the road to it lights up across the web, numbered, with the first step to learn
   const route=sel&&!hasT(sel)&&!linked(sel)?tpath(sel):null,ri={};(route||[]).forEach((k,i)=>ri[k]=i+1);
   const rlines=(route||[]).map((k,i)=>{const from=TALENT[k].links.filter(j=>hasT(j)||(ri[j]&&ri[j]<ri[k]));return from.map(j=>{const [x1,y1]=TALENT[j].at,[x2,y2]=TALENT[k].at;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffd870" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9" opacity=".95"/>`;}).join('');}).join('');
   const nodes=ks.map(k=>{const T=TALENT[k],[x,y]=T.at,h=hasT(k),ok=canLearn(k),open=!h&&linked(k),r=T.size==='keystone'?21:T.size==='notable'?17:13,c=ri[k]?'#ffd870':R(k),s=k===sel;
     const shape=T.size==='keystone'?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" transform="rotate(45 ${x} ${y})"`:`<circle cx="${x}" cy="${y}" r="${r}"`;
-    return `<g data-a="tsel" data-v="${k}" class="tn${h?' on':''}${ok?' ok':''}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${shape} fill="${h?c:'#1d1913'}" stroke="${s?'#ffffff':h||open?c:'#4a3f2c'}" stroke-width="${s?4:3}"/>${T.size!=='small'?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="${h?'#17140f':c}">${T.size==='keystone'?'★':'◆'}</text>`:''}${ok?`<circle cx="${x+r-2}" cy="${y-r+2}" r="5" fill="#f0d060"/>`:''}${ri[k]&&k!==sel?`<circle cx="${x-r+1}" cy="${y-r+1}" r="8" fill="#ffd870"/><text x="${x-r+1}" y="${y-r+5}" text-anchor="middle" font-size="11" fill="#17140f">${ri[k]}</text>`:''}</g>`;}).join('');
+    return `<g data-a="tsel" data-v="${k}" class="tn${h?' on':''}${ok?' ok':''}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${shape} fill="${h?c:'#1a1210'}" stroke="${s?'#ffffff':h||open?c:'#7a5238'}" stroke-width="${s?4:3}"/>${T.size!=='small'?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="${h?'#17140f':c}">${T.size==='keystone'?'★':'◆'}</text>`:''}${ok?`<circle cx="${x+r-2}" cy="${y-r+2}" r="5" fill="#f0d060"/>`:''}${ri[k]&&k!==sel?`<circle cx="${x-r+1}" cy="${y-r+1}" r="8" fill="#ffd870"/><text x="${x-r+1}" y="${y-r+5}" text-anchor="middle" font-size="11" fill="#17140f">${ri[k]}</text>`:''}</g>`;}).join('');
   const labels=Object.keys(REGION).filter(g=>g!=='heart').map(g=>{const at={might:[180,8],craft:[4,416],arcana:[356,416],rogue:[6,206],battlemage:[354,206],sentinel:[180,416]}[g],an=g==='craft'||g==='rogue'?'start':g==='arcana'||g==='battlemage'?'end':'middle';
     return `<text x="${at[0]}" y="${at[1]+4}" text-anchor="${an}" font-size="12" fill="${REGION[g].col}" opacity="${inPath(g)?1:.7}">${REGION[g].name.toUpperCase()}</text>`;}).join('');
   // v0.23: each bridge's own gear sits on the web beside its switch notable: gold-ringed when yours, dim while it is still at the smith
   const bgear=Object.keys(ITEM).filter(k=>ITEM[k].cb),gearAt={x1:[292,158],x2:[68,158],x3:[166,398]};
   const gicons=bgear.map(k=>{const t=Object.keys(ITEM[k].cb)[0],p=gearAt[t];if(!p)return '';const own=ownItem(k),on=worn(k),col=REGION[TALENT[t].path].col;
-    return `<g data-a="tsel" data-v="${t}" class="tn"><circle cx="${p[0]}" cy="${p[1]}" r="16" fill="#1d1913" stroke="${on?'#ffd870':own?col:'#4a3f2c'}" stroke-width="${on?3:2}"${own?'':' stroke-dasharray="3 3"'}/><image href="${url(ITEM[k].icon)}" x="${p[0]-12}" y="${p[1]-12}" width="24" height="24" opacity="${own?1:.55}" style="image-rendering:pixelated"/></g>`;}).join('');
+    return `<g data-a="tsel" data-v="${t}" class="tn"><circle cx="${p[0]}" cy="${p[1]}" r="16" fill="#1a1210" stroke="${on?'#ffd870':own?col:'#7a5238'}" stroke-width="${on?3:2}"${own?'':' stroke-dasharray="3 3"'}/><image href="${url(ITEM[k].icon)}" x="${p[0]-12}" y="${p[1]-12}" width="24" height="24" opacity="${own?1:.55}" style="image-rendering:pixelated"/></g>`;}).join('');
   const gearLine=k=>{const T=TALENT[k],g=bgear.find(i=>TALENT[Object.keys(ITEM[i].cb)[0]].path===T.path);if(!g)return '';const I=ITEM[g];
     return `<span class="tgear"><img alt="" src="${url(I.icon)}"><b>${I.name}</b> · ${worn(g)?'<i class="good">worn</i>':ownItem(g)?'in your Kit':'the smith, '+I.price+' gold'}: ${REGION[T.path].cls} gear, its switch lands +15% more.</span>`;};
   let info='<p class="dim">Tap a node to read it. You can learn any node joined to one you hold.</p>';
   if(sel){const T=TALENT[sel],G=REGION[T.path],h=hasT(sel),ok=canLearn(sel);
     info=`<div class="tinfo" style="border-color:${G.col}"><small style="color:${G.col}">${G.name} · ${T.size}</small><b>${T.name}</b><span>${T.desc}</span>${G.pair?gearLine(sel):''}${h?'<em class="good">Learned.</em>':ok?'':route&&route.length?`<em class="troute">${route.length} points away: <b>${route.map(k=>TALENT[k].name).join(' → ')}</b></em>`:`<em class="dim">${linked(sel)?'No talent points: level up first.':T.all?'Needs both nodes it joins.':'Learn a node joined to it first.'}</em>`}</div>${h?'':route&&route.length?btn('learn',route[0],'Learn step 1: '+TALENT[route[0]].name,route.length-1+' more after it',canLearn(route[0])?'go':'',!canLearn(route[0])):btn('learn',sel,'Learn '+T.name,'',ok?'go':'',!ok)}`;}
   return `<div class="panel tweb"><div class="trow"><h2>Talents</h2><span class="tpts${pts?' on':''}">${pts} point${pts===1?'':'s'}</span></div><p class="dim sm">${S.name?S.name+', ':''}<b style="color:${REGION[titleOf()].col}">${titleName()}</b></p>
-   <svg viewBox="0 0 360 424" role="img" aria-label="The talent web"><path d="M180 30 L30 390 L330 390 Z" fill="rgba(240,208,96,.03)" stroke="#2e2820" stroke-width="2"/>${lines}${rlines}${labels}${gicons}${nodes}</svg>${info}</div>
+   <svg viewBox="0 0 360 424" role="img" aria-label="The talent web"><path d="M180 30 L30 390 L330 390 Z" fill="rgba(255,213,133,.05)" stroke="#976645" stroke-width="2"/>${lines}${rlines}${labels}${gicons}${nodes}</svg>${info}</div>
   ${btn('gifts','','Back to your kit','','go')}`;},
  notice(){const n=S.notice;return `<div class="panel"><h2>${n.title}</h2><div>${n.body}</div></div>${btn('ok','','Continue','','go')}`;},
  map(){return '';},

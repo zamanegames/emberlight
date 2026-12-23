@@ -273,3 +273,9 @@ index.html loads art-load.js, which loads px/art/*.png and then game.js. Keep bo
 
 ## Batch 12, part 1 (v0.52)
 First delivery through the art list (`tools/dropart.py --apply`): `art-list.js`, `px/slots/`. `heroPic()` in `art2.js` draws a painted hero's standing frame in the menus and fight intro (an inline SVG crop of the walk sheet). Report: `art/batch-12-integration.md`.
+
+## v0.56: Spellburst and the walnut menus
+- classes.js: BURST, burstOk/Est/Hits/Up/After/Btn, called through playerAct('burst'). Splash wounds a mob as `m.hurt`; startFight and shieldTurn take it off its health and clear it; the 40-turn return and sleeping clear it. `fx('mark','foe','burst')` carries `.at` = [[c,r,damage]] for px.js. Art slot `icon/i_burst` is ready.
+- playerAct clears c.hv, c.pn and c.bt first: a special parried by a riposte used to stay set.
+- ui11.js: mode `menu` = create, path, talents; the rules are in shell.html after the ui11fit block. Never put url() inside a CSS variable from the page: it is looked up from walnut.css's folder. Set border-image-source directly.
+- foes.js CALLAT .8 (was .6). sim.js: the Mage bot bursts whenever it is ready; NOBURST=1 switches it off for a control run. viewcheck.py has create, path and talents.

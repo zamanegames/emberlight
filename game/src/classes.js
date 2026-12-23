@@ -21,7 +21,7 @@ const suitPill=o=>{const s=suitOf(o);if(!s)return ' <i class="suit any">Any clas
    The Ranger's archer skills and the Mage's area spells come in the next runs (one class a run). */
 const HEAVY={cls:'warrior',cd:3,mult:1.6,open:1.25};
 const heavyOk=()=>{const c=S.c;return !!c&&S.cls===HEAVY.cls&&!(c.cd.heavy>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
-const heavyM=()=>S.c&&S.c.hv?HEAVY.mult:S.c&&S.c.pn?PIN.mult:1; // v0.50: the Ranger's pinning shot is lighter
+const heavyM=()=>S.c&&S.c.hv?HEAVY.mult:S.c&&S.c.pn?PIN.mult:S.c&&S.c.bt?BURST.mult:1; // v0.50: the Ranger's pinning shot is lighter
 const heavyEst=()=>{const c=S.c;if(!c)return 0;const b=c.brace;c.brace=0;const e=Math.round(strikeEst()*HEAVY.mult);c.brace=b;return e;};
 function heavyUp(){const c=S.c;c.cd.heavy=HEAVY.cd+1;c.offb=1;fx('mark','hero','heavyup');fxT+=380;
   if(c.brace>0){c.brace=0;c.log.push('<span class="gold">Heavy:</span> it goes straight through its guard.');}}
@@ -49,8 +49,31 @@ function pinAfter(){const c=S.c;if(!c||!c.pn)return;c.pn=0;
 function pinBtn(){const c=S.c;if(!c||S.cls!==PIN.cls||!S.wield[S.style])return '';const cd=c.cd.pin>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,w=weapon();
   const t=w.style==='ranged'?'Pinning shot':w.style==='magic'?'Binding bolt':'Hamstring';
   return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins it 1 turn','k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
-/* One hook for every class's special, so logic.js calls one function per place (the Mage's area spell joins here next). */
-function specialBtn(){return heavyBtn()+pinBtn();}
+/* ---------- v0.56 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Mage: SPELLBURST ----------
+   The Mage's special is an area spell: the blow lands at ×1.25 in the held weapon's damage type and bursts, so every other foe within
+   BURST.r tiles of the target takes BURST.share of it. A brood-mate it catches keeps the wound: called in, stepping in front or met later,
+   it starts its fight that much down (m.hurt, never below 1 health; gone when the brood wakes again). It also blows a dust veil away, so it
+   never misses into one. The button says how many it will catch, and those foes wear a violet ring while it is ready. Ready again 3 turns later.
+   Inside a boss's arena there is nobody else to catch; there it is the bigger blow and the end of the dust. */
+const BURST={cls:'mage',cd:3,mult:1.25,share:.7,r:2};
+const burstOk=()=>{const c=S.c;return !!c&&S.cls===BURST.cls&&!(c.cd.burst>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
+const burstEst=()=>Math.max(1,Math.round(strikeEst()*BURST.mult));
+function burstHits(){const c=S.c;if(!c||c.arena)return []; // who else stands in it
+  return S.mobs.map((m,i)=>i).filter(i=>{const m=S.mobs[i];return i!==c.mob&&m.alive&&m.L===S.L&&Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))<=BURST.r;});}
+function burstUp(){const c=S.c;c.cd.burst=BURST.cd+1;fx('mark','hero','burstup');fxT+=340;
+  if(c.veil){c.veil=false;c.log.push('<span class="gold">Spellburst:</span> it blows the dust away.');}}
+function burstAfter(){const c=S.c;if(!c||!c.bt)return;c.bt=0;if(c.veilMiss)return;
+  const hs=burstHits(),d=Math.max(1,Math.round(burstLast(c)*BURST.share)),at=[];
+  for(const i of hs){const m=S.mobs[i];if(c.behind&&c.behind.i===i)c.behind.hp=Math.max(1,c.behind.hp-d);else m.hurt=(m.hurt||0)+d;at.push([m.c,m.r,d]);}
+  fx('mark','foe','burst');FXQ[FXQ.length-1].at=at;fxT+=240;
+  if(hs.length){S.flags.burstHit=(S.flags.burstHit||0)+hs.length;c.log.push('<span class="gold">Spellburst:</span> it catches '+(hs.length===1?'the '+mobName(S.mobs[hs[0]])+' beside it':hs.length+' more')+' for '+d+'.');}}
+const burstLast=c=>c.burstD||1; // what the blow itself did (set by strikeFoe's caller)
+const hurtOf=m=>m&&m.hurt>0?m.hurt:0;
+/* art slot icon/i_burst (32x32 or 64x64): the button shows this class's flame until it is in the art list */
+function burstBtn(){const c=S.c;if(!c||S.cls!==BURST.cls||!S.wield[S.style])return '';const cd=c.cd.burst>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,n=burstHits().length;
+  return btn('burst','',ap>=0?'Step in, burst':'Spellburst',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.burst:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+burstEst()+(n?', and '+n+' more near it':'. Hits all near it'),'k bt',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_burst?'i_burst':'i_flame');}
+/* One hook for every class's special, so logic.js calls one function per place. */
+function specialBtn(){return heavyBtn()+pinBtn()+burstBtn();}
 /* v0.50: THE FIGHT PANEL ALWAYS FITS (hard rule: every fight button on a 390x800 screen). A class special, a demigod gift or two and
    Retreat can make a fourth row of buttons; then the fight picture gives way, just enough, never below 150 px, and stays that size
    for the rest of the fight so it does not jump from turn to turn. Called by render() before the view is sized. */

@@ -1,6 +1,6 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v054-ranger-woman.png" alt="Version 0.54: the painted Ranger woman on the create screen, the path screen, the map and in a fight" width="100%"></p>
-<p align="center"><sub>Version 0.54, captured from the game.</sub></p>
+<p align="center"><img src="art/showcase/game-v056-classes.png" alt="Version 0.56: the character, path and talent screens in walnut and brass, and the Mage's Spellburst" width="100%"></p>
+<p align="center"><sub>Version 0.56, captured from the game.</sub></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.55** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.56** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.55)
+## Where we are now (23 December 2026, v0.56)
 
 | Area | Status |
 |---|---|
@@ -44,7 +44,8 @@
 | Our own art: villagers, interface frames, meters, icons, cave floor edges (batch 04) | ✅ In the game ([04](art/batch-04-integration.md)) |
 | Movement and Deep scenery (batch 05): villager and monster idles, Mothling attack and hurt, deep props, stairs, moss, wall corners | 🟡 In the game, not yet play-tested ([05](art/batch-05-integration.md)) |
 | Male Warrior, ground, water, bridge, shore details, villager walks (batch 06) | 🟡 In the game, not yet play-tested ([06](art/batch-06-integration.md)) |
-| Class special attacks | 🟡 Warrior's Heavy done; Ranger skills and Mage area spells next |
+| Class special attacks: Warrior's Heavy, Ranger's Pinning shot, Mage's Spellburst | ✅ All three in the game (v0.56) |
+| Character, path and talent screens in Dark Walnut and Antique Brass (v0.56) | 🟡 In the game; not checked on a phone |
 | Demigod counter-moves and a much harder Oruun | ⏳ This week's plan |
 | Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
 | Vessa, Hob and Cinder with animation, fight effects, monster attacks, village and nature scenery, earned landmarks (batch 08) | 🟡 In the game, not yet play-tested ([08](art/batch-08-integration.md)) |
@@ -54,10 +55,10 @@
 | The Ranger's Pinning shot (v0.50) | ✅ Full test passed |
 | Dark Walnut and Antique Brass interface (v0.51) | 🟡 In the game, quick test passed; not checked on a phone |
 | Painted Warrior woman and Pinning shot icon (v0.52) | 🟡 In the game, quick test passed; not checked on a phone |
-| Other five hero variants and remaining scenery in our own art | ⏳ After feedback on the male Warrior |
-| The other nine demigods and Oruun in our own art | ⏳ After feedback on the first three |
+| The Ranger man and both Mages in our own art | ⏳ Requested |
+| The other nine demigods and Oruun in our own art | ⏳ Nine demigods requested; Oruun later |
 
-**Next art:** the Ranger man and both Mages (both Warriors and the Ranger woman are in), then the character and class screens. Corve (batch 10) is on hold.
+**Next art:** the Ranger man and both Mages (both Warriors and the Ranger woman are in), then the nine remaining demigods with their arenas, and the champions' attacks. All of it was requested as one order on 23 December.
 
 **Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
 

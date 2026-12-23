@@ -16,6 +16,8 @@ for c in ['warrior','ranger','mage']:
 # the Deep: stand beside the way up, wherever it is, on a floor tile the hero can walk
 V['deep']=(P.SETUP+P.TIPS+"S.L='d';(()=>{for(let z=0;z<HH;z++)for(let x=0;x<W;x++)if(passable('d',x,z)&&[[1,0],[0,1],[-1,0],[0,-1]].every(d=>passable('d',x+d[0],z+d[1]))){S.px=x;S.pz=z;S.prev=[x,z];return}})();"+SEE,2300)
 V['village']=(P.SC['village'][0],2300);V['night']=(P.SC['vnight'][0],2300);V['moth']=(P.SC['moth'][0],2300)
+W0="act('title');act('new');S.name='Ysa';render();"
+V['create']=(W0,900);V['path']=(W0+"act('looksok')",900);V['talents']=(P.SETUP+"S.tp=2;S.screen='talents';render()",900) # v0.56: the walnut menus
 async def main():
     os.makedirs(OUT,exist_ok=True);bad=[]
     async with async_playwright() as p:

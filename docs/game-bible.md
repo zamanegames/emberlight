@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.50 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.56 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -595,7 +595,7 @@ One line per quest (icon, name, next step); tap to open the giver's words and ev
 ## The lamp-miners' side room (v0.36)
 A secret in the deep's long east corridor ([25,15]): A loose stone. You take the Epic piece made for your class: warrior Lamp-miner's harness, ranger Lamp-miner's sling-bag, mage Lamp-miner's candle.
 ## Calls its brood (v0.35)
-A brood monster (not a champion, a story boss or a Nightmare, never in your first fight) at 60% health or less, still above 30%, with another of its own kind within 7 tiles, spends its turn calling, once a fight ("it calls its brood!", a call sound, chip "Help in N: finish it"). The other one walks in across the tiles with a red count over its head and is beside you after 2 of the caller's turns ("its brood-mate is here!"). Kill the caller first and the other turns back for home; if it got to you, it fights you as soon as the caller falls, charging.
+A brood monster (not a champion, a story boss or a Nightmare, never in your first fight) at 80% health or less, still above 30%, with another of its own kind within 7 tiles, spends its turn calling, once a fight ("it calls its brood!", a call sound, chip "Help in N: finish it"). The other one walks in across the tiles with a red count over its head and is beside you after 2 of the caller's turns ("its brood-mate is here!"). Kill the caller first and the other turns back for home; if it got to you, it fights you as soon as the caller falls, charging.
 ## Class pills (v0.35)
 Every weapon, skill and piece of gear in the Kit and at the smith names the class it suits: melee Warrior, ranged Ranger, magic Mage; bridge gear names its bridge (Rogue, Battlemage, Sentinel); the Huntsman's set is the Ranger's; gear for no one style says Any class. A star marks your own.
 ## Smarter monsters (v0.34)
@@ -616,6 +616,7 @@ Each class has its own special whatever weapon it holds, on a cooldown like the 
 - Warrior: Heavy. A longer wind-up (a gold "heavy" tag and a rising growl), then a strike with the weapon in hand at x1.6, in that weapon's damage type (answer 101). It goes straight through bracing and makes the foe reel (1 tile less on its next move). The price: you are off balance, and the foe's next blow on you lands x1.25 (tag "off balance!"). Ready again 3 turns later. Tag "heavy!", a deep crack; on the pixel map a gold glow while it winds up and a shock ring where it lands.
 - Ranger: Pinning shot (v0.50; Binding bolt with a magic weapon, Hamstring with a melee one). A short draw (a green "pin" tag and a creaking string), then a blow at x0.8 in the held weapon's damage type. The foe is pinned: on its next move it cannot take a single step; if it can already reach you it still swings. Openings (Aim, Deadeye) add to it as to any shot. Ready again 3 turns later. Tag "pinned!", a thunk; on the pixel map an arrow and a green ring at its feet through its turn.
 - Mage (area spells, the target and every foe on the tiles around it): to come.
+- Mage: Spellburst (v0.56). A short gathering (a violet "burst" tag and a rising rush), then a blow at x1.25 in the held weapon's damage type, and every other foe within 2 tiles of the target takes 70% of it. Those foes start their own fight that much down (never below 1 health; gone when the brood wakes again). It blows a dust veil away. The button counts who it will catch, and they wear a violet ring. Ready again 3 turns later. In a boss's arena there is nobody else to catch.
 ## The children's wall (v0.40, story and lore)
 A secret in the deep's long south walk ([17,25]): Chalk on the wall. The lamp-miners' children drew the god asleep in the lake and the twelve who sang him down; three redrawn with teeth; a thirteenth with a lamp and no face, "whoever comes". Finding it lowers the Stir by 3, once; the square starts humming the old lamp song.
 ## Badly hurt (v0.38, looks)

@@ -72,3 +72,4 @@
 - v0.53 (23 Dec 2026): the Warrior woman's walk sheet redrawn by ChatGPT: the axe sits further from her face and the loose hand on the side rows is gone. No code or rule changes.
 - v0.54 (23 Dec 2026): the painted Ranger woman (walk, slash, shoot, spellcast, hurt), by ChatGPT (batch 12). No code or rule changes.
 - v0.55 (23 Dec 2026): the Ranger woman's side-view walk redrawn by ChatGPT: complete face and cloak, no flat cut. No code or rule changes.
+- v0.56 (23 Dec 2026): the Mage's special, Spellburst: x1.25 and 70% of it to every foe within 2 tiles of the target, who then start their own fight hurt; it blows dust veils away. All three classes now have their special. Character, path and talent screens in Dark Walnut and Antique Brass. A hurt monster calls for help earlier (80% health, was 60%), so help can arrive. Fixed: main buttons never showed their ember frame since v0.51; a special parried by a riposte no longer carries over to the next strike.

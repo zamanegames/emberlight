@@ -425,11 +425,51 @@ main:has(.efStart){padding:0!important;overflow:auto;background:#040520;display:
 #app[data-ui11] .vtiles button :is(b,small){font:700 12px/1.15 EF11,sans-serif;overflow-wrap:normal}
 #app[data-ui11=map] #goal b::before{content:url(px/b11/icon-pin.png);vertical-align:-2px;margin-right:6px}
 #app[data-ui11=map] #vpill{top:96px}
-#app[data-ui11] button.go:not(:disabled):not(:active):not(.cls){--skin:url(px/b11/frame-ember.png)}
+#app[data-ui11] button.go:not(:disabled):not(:active):not(.cls):not(.on){border-image-source:url(px/b11/frame-ember.png)!important} /* v0.56: set directly: a file path inside a variable is looked up from walnut.css's own folder, so this frame never loaded */
 #app[data-ui11=fight] #fmove .movebar{border:0;background:none}
 #app[data-ui11] .bark.u11-talk{max-width:190px;margin-top:-10px;animation-name:bark11}
 #app[data-ui11] .bark.u11-talk::after{border:0;margin:0;left:var(--speaker-x,50%)}
 @keyframes bark11{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+/* v0.56: the menus (who you are, your path, the talent web) in Dark Walnut and Antique Brass, with batch 11's frames */
+#app[data-ui11=menu] #stats{display:none!important}
+#app[data-ui11=menu] #main{padding:8px 8px max(10px,env(safe-area-inset-bottom));gap:8px}
+#app[data-ui11=menu] .panel h2{font:700 24px/1.15 EFHead,Georgia,serif;margin:0 0 2px}
+#app[data-ui11=menu] .panel p{margin:2px 0}
+#app[data-ui11=menu] .looks{gap:12px}
+#app[data-ui11=menu] .lkpre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#app[data-ui11=menu] .lkf{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;border:10px solid transparent;border-image:url(px/b11/frame-normal.png) 12 fill/10px stretch;image-rendering:pixelated;padding:2px 0}
+#app[data-ui11=menu] .lkf .hp{width:100%;max-width:92px;height:auto;aspect-ratio:1;border:0;background:radial-gradient(ellipse at 50% 88%,rgba(255,190,110,.28),transparent 62%)}
+#app[data-ui11=menu] .lkf figcaption{font:700 15px/1.1 EFHead,Georgia,serif;color:var(--gold)}
+#app[data-ui11=menu] .lkname{font:700 15px/1 EF11,sans-serif;color:var(--mist)}
+#app[data-ui11=menu] .lkname input{font:700 18px/1 EF11,sans-serif;color:var(--cream);background:#120d0a;border:2px solid var(--line);border-radius:0;box-shadow:inset 0 2px 0 #000}
+#app[data-ui11=menu] .lkname input:focus{outline:2px solid var(--gold);outline-offset:0}
+#app[data-ui11=menu] .lkrow{flex-wrap:nowrap;gap:5px}
+#app[data-ui11=menu] .lkrow>span{flex:0 0 42px;width:auto;font:700 14px/1 EF11,sans-serif;color:var(--mist);text-transform:none;letter-spacing:0}
+#app[data-ui11=menu] button.lks{min-height:46px;font:700 16px/1 EF11,sans-serif;border-width:9px;border-image-width:9px}
+#app[data-ui11=menu] button.sw,#app[data-ui11=menu] button.sw:is(.on,:enabled:active){flex:1 1 0;min-width:0;max-width:46px;height:44px;min-height:44px;border:3px solid #6a4630!important;border-image:none!important;border-radius:0;background:var(--sw)!important;box-shadow:inset 0 0 0 2px #120d0a,inset 0 -7px 0 rgba(0,0,0,.22)}
+#app[data-ui11=menu] button.sw.sw.on:is(.on,:enabled){border-color:var(--gold)!important;box-shadow:0 0 0 2px #120d0a,0 0 12px rgba(255,213,133,.75),inset 0 0 0 2px #fff1cf}
+#app[data-ui11=menu] .diffs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+#app[data-ui11=menu] .diffs button{min-width:0;min-height:62px;flex-direction:column;border-width:8px;border-image-width:8px;padding:0}
+#app[data-ui11=menu] .diffs button b{font:700 13px/1.1 EF11,sans-serif}
+#app[data-ui11=menu] .dblurb{margin:0 6px;font-size:15px;line-height:1.3;color:var(--mist)}
+#app[data-ui11=menu] .dblurb b{color:var(--gold)}
+#app[data-ui11=menu] button.cls{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:8px;padding:2px;text-align:left;border-left-width:12px}
+#app[data-ui11=menu] button.cls .cp{width:88px;height:88px;border:0;background:radial-gradient(ellipse at 50% 90%,rgba(255,190,110,.3),transparent 62%),#17100d;box-shadow:inset 0 0 0 2px #6a4630}
+#app[data-ui11=menu] button.cls b{font:700 22px/1.1 EFHead,Georgia,serif;color:var(--gold)}
+#app[data-ui11=menu] button.cls small{font:15px/1.25 EF11,sans-serif;color:var(--cream)}
+#app[data-ui11=menu] button.cls small.st{font:700 13px/1.2 EF11,sans-serif;text-transform:none;letter-spacing:0;color:#e0a070}
+#app[data-ui11=menu] button.cls-ranger small.st{color:#a8cf80}#app[data-ui11=menu] button.cls-mage small.st{color:#d3a8ee}
+#app[data-ui11=menu] button.cls small.gold{color:var(--gold)}
+#app[data-ui11=menu] button.cls .way{margin-top:6px;border-radius:0;background:#17100d}
+#app[data-ui11=menu] button.cls .way b{font:700 15px/1.15 EF11,sans-serif}
+#app[data-ui11=menu] button.cls .way span{font:14px/1.25 EF11,sans-serif;color:var(--cream)}
+#app[data-ui11=menu] .tpts{border-radius:0;border:2px solid var(--line);background:#17100d;color:var(--mist);font:700 15px/1 EF11,sans-serif;padding:6px 9px}
+#app[data-ui11=menu] .tpts.on{background:var(--gold);color:#351408;border-color:#fff1cf}
+#app[data-ui11=menu] .tweb svg{font-family:EF11,sans-serif;font-weight:700;background:radial-gradient(ellipse at 50% 62%,rgba(255,190,110,.13),transparent 60%),#17100d;box-shadow:inset 0 0 0 2px #6a4630;margin:4px 0 8px}
+#app[data-ui11=menu] .tinfo{border-radius:0;background:#17100d;margin:0;gap:4px}
+#app[data-ui11=menu] .tinfo small{font:700 13px/1.1 EF11,sans-serif;text-transform:none;letter-spacing:0}
+#app[data-ui11=menu] .tinfo b{font:700 20px/1.15 EFHead,Georgia,serif;color:var(--gold)}
+#app[data-ui11=menu] .tinfo span{font-size:16px}
 </style>
 </head>
 <body>

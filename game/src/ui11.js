@@ -1,6 +1,6 @@
 /* Batch 11 (ChatGPT, approved by the director, 22 Dec 2026): Dark Walnut and Antique Brass. Files and stylesheet: px/b11/.
    ui11() only labels what render() has just drawn; every rule in walnut.css hangs off #app[data-ui11]. No game rules here. */
-const UI11={map:'map',combat:'fight',scene:'story',event:'story',notice:'story',village:'story',smith:'shop',bforge:'shop',still:'shop',gifts:'shop',quests:'journal',seals:'journal'};
+const UI11={map:'map',combat:'fight',scene:'story',event:'story',notice:'story',village:'story',smith:'shop',bforge:'shop',still:'shop',gifts:'shop',quests:'journal',seals:'journal',create:'menu',path:'menu',talents:'menu'};
 const ui11ic=n=>'px/b11/icon-'+n+'.png';
 function ui11(){
   const app=$('app');if(!app||!app.dataset||!app.querySelectorAll)return; // the bots run without a page

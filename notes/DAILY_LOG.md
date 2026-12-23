@@ -150,3 +150,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** ChatGPT's redrawn side-view walk for the Ranger woman, built in as v0.55.
 - **Progress / outcome:** in the game; quick check passes. Art by ChatGPT, integration by Claude.
 - **Next:** the director's view of the new side shape, then the other side rows.
+
+## 2026-12-23, night (4)
+
+- **Focus / task:** bigger steps, as the director asked. The Mage's Spellburst and the character, path and talent screens, built in as v0.56.
+- **Decision:** art is ordered in whole sections from now on; ChatGPT does not stop for approval after each sheet.
+- **Next:** ChatGPT's heroes, demigods, arenas and champions; Corve's fire arrow and Oruun's children (development).

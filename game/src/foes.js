@@ -56,11 +56,11 @@ function bellFall(){ // the start of his next turn
 const bellChip=()=>{const c=S.c;return c&&c.bellAt?[bellZone(c.hx,c.hz)?'Bell falls on you next turn: move':'Bell falls by the cut rope','b']:null;};
 
 /* ---------- v0.35 (weekly review 3, plan item 1, behaviour 2): it calls its brood ----------
-   A hurt brood monster (60% health or less, still above the runner's 30%) with another of its own kind within CALLR tiles spends its
+   A hurt brood monster (80% health or less since v0.56, 60% before: it almost always fell before help came; still above the runner's 30%) with another of its own kind within CALLR tiles spends its
    turn calling instead of striking, once a fight, never in your first fight. You see the other one get up and walk in across the tiles
    (a red count over its head); it is beside you after CALLT of the caller's turns. Kill the caller before then and the other one turns
    back for its brood. If it got to you, it fights you the moment the caller falls, no rest between, and it charges. */
-const CALLR=7,CALLAT=.6,CALLT=2;
+const CALLR=7,CALLAT=.8,CALLT=2;
 function helperFor(){const c=S.c,e=c&&EN[c.key];if(!e||c.mob<0||!e.mob||e.champ||e.qb||c.key==='nightmare'||S.kills<1)return -1;
   let best=-1,bd=1e9;S.mobs.forEach((m,i)=>{if(i===c.mob||!m.alive||m.L!==S.L||m.k!==c.key)return;const d=mdist(m.c,m.r,c.fx,c.fz);if(d<=CALLR&&d<bd){bd=d;best=i;}});return best;}
 const canCall=()=>{const c=S.c;return !!c&&c.called===undefined&&c.hp>c.maxHp*FLEE&&c.hp<=c.maxHp*CALLAT&&!c.fled&&!(c.rooted>0)&&helperFor()>=0;};
@@ -113,7 +113,8 @@ function shieldTurn(){ // from enemyAct, before the runner: true if its turn is 
   const c=S.c,j=shieldFor(),m=S.mobs[j],h=S.mobs[c.mob],st=mateStats(j),hurt={i:c.mob,hp:c.hp,name:c.name};
   fx('mark','foe','shields');fxT+=420;
   if(h){h.c=m.c;h.r=m.r;}m.c=c.fx;m.r=c.fz; // the hurt one limps back to where its brood-mate stood, and the brood-mate takes its place
-  Object.assign(c,{mob:j,name:mobName(m),hp:st.hp,maxHp:st.hp,atk:st.atk,def:st.def,shell:st.shell,pat:st.pat,tr:st.tr,i:0,brace:0,veil:false,briar:0,soaked:0,snared:0,burn:0,burnDmg:0,stun:false,riposte:false,rooted:0,frenzy:false,fled:0,called:-1,help:0,helpIn:false,helpPath:null,shielded:true,behind:hurt,lastBlow:0});
+  Object.assign(c,{mob:j,name:mobName(m),hp:Math.max(1,st.hp-hurtOf(m)),maxHp:st.hp,atk:st.atk,def:st.def,shell:st.shell,pat:st.pat,tr:st.tr,i:0,brace:0,veil:false,briar:0,soaked:0,snared:0,burn:0,burnDmg:0,stun:false,riposte:false,rooted:0,frenzy:false,fled:0,called:-1,help:0,helpIn:false,helpPath:null,shielded:true,behind:hurt,lastBlow:0});
+  if(m.hurt){m.hurt=0;c.log.push('<span class="gold">Your burst marked it:</span> it steps in hurt.');}
   S.flags.shields=(S.flags.shields||0)+1;
   c.log.push('<span class="bad">Another '+EN[c.key].name+' steps in front of the hurt one.</span> It takes the fight on, fresh. Bring it down, and the hurt one has nowhere to go.');
   endTurn();return true;}
