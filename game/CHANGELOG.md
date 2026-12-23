@@ -71,3 +71,4 @@
 - v0.52 (22 Dec 2026): the painted Warrior woman (walk, slash, shoot, spellcast, hurt) and an icon for the Ranger's Pinning shot, both by ChatGPT (batch 12, part 1). A painted hero is now also shown on the create screen, the path cards and the fight intro.
 - v0.53 (23 Dec 2026): the Warrior woman's walk sheet redrawn by ChatGPT: the axe sits further from her face and the loose hand on the side rows is gone. No code or rule changes.
 - v0.54 (23 Dec 2026): the painted Ranger woman (walk, slash, shoot, spellcast, hurt), by ChatGPT (batch 12). No code or rule changes.
+- v0.55 (23 Dec 2026): the Ranger woman's side-view walk redrawn by ChatGPT: complete face and cloak, no flat cut. No code or rule changes.

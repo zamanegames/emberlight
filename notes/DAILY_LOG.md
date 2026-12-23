@@ -144,3 +144,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** ChatGPT's Ranger woman, built in as v0.54.
 - **Progress / outcome:** in the game; quick check passes. Art by ChatGPT, integration by Claude.
 - **Next:** fix the flat-cut side views on the painted heroes (art), then the men and the Mages; Corve's fire arrow (development).
+
+## 2026-12-23, night (3)
+
+- **Focus / task:** ChatGPT's redrawn side-view walk for the Ranger woman, built in as v0.55.
+- **Progress / outcome:** in the game; quick check passes. Art by ChatGPT, integration by Claude.
+- **Next:** the director's view of the new side shape, then the other side rows.

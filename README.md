@@ -31,9 +31,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.54** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.55** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.54)
+## Where we are now (23 December 2026, v0.55)
 
 | Area | Status |
 |---|---|

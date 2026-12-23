@@ -26,3 +26,6 @@ Source, unchanged: `art/source/batch-12/walk-fix/`. Only `hero/warrior/f/walk` c
 Source, unchanged: `art/source/batch-12/ranger-f/`. All five sheets passed the slot check and load through the art list. Checked with a live-bow overlay of every shoot and walk frame, one sheet each for slash, spellcast and hurt, screenshots, and `check.sh quick` (PASS). The bow meets her hand in all four directions; no face overlap at frames 6 to 9.
 
 Found: in the left and right rows the face and back are cut in a straight vertical line (the figure is limited to x 25 to 40 of the cell). The Warrior woman's and the Warrior man's side rows are the same.
+
+## Ranger woman side views (v0.55, 23 Dec 2026)
+Source, unchanged: `art/source/batch-12/ranger-f-profile/`. Only the walk sheet's left and right rows changed (18 cells). Compare `art/showcase/ranger-woman-profile-v055.png` (old above, new below). The flat cut is gone; nose, chin and hood are complete. Weaker: the cloak ends in two hard points behind the back and the shading is flatter than the other rows. Her other sheets and both Warriors still have cut side views. `check.sh quick` PASS.
