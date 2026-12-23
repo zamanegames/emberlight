@@ -270,7 +270,7 @@ function buildWorld(){
       if(T.sway)anims.push({B:PROPS,q,cells:[a,cell('s'+T.up+'b',()=>spr(T.up,1))],off:(c*7+r*3)%4,slow:T.up==='mill'?1:2});
       if(T.gated)gated.push({q,g:T.gated,c,r});
       if(T.shadow){const n=spos.length/3,x0=c-.1-big,x1=c+1.3+big;spos.push(x0,y+.03,r+.4,x1,y+.03,r+.4,x1,y+.03,r+1.12,x0,y+.03,r+1.12);suv.push(0,1,1,1,1,0,0,0);sidx.push(n,n+3,n+2,n,n+2,n+1);}
-      if(T.smoke)smokers.push([c+.75,y+1.5,r+.2]);
+      if(T.smoke)smokers.push([c+.75,y+1.5,r+.2,T.up!=='kiln']);
     }
     const grp=new THREE.Group();scene.add(grp);
     function build(B,mat){const geo=new THREE.BufferGeometry();B.uvAttr=new THREE.Float32BufferAttribute(B.uv,2);B.colAttr=new THREE.Float32BufferAttribute(B.base.slice(),3);B.posAttr=new THREE.Float32BufferAttribute(B.pos,3);
@@ -1157,7 +1157,7 @@ function buildWorld(){
     }
     parts.forEach(m=>{const u=m.userData;if(u.life<=0)return;u.life-=dt;if(u.life<=0){m.visible=false;return;}
       m.position.addScaledVector(u.vel,dt);u.vel.y+=u.grav*dt;const a=u.life/u.max,s=u.size*(1+u.grow*(1-a));m.scale.set(s,s,1);m.material.opacity=Math.min(1,a*1.6)*u.alpha;});
-    if(map&&!still&&ms-lastSmoke>420&&lay.smokers.length){lastSmoke=ms;const s=lay.smokers[Math.floor(Math.random()*lay.smokers.length)];emit(new THREE.Vector3(s[0],s[1],s[2]),{n:1,colors:L==='d'?['#8a7aa8','#6a5a80']:['#c8c0b8','#a8a098'],speed:.12,up:.55,life:2.4,size:.2,grow:1.6,alpha:.55,spread:.05});}
+    if(map&&!still&&ms-lastSmoke>420&&lay.smokers.length){lastSmoke=ms;const s=lay.smokers[Math.floor(Math.random()*lay.smokers.length)];if(!(s[3]&&window.__AMB&&PX.on))emit(new THREE.Vector3(s[0],s[1],s[2]),{n:1,colors:L==='d'?['#8a7aa8','#6a5a80']:['#c8c0b8','#a8a098'],speed:.12,up:.55,life:2.4,size:.2,grow:1.6,alpha:.55,spread:.05});}
     if(map&&!still&&L==='s'&&!isArenaL(L)&&Math.random()<(light()<.62?.35:.08)){const c=S.px+Math.round((Math.random()-.5)*12),r=S.pz+Math.round((Math.random()-.5)*10),t=tileAt('s',c,r); // v0.37 (looks): the surface walks live: fireflies over the grass and reeds by night, seed-fluff on the wind by day; none in the dream
       if('.:r,'.includes(t)&&S.seen.s[r*W+c]==='1'&&!dreamAt(c,r)&&!(c===S.px&&r===S.pz)){const p=at('s',c,r).clone();p.x+=(Math.random()-.5)*.8;p.z+=(Math.random()-.5)*.8;
         if(light()<.62){p.y+=.25+Math.random()*.5;emit(p,{n:1,colors:t==='r'?['#b8ff9a','#e0ff8a']:['#f0ff9a','#d8ff70','#fff2a0'],up:.12,speed:.22,life:2.8,size:.11,spread:.2,alpha:1});}

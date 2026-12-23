@@ -2834,7 +2834,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.65.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.66.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4148,7 +4148,7 @@ function buildWorld(){
       if(T.sway)anims.push({B:PROPS,q,cells:[a,cell('s'+T.up+'b',()=>spr(T.up,1))],off:(c*7+r*3)%4,slow:T.up==='mill'?1:2});
       if(T.gated)gated.push({q,g:T.gated,c,r});
       if(T.shadow){const n=spos.length/3,x0=c-.1-big,x1=c+1.3+big;spos.push(x0,y+.03,r+.4,x1,y+.03,r+.4,x1,y+.03,r+1.12,x0,y+.03,r+1.12);suv.push(0,1,1,1,1,0,0,0);sidx.push(n,n+3,n+2,n,n+2,n+1);}
-      if(T.smoke)smokers.push([c+.75,y+1.5,r+.2]);
+      if(T.smoke)smokers.push([c+.75,y+1.5,r+.2,T.up!=='kiln']);
     }
     const grp=new THREE.Group();scene.add(grp);
     function build(B,mat){const geo=new THREE.BufferGeometry();B.uvAttr=new THREE.Float32BufferAttribute(B.uv,2);B.colAttr=new THREE.Float32BufferAttribute(B.base.slice(),3);B.posAttr=new THREE.Float32BufferAttribute(B.pos,3);
@@ -4998,8 +4998,20 @@ function buildWorld(){
       const lr=B6['lantern-reflection'];if(lr&&NK>0)for(const s of shore)if(s.n==='lantern'&&s.below)cellOf(lr,ph,32,48,s.c*TS-camX,(s.r+1)*TS-camY);}
     function drawDress(s,t){const moving=!STILL&&B6[s.n+'-motion'],img=moving||B6[s.n];if(!img)return;const w=s.ax*2,h=s.ay,x=s.c*TS+16-s.ax-camX,y=s.y-s.ay-camY;
       if(moving)cellOf(img,(Math.floor(t/.18)+s.c)%8,w,h,x,y);else g.drawImage(img,Math.round(x),Math.round(y));}
+    /* ---- v0.66 (ChatGPT, batch 15 extras; the director: more life, without overloading): one sheet, px/amb15.png. Chimney smoke on some cottages, leaves under
+       some autumn trees, fireflies over grass from dusk. Few at a time (AMBMAX), each with its own phase; none but smoke during a fight.
+       name: [x, y, frame w, h, frames, ms]. 'cascade' waits for the first real drop of water (the 65x65 map). ---- */
+    const AMB={smoke:[0,0,32,48,16,150],'fire-arrow':[512,0,32,32,8,55],cascade:[768,0,32,32,8,85],leaves:[0,48,64,64,16,120],fireflies:[0,112,64,32,16,155]},AMBMAX={leaves:4,fireflies:5};
+    let amb=null;if(!window.NOFX){const i=new Image();i.onload=()=>{amb=i;window.__AMB=1;};i.src=SRC('amb15','px/amb15.png');}
+    function ambDraw(n,x,y,t,seed){const A=AMB[n],i=STILL?3:(Math.floor(t*1000/A[5])+Math.floor(seed*A[4]))%A[4];g.drawImage(amb,A[0]+i*A[2],A[1],A[2],A[3],Math.round(x),Math.round(y),A[2],A[3]);}
+    function chimney(cx,by,flip,seed){if(!amb||seed>.6||cx<-60||cx>BW+60)return;g.globalAlpha=.9-.45*NK;for(const h of STILL?[0]:[0,0,.5,.5])ambDraw('smoke',cx+(flip?-22:22)-12,by-90-45,clock,seed+h);g.globalAlpha=1;} // the puffs are faint and fade out: two half a turn apart, laid double
+    function drawLife(t){if(!amb||STILL||S.screen==='combat')return;let n=0;
+      for(const p of props){if(n>=AMBMAX.leaves)break;if(p.f!=='tree'||!(/^(orange|red|yellow)/.test(p.k)||/^t[ab]/.test(p.k))||hsh(p.c,p.r,81)>.4||!onScreen(p.c,p.r))continue;n++;ambDraw('leaves',p.c*TS-16-camX,p.y-46-camY,t,hsh(p.c,p.r,82));}
+      if(NK<=.15)return;n=0;g.globalAlpha=Math.min(1,NK*1.2);
+      for(let r=Math.max(0,Math.floor(camY/TS));r<Math.min(HH,(camY+BH)/TS)&&n<AMBMAX.fireflies;r++)for(let c=Math.max(0,Math.floor(camX/TS));c<Math.min(W,(camX+BW)/TS);c++){if(n>=AMBMAX.fireflies)break;if(T(c,r)!=='.'||hsh(c,r,83)>.09)continue;n++;ambDraw('fireflies',c*TS-16-camX,r*TS-8-camY,t,hsh(c,r,84));}
+      g.globalAlpha=1;}
     /* over the lighting: fireflies on grassy banks at night, leaves dropping from trees by the water */
-    function drawAir(t){const ph=STILL?0:Math.floor(t/.18);
+    function drawAir(t){const ph=STILL?0:Math.floor(t/.18);drawLife(t);
       const ff=B6.fireflies;if(ff&&NK>0){g.globalAlpha=Math.min(1,NK);for(const s of shore)if(s.n==='sedge'&&onScreen(s.c,s.r)&&hsh(s.c,s.r,66)<.45)cellOf(ff,(ph+s.r)%8,64,64,s.c*TS-16-camX,s.r*TS-24-camY);g.globalAlpha=1;}
       const lf=B6['falling-leaf'];if(lf)for(const p of props)if(p.f==='tree'&&onScreen(p.c,p.r)&&(isW(p.c+1,p.r)||isW(p.c-1,p.r)||isW(p.c,p.r+1))){const f=once(t,p.c,p.r,9,14);if(f>=0)cellOf(lf,f,32,32,p.c*TS-camX,p.r*TS-28+f*4-camY);}}
     /* ---- batch 07 (ChatGPT, 22 Dec): the Deep and the champions' dens in the flat view, px/b7/. Art only: layout, sight and rules stay in the game's own code. ---- */
@@ -5186,7 +5198,7 @@ function buildWorld(){
         case 'img':{const s=p.s,sw=p.sway?Math.round(Math.sin(t*1.6+p.c)*1):0;g.drawImage(IMG[p.im],s[0],s[1],s[2],s[3],Math.round(sx+16-s[2]/2)+sw,Math.round(sy-s[3]+4),s[2],s[3]);break;}
         case 'bush':{if(p.gate&&gateGone(p.c,p.r))break;for(let n=0;n<p.n;n++){const b=p.wall?BUSH[Math.floor(hsh(p.c,p.r,20+n)*10)]:p.b;g.drawImage(IMG.plants,b[0],b[1],32,32,Math.round(sx-6+n*(p.n>2?10:14)+hsh(p.c,p.r,n)*4),Math.round(sy-30+(n%2)*3),32,32);}break;}
         case 'fence':{g.fillStyle='#4a2e18';g.fillRect(sx,sy-12,32,3);g.fillRect(sx,sy-5,32,3);for(let i=2;i<32;i+=10){g.fillStyle='#3a2212';g.fillRect(sx+i,sy-16,4,16);g.fillStyle='#8a5a32';g.fillRect(sx+i,sy-16,3,14);}g.fillStyle='#a87240';g.fillRect(sx,sy-12,32,1);break;}
-        case 'house':{cottage(sx+16,sy+2,p.v);break;}
+        case 'house':{cottage(sx+16,sy+2,p.v);chimney(sx+16,sy+2,p.v,hsh(p.c,p.r,80));break;}
         case 'mill':{g.drawImage(IMG.houses,176,0,128,112,Math.round(sx+16-64),Math.round(sy-110),128,112);const cx=sx+16+38,cy=sy-92,a=t*.8;g.strokeStyle='#3a2414';g.lineWidth=3;for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(b)*30,cy+Math.sin(b)*30);g.stroke();}g.fillStyle='#d8c8a8';for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.save();g.translate(cx,cy);g.rotate(b);g.fillRect(8,-5,22,6);g.restore();}g.fillStyle='#2a1a10';g.fillRect(cx-2,cy-2,4,4);break;}
         case 'kiln':{g.drawImage(IMG.rocks,64,64,64,32,Math.round(sx-16),Math.round(sy-26),64,32);fire(sx+16,sy-6,t);break;}
         case 'gate':{if(gateGone(p.c,p.r))break;g.drawImage(IMG.props,64,226,32,62,Math.round(sx-14),Math.round(sy-60),32,62);g.drawImage(IMG.props,64,226,32,62,Math.round(sx+14),Math.round(sy-60),32,62);g.fillStyle='#2a2a30';for(let i=4;i<30;i+=5)g.fillRect(sx+i,sy-44,2,40);g.fillStyle='#5a5a66';g.fillRect(sx+2,sy-46,28,3);g.fillRect(sx+2,sy-24,28,2);break;}
@@ -5287,7 +5299,7 @@ function buildWorld(){
     function beaconDraw(i,m,t){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY,lit=!!(S.lit&&S.lit[i]);
       const basin=window.ART&&ART.img.basin;if(basin)g.drawImage(basin,Math.round(x-20),Math.round(y+2-46));else efDraw(EF.eb,x,y+2,false);
       if(lit){const f=Math.floor(t*9+i)%4,e=EF.ef;g.drawImage(IMG.emberfall,e[0]+f*24,e[1],24,36,Math.round(x-12),Math.round(y-36-26-(basin?12:0)),24,36);}} // ChatGPT art: foot 38 px above the base, in the bowl
-    function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;cottage(x,y+4,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5);}
+    function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;const fl=hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5;cottage(x,y+4,fl);chimney(x,y+4,fl,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),80));}
     /* ---- fight effects (same events as the 3D view: run(f)) ---- */
     let ps=[],projs=[],arcs=[],shake=0,flash=0,rings=[],charge=0,pinT=0; // v0.40: rings = shock rings on the ground (the Warrior's Heavy), charge = its wind-up glow
     const COL={arrow:['#e8e0d0','#8a5a2a'],stone:['#8a8680','#c8c4bc'],fire:['#fff0a0','#ffb040','#ff6a20','#c02a10'],water:['#7fc8d8','#cfe4f0','#5a96cc'],air:['#ffffff','#c8e8ff','#fff6c0'],earth:['#a89878','#7a6a52'],silk:['#f0f0e8','#d8d8d0'],dream:['#dc84e6','#ff8af0','#ffffff'],prism:['#8ad0f0','#dc84e6','#ffffff'],magic:['#fff0a0','#ffb040','#ff6a20']};
@@ -5342,6 +5354,7 @@ function buildWorld(){
     function drawBolts(dt){drawOnce(dt);if(!bolts.length)return;g.globalCompositeOperation='lighter';for(const b of bolts){b.t+=dt/.5;if(b.t<0||b.t>=1||Math.floor(b.t*9)%3===2)continue;const x=b.x-camX,y=b.y-camY;let px=x+(hsh(b.x,b.y,1)-.5)*30,py=y-170;g.strokeStyle=`rgba(190,235,255,${(1-b.t).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.moveTo(px,py);for(let i=1;i<=8;i++){px=i===8?x:x+(hsh(b.x+i,b.y,Math.floor(b.t*9))-.5)*26;py=y-170+i*21.2;g.lineTo(px,py);}g.stroke();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();glow(g,x,y,26,'170,225,255',(1-b.t));}
       g.globalCompositeOperation='source-over';g.lineWidth=1;bolts=bolts.filter(b=>b.t<1);}
     function ev(f){if(!on)return;const F=fpos();ev13(f);
+      if(f.type==='omenfall'&&f.val[2]==='reeds'&&amb)projs.push({k:'firearrow',x0:F[0],y0:F[1]-F[2]*20,x1:(f.val[0]+.5)*TS,y1:(f.val[1]+.5)*TS,t:0,d:.26}); // v0.66: Corve's own drawn fire arrow
       if(f.type==='weavefall'){const k=f.val.k;shake=Math.max(shake,k==='lull'?5:11);flash=Math.max(flash,k==='flood'||k==='spill'?.4:.2);if((k==='flood'||k==='spill')&&onceArt('dream-bolt'))(k==='flood'&&f.val.from||f.val.t.filter((_,i)=>i%4===0)).slice(0,6).forEach((p,i)=>playOnce('dream-bolt',p[0],p[1],i*.07));else if(k==='flood'||k==='spill')f.val.t.forEach((p,i)=>{if(i%2===0)bolts.push({x:(p[0]+.5)*TS,y:(p[1]+.6)*TS,t:-(i%5)*.12});});
         else if(k==='bell'||k==='echo'){playOnce('dream-bell',f.val.at[0],f.val.at[1]);const x=(f.val.at[0]+.5)*TS,y=(f.val.at[1]+.6)*TS;rings.push({x,y,t:-.4,d:.55,r:60,col:k==='echo'?'232,216,255':'255,210,110'});rings.push({x,y,t:-.6,d:.55,r:38,col:'255,255,255'});}
         else if(k==='lull')rings.push({x:F[0],y:F[1],t:0,d:.9,r:230,col:'220,132,230'});}
@@ -5466,6 +5479,7 @@ function buildWorld(){
       g.globalAlpha=1;
       // projectiles, arcs, sparks
       for(const p of projs){p.t+=dt/p.d;const u=Math.min(1,p.t),px=p.x0+(p.x1-p.x0)*u-camX,py=p.y0+(p.y1-p.y0)*u-Math.sin(u*Math.PI)*12-camY,cs=COL[p.k]||['#fff'];
+        if(p.k==='firearrow'){const A=AMB['fire-arrow'],i=STILL?0:Math.floor(p.t*p.d*1000/A[5])%A[4];g.save();g.translate(Math.round(px),Math.round(py));g.rotate(Math.atan2(p.y1-p.y0,p.x1-p.x0));g.drawImage(amb,A[0]+i*32,A[1],32,32,-16,-16,32,32);g.restore();continue;}
         if(p.k==='arrow'||p.k==='stone'){const a=Math.atan2(p.y1-p.y0,p.x1-p.x0);g.save();g.translate(px,py);g.rotate(a);g.fillStyle='#6b4a2a';g.fillRect(-12,0,12,1);g.fillStyle='#e8e8f0';g.fillRect(0,-1,3,3);g.fillStyle='#d04030';g.fillRect(-13,-1,3,1);g.fillRect(-13,1,3,1);g.restore();}
         else{g.globalCompositeOperation='lighter';glow(g,px,py,12,p.k==='dream'?'255,90,210':p.k==='water'?'120,190,255':p.k==='air'?'200,230,255':'255,140,40',.9);g.globalCompositeOperation='source-over';g.fillStyle=cs[0];g.fillRect(Math.round(px-2),Math.round(py-2),4,4);ps.push({x:px+camX,y:py+camY,vx:(Math.random()-.5)*20,vy:-10,life:.3,age:0,c:cs[1]||cs[0],s:1});}}
       projs=projs.filter(p=>p.t<1);
@@ -5627,7 +5641,7 @@ function buildWorld(){
     }
     parts.forEach(m=>{const u=m.userData;if(u.life<=0)return;u.life-=dt;if(u.life<=0){m.visible=false;return;}
       m.position.addScaledVector(u.vel,dt);u.vel.y+=u.grav*dt;const a=u.life/u.max,s=u.size*(1+u.grow*(1-a));m.scale.set(s,s,1);m.material.opacity=Math.min(1,a*1.6)*u.alpha;});
-    if(map&&!still&&ms-lastSmoke>420&&lay.smokers.length){lastSmoke=ms;const s=lay.smokers[Math.floor(Math.random()*lay.smokers.length)];emit(new THREE.Vector3(s[0],s[1],s[2]),{n:1,colors:L==='d'?['#8a7aa8','#6a5a80']:['#c8c0b8','#a8a098'],speed:.12,up:.55,life:2.4,size:.2,grow:1.6,alpha:.55,spread:.05});}
+    if(map&&!still&&ms-lastSmoke>420&&lay.smokers.length){lastSmoke=ms;const s=lay.smokers[Math.floor(Math.random()*lay.smokers.length)];if(!(s[3]&&window.__AMB&&PX.on))emit(new THREE.Vector3(s[0],s[1],s[2]),{n:1,colors:L==='d'?['#8a7aa8','#6a5a80']:['#c8c0b8','#a8a098'],speed:.12,up:.55,life:2.4,size:.2,grow:1.6,alpha:.55,spread:.05});}
     if(map&&!still&&L==='s'&&!isArenaL(L)&&Math.random()<(light()<.62?.35:.08)){const c=S.px+Math.round((Math.random()-.5)*12),r=S.pz+Math.round((Math.random()-.5)*10),t=tileAt('s',c,r); // v0.37 (looks): the surface walks live: fireflies over the grass and reeds by night, seed-fluff on the wind by day; none in the dream
       if('.:r,'.includes(t)&&S.seen.s[r*W+c]==='1'&&!dreamAt(c,r)&&!(c===S.px&&r===S.pz)){const p=at('s',c,r).clone();p.x+=(Math.random()-.5)*.8;p.z+=(Math.random()-.5)*.8;
         if(light()<.62){p.y+=.25+Math.random()*.5;emit(p,{n:1,colors:t==='r'?['#b8ff9a','#e0ff8a']:['#f0ff9a','#d8ff70','#fff2a0'],up:.12,speed:.22,life:2.8,size:.11,spread:.2,alpha:1});}

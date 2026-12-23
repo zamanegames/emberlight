@@ -331,3 +331,10 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - save() is the only place that writes the save; it returns false on failure and shows #unsaved. render() uses it too.
 - menus.py taps the real controls (44 steps, `--walk`), checks where each tap lands, and forces one failed save. It runs in check.sh quick and full.
 - To film a strike, play a real turn (act('guard')): calling omenFall() and render() alone does not play the queued effects.
+
+## v0.66: ambient life
+
+- `AMB` in px.js is the table of `px/amb15.png` (x, y, frame w, h, frames, ms). `ambDraw` draws one frame, `chimney` the smoke (called by both cottage paths), `drawLife` leaves and fireflies over the lighting. `AMBMAX` caps how many show: keep it low, the director wants a livelier world without overloading the game.
+- The old 3D smoke squares stay only for the kiln and for the 3D view (`window.__AMB` and `PX.on` in world.js).
+- `cascade` is in the sheet but not drawn: today's map has no drop of water. First use: the 65 x 65 map.
+- Corve's fire arrow is the `firearrow` projectile, sent on `omenfall` with 'reeds'.

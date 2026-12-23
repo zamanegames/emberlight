@@ -133,4 +133,4 @@ Link to related work where useful.
 ### 2026-12-23: The map grows to 65 x 65
 
 - **Answer / decision:** The director set 65 x 65 tiles as the expansion target; the art department is working on it as batch 16.
-- **Impact / follow-up:** Proposed by the Game Master: today's 33 x 33 valley stays in the middle with 16 tiles of new land on every side (`docs/next-art-order.md`). Not built yet. What fills the new land is **Open**.
+- **Impact / follow-up:** Proposed by the Game Master: today's 33 x 33 valley stays in the middle with 16 tiles of new land on every side (`docs/next-art-order.md`). Not built yet. The new land is for secrets, side quests and beautiful places first, enemies and bosses maybe later; a richer world without overloading the game (the director, 23 December).

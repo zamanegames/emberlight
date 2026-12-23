@@ -1,0 +1,47 @@
+[
+ {
+  "name": "fire-arrow.png",
+  "cell": [
+   32,
+   32
+  ],
+  "frames": 8,
+  "sha256": "7511d51ca5acdfc13ba175921557f1bc0c219b876ff200d3435fb6d4085d08fd"
+ },
+ {
+  "name": "smoke.png",
+  "cell": [
+   32,
+   48
+  ],
+  "frames": 16,
+  "sha256": "96fee4981767fbc7e24b5daed805a84dfebf2888d4065720cc6d36216b035418"
+ },
+ {
+  "name": "leaves.png",
+  "cell": [
+   64,
+   64
+  ],
+  "frames": 16,
+  "sha256": "0e3d13583715cb5d5c38590faf9b036d67d390d2c41abe771b26fef8913b04ab"
+ },
+ {
+  "name": "fireflies.png",
+  "cell": [
+   64,
+   32
+  ],
+  "frames": 16,
+  "sha256": "53f660507b533540a9b71c7d7ab496bf415e5116bf620355974d1e528efa3668"
+ },
+ {
+  "name": "cascade.png",
+  "cell": [
+   32,
+   32
+  ],
+  "frames": 8,
+  "sha256": "23e0a2f300436de592641c95dbf62302744462ce4207ee0d43f66035303c3882"
+ }
+]

@@ -36,7 +36,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 13 | 2026-12-23 | 45 fight effects | **Approved**, in the game since v0.58 | [`source/batch-13/`](source/batch-13/) | [`batch-13-integration.md`](batch-13-integration.md) |
 | 13 (complete) | 2026-12-23 | Oruun and the last fight, 32 icons, two champion attacks, final effects | **Approved**, in the game since v0.59 | [`source/batch-13/complete/`](source/batch-13/complete/) | [`batch-13-integration.md`](batch-13-integration.md) |
 | 14 | 2026-12-23 | Nine repainted arenas, eight strips for features that change in a fight | **Approved**, in the game since v0.60 | [`source/batch-14/`](source/batch-14/) |
-| 15 | 2026-12-23 | Six floor strips, a lightning bolt and a ghostly bell for the last fight | **Approved**, in the game since v0.65 | [`source/batch-15/`](source/batch-15/) |
+| 15 | 2026-12-23 | Six floor strips, a lightning bolt and a ghostly bell for the last fight | **Approved**, in the game since v0.65; ambient strips since v0.66 | [`source/batch-15/`](source/batch-15/) |
 | Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 
 ## Asset list: batch 1

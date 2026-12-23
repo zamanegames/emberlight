@@ -37,7 +37,9 @@ Batch 16 goes in as a map trial first: the Game Master checks walking, fights, s
 
 ## With the director
 
-The five ambient strips of batch 15 (smoke, leaves, fireflies, small waterfall, fire arrow) are finished and wait for his yes. No redraw needed.
+Decided on 23 December: the new land is for **secrets, side quests and beautiful places first**; enemies and bosses maybe later. A richer world, without overloading the game: few, memorable places rather than many small ones, and quiet land between them.
+
+The ambient strips of batch 15 are approved and in the game (v0.66). The small waterfall is waiting for a real drop of water: please mark one or two places for it on the new map.
 
 ## Do not draw
 

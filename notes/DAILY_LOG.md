@@ -203,3 +203,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** all eight pictures in the last fight; a failed save is announced; menus tested by tapping; outdated pages corrected. Outcome of every review finding: `notes/CODE_REVIEWS.md`.
 - **Questions / blockers:** the director decides on the ambient strips and the Emberfall map concept. A real phone check is still open.
 - **Next:** the Stir reaching Rising once; quests with a choice; loot moments.
+
+## 2026-12-23, late afternoon
+
+- **Focus / task:** ambient life (v0.66).
+- **Progress / outcome:** smoke, leaves, fireflies and Corve's fire arrow are in; the small waterfall waits for the big map. The new land of the 65 x 65 map is for secrets, side quests and beautiful places first.
+- **Questions / blockers:** a real phone check is still open.
+- **Next:** batch 16, the 65 x 65 map.

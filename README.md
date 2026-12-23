@@ -1,5 +1,5 @@
-<p align="center"><img src="art/showcase/oruun-v065.png" alt="Version 0.65: drawn floor marks in the last fight" width="100%"></p>
-<p align="center"><sub>The last fight with batch 15, captured from version 0.65.</sub></p>
+<p align="center"><img src="art/showcase/life-v066.png" alt="Version 0.66: chimney smoke, fireflies at dusk and Corve's fire arrow" width="100%"></p>
+<p align="center"><sub>Emberfall by day and at dusk, and Corve's fire arrow, captured from version 0.66.</sub></p>
 <p align="center"><img src="art/showcase/menus-v063.png" alt="Version 0.63: the map and seven menus after the clean-up" width="100%"></p>
 <p align="center"><sub>The new menus and navigation, captured from version 0.63.</sub></p>
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
@@ -43,9 +43,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.65** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.66** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.65)
+## Where we are now (23 December 2026, v0.66)
 
 | Area | Status |
 |---|---|
@@ -54,6 +54,7 @@
 | Boss moves that use the arena; Oruun weaves the tricks of all twelve demigods | ✅ In the game |
 | Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 15) | ✅ In the game; reports in [`art/`](art/) |
 | Menus and navigation | ✅ In the game, tested by tapping every tab |
+| Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |
 | A warning when the game cannot be saved | ✅ In the game (v0.65) |
 | Quests with a choice or someone to protect; rare loot moments; the Stir reaching Rising once | ⏳ Next |
 
