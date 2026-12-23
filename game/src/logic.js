@@ -1417,10 +1417,11 @@ function planTo(c,r){const all=bfs(999);let b=null;for(const [x,y] of DIRS4){con
 function tapTile(c,r){
   if(S.screen!=='map'||worldBusy||busy||walking)return false;
   const L=S.L,mi=mobAt(L,c,r),pid=mi<0?personAt(L,c,r):'';
+  const plk=mi<0&&!pid?placeTap(L,c,r):'';if(plk&&near1(c,r)){openPlace(plk);render();return true;} // v0.69: touch the thing itself (places.js)
   if(pid&&mdist(c,r,S.px,S.pz)<=1){talkTo(pid);render();return true;} // v0.27: walk up to someone and talk
   if(c===S.px&&r===S.pz){if(siteAt(L,c,r)===0){enter(0);render();return true;}if('v^'.includes(tileAt(L,c,r))&&step(c,r,true))return true;return false;} // v0.25: tap the stairs you stand on to take them (the bot stood on them for ever) // v0.21: tap Emberfall while you stand on it to go in (the bot got stuck here too)
   if(L==='s'&&c===DOOR[0]&&r===DOOR[1]&&mdist(c,r,S.px,S.pz)===1&&openSlab())return true;
-  const p=pid?planTo(c,r):plan(c,r),fin=()=>{if(pid&&mdist(c,r,S.px,S.pz)===1){S.pendingWorld=true;talkTo(pid);render();}else finishMove(p.charge);};
+  const p=pid||plk?planTo(c,r):plan(c,r),fin=()=>{if(plk&&near1(c,r)){openPlace(plk);render();}else if(pid&&mdist(c,r,S.px,S.pz)===1){S.pendingWorld=true;talkTo(pid);render();}else finishMove(p.charge);};
   if(!p){const why=gateWhy(L,c,r);S.msg=why||'You cannot get there from here.';if(world)world.status();return false;}
   if(!p.path.length&&p.charge===undefined)return false;
   if(mi>=0&&p.charge===undefined){const m=S.mobs[mi],e=EN[m.k],T=tempOf(m);S.msg=mobName(m)+': moves '+mobSpd(m)+', hunts within '+senseOf(e)+'. Too far to charge this turn.'+(T?' '+T.line.split(': ')[1].split('.')[0]+'.':'');}
@@ -1486,6 +1487,7 @@ function step(c,r,last){
   if(tamAt(L,c,r)){S.pendingWorld=true;tamFound();render();return true;} // v0.29: the woodcutter's boy
   {const i=findAt(L,c,r);if(i>=0){S.pendingWorld=true;searchSpot(i);render();return true;}} // v0.30: the washerwoman's ring
   {const x=secretNear(L,c,r);if(x){S.pendingWorld=true;findSecret(x);render();return true;}} // v0.34: secrets (finds.js)
+  if(last){const x=placeStep(L,c,r);if(x){openPlace(x);render();return true;}} // v0.69: something new at one of the quiet places
   if(tamHome(L,c,r)){S.pendingWorld=true;tamArrive();render();return true;}
   if(t==='v'||t==='^'){S.L=t==='v'?'d':'s';sfx('gong');reveal();S.pendingWorld=true;
     notice(t==='v'?'Down into the deep':'Back to the surface',t==='v'?'The air goes cold and close. Your lantern makes a small room of light. Below the valley, everything runs into everything else.':'Daylight, or what passes for it. You climb out into '+regionName('s',c,r)+'.','map');render();return true;}
@@ -1608,7 +1610,7 @@ function act(a,v){
       if(S.hp<=0){FXQ=[];defeat();render();return;}}
     render();return;}
   if(a==='bag'){if(S.screen==='combat'&&S.c){S.c.bag=!S.c.bag;sfx('ui');render();}return;}
-  if(a==='wait'){if(S.screen==='map'&&!walk_active()){sfx('ui');worldTurn(dreamBite());}return;}
+  if(a==='wait'){if(S.screen==='map'&&!walk_active()){sfx('ui');if(placeWait()){render();return;}worldTurn(dreamBite());}return;}
   if(!was)sfx('ui');
   if(S.screen==='create'&&typeof document!=='undefined'){const i=document.getElementById('hname');if(i&&typeof i.value==='string')S.name=i.value.replace(/[<>&"]/g,'').trim().slice(0,14);}
   if(a==='new'){S=fresh();reveal();S.screen='create';}
@@ -1812,7 +1814,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.68.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.69.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1954,7 +1956,7 @@ const r=rarOf(k);
   <h3>Your materials</h3>${have?`<div class="seals">${have}</div>`:'<p class="dim">Nothing yet. Kill monsters out in the valley.</p>'}
   <h3>Brews</h3><div class="stack">${rows}${btn('village','','Back to the square','','go')}</div>`;},
  event(){const ev=EVENTS[S.ev.key];
-  return `<div class="panel row"><img class="portrait" alt="" src="${portrait(S.ev.key==='tam'?'tam':'wisp')}"><div><h2>${ev.title}</h2><p>${herName(ev.text)}</p></div></div><div class="stack">${ev.opts.map((o,i)=>btn('choose',i,o.label,o.sub,o.cls)).join('')}</div>`;},
+  return `<div class="panel row"><img class="portrait" alt="" src="${portrait(ev.face||(S.ev.key==='tam'?'tam':'wisp'))}"><div><h2>${ev.title}</h2><p>${herName(ev.text)}</p></div></div><div class="stack">${ev.opts.map((o,i)=>btn('choose',i,o.label,o.sub,o.cls)).join('')}</div>`;},
  combat(){
   const c=S.c,e=EN[c.key],it=intent(),w=weapon(),fs=it.style,body=fbody();
   // v0.28 (review 2 cleanup 2): the old "Best" glow is gone; tabs show only what you have found out
@@ -1997,7 +1999,7 @@ const r=rarOf(k);
   const E=S.end==='fallen'?['Emberfall sleeps','The dream came over the fences in the night. Nobody screamed; they were already asleep. Every lamp in Emberfall is still lit, and everyone in the village is dreaming the same dream, and it is his.']:S.end==='collapse'
    ?['Oruun wakes','He opened his eye and found you, and you were not enough. The valley is simply what he happens to be looking at now. Emberfall is gone before he finishes his first breath.']
    :['You take Dream','Oruun folds back into the lake and does not get up. '+how+' His gift is yours now: <span class="gold">Dream</span>. Put a foe to sleep and act twice.'];
-  const fe=S.end==='win'?Object.keys(PEOPLE).filter(k=>(S.folk||{})[k]).map(k=>'<p>'+PEOPLE[k].end[S.folk[k]]+'</p>').join(''):'';
+  const fe=S.end==='win'?Object.keys(PEOPLE).filter(k=>(S.folk||{})[k]).map(k=>'<p>'+PEOPLE[k].end[S.folk[k]]+'</p>').join('')+(SCARFEND[plGet().scarf]?'<p>'+SCARFEND[plGet().scarf]+'</p>':''):'';
   const qd=Object.values(S.quests||{}).filter(q=>q.st===9).length;
   return `<div class="panel"><h2>${E[0]}</h2><p>${E[1]}</p>${fe}</div>
   <div class="panel"><h3>Your run</h3><p class="num">Level ${S.lvl}. Day ${dayNum()}, turn ${S.turn}. Stir ${S.stir}/100. ${sealsDone()} of 12 seals. ${S.wins} fights won, ${S.kills||0} of them monsters. ${qd} of ${Object.keys(QUESTS).length} quests done. ${fragsFound()} of 6 dream shards. ${Object.keys(S.loot||{}).length} of ${CHESTS.length} chests. ${Object.keys(S.lit||{}).length} of ${BEACONS.length} Emberlights. Emberfall's stores: ${S.prov||0} Provisions, ${S.salv||0} Salvage.</p><p class="stir">Skills: ${list(S.powers.map(p=>POW[p].name))}. Weapons: ${list((S.weapons||[]).map(w=>WPN[w].name))}. Gear found: ${(S.items||[]).length} of ${Object.keys(ITEM).length}.</p>

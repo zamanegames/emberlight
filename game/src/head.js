@@ -151,6 +151,11 @@ const audio=(()=>{
     shields(t){[0,.1].forEach((d,i)=>noise(t+d,.06,.28,420-i*80,180,2,'lowpass'));noise(t+.16,.22,.12,2600,1200,1.5,'bandpass');tone(262,t+.18,.22,'square',.03,196);}, // v0.36: a brood-mate steps in front of the hurt one: footfalls and a scrape (an effect, not music)
     clear(t){tone(523,t,.1,'triangle',.07);tone(784,t+.07,.16,'triangle',.06);}, // v0.34: you were out of the way
     shimmer(t){[1319,1568,1760].forEach((f,i)=>tone(f,t+i*.07,.35,'sine',.025));noise(t,.4,.03,6000,8000,1,'highpass');}, // v0.35: something hidden is near (an effect, not music)
+    hush(t){noise(t,1.8,.09,2600,140,.7,'lowpass');tone(110,t+.2,1.6,'sine',.03,82);}, // v0.69: everything goes quiet (an effect, not music)
+    cup(t){tone(1175,t,.9,'sine',.035);tone(1762,t+.05,.7,'sine',.018);}, // v0.69: a finger on a stone cup
+    pl_water(t){noise(t,2.6,.022,900,1300,.6,'bandpass');noise(t+.2,2.2,.012,2600,2000,.8,'bandpass');}, // v0.69: small sounds that belong to a place
+    pl_wind(t){noise(t,3.4,.026,260,520,.8,'bandpass');noise(t+.8,2.4,.014,600,340,1.2,'bandpass');},
+    pl_crickets(t){for(let k=0;k<3;k++)for(let i=0;i<4;i++)tone(4300+k*120,t+k*.55+i*.045,.03,'sine',.008);},
     secret(t){[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.09,.4,'sine',.06));noise(t,.3,.06,5000,7000,1.5,'highpass');}, // v0.34: a secret found (an effect, not music)
     heavyup(t){tone(70,t,.42,'sawtooth',.16,140,null,.3);noise(t,.4,.18,180,900,1.2,'lowpass');tone(140,t+.28,.12,'triangle',.08,180);}, // v0.40: the Warrior's Heavy winds up: a rising growl
     heavy(t){noise(t,.05,.7,5000,1800,1);tone(62,t,.6,'sine',.9,24);noise(t+.02,.5,.5,900,50,.7,'lowpass');tone(110,t+.05,.35,'square',.08,40);}, // v0.40: Heavy lands: a deep crack and a ground thump

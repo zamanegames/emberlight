@@ -86,7 +86,7 @@ function styleNote(st){const k=S.wield&&S.wield[st];
     return '<i class="bsn">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
   const id=lentBy(k);if(!id||!LENTMARK[id])return '';if(isWorn(k))return '<i class="bsn go">'+WMARK[LENTMARK[id]].name+' mark</i>';
   const n=Math.min(WORNKILLS,wornKills(k));return '<i class="bsn"><span class="wpips">'+Array.from({length:WORNKILLS},(_,j)=>'<b class="'+(j<n?'on':'')+'"></b>').join('')+'</span>'+(n>=WORNKILLS?' show '+(id==='bram'?'him':'her'):'')+'</i>';}
-function talkTo(id){if(!PEOPLE[id])return;S.person=id;S.ptalk='';S.screen='person';sfx('talk_'+id);}
+function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.screen='person';sfx('talk_'+id);}
 function personLine(id){const P=PEOPLE[id],m=(S.folk||{})[id],d=S.flags.deed;
   {const cl=chainLine(id);if(cl)return cl;} // v0.28: your class quest comes first
   if(canWorn(id))return WORNASK[id]; // v0.39: a lent weapon that has worn in

@@ -355,3 +355,12 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - All in finds.js: `SECRETS.ledge`, `landing`, `court`, `spring`. The spring works like the old skeps (`springTake`, `springAt`, `S.flags.spring` = the day you last drank). `landingLit()` switches on the lamp's light in px.js.
 - Tested in smoke.py ("v0.68 new land secrets"). The test bot does not walk out there, so its numbers do not move.
 - Next idea, not decided: one side quest through all four places.
+
+## v0.69 (branch batch-17, not live yet): more at the four quiet places
+
+- `places.js` holds the rules and texts, `place-art.js` the table of the sheet `px/b17.png` (empty until the art arrives). px.js, "batch 17", draws. Everything works without the art; only the scarf and the lights in the cups have a plain stand-in.
+- The delivery goes in with `python3 placeart.py FILE.json` (check only), then `--apply`, `python3 build.py`, `python3 placecheck.py --shots`. It refuses wrong sizes, empty pictures, missing pieces and missing cup centres.
+- What a save remembers: `S.flags.pl` = quiet, got, scarf (bram, tie, post), seen, heard, cups, night. Old saves need nothing.
+- Broken Court: one lamp moved (45,10 to 42,11) and two pines (46,11 and 47,10) taken away, so nothing stands over the ring of cups. `CLEAR` in px.js keeps bushes and grass off the places' own tiles.
+- Orchard Spring heals by day only. Place sounds: `placeSound` and `pl_*` in head.js (effects; the music is untouched).
+- `placecheck.py` is part of `check.sh`.

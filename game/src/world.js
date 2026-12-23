@@ -635,7 +635,7 @@ function buildWorld(){
     minimap();
   }
   const focus=hero.userData.base.clone(),ray=new THREE.Raycaster(),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let fpsAvg=60,zm=1.5,arena=null,shake=0,stopT=0,kick=0,last=0,lastTick=-1,lastShade='',lastSmoke=0,face=1,lastL=null,lastStepK='';
+  let fpsAvg=60,zm=1.5,arena=null,shake=0,stopT=0,kick=0,last=0,lastTick=-1,lastShade='',lastSmoke=0,nextPl=4000,face=1,lastL=null,lastStepK='';
   const DUST={grass:['#6aa042','#8ac060','#c8d8a0'],path:['#e8d8b8','#f4ead4','#c8b088'],barley:['#e8cc60','#f8e488','#b89632'],water:['#cfe4f0','#7fc8d8','#ffffff'],marsh:['#5a8a4a','#7fc8d8','#3a5f3a'],stone:['#a8a49c','#d8d0c0','#7a7670'],planks:['#a87c48','#d8c8a0']};
   function kickDust(p,g){const P=DUST[g]||DUST.path,f=p.clone();f.y+=.06;f.z+=.05; // v0.10: a puff of whatever you walk on
     if(g==='water'||g==='marsh'){emit(f,{n:7,colors:P,ring:.22,speed:.5,up:1.5,grav:-6,life:.42,size:.08});}
@@ -1158,6 +1158,7 @@ function buildWorld(){
     }
     parts.forEach(m=>{const u=m.userData;if(u.life<=0)return;u.life-=dt;if(u.life<=0){m.visible=false;return;}
       m.position.addScaledVector(u.vel,dt);u.vel.y+=u.grav*dt;const a=u.life/u.max,s=u.size*(1+u.grow*(1-a));m.scale.set(s,s,1);m.material.opacity=Math.min(1,a*1.6)*u.alpha;});
+    if(map&&ms>nextPl){nextPl=ms+6000+Math.random()*9000;const s=placeSound();if(s){sfx(s);if(s==='pl_water')nextPl=ms+2300;}} // v0.69: places.js
     if(map&&!still&&ms-lastSmoke>420&&lay.smokers.length){lastSmoke=ms;const s=lay.smokers[Math.floor(Math.random()*lay.smokers.length)];if(!(s[3]&&window.__AMB&&PX.on))emit(new THREE.Vector3(s[0],s[1],s[2]),{n:1,colors:L==='d'?['#8a7aa8','#6a5a80']:['#c8c0b8','#a8a098'],speed:.12,up:.55,life:2.4,size:.2,grow:1.6,alpha:.55,spread:.05});}
     if(map&&!still&&L==='s'&&!isArenaL(L)&&Math.random()<(light()<.62?.35:.08)){const c=S.px+Math.round((Math.random()-.5)*12),r=S.pz+Math.round((Math.random()-.5)*10),t=tileAt('s',c,r); // v0.37 (looks): the surface walks live: fireflies over the grass and reeds by night, seed-fluff on the wind by day; none in the dream
       if('.:r,'.includes(t)&&S.seen.s[kAt(c,r)]==='1'&&!dreamAt(c,r)&&!(c===S.px&&r===S.pz)){const p=at('s',c,r).clone();p.x+=(Math.random()-.5)*.8;p.z+=(Math.random()-.5)*.8;

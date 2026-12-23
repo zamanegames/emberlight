@@ -151,6 +151,11 @@ const audio=(()=>{
     shields(t){[0,.1].forEach((d,i)=>noise(t+d,.06,.28,420-i*80,180,2,'lowpass'));noise(t+.16,.22,.12,2600,1200,1.5,'bandpass');tone(262,t+.18,.22,'square',.03,196);}, // v0.36: a brood-mate steps in front of the hurt one: footfalls and a scrape (an effect, not music)
     clear(t){tone(523,t,.1,'triangle',.07);tone(784,t+.07,.16,'triangle',.06);}, // v0.34: you were out of the way
     shimmer(t){[1319,1568,1760].forEach((f,i)=>tone(f,t+i*.07,.35,'sine',.025));noise(t,.4,.03,6000,8000,1,'highpass');}, // v0.35: something hidden is near (an effect, not music)
+    hush(t){noise(t,1.8,.09,2600,140,.7,'lowpass');tone(110,t+.2,1.6,'sine',.03,82);}, // v0.69: everything goes quiet (an effect, not music)
+    cup(t){tone(1175,t,.9,'sine',.035);tone(1762,t+.05,.7,'sine',.018);}, // v0.69: a finger on a stone cup
+    pl_water(t){noise(t,2.6,.022,900,1300,.6,'bandpass');noise(t+.2,2.2,.012,2600,2000,.8,'bandpass');}, // v0.69: small sounds that belong to a place
+    pl_wind(t){noise(t,3.4,.026,260,520,.8,'bandpass');noise(t+.8,2.4,.014,600,340,1.2,'bandpass');},
+    pl_crickets(t){for(let k=0;k<3;k++)for(let i=0;i<4;i++)tone(4300+k*120,t+k*.55+i*.045,.03,'sine',.008);},
     secret(t){[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.09,.4,'sine',.06));noise(t,.3,.06,5000,7000,1.5,'highpass');}, // v0.34: a secret found (an effect, not music)
     heavyup(t){tone(70,t,.42,'sawtooth',.16,140,null,.3);noise(t,.4,.18,180,900,1.2,'lowpass');tone(140,t+.28,.12,'triangle',.08,180);}, // v0.40: the Warrior's Heavy winds up: a rising growl
     heavy(t){noise(t,.05,.7,5000,1800,1);tone(62,t,.6,'sine',.9,24);noise(t+.02,.5,.5,900,50,.7,'lowpass');tone(110,t+.05,.35,'square',.08,40);}, // v0.40: Heavy lands: a deep crack and a ground thump
@@ -216,8 +221,8 @@ const MAPS={s:["################################################################
  "#o......:::tt...#.v.g:g...#...........#...:..o..::::::::::...o.o#",
  "#.......:::.tt..#.p..:p...#.:::::::::.#.o.:....o#.....:::......o#",
  "#........:::..o.#....:....######G######...:.....#....:::........#",
- "#........:::.oo.#####::####t....:.....####::#####....:::.....o.p#",
- "#........:::..o.#....:..r.#..o..:...p.#qqqq:qqvq#....:::......p.#",
+ "#........:::.oo.#####::####t....:.....####::#####....:::........#",
+ "#........:::..o.#....:..r.#..o..:...p.#qqqq:qqvq#....:::..o.....#",
  "#........:::....#.v.r:rr..#....t:..o..::::::qqqq#....:::..o.....#",
  "#o......:::.o...#r:..:.~~r#.....:::::::qqqqqqqqq#....p:::p..p...#",
  "#....o.:::::....#.~~r:rr.r#~~~~~bb~~~~####:######.....::::::p..p#",
@@ -257,7 +262,7 @@ const MAPS={s:["################################################################
  "#################################################################"],
  d:["#################################", "#################################", "#######################.........#", "#..c..c..##############.o.......#", "#........##############.........#", "#........##############.........#", "#........##############.........#", "#.^......##############...o.o...#", "#........##############.......:.#", "#..c:.c..#####################:##", "####:::::::::::::::::::::#####:##", "####:###################:#####^##", "#.^.:.....##.C.....C.###:########", "#.........##.........###:########", "#........::R.........###:########", "#.........##C.......C###:########", "#WWWWW######.........R:::########", "#.........##.........###:########", "#......~~~##.........###:########", "#......~~~##.C.....C.###:########", "#......~~~######R#######:########", "################:#######:########", "############:::::######.:.......#", "############:##########..m....m.#", "###########.:.#########.........#", "###########...#########m........#", "###########.^:::::::::::........#", "###########...#########........m#", "#######################.........#", "#######################.m....^..#", "#######################.....m...#", "#################################", "#################################"]};
 /* where the art of batch 16 stands, in valley numbers: [c, r, piece]. "cross" pieces are drawn once from their top left tile. */
-const RING={"cross": [[15, -8, "stone-ew"], [16, 40, "wood-ew"], [-8, 16, "wood-ns"], [40, 16, "stone-ns"], [5, -3, "stair-2"], [25, -3, "ramp-2"], [40, -3, "ramp-2"], [-8, 35, "stair-2"], [8, 35, "ramp-2"], [25, 35, "stair-2"], [40, 35, "stair-2"], [-8, 1, "stair-2"], [40, 1, "stair-2"], [-8, 30, "ramp-2"], [40, 30, "ramp-2"], [16, 14, "river-span"], [-14, 14, "quay"]], "road": [[-15, 13, "lamp"], [-11, 14, "wall"], [45, 6, "wall"], [46, 6, "wall"], [47, 6, "wall"], [47, 7, "wall"], [47, 8, "wall"], [45, 10, "lamp"], [12, 38, "wall"], [13, 38, "wall"], [14, 38, "wall"]], "scenic": [[13, -4, "rock-64x64"], [19, -4, "rock-64x64"], [13, -1, "pine"], [20, -1, "pine"], [45, 7, "statue"], [46, 11, "pine"], [13, 36, "red"], [19, 37, "gold"], [19, 39, "red"], [-14, 20, "gold"]], "drops": [{"fall": [16, -3], "rapids": [16, -1], "seed": 0}, {"fall": [16, 35], "rapids": [16, 37], "seed": 0.5}]};
+const RING={"cross": [[15, -8, "stone-ew"], [16, 40, "wood-ew"], [-8, 16, "wood-ns"], [40, 16, "stone-ns"], [5, -3, "stair-2"], [25, -3, "ramp-2"], [40, -3, "ramp-2"], [-8, 35, "stair-2"], [8, 35, "ramp-2"], [25, 35, "stair-2"], [40, 35, "stair-2"], [-8, 1, "stair-2"], [40, 1, "stair-2"], [-8, 30, "ramp-2"], [40, 30, "ramp-2"], [16, 14, "river-span"], [-14, 14, "quay"]], "road": [[-15, 13, "lamp"], [-11, 14, "wall"], [45, 6, "wall"], [46, 6, "wall"], [47, 6, "wall"], [47, 7, "wall"], [47, 8, "wall"], [42, 11, "lamp"], [12, 38, "wall"], [13, 38, "wall"], [14, 38, "wall"]], "scenic": [[13, -4, "rock-64x64"], [19, -4, "rock-64x64"], [13, -1, "pine"], [20, -1, "pine"], [45, 7, "statue"], [13, 36, "red"], [19, 37, "gold"], [19, 39, "red"], [-14, 20, "gold"]], "drops": [{"fall": [16, -3], "rapids": [16, -1], "seed": 0}, {"fall": [16, 35], "rapids": [16, 37], "seed": 0.5}]};
 const SHGT=["000000000000000000000000000000000", "022222222203333333333302222244440", "022222222203333333333302222244440", "022222222203333333333302222244440", "022222222203333333333302222232220", "022222222203333333333302222222220", "022222222203333333333302222222220", "022222222203333333333302222222220", "022222222203333333333302222222220", "022222222200000020000002222222220", "000001100001111111111100000200000", "011111111101111111111102222222220", "011111111101111111111112222222220", "011111111101111111111102222222220", "011111111101111111111101111111110", "011111111111111111111101111111110", "011111111111111111111111111111110", "011111111101111111111111111111110", "011111111101111111111101111111110", "011111111101111111111101111111110", "011111111101111111111101111111110", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000"];
 const PLACE={"0": ["s", 16, 25], "1": ["s", 19, 29], "2": ["s", 5, 15], "3": ["s", 27, 18], "4": ["s", 5, 3], "5": ["s", 30, 2], "6": ["s", 3, 19], "8": ["s", 3, 29], "10": ["s", 25, 5], "13": ["s", 16, 7], "14": ["s", 6, 24], "15": ["s", 16, 11], "16": ["s", 13, 18], "7": ["d", 27, 4], "9": ["d", 3, 19], "11": ["d", 27, 25], "12": ["d", 16, 15]};
 const FRAGS=[["s", 30, 15], ["s", 4, 30], ["s", 31, 1], ["d", 7, 4], ["d", 19, 18], ["d", 31, 2]];
@@ -2519,10 +2524,11 @@ function planTo(c,r){const all=bfs(999);let b=null;for(const [x,y] of DIRS4){con
 function tapTile(c,r){
   if(S.screen!=='map'||worldBusy||busy||walking)return false;
   const L=S.L,mi=mobAt(L,c,r),pid=mi<0?personAt(L,c,r):'';
+  const plk=mi<0&&!pid?placeTap(L,c,r):'';if(plk&&near1(c,r)){openPlace(plk);render();return true;} // v0.69: touch the thing itself (places.js)
   if(pid&&mdist(c,r,S.px,S.pz)<=1){talkTo(pid);render();return true;} // v0.27: walk up to someone and talk
   if(c===S.px&&r===S.pz){if(siteAt(L,c,r)===0){enter(0);render();return true;}if('v^'.includes(tileAt(L,c,r))&&step(c,r,true))return true;return false;} // v0.25: tap the stairs you stand on to take them (the bot stood on them for ever) // v0.21: tap Emberfall while you stand on it to go in (the bot got stuck here too)
   if(L==='s'&&c===DOOR[0]&&r===DOOR[1]&&mdist(c,r,S.px,S.pz)===1&&openSlab())return true;
-  const p=pid?planTo(c,r):plan(c,r),fin=()=>{if(pid&&mdist(c,r,S.px,S.pz)===1){S.pendingWorld=true;talkTo(pid);render();}else finishMove(p.charge);};
+  const p=pid||plk?planTo(c,r):plan(c,r),fin=()=>{if(plk&&near1(c,r)){openPlace(plk);render();}else if(pid&&mdist(c,r,S.px,S.pz)===1){S.pendingWorld=true;talkTo(pid);render();}else finishMove(p.charge);};
   if(!p){const why=gateWhy(L,c,r);S.msg=why||'You cannot get there from here.';if(world)world.status();return false;}
   if(!p.path.length&&p.charge===undefined)return false;
   if(mi>=0&&p.charge===undefined){const m=S.mobs[mi],e=EN[m.k],T=tempOf(m);S.msg=mobName(m)+': moves '+mobSpd(m)+', hunts within '+senseOf(e)+'. Too far to charge this turn.'+(T?' '+T.line.split(': ')[1].split('.')[0]+'.':'');}
@@ -2588,6 +2594,7 @@ function step(c,r,last){
   if(tamAt(L,c,r)){S.pendingWorld=true;tamFound();render();return true;} // v0.29: the woodcutter's boy
   {const i=findAt(L,c,r);if(i>=0){S.pendingWorld=true;searchSpot(i);render();return true;}} // v0.30: the washerwoman's ring
   {const x=secretNear(L,c,r);if(x){S.pendingWorld=true;findSecret(x);render();return true;}} // v0.34: secrets (finds.js)
+  if(last){const x=placeStep(L,c,r);if(x){openPlace(x);render();return true;}} // v0.69: something new at one of the quiet places
   if(tamHome(L,c,r)){S.pendingWorld=true;tamArrive();render();return true;}
   if(t==='v'||t==='^'){S.L=t==='v'?'d':'s';sfx('gong');reveal();S.pendingWorld=true;
     notice(t==='v'?'Down into the deep':'Back to the surface',t==='v'?'The air goes cold and close. Your lantern makes a small room of light. Below the valley, everything runs into everything else.':'Daylight, or what passes for it. You climb out into '+regionName('s',c,r)+'.','map');render();return true;}
@@ -2710,7 +2717,7 @@ function act(a,v){
       if(S.hp<=0){FXQ=[];defeat();render();return;}}
     render();return;}
   if(a==='bag'){if(S.screen==='combat'&&S.c){S.c.bag=!S.c.bag;sfx('ui');render();}return;}
-  if(a==='wait'){if(S.screen==='map'&&!walk_active()){sfx('ui');worldTurn(dreamBite());}return;}
+  if(a==='wait'){if(S.screen==='map'&&!walk_active()){sfx('ui');if(placeWait()){render();return;}worldTurn(dreamBite());}return;}
   if(!was)sfx('ui');
   if(S.screen==='create'&&typeof document!=='undefined'){const i=document.getElementById('hname');if(i&&typeof i.value==='string')S.name=i.value.replace(/[<>&"]/g,'').trim().slice(0,14);}
   if(a==='new'){S=fresh();reveal();S.screen='create';}
@@ -2914,7 +2921,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.68.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.69.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3056,7 +3063,7 @@ const r=rarOf(k);
   <h3>Your materials</h3>${have?`<div class="seals">${have}</div>`:'<p class="dim">Nothing yet. Kill monsters out in the valley.</p>'}
   <h3>Brews</h3><div class="stack">${rows}${btn('village','','Back to the square','','go')}</div>`;},
  event(){const ev=EVENTS[S.ev.key];
-  return `<div class="panel row"><img class="portrait" alt="" src="${portrait(S.ev.key==='tam'?'tam':'wisp')}"><div><h2>${ev.title}</h2><p>${herName(ev.text)}</p></div></div><div class="stack">${ev.opts.map((o,i)=>btn('choose',i,o.label,o.sub,o.cls)).join('')}</div>`;},
+  return `<div class="panel row"><img class="portrait" alt="" src="${portrait(ev.face||(S.ev.key==='tam'?'tam':'wisp'))}"><div><h2>${ev.title}</h2><p>${herName(ev.text)}</p></div></div><div class="stack">${ev.opts.map((o,i)=>btn('choose',i,o.label,o.sub,o.cls)).join('')}</div>`;},
  combat(){
   const c=S.c,e=EN[c.key],it=intent(),w=weapon(),fs=it.style,body=fbody();
   // v0.28 (review 2 cleanup 2): the old "Best" glow is gone; tabs show only what you have found out
@@ -3099,7 +3106,7 @@ const r=rarOf(k);
   const E=S.end==='fallen'?['Emberfall sleeps','The dream came over the fences in the night. Nobody screamed; they were already asleep. Every lamp in Emberfall is still lit, and everyone in the village is dreaming the same dream, and it is his.']:S.end==='collapse'
    ?['Oruun wakes','He opened his eye and found you, and you were not enough. The valley is simply what he happens to be looking at now. Emberfall is gone before he finishes his first breath.']
    :['You take Dream','Oruun folds back into the lake and does not get up. '+how+' His gift is yours now: <span class="gold">Dream</span>. Put a foe to sleep and act twice.'];
-  const fe=S.end==='win'?Object.keys(PEOPLE).filter(k=>(S.folk||{})[k]).map(k=>'<p>'+PEOPLE[k].end[S.folk[k]]+'</p>').join(''):'';
+  const fe=S.end==='win'?Object.keys(PEOPLE).filter(k=>(S.folk||{})[k]).map(k=>'<p>'+PEOPLE[k].end[S.folk[k]]+'</p>').join('')+(SCARFEND[plGet().scarf]?'<p>'+SCARFEND[plGet().scarf]+'</p>':''):'';
   const qd=Object.values(S.quests||{}).filter(q=>q.st===9).length;
   return `<div class="panel"><h2>${E[0]}</h2><p>${E[1]}</p>${fe}</div>
   <div class="panel"><h3>Your run</h3><p class="num">Level ${S.lvl}. Day ${dayNum()}, turn ${S.turn}. Stir ${S.stir}/100. ${sealsDone()} of 12 seals. ${S.wins} fights won, ${S.kills||0} of them monsters. ${qd} of ${Object.keys(QUESTS).length} quests done. ${fragsFound()} of 6 dream shards. ${Object.keys(S.loot||{}).length} of ${CHESTS.length} chests. ${Object.keys(S.lit||{}).length} of ${BEACONS.length} Emberlights. Emberfall's stores: ${S.prov||0} Provisions, ${S.salv||0} Salvage.</p><p class="stir">Skills: ${list(S.powers.map(p=>POW[p].name))}. Weapons: ${list((S.weapons||[]).map(w=>WPN[w].name))}. Gear found: ${(S.items||[]).length} of ${Object.keys(ITEM).length}.</p>
@@ -3195,7 +3202,7 @@ function styleNote(st){const k=S.wield&&S.wield[st];
     return '<i class="bsn">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
   const id=lentBy(k);if(!id||!LENTMARK[id])return '';if(isWorn(k))return '<i class="bsn go">'+WMARK[LENTMARK[id]].name+' mark</i>';
   const n=Math.min(WORNKILLS,wornKills(k));return '<i class="bsn"><span class="wpips">'+Array.from({length:WORNKILLS},(_,j)=>'<b class="'+(j<n?'on':'')+'"></b>').join('')+'</span>'+(n>=WORNKILLS?' show '+(id==='bram'?'him':'her'):'')+'</i>';}
-function talkTo(id){if(!PEOPLE[id])return;S.person=id;S.ptalk='';S.screen='person';sfx('talk_'+id);}
+function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.screen='person';sfx('talk_'+id);}
 function personLine(id){const P=PEOPLE[id],m=(S.folk||{})[id],d=S.flags.deed;
   {const cl=chainLine(id);if(cl)return cl;} // v0.28: your class quest comes first
   if(canWorn(id))return WORNASK[id]; // v0.39: a lent weapon that has worn in
@@ -3705,7 +3712,7 @@ SECRETS.chalk={L:'d',at:[17,25],name:"The children's wall",kind:'story',title:'C
 BARK.finds.chalk=['Do you know what the miners\' children used to sing, #? I didn\'t think I remembered it.','Somebody was humming the old lamp song in the square last night. Nobody owns up.','My gran said the twelve sang him to sleep once. Then they stopped singing.'];
 // v0.68: the new land round the valley (answer 109): one secret at each of its four quiet places. No foes, no new menus, art we already have.
 SECRETS.ledge={L:'s',at:[14,-4],name:'The dry ledge',kind:'loot',title:'Behind the water',
- text:'There is a mark on the big rock, #, an arrow someone cut and someone else tried to rub out. It points at the waterfall. You put your arm through the water, then the rest of you.<br><br>A dry ledge, just wide enough to sleep on. A pack hangs from a root. In it, a purse, a stoppered potion, and a note: <i>"Lake is louder tonight. Going down to tell it to be quiet. Back by supper."</i><br><br>The bread beside it is older than you are.',
+ text:'There is a mark on the big rock, #, an arrow someone cut and someone else tried to rub out. It points at the waterfall. You put your arm through the water, then the rest of you.<br><br>A dry ledge, just wide enough to sleep on. A pack hangs from a root. In it, a purse, a stoppered potion, and a note: <i>"Lake is louder tonight. Going down to tell it to be quiet. Back by supper."</i><br><br>The bread beside it is older than you are. The ledge goes on, back into the dark.',
  run(){S.gold+=30;S.potions+=1;return '<span class="calm">+30 gold, +1 potion.</span>';}};
 BARK.finds.ledge=['My great-uncle went up to Pinefall once to have a word with the lake. We still set him a plate, #.','They say you can stand behind the water at Pinefall and hear yourself think. I would not risk it.'];
 SECRETS.landing={L:'s',at:[-15,13],name:'The landing lamp',kind:'living',title:'A lamp nobody lights',
@@ -3724,8 +3731,113 @@ const SPRINGWATER=15; // health from the spring, once a day, by walking up to it
 function springTake(){S.flags.spring=dayNum();const h=Math.min(SPRINGWATER,S.maxHp-S.hp);S.hp+=h;sfx('h_water');const [c,r]=SECRETS.spring.at;
   (S.gfx=S.gfx||[]).push({k:'honey',water:1,c,r,tc:c,tr:r,gi:-1,h});
   return '<span class="good">A cup from Orchard Spring'+(h?': +'+h+' health':'')+'.</span> <span class="calm">It is as good again tomorrow.</span>';}
-function springAt(){if(S.L!=='s'||!(S.flags&&S.flags.finds&&S.flags.finds.spring)||S.flags.spring===dayNum())return '';const [c,r]=SECRETS.spring.at;return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?springTake():'';}
+function springAt(){if(S.L!=='s'||!(S.flags&&S.flags.finds&&S.flags.finds.spring)||S.flags.spring===dayNum())return '';const [c,r]=SECRETS.spring.at;if(night())return '';/* v0.69: nobody drinks from it after dark */return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?springTake():'';}
 BARK.finds.spring=['Is the cup still on its nail, down at the spring? Good. Good.','Orchard Spring never froze, #, not even the year the well did.'];
+
+/* written by placeart.py from ChatGPT's delivery: the sheet px/b17.png and where each picture is on it. Empty until batch 17 arrives; then px.js uses the pictures. */
+const PLACEART={};
+
+/* ---------- v0.69 (batch 17, approved by the director on 23 Dec): what waits at the four quiet places, on top of the finds of v0.68 ----------
+   Pinefall: behind the water nobody can hear him; wait there at night. The Empty Landing: a red scarf, and Old Bram's brother. The Broken Court:
+   a cup lights for every broken seal, and you hear the demigod from before it turned. Orchard Spring: the water shows something else after dark.
+   No quests, no markers. What the save remembers: S.flags.pl = {quiet, scarf, got, seen, heard:{}, cups, night}. The pictures come from px/b17.png
+   (place-art.js, written by placeart.py); px.js draws them. One thread through all four is never explained: the lamp-girl. Keep it that way. */
+const pl=()=>(S.flags.pl=S.flags.pl||{}),plGet=()=>(S.flags&&S.flags.pl)||{};
+const foundIt=k=>!!(S.flags&&S.flags.finds&&S.flags.finds[k]!==undefined);
+const near1=(c,r)=>Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1;
+const PLACEAT={ledge:[14,-4],post:[-11,15],court:[45,7],spring:[14,37]};
+const PLACETAP={'13,-4':'ledge','-11,15':'post','45,7':'court','13,36':'spring','15,36':'spring','15,37':'spring','15,38':'spring'}; // things you can touch: rock, post, statue, tree and water
+const placeArt=n=>typeof PLACEART!=='undefined'&&PLACEART.s&&PLACEART.s[n]||null;
+/* a picture on a card, cut out of the sheet and shown twice as large */
+function placePic(n){const a=placeArt(n);if(!a)return '';const w=PLACEART.w,h=PLACEART.h;return '<div class="ppic" style="width:'+a.w*2+'px;height:'+a.h*2+'px;background:url(px/b17.png) -'+a.x*2+'px -'+a.y*2+'px/'+w*2+'px '+h*2+'px;image-rendering:pixelated;max-width:100%;margin:0 auto 10px"></div>';}
+const placeCard=(t,b)=>notice(t,herName(b),'map');
+
+/* -- Pinefall: the listening room -- */
+const LISTENSAY=['You wait. Behind the water there is nothing at all. You had forgotten what nothing sounds like.','You wait. Nothing. Then you catch yourself listening for him, and stop.','You wait. The water holds. You can feel him through the rock now, but you cannot hear him.','You wait. The water is only just loud enough tonight.','You wait. For the first time there is something under the sound of the water. You leave before you can make out the words.'];
+function ledgeCard(){const p=plGet();
+  if(p.quiet!==undefined)return placeCard('Behind the water',placePic('place/pinefall/room')+(night()?LISTENSAY[Math.min(4,stepOf())]:'The room is as you left it. By day it is only a dry place behind a waterfall. Someone has been sitting where you sat; or it is still your own mark in the dust.'));
+  placeCard('Behind the water',placePic('place/pinefall/room')+'The ledge goes further back than you thought. Somebody cut this: the marks of a lamp-miner\'s pick run along the wall, neat as knitting. A room, with nothing in it to say what it was for.<br><br>On the back wall are three carvings, worn almost flat. <i>A lamp. A moon. A closed mouth.</i><br><br>Low down beside them is a smudge of soot, where a small lamp stood. Whoever held it there was not very tall.');}
+function placeWait(){ // End turn, standing by the ledge at night: the carvings asked for exactly this
+  const p=plGet();if(S.L!=='s'||!foundIt('ledge')||p.quiet!==undefined||!night()||!near1(...PLACEAT.ledge))return false;
+  const n=Math.min(nightRise(),S.stir);pl().quiet=S.turn;addStir(-n,null,'folk');S.flags.finds.quiet=S.turn;sfx('hush');S.pendingWorld=true;
+  placeCard('Nothing',placePic('place/pinefall/room')+'You put your lamp down where the soot is. You keep your mouth shut. You wait.<br><br>The water is loud, and then it is even, and then you stop hearing it. And under it, where there has been something every hour of every day since the dream began, there is nothing.<br><br>You had not known how loud he was, #. The miners knew. They cut a whole room so that one person at a time could sit in it and not hear him.<br><br><span class="calm">Tonight the Stir does not rise: −'+n+'.</span>');return true;}
+BARK.finds.quiet=['You look rested, #. Nobody looks rested. Where did you go?','My gran used to say the miners had a room for not listening. I thought it was a thing she said to make us be quiet.'];
+
+/* -- The Empty Landing: the scarf -- p.got: you carry it. p.scarf: 'bram' he keeps it, 'tie' you said you would take it back, 'post' it is back */
+const scarfOut=()=>{const p=plGet();return foundIt('landing')&&(p.scarf==='post'||!p.got&&!p.scarf&&S.turn>=S.flags.finds.landing+10);};
+const wetSteps=()=>{const h=hour(),p=plGet();if(!foundIt('landing')||S.turn<S.flags.finds.landing+10||p.scarf==='bram')return 0;return h>=21||h<7?1:h<12?(12-h)/6:0;}; // from the water to the lamp; dry by noon
+Object.assign(EVENTS,{
+ scarf:{title:'A red scarf',text:'There is a red scarf on the mooring post. It was not here when you lit the lamp.<br><br>It is wet through, though it has not rained, and it is tied on with care: a double knot, the way you tie one on somebody else.',opts:[
+  {label:'Take it with you',sub:'',cls:'w',run(){pl().got=S.turn;return 'It comes undone at once, as if it had been waiting for that. It smells of the river and, very faintly, of bread. Somebody in Emberfall made this, #.';}},
+  {label:'Leave it where it is',sub:'',cls:'k',run(){pl().seen=S.turn;return 'It is not yours. You leave it moving in the wind.';}}]},
+ bramscarf:{title:'Old Bram',face:'p_bram',get text(){const w=S.cls==='warrior'&&S.quests&&S.quests.bram&&S.quests.bram.st>=3;return '"The thing about oak, #, is that you never want to cut it in the—" He stops. He is looking at the scarf.<br><br>It is a while before he says anything. "My mother made two. Same wool. He was always cold on the water."<br><br>'+(w?'You know that red. There is a rag of it on the haft of the axe he kept for you.<br><br>':'')+'"Forty years he ran that ferry. Last night he ran it, he took a girl over, with a lamp, and the boat came back. Just the boat." He puts out a hand and does not touch it. "I can keep it. Or you can tie it back where he left it. I cannot choose, #. You do it."';},opts:[
+  {label:'"Keep it, Bram."',sub:'',cls:'w',run(){pl().scarf='bram';S.flags.finds.scarfbram=S.turn;return 'He folds it very small and puts it inside his shirt. "He will be cold," he says. And then, after a time: "No. No, he won\'t, will he."';}},
+  {label:'"I will tie it back."',sub:'',cls:'k',run(){pl().scarf='tie';return 'He nods, for too long. "Double knot," he says. "He never could do it himself."';}}]}});
+function postCard(){const p=plGet();
+  if(p.scarf==='tie'){p.scarf='post';S.flags.finds.scarfpost=S.turn;sfx('held');return placeCard('A double knot','You tie it the way it was: twice round, and a double knot, the way you do it for somebody else. The wind takes the end of it straight away.<br><br>You do not look at the water while you do it, #. It seems polite.');}
+  if(p.scarf==='post')return placeCard('The mooring post',wetSteps()===1?'The scarf is wet again. The prints on the boards go up to the lamp and stop there, close together, like someone warming their hands.':'The scarf is dry. The knot is not quite the one you tied.');
+  if(p.scarf==='bram'||p.got||!scarfOut())return placeCard('The mooring post','A groove runs round the post where a rope went through it for forty years. You can fit two fingers in it.');
+  S.ev={key:'scarf'};S.screen='event';sfx('hint');}
+BARK.finds.scarfbram=['Bram slept past sunrise, #. Bram. We went and checked.','Old Bram has a red scarf on. He dares you to mention it.'];
+BARK.finds.scarfpost=['Bram was down at the west fence again last evening. He takes two cups with him.','There is something red on the old ferry post. You can see it from the west fence if you know where to look.'];
+const SCARFEND={bram:'Old Bram is never seen without a red scarf. In the hard winter he lends it to nobody.',post:'The ferry lamp still burns on the west water. Every spring the scarf on the post is a new one, and Bram says he has no idea who knits them.'};
+const scarfTalk=id=>id==='bram'&&!!plGet().got&&!plGet().scarf; // people.js talkTo: he sees it before he says anything else
+
+/* -- The Broken Court: the cups. One sentence from each of the twelve, from before it turned. Order: SEALS, so cup 1 is Vessa's -- */
+const CUPSAY={
+ vessa:'I held the light, so the others could see his face. He looked at me last of all. I thought that was a kind of thanks.',
+ hob:'I was the smallest, so I stood in the shallows and held his hand. It was too big to hold. I held a finger.',
+ brakka:'I stood with my back to him, in case anything came. Nothing came. Nobody told me I could turn round.',
+ aldous:'I kept the time. One, and breathe, and two. I have not been able to stop counting since.',
+ skarn:'I told the wind to hush, and it did, which it never had before. I should have wondered why.',
+ cinder:'I warmed the stones where he lay down. He said, that is nice, Maudie. Nobody had ever said it was nice.',
+ twin:'We sang the low part. There was only one of us, then.',
+ corve:'I did not sing. I watched the trees and moved my lips. I never told the others.',
+ silk:'I made him a cover out of what we had. It was not long enough. You could see his feet, poor love.',
+ rust:'I swore I would stand until he woke. He asked me not to swear it. I was young.',
+ gorm:'I let the ground go soft under him. It has never quite gone hard again.',
+ nhal:'I held up a glass, so he could see himself asleep. He smiled at it. I have been trying to get that smile back ever since.'};
+const cupsLit=()=>SEALS.map(i=>!!(S.cleared&&S.cleared[i])); // px.js puts a light in each
+const cupsNew=()=>SEALS.filter(i=>S.cleared[i]&&!(plGet().heard||{})[NODES[i].enemy]);
+const CUPSATONCE=3; // voices in one visit, so the card never scrolls
+function courtCard(){const p=pl(),H=p.heard=p.heard||{},nw=cupsNew(),lit=cupsLit().filter(x=>x).length,first=p.cups===undefined;p.cups=lit;sfx('cup');
+  const nm=k=>EN[k].name.split(',')[0],say=k=>'<p><i>"'+CUPSAY[k]+'"</i><br><span class="dim sm">'+nm(k)+'</span></p>';
+  let b=first?'You lay a hand on the stone. '+(lit?'In the ring of cups, '+(lit===1?'one holds':lit+' hold')+' a small, steady light.':'The twelve cups are dry.')+' There is a thirteenth hollow, hardly begun, that would not hold anything.<br><br>':'';
+  if(nw.length){const t=nw.slice(0,CUPSATONCE);t.forEach(i=>{H[NODES[i].enemy]=S.turn;});b+=(first?'':'You touch the '+(t.length>1?'new lights':'new light')+'. ')+'It speaks, not loudly. It is a voice you know, but younger, and it is not angry yet.'+t.map(i=>say(NODES[i].enemy)).join('')+(nw.length>t.length?'<p class="calm">There are more. They have waited this long.</p>':'');}
+  else if(lit===12)b+='All twelve are lit. In that light the worn face can almost be made out. It is not a terrible face, #. It is an ordinary, tired one: somebody who has been up all night with children.'+say(NODES[SEALS[dayNum()%12]].enemy);
+  else if(lit)b+='The lights are steady. You touch one again, for company.'+say(NODES[SEALS.filter(i=>S.cleared[i])[dayNum()%lit]].enemy);
+  else b+='Nothing answers. Not yet.';
+  if(lit===12&&!nw.length&&!foundIt('twelve'))S.flags.finds.twelve=S.turn;
+  placeCard('The ring of cups',b);}
+BARK.finds.twelve=['They say all twelve cups are lit at the old court. My gran would have cried, #, and then said she had something in her eye.'];
+
+/* -- Orchard Spring after dark: it shows, it takes nothing and gives nothing -- */
+const springMood=()=>stepOf()>=4?2:stepOf()>=2?1:0; // which row of the picture: stars, violet, awake
+function springDeed(){const o=[],l=SEALS.filter(i=>S.cleared[i]),F=(S.flags&&S.flags.finds)||{};
+  if(l.length)o.push('In it, small and very clear, '+EN[NODES[l[l.length-1]].enemy].name.split(',')[0]+' is singing to somebody you cannot see.');
+  if(S.quests&&S.quests.thorn&&S.quests.thorn.st===9)o.push('In it a boy walks through a wood with a hatchet, one step behind you.');
+  if(F.landing!==undefined)o.push('In it a lamp burns beside black water, and there is somebody under it.');
+  if(Object.keys(S.lit||{}).length===0)o.push('In it the valley is quite dark. Every brazier is where it should be, and every one is cold.');
+  else o.push('In it you can count the Emberlights: '+Object.keys(S.lit).length+'. He has been counting them too.');
+  return o[dayNum()%o.length];}
+function springCard(){
+  if(!night())return placeCard('Orchard Spring',S.flags.spring===dayNum()?'Cold, clear water, and apples on the bottom. You have had your cup today. The cup is back on its nail.':'Cold, clear water, and apples on the bottom, red as the day they dropped.');
+  const m=springMood(),p=pl();p.night=dayNum();sfx(m===2?'hush':'shimmer');
+  placeCard(m===2?'Do not':'The water at night',m===2?'He is looking back.':m===1?'The water has stopped moving, and it is lit from underneath. The petals on it drift upstream.<br><br>'+springDeed()+'<br><br>The cup is on its nail. You find you are not thirsty, #.':
+   'After dark the water goes still and there is a sky in it. It is not tonight\'s sky. The stars turn while you watch, slowly, like something breathing in its sleep; and one of them is not a star. It is a lamp, a long way down, and it is walking.<br><br>'+springDeed()+'<br><br>The cup is on its nail. You find you are not thirsty, #.');}
+
+/* -- touching a place: a tap on the thing itself, or (once, when there is something new) walking up to it -- */
+const placeTap=(L,c,r)=>{if(L!=='s')return '';const k=PLACETAP[c+','+r];return k&&foundIt(k==='post'?'landing':k)?k:'';};
+function openPlace(k){S.pendingWorld=true;({ledge:ledgeCard,post:postCard,court:courtCard,spring:springCard})[k]();}
+function placeStep(L,c,r){if(L!=='s')return '';const p=plGet(),n=k=>Math.max(Math.abs(PLACEAT[k][0]-c),Math.abs(PLACEAT[k][1]-r))<=1;
+  if(foundIt('landing')&&n('post')&&(p.scarf==='tie'||scarfOut()&&!p.scarf&&p.seen===undefined))return 'post';
+  if(foundIt('court')&&n('court')&&S.turn>S.flags.finds.court&&cupsLit().filter(x=>x).length>(p.cups||0))return 'court';
+  if(foundIt('spring')&&n('spring')&&night()&&p.night===undefined&&S.turn>S.flags.finds.spring)return 'spring';
+  return '';}
+/* small sounds that belong to a place (effects, not music): water at the falls, wind in the north, crickets in the far orchards at night. world.js asks now and then */
+function placeSound(){if(S.L!=='s'||S.screen!=='map')return '';const c=S.px,r=S.pz;
+  if(RING.drops.some(d=>Math.max(Math.abs(d.fall[0]-c),Math.abs(d.fall[1]-r))<=5))return 'pl_water';
+  if(inCore(c,r))return '';if(r>=CORE&&(night()||hour()>=19))return 'pl_crickets';if(r<0)return 'pl_wind';return c<0||c>=CORE?(Math.random()<.5?'pl_wind':''):'';}
 
 /* ---------- v0.35 (weekly review 3, plan item 6; answer 64): every skill, weapon and piece of gear says which class it suits ----------
    A small pill after the name in the Kit and at the smith: the class colour from the talent web, a star when it suits your own class.
@@ -4616,7 +4728,7 @@ function buildWorld(){
     minimap();
   }
   const focus=hero.userData.base.clone(),ray=new THREE.Raycaster(),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let fpsAvg=60,zm=1.5,arena=null,shake=0,stopT=0,kick=0,last=0,lastTick=-1,lastShade='',lastSmoke=0,face=1,lastL=null,lastStepK='';
+  let fpsAvg=60,zm=1.5,arena=null,shake=0,stopT=0,kick=0,last=0,lastTick=-1,lastShade='',lastSmoke=0,nextPl=4000,face=1,lastL=null,lastStepK='';
   const DUST={grass:['#6aa042','#8ac060','#c8d8a0'],path:['#e8d8b8','#f4ead4','#c8b088'],barley:['#e8cc60','#f8e488','#b89632'],water:['#cfe4f0','#7fc8d8','#ffffff'],marsh:['#5a8a4a','#7fc8d8','#3a5f3a'],stone:['#a8a49c','#d8d0c0','#7a7670'],planks:['#a87c48','#d8c8a0']};
   function kickDust(p,g){const P=DUST[g]||DUST.path,f=p.clone();f.y+=.06;f.z+=.05; // v0.10: a puff of whatever you walk on
     if(g==='water'||g==='marsh'){emit(f,{n:7,colors:P,ring:.22,speed:.5,up:1.5,grav:-6,life:.42,size:.08});}
@@ -5066,6 +5178,7 @@ function buildWorld(){
     function drawCliffs(x){for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++){if(!isCliff(c,r))continue;const L=T(c-1,r)==='#',Rr=T(c+1,r)==='#',v=1+Math.floor(hsh(c,r,90)*3),dn=T(c,r+1);
         r16(x,(L&&Rr?'straight':L?'end-right':'end-left')+'-1h-'+v,c*TS,r*TS);if(dn!=='#'&&r<HI-1)r16(x,(isW(c,r+1)?'foot-water':'foot-grass')+'-1h-'+v,c*TS,(r+1)*TS);}
       for(const [c,r,n] of RING.cross)if(/^(stair|ramp)/.test(n))r16(x,n,c*TS,r*TS);for(const [c,r,n] of RING.road)if(n==='wall')r16(x,n,c*TS,r*TS);}
+    const CLEAR=new Set(['-15,14','-14,14','-13,14','-12,14','-14,15','-13,15','-12,15','44,8','45,8','46,8','44,9','45,9','46,9','14,37','14,36']); // no bushes or grass where the pictures of the quiet places lie
     let waters=[],shore=[],flats=[];
     function buildWater(){waters=[];shore=[];flats=[];const body={};
       for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++){if(!isW(c,r)||body[kAt(c,r)])continue;const q=[[c,r]],all=[];body[kAt(c,r)]=1;
@@ -5080,7 +5193,7 @@ function buildWorld(){
         if(open&&w.body!=='river'&&h<.07)flats.push({c:w.c,r:w.r,n:'lily'});else if(open&&h>.95)flats.push({c:w.c,r:w.r,n:'leaves'});
         if(w.body==='marsh'&&!open&&h<.22)shore.push({c:w.c,r:w.r,n:'reeds',ax:16,ay:32,y:w.r*TS+28});}
       // what stands on the bank: only plain grass tiles that have no bush or mushroom of their own
-      const bridges=waters.filter(w=>w.br&&inCore(w.c,w.r)),used={};RING.road.forEach(([c,r])=>used[kAt(c,r)]=1);
+      const bridges=waters.filter(w=>w.br&&inCore(w.c,w.r)),used={};RING.road.forEach(([c,r])=>used[kAt(c,r)]=1);CLEAR.forEach(k=>{const [c,r]=k.split(',').map(Number);used[kAt(c,r)]=1;});
       const free=(c,r)=>T(c,r)==='.'&&hsh(c,r,7)>=.09;
       bridges.forEach((b,i)=>{const spots=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([dx,dy])=>[b.c+dx,b.r+dy]).filter(([c,r])=>T(c,r)!==':'&&!isW(c,r)&&T(c,r)!=='#');
         spots.slice(0,2).forEach(([c,r],j)=>{used[kAt(c,r)]=1;const n=i===0&&j===0?'lantern':'bollard';shore.push({c,r,n,ax:n==='lantern'?24:12,ay:n==='lantern'?48:24,y:r*TS+28,below:at[kAt(c,r+1)]});});});
@@ -5104,7 +5217,7 @@ function buildWorld(){
       for(const f of flats){if(!onScreen(f.c,f.r))continue;const n=STILL?f.n:f.n+'-motion',img=B6[n];if(!img)continue;const s=f.n==='lily'?32:24;
         cellOf(img,STILL?0:(ph+f.c)%8,s,s,f.c*TS+16-s/2-camX,f.r*TS+16-s/2-camY);}
       if(R16)for(const [c,r,n] of RING.cross)if(/^(wood|stone|river|quay)/.test(n)&&onRing(c,r,n))r16(g,n,c*TS-camX,r*TS-camY); // v0.67: whole bridges, each drawn once
-      if(surf16())for(const D of RING.drops){const [c,r]=D.fall;if(onScreen(c,r)){if(amb)ambDraw('cascade',c*TS-camX,r*TS-camY,t,D.seed);else r16(g,'waterfall-middle',c*TS-camX,r*TS-camY);}const [a,b]=D.rapids;if(onScreen(a,b))r16(g,'rapids',a*TS-camX,b*TS-camY,STILL?0:Math.floor(t/.11)%4);}
+      if(surf16())for(const D of RING.drops){const [c,r]=D.fall;if(onScreen(c,r)){if(amb)ambDraw('cascade',c*TS-camX,r*TS-camY,t,D.seed);else r16(g,'waterfall-middle',c*TS-camX,r*TS-camY);}const [a,b]=D.rapids;if(onScreen(a,b)&&!(b>30&&springStill()))r16(g,'rapids',a*TS-camX,b*TS-camY,STILL?0:Math.floor(t/.11)%4);}
       if(B6['timber-bridge'])for(const w of waters){if(!w.br||R16||!onScreen(w.c,w.r))continue;const x=w.c*TS-camX,y=w.r*TS-camY,I=B6['timber-bridge'];
         // row 0 horizontal, row 1 vertical; a one-tile bridge is half a start and half an end
         const vert=isW(w.c-1,w.r)||isW(w.c+1,w.r);
@@ -5126,6 +5239,29 @@ function buildWorld(){
       if(NK<=.15)return;n=0;g.globalAlpha=Math.min(1,NK*1.2);
       for(let r=Math.max(LO,Math.floor(camY/TS));r<Math.min(HI,(camY+BH)/TS)&&n<AMBMAX.fireflies;r++)for(let c=Math.max(LO,Math.floor(camX/TS));c<Math.min(HI,(camX+BW)/TS);c++){if(n>=AMBMAX.fireflies)break;if(T(c,r)!=='.'||hsh(c,r,83)>.09)continue;n++;ambDraw('fireflies',c*TS-16-camX,r*TS-8-camY,t,hsh(c,r,84));}
       g.globalAlpha=1;}
+    /* ---- batch 17 (ChatGPT): the four quiet places, one sheet px/b17.png, table PLACEART (place-art.js). Rules: places.js. A picture that is missing is simply not drawn, except the scarf and the lights in the cups, which play needs: those have a plain stand-in. ---- */
+    let P17=null;if(!window.NOFX&&PLACEART.s){const i=new Image();i.onload=()=>{P17=i;};i.src=SRC('b17','px/b17.png');}
+    const pa=n=>P17&&PLACEART.s[n]||null;
+    function pd(n,X0,Y0,t,o={}){const a=pa(n);if(!a)return false;const N=a.f||1,i=o.f!==undefined?o.f:STILL?a.still||0:Math.floor(t*1000/(a.ms||150))%N;g.drawImage(P17,a.x+i*a.w,a.y+(o.row||0)*a.h,a.w,a.h,Math.round(X0),Math.round(Y0),a.w,a.h);return true;}
+    const foot=(n,c,r)=>{const a=pa(n);return [c*TS+16-(a?a.w/2:16)-camX,(r+1)*TS-(a?a.h:32)-camY];};
+    let partT=-1,partWas=0; // the waterfall parts once when a card about it closes
+    const nearHero=(c,r,d)=>Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=d;
+    function placeGround(t){if(S.L!=='s'||!S.flags)return; // over the water and the jetty, under everything that stands
+      if(onScreen(16,-3)){const q=(plGet().quiet||0)+((S.flags.finds||{}).ledge||0);if(partWas!==q){if(partWas>=0&&q)partT=t;partWas=q;}const a=pa('place/pinefall/part');if(a&&partT>=0&&!STILL){const f=Math.floor((t-partT)*1000/(a.ms||85));if(f<(a.f||8))pd('place/pinefall/part',16*TS-camX,-3*TS-camY,t,{f});else partT=-1;}}
+      const w=wetSteps();if(w>0&&onScreen(-13,14)){g.globalAlpha=w;pd('place/landing/steps',-14*TS-camX,14*TS-camY,t,{f:0});if(w===1)pd('place/landing/things',...foot('place/landing/things',-15,14),t,{f:0});g.globalAlpha=1;}
+      if(onScreen(45,8)&&foundIt('court')){const X=44*TS-camX,Y=8*TS-camY;pd('place/court/cups',X,Y,t,{f:0});const C=PLACEART.cups||CUPSPOT;cupsLit().forEach((on,i)=>{if(!on)return;const [x,y]=C[i];if(!pd('place/court/light',X+x-8,Y+y-8,t+i*.37)){g.fillStyle='#ffe0a0';g.fillRect(Math.round(X+x-1),Math.round(Y+y-1),3,2);}});}
+      springNight(t,1);}
+    const CUPSPOT=Array.from({length:13},(_,i)=>i===12?[48,32]:[Math.round(48+38*Math.sin(i*Math.PI/6)),Math.round(32-22*Math.cos(i*Math.PI/6))]); // until the drawing says where its cups are
+    const springStill=()=>night()&&foundIt('spring')&&!!pa('place/spring/night'); // the rapids rest while it shows
+    function springNight(t,k){if(!springStill()||!onScreen(16,37))return;g.globalAlpha=k;pd('place/spring/night',15*TS-camX,36*TS-camY,t,{row:springMood()});g.globalAlpha=1;}
+    function placeLight(t){if(S.L!=='s'||!S.flags||S.screen==='combat')return;g.globalCompositeOperation='lighter';if(wetSteps()===1&&onScreen(-13,14)){g.globalAlpha=.6*NK;pd('place/landing/steps',-14*TS-camX,14*TS-camY,t,{f:0});g.globalAlpha=1;}springNight(t,.55); // after the night has been laid over: they shine a little by themselves
+      if(foundIt('court')&&onScreen(45,8)&&NK>0){const C=PLACEART.cups||CUPSPOT;cupsLit().forEach((on,i)=>{if(on)glow(g,44*TS+C[i][0]-camX,8*TS+C[i][1]-camY,9,'255,214,130',.45*NK);});}g.globalCompositeOperation='source-over';}
+    /* things that stand, sorted with the people */
+    function placeStand(L){if(!S.flags)return;const add=(y,f)=>L.push([y,8,f]);
+      if(onScreen(13,-4))add(-4*TS+27,t=>pd('place/pinefall/mark',...foot('place/pinefall/mark',13,-4),t,{f:0}));
+      if(onScreen(-11,15))add(16*TS,t=>{const out=scarfOut(),[x,y]=foot('place/landing/post',-11,15);if(pa('place/landing/post')){const a=pa('place/landing/post'),n=(a.f||9)-1;pd('place/landing/post',x,y,t,{f:out?(STILL?a.still||0:Math.floor(t*1000/(a.ms||160))%n):n});return;}
+        g.fillStyle='#3a2618';g.fillRect(Math.round(x+12),Math.round(y),8,28);if(out){g.fillStyle='#b02a24';g.fillRect(Math.round(x+11),Math.round(y+6),10,4);g.fillRect(Math.round(x+20),Math.round(y+8+(STILL?0:Math.sin(t*3))),5,9);}});
+      if(onScreen(13,36))add(37*TS+1,t=>{const a=pa('place/spring/cup');if(a)pd('place/spring/cup',13*TS+18-camX,36*TS+2-camY,t,{f:0});});}
     /* over the lighting: fireflies on grassy banks at night, leaves dropping from trees by the water */
     function drawAir(t){const ph=STILL?0:Math.floor(t/.18);drawLife(t);
       const ff=B6.fireflies;if(ff&&NK>0){g.globalAlpha=Math.min(1,NK);for(const s of shore)if(s.n==='sedge'&&onScreen(s.c,s.r)&&hsh(s.c,s.r,66)<.45)cellOf(ff,(ph+s.r)%8,64,64,s.c*TS-16-camX,s.r*TS-24-camY);g.globalAlpha=1;}
@@ -5174,7 +5310,7 @@ function buildWorld(){
       if(p.f==='img'){const s=p.s,x=sx+16;
         if(p.t==='o'&&p.im==='rocks')return stand('rock-'+s[2]+'x'+s[3],x,sy+4);
         if(p.t==='g')return stand('grave-'+(1+Math.floor(hsh(p.c,p.r,7)*5)),x,sy+4);
-        if(p.t==='i'||p.st)return stand('statue',x,sy+4);
+        if(p.st&&pa('place/court/statue')){pd('place/court/statue',...foot('place/court/statue',p.c,p.r),t,{f:cupsLit().every(x=>x)&&nearHero(p.c,p.r,3)?1:0});return true;}if(p.t==='i'||p.st)return stand('statue',x,sy+4);
         if(p.t==='r')return stand(pick(p,'reeds',31),x,sy+4);
         if(p.t==='"')return stand(pick(p,'crop',32),x+Math.round(Math.sin(t*1.6+p.c)),sy+4);
         if(p.t==='.'&&p.im==='mush')return stand(pick(p,'mushrooms',33),x,sy+4);
@@ -5308,7 +5444,7 @@ function buildWorld(){
             if(dn!=='#'&&h<.55&&r>0)add(c,r,Y0+24,'tree',{k:['pine','pine2','tar','ta'][Math.floor(h*8)%4],fl:hsh(c,r,12)<.5});
             add(c,r,Y0+30,'bush',{b:BUSH[Math.floor(h*10)],n:2,wall:1});
             if(up!=='#'&&hsh(c,r,9)<.35)add(c,r,Y0+16,'img',{im:'rocks',s:[128,64,32,32]});break;}
-          case '.':if(h<.05)add(c,r,Y0+20,'img',{im:'plants',s:BUSH[Math.floor(hsh(c,r,8)*10)].concat([32,32])});else if(h<.09)add(c,r,Y0+20,'img',{im:'mush',s:[[0,96],[32,96],[64,96]][Math.floor(hsh(c,r,8)*3)].concat([32,32])});break;
+          case '.':if(CLEAR.has(c+','+r))break;if(h<.05)add(c,r,Y0+20,'img',{im:'plants',s:BUSH[Math.floor(hsh(c,r,8)*10)].concat([32,32])});else if(h<.09)add(c,r,Y0+20,'img',{im:'mush',s:[[0,96],[32,96],[64,96]][Math.floor(hsh(c,r,8)*3)].concat([32,32])});break;
         }}
       return P;}
     function gateGone(c,r){const lay=LAY.s;return !!(lay&&lay.gated.find(q=>q.c===c&&q.r===r&&q.gone));}
@@ -5319,7 +5455,7 @@ function buildWorld(){
           if(p.apple){g.fillStyle='#d8301c';for(let n=0;n<5;n++)g.fillRect(Math.round(sx+16-28+hsh(p.c,p.r,n)*56),Math.round(sy-90+hsh(p.r,p.c,n)*50),2,2);}break;}
         case 'img':{const s=p.s,sw=p.sway?Math.round(Math.sin(t*1.6+p.c)*1):0;g.drawImage(IMG[p.im],s[0],s[1],s[2],s[3],Math.round(sx+16-s[2]/2)+sw,Math.round(sy-s[3]+4),s[2],s[3]);break;}
         case 'bush':{if(p.gate&&gateGone(p.c,p.r))break;for(let n=0;n<p.n;n++){const b=p.wall?BUSH[Math.floor(hsh(p.c,p.r,20+n)*10)]:p.b;g.drawImage(IMG.plants,b[0],b[1],32,32,Math.round(sx-6+n*(p.n>2?10:14)+hsh(p.c,p.r,n)*4),Math.round(sy-30+(n%2)*3),32,32);}break;}
-        case 'r16':{const s=S16[p.n];if(R16)r16(g,p.n,sx+16-s[2]/2,sy-s[3]);break;}
+        case 'r16':{const s=S16[p.n];if(p.n==='lamp'&&p.c===-15&&p.r===13&&pa('place/landing/lamp')){pd('place/landing/lamp',...foot('place/landing/lamp',-15,13),t,{f:landingLit()&&NK>0?1:0});break;}if(R16)r16(g,p.n,sx+16-s[2]/2,sy-s[3]);break;}
         case 'fence':{g.fillStyle='#4a2e18';g.fillRect(sx,sy-12,32,3);g.fillRect(sx,sy-5,32,3);for(let i=2;i<32;i+=10){g.fillStyle='#3a2212';g.fillRect(sx+i,sy-16,4,16);g.fillStyle='#8a5a32';g.fillRect(sx+i,sy-16,3,14);}g.fillStyle='#a87240';g.fillRect(sx,sy-12,32,1);break;}
         case 'house':{cottage(sx+16,sy+2,p.v);chimney(sx+16,sy+2,p.v,hsh(p.c,p.r,80));break;}
         case 'mill':{g.drawImage(IMG.houses,176,0,128,112,Math.round(sx+16-64),Math.round(sy-110),128,112);const cx=sx+16+38,cy=sy-92,a=t*.8;g.strokeStyle='#3a2414';g.lineWidth=3;for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(b)*30,cy+Math.sin(b)*30);g.stroke();}g.fillStyle='#d8c8a8';for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.save();g.translate(cx,cy);g.rotate(b);g.fillRect(8,-5,22,6);g.restore();}g.fillStyle='#2a1a10';g.fillRect(cx-2,cy-2,4,4);break;}
@@ -5547,6 +5683,7 @@ function buildWorld(){
         const god=tt==='~'&&((c-16)/5.5)**2+((r-3)/2)**2<1;
         for(let n=0;n<2;n++){if(Math.sin(t*2.6+c*1.3+r*2.1+n*2)>.55){g.fillStyle=god?'rgba(230,200,255,.8)':'rgba(200,235,240,.55)';g.fillRect(x0+4+Math.floor(hsh(c,r,n)*20),y0+6+n*12,4+n*2,1);}}
         if(god&&hsh(c,r,Math.floor(t*2))>.8){g.fillStyle='#fff';g.fillRect(x0+Math.floor(hsh(c,r,40)*30),y0+Math.floor(hsh(c,r,41)*30),1,1);}}
+      if(surf)placeGround(t);
       if(surf&&!fight)drawWisp(t);
       // the dream
       if(surf&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
@@ -5573,9 +5710,10 @@ function buildWorld(){
         L.push([y,1,m]);}
       if(deep)L.push(...deepProps(c0,c1,r0,r1+2));
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
+      if(surf)placeStand(L);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];const o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===8)e[2](t);else if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];const o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
       if(fight&&S.L==='A_oruun')drawBolts(dt);
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
@@ -5640,7 +5778,7 @@ function buildWorld(){
       for(const p of ps){p.age+=dt;p.vx*=.95;p.vy=p.vy*.95+40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}ps=ps.filter(p=>p.age<p.life);
       for(const p of ps){g.globalAlpha=Math.max(0,1-p.age/p.life);g.fillStyle=p.c;g.fillRect(Math.round(p.x-camX),Math.round(p.y-camY),p.s,p.s);}g.globalAlpha=1;
       g.globalCompositeOperation='source-over';draw13(dt,false);
-      if(surf)drawAir(t);
+      if(surf){placeLight(t);drawAir(t);}
       // fog of war: what you haven't seen is dark, with soft edges
       const seen=S.seen&&S.seen[S.L];if(seen){const id=fogx.createImageData(W,HH);for(let i=0;i<W*HH;i++){id.data[i*4+3]=seen[i]==='1'?0:255;}fogx.putImageData(id,0,0);
         g.save();g.imageSmoothingEnabled=true;const fx0=Math.floor(camX/TS)-LO-2,fy0=Math.floor(camY/TS)-LO-2,fw=Math.ceil(BW/TS)+5,fh=Math.ceil(BH/TS)+5;for(const o of [-TS/2,TS/2])g.drawImage(fogc,fx0,fy0,fw,fh,(fx0+LO)*TS-camX+o,(fy0+LO)*TS-camY+o,fw*TS,fh*TS);g.restore();g.imageSmoothingEnabled=false;}
@@ -5766,6 +5904,7 @@ function buildWorld(){
     }
     parts.forEach(m=>{const u=m.userData;if(u.life<=0)return;u.life-=dt;if(u.life<=0){m.visible=false;return;}
       m.position.addScaledVector(u.vel,dt);u.vel.y+=u.grav*dt;const a=u.life/u.max,s=u.size*(1+u.grow*(1-a));m.scale.set(s,s,1);m.material.opacity=Math.min(1,a*1.6)*u.alpha;});
+    if(map&&ms>nextPl){nextPl=ms+6000+Math.random()*9000;const s=placeSound();if(s){sfx(s);if(s==='pl_water')nextPl=ms+2300;}} // v0.69: places.js
     if(map&&!still&&ms-lastSmoke>420&&lay.smokers.length){lastSmoke=ms;const s=lay.smokers[Math.floor(Math.random()*lay.smokers.length)];if(!(s[3]&&window.__AMB&&PX.on))emit(new THREE.Vector3(s[0],s[1],s[2]),{n:1,colors:L==='d'?['#8a7aa8','#6a5a80']:['#c8c0b8','#a8a098'],speed:.12,up:.55,life:2.4,size:.2,grow:1.6,alpha:.55,spread:.05});}
     if(map&&!still&&L==='s'&&!isArenaL(L)&&Math.random()<(light()<.62?.35:.08)){const c=S.px+Math.round((Math.random()-.5)*12),r=S.pz+Math.round((Math.random()-.5)*10),t=tileAt('s',c,r); // v0.37 (looks): the surface walks live: fireflies over the grass and reeds by night, seed-fluff on the wind by day; none in the dream
       if('.:r,'.includes(t)&&S.seen.s[kAt(c,r)]==='1'&&!dreamAt(c,r)&&!(c===S.px&&r===S.pz)){const p=at('s',c,r).clone();p.x+=(Math.random()-.5)*.8;p.z+=(Math.random()-.5)*.8;
