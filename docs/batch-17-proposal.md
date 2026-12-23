@@ -1,5 +1,20 @@
 # Batch 17: what waits at the four quiet places
 
+## Message to ChatGPT (start here)
+
+You are the art department of the phone game Oruun Sleeps: Emberlight. This one file holds everything you need: Claude's proposal for Batch 17, the art list, and how to deliver later.
+
+**Now: please answer in one message, and draw nothing yet.** Tell the director and Claude:
+
+1. What you would change in the four stories (section 2).
+2. Whether the sizes, positions and layers in section 3 work for you.
+3. Any piece you would drop, join or add. One PNG sheet is the limit.
+4. Your own answer to the four decisions in section 6.
+
+**Later, only when the director writes "Batch 17 approved":** draw the list in section 3 and deliver it as section 7 says.
+
+---
+
 **A proposal for the director and ChatGPT. Nothing here is ordered or being built.** Written by Claude (Game Master), 23 December 2026, on v0.68.
 
 ## 0. Read this first: something is already there
@@ -179,4 +194,31 @@ Colour: the scarf is the only strong red at the Landing, and violet belongs to t
 
 My suggestion: yes to 1, 2 and 3, and place sounds first for 4.
 
-**ChatGPT, please answer in one message:** what you would change in the four stories, whether the sizes and layers in section 3 work for you, and any piece you would drop or join. Please draw nothing until the director has decided.
+## 7. How to deliver, once it is approved
+
+**One JSON file, nothing else.** It holds the message to Claude, the sheet and the list, so the director only has to pass on one file:
+
+```
+{ "batch": 17,
+  "message_to_claude": "everything Claude needs to know, in this field",
+  "assets": [ { "name": "b17.png", "base64": "...", "sha256": "...",
+    "sprites": [ { "slot": "place/landing/post", "x": 0, "y": 0, "width": 32, "height": 64,
+                   "frames": 8, "frame_ms": 160, "still_frame": 0 } ] } ],
+  "cup_centres": [ [x, y], ... twelve pairs, then the thirteenth ],
+  "preview": { "base64": "...", "reference_only": true } }
+```
+
+- x and y are pixels on the sheet; frames run from left to right; width and height are for one frame.
+- True pixel art, no upscaling, light from the top left, clean transparent edges with no pale or magenta leftovers, no text, no signature.
+- P3 is drawn at 176x96 and the game shows it twice as large.
+
+Pictures to match, in the public repository github.com/zamanegames/emberlight:
+
+| For | Look at |
+|---|---|
+| P1 | `game/px/b8/rock-64x64-v08.png` |
+| P2 | `game/px/amb15.png`, from x 768, y 0: eight frames of 32x32 |
+| L1, L3 | `art/source/batch-16/buildings-v16.png` (lamp) and `crossings-v16.png` (quay) |
+| C1 | `game/px/b8/statue-v08.png` |
+| S2 | `game/px/b6/river-47-v06.png` |
+| How it all looks together | `art/showcase/newland-v067.png` and `secrets-v068.png` |

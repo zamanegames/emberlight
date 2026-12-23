@@ -79,3 +79,5 @@ history. Do not write passwords, API keys, other credentials or personal details
 into files, commit messages, or issue text.
 
 Refer to the person in charge as "the director", never by name, in files and commit messages.
+
+**One file each way (the director, 23 December 2026).** Whatever passes between Claude and ChatGPT through the director is one single file that holds everything, the message included. Never a file plus a separate text.
