@@ -20,6 +20,7 @@ arena/<boss>/arch     64x64, over the middle of the north wall (optional)
 arena/<boss>/<thing>  a strip of 32 px wide frames, 32, 48 or 64 px high:
    twin/pillar  corve/reeds  brakka/hedge  aldous/rope  skarn/cairn  silk/shaft  gorm/flag  rust/colours  nhal/pane
    changes during a fight (v0.60, all in): corve/reeds-warn, -burning, -burnt  twin/pillar-cracking, -broken  hob/pool-draining, -dry  cinder/coal-hot
+   the last fight (v0.65, all in): oruun/quiet-star  bell-shadow  dream-thorns  dream-water  glass-crack  ground-fire, 128x32 each; fx/dream-bolt 256x128, fx/dream-bell 256x64
    (silk/shaft and gorm/flag must come with their den, or that arena stays in the old view)
 hero/<ranger|mage|warrior>/<m|f>/walk 576x256, slash 384x256, shoot 832x256, spellcast 448x256, hurt 384x64
    64x64 frames, rows up, left, down, right, feet at (32,58), empty hands. All six heroes are in since v0.57

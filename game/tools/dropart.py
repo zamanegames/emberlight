@@ -40,6 +40,8 @@ def slots(G):
         for f in a['f']:S[f'arena/{k}/{f}']=(f'arena {k}: {f}',lambda w,h:w%32==0 and h in(32,48,64),'strip of 32 px wide frames, 32, 48 or 64 px high')
     for s,h in {'corve/reeds-warn':32,'corve/reeds-burning':32,'corve/reeds-burnt':32,'twin/pillar-cracking':48,'twin/pillar-broken':48,'hob/pool-draining':32,'hob/pool-dry':32,'cinder/coal-hot':32}.items():
         S['arena/'+s]=(f'arena {s}: a change during the fight (px.js LOOKS)',lambda w,k,h=h:(w,k)==(128,h),f'128x{h}, four 32 px wide frames')
+    for s in ('quiet-star','bell-shadow','dream-thorns','dream-water','glass-crack','ground-fire'):S['arena/oruun/'+s]=(f'floor of the last fight: {s} (px.js drawWeave, drawFeats)',lambda w,h:(w,h)==(128,32),'128x32, four 32x32 frames, loop')
+    for s,z,t in (('dream-bolt',(256,128),'four 64x128 frames, foot at the bottom middle'),('dream-bell',(256,64),'four 64x64 frames, foot at the bottom middle')):S['fx/'+s]=(f'last fight, played once: {s} (px.js drawOnce)',lambda w,h,z=z:(w,h)==z,f'{z[0]}x{z[1]}, {t}')
     for i in ('stage1','stage2','stage3','stage4','hurt'):S[f'god/oruun/{i}']=(f'Oruun rising out of his lake: {i}',lambda w,h:(w,h)==(1280,256),'1280x256, four 320x256 frames, bottom edge = the waterline')
     S['icon-sheet']=('32 icons in one sheet (names: ICON_SHEET in art-load.js)',lambda w,h:(w,h)==(256,128),'256x128, 32x32 cells, 8 columns')
     return S
@@ -143,7 +145,7 @@ def main():
         f=a['slot'].replace('/','--')+'.png';open(D+'px/slots/'+f,'wb').write(a['_png']);e={'slot':a['slot'],'file':f};p=a['slot'].split('/')
         if p[0]=='foe':e['cell']=im.size[1]
         ms=a.get('frame_ms',a.get('ms'))
-        if ms and p[0] in('foe','arena'):e['ms']=ms
+        if ms and p[0] in('foe','arena','fx'):e['ms']=ms
         for q in('show','hands'):
             if a.get(q):e[q]=a[q]
         L[a['slot']]=e

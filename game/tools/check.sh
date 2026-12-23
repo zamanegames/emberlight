@@ -6,9 +6,9 @@ cd "$(dirname "$0")"; M=${1:-quick}; O=out/$M; rm -rf $O; mkdir -p $O
 r(){ n=$1; shift; s=$(date +%s); "$@" > $O/$n.txt 2>&1; c=$?; echo "$n exit $c $(( $(date +%s)-s ))s" >> $O/times.txt; }
 r syntax node --check game.js
 case $M in
-quick) (r sim node sim.js 2; r fights node fights.js 2)& (r views python3 viewcheck.py $O/views)& ;;
+quick) (r sim node sim.js 2; r fights node fights.js 2)& (r views python3 viewcheck.py $O/views; r menus python3 menus.py menus --walk)& ;;
 full)  (r sim node sim.js 24; for c in warrior ranger mage; do r sim_$c node sim.js 24 $c; done; r slow node sim.js 10 slow; r vslow node sim.js 6 vslow; r nobuild node sim.js 12 nobuild; r gentle node sim.js 6 gentle; r nightmare node sim.js 6 nightmare; r fights node fights.js 10)&
-       (r views python3 viewcheck.py $O/views; r firstplay python3 firstplay.py; r smoke python3 smoke.py; r fightthru python3 arena50.py . $O/arena cinder,twin 10)& ;;
+       (r views python3 viewcheck.py $O/views; r menus python3 menus.py menus --walk; r firstplay python3 firstplay.py; r smoke python3 smoke.py; r fightthru python3 arena50.py . $O/arena cinder,twin 10)& ;;
 class) r sim_$2 node sim.js 24 $2; ;;
 esac
 wait
@@ -18,6 +18,7 @@ wait
   [ -f $O/firstplay.txt ] && grep -H 'ERRORS' $O/firstplay.txt
   [ -f $O/smoke.txt ] && grep -hE 'ERRORS|FOLD CHECK' $O/smoke.txt | sort -u | cut -c1-400
   grep -hE '^FAIL|VIEWS PASS' $O/views.txt 2>/dev/null
+  grep -hA9 '^MENUS' $O/menus.txt 2>/dev/null
   grep -h '^FIGHTTHRU' $O/fightthru.txt 2>/dev/null
   # one verdict line
   B=""; grep -q 'exit [1-9]' $O/times.txt && B="$B $(grep 'exit [1-9]' $O/times.txt | cut -d' ' -f1 | paste -sd,)"

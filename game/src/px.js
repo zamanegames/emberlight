@@ -92,7 +92,7 @@
     /* any other boss's arena goes flat as soon as its painted floor is in the art list: arena/<boss>/den (one plate, 32 px a cell of its map),
        arena/<boss>/arch (optional) and arena/<boss>/<feature> (a strip of 32 px frames). Features without a drawing: lamps, pools and coals use the
        shared ones, upright things keep their older picture; flat ones (shaft, flag, rock) need a drawing or the arena stays 3D. */
-    const SA={};if(!window.NOFX)for(const e of window.ART_LIST||[])if(e.slot.slice(0,6)==='arena/'){const i=new Image();i.onload=()=>{SA[e.slot.slice(6)]=i;};i.src='px/slots/'+e.file;}
+    const SA={};if(!window.NOFX)for(const e of window.ART_LIST||[])if(e.slot.slice(0,6)==='arena/'||e.slot.slice(0,9)==='fx/dream-'){const i=new Image();i.onload=()=>{SA[e.slot.replace('arena/','')]=i;};i.src='px/slots/'+e.file;}
     /* Oruun's Bed in this view (needs arena/oruun/den, god/oruun/stage1 to stage4 and foe/oruun/idle in the art list; until then the older V2 view in world.js
        draws the last fight). The god rises behind the arena: each sheet is four 320x256 frames whose bottom edge is the waterline. */
     const GOD={},GODY=2*32;if(!window.NOFX)for(const e of window.ART_LIST||[])if(e.slot.slice(0,10)==='god/oruun/'){const i=new Image();i.onload=()=>{GOD[e.slot.slice(10)]=i;};i.src='px/slots/'+e.file;}
@@ -165,11 +165,15 @@
     /* v0.60: how a feature looks while a fight changes it: [first look, how long it plays in ms (0: until the state ends), then this look] */
     const LOOK=new WeakMap(),CRACKING=['pillar-cracking',0],LOOKS={'reeds!':['reeds-warn',0],burning:['reeds-burning',0],burnt:['reeds-burnt',0],'pillar!':CRACKING,rubble:['pillar-cracking',200,'pillar-broken'],pooldry:['pool-draining',420,'pool-dry'],'coals!':['coal-hot',0]};
     function featLook(f){const o=S.c.omen,k=f.k+(o&&o.k!=='god'&&o.c===f.c&&o.r===f.r?'!':'');let L=LOOK.get(f);if(!L||L.k!==k){L={k,t:clock*1000,n:LOOKS[k],once:k==='reeds!'};LOOK.set(f,L);}return L;}
+    /* v0.65 (batch 15): one 32 px frame of a floor strip of the last fight; false when its art is missing, then the code-drawn mark shows */
+    function dreamTile(n,x,y,t,seed,turn){const a=featOf('oruun',n);if(!a)return false;const k=Math.max(1,Math.floor(a.i.width/32)),i=STILL?0:(Math.floor(t*1000/a.ms)+(seed||0))%k;x=Math.round(x);y=Math.round(y);
+      if(turn){g.save();g.translate(x+32,y);g.rotate(Math.PI/2);g.drawImage(a.i,i*32,0,32,32,0,0,32,32);g.restore();}else g.drawImage(a.i,i*32,0,32,32,x,y,32,32);return true;}
     function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
       const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){if(f.used)continue;const L=featLook(f),d=t*1000-L.t,a=(L.n&&L.n[0]&&(!L.n[1]||d<L.n[1])&&featOf(bk,L.n[0]))||(L.n&&L.n[2]&&featOf(bk,L.n[2]))||featOf(bk,f.k);
         if(a){const n=Math.max(1,Math.floor(a.i.width/32)),hold=L.n&&L.n[1]&&d<L.n[1],i=STILL?0:hold?Math.min(n-1,Math.floor(d/(L.n[1]/n))):L.once?Math.min(n-1,Math.floor(d/a.ms)):L.n===CRACKING?Math.floor(t*5)%3:Math.floor(t*1000/a.ms)%n;
           g.drawImage(a.i,i*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}}
       for(const q of S.c.fires||[]){if(S.c.feat.some(f=>f.k==='burning'&&f.c===q.c&&f.r===q.r))continue;const x=q.c*TS-camX,y=q.r*TS-camY; // v0.60: ground on fire
+        if(dreamTile(q.k==='thorn'?'dream-thorns':'ground-fire',x,y,t,q.c+q.r*2))continue;
         if(q.k==='thorn'){const th=featOf('brakka','hedge');if(th)g.drawImage(th.i,0,0,32,th.i.height,Math.round(x),Math.round(y+32-th.i.height),32,th.i.height);continue;}
         g.fillStyle='rgba(60,16,6,.45)';g.beginPath();g.ellipse(x+16,y+20,14,9,0,0,7);g.fill();g.globalCompositeOperation='lighter';glow(g,x+16,y+16,20,'255,110,30',.4);g.globalCompositeOperation='source-over';
         for(let i=0;i<5;i++){const fx0=x+4+i*6,ph=t*9+i*2.1+q.c*3+q.r,h=(6+4*Math.sin(ph)+(i%2?4:0))|0,by=y+(i%2?27:22);for(let j=0;j<h;j++){const w=Math.max(1,Math.round((1-j/h)*5));g.fillStyle=j<h*.35?'#ffe890':j<h*.7?'#ff9a30':'#e04820';g.fillRect(Math.round(fx0-w/2+Math.sin(ph+j*.4)),by-j,w,1);}}}
@@ -393,17 +397,26 @@
     function drawWeave(t,dt){const o=S.c&&S.c.omen;
       if(!o||o.k!=='god')return;
       for(const p of o.parts){const pool=(p.k==='flood'||p.k==='spill')&&featOf('hob','pool');
-        if(p.k==='lull'){for(const q of p.quiet||[]){const x=q[0]*TS+16-camX,y=q[1]*TS+17-camY,pu=.6+.4*Math.sin(t*4+q[0]);g.globalCompositeOperation='lighter';glow(g,x,y,26,'255,230,150',.5*pu+.2);g.globalCompositeOperation='source-over';g.fillStyle='#fff4c0';for(const [a,b,w,h] of [[-1,-9,2,18],[-9,-1,18,2],[-4,-4,8,8]])g.fillRect(Math.round(x+a),Math.round(y+b),w,h);}continue;}
+        if(p.k==='lull'){for(const q of p.quiet||[]){if(featOf('oruun','quiet-star')){g.globalCompositeOperation='lighter';glow(g,q[0]*TS+16-camX,q[1]*TS+16-camY,24,'255,220,130',.35);g.globalCompositeOperation='source-over';dreamTile('quiet-star',q[0]*TS-camX,q[1]*TS-camY,t,q[0]);continue;}const x=q[0]*TS+16-camX,y=q[1]*TS+17-camY,pu=.6+.4*Math.sin(t*4+q[0]);g.globalCompositeOperation='lighter';glow(g,x,y,26,'255,230,150',.5*pu+.2);g.globalCompositeOperation='source-over';g.fillStyle='#fff4c0';for(const [a,b,w,h] of [[-1,-9,2,18],[-9,-1,18,2],[-4,-4,8,8]])g.fillRect(Math.round(x+a),Math.round(y+b),w,h);}continue;}
+        if((p.k==='bell'||p.k==='echo')&&featOf('oruun','bell-shadow')){for(const q of p.t)dreamTile('bell-shadow',q[0]*TS-camX,q[1]*TS-camY,t,0);continue;}
         if(p.k==='bell'||p.k==='echo'){const x=(p.at[0]+.5)*TS-camX,y=(p.at[1]+.6)*TS-camY,r=30+6*Math.sin(t*6);g.fillStyle='rgba(6,2,12,.45)';g.beginPath();g.ellipse(x,y,r,r*.55,0,0,7);g.fill();g.strokeStyle=p.k==='echo'?'rgba(232,216,255,.8)':'rgba(255,210,110,.8)';g.lineWidth=1;g.stroke();continue;}
+        const gx=p.k==='glass'&&featOf('oruun','glass-crack')?[p.at[0],2*S.c.ax-p.at[0],p.at[1],2*S.c.az-p.at[1]]:null;
         for(const q of p.t){const x=q[0]*TS-camX,y=q[1]*TS-camY;
+          if((p.k==='flood'||p.k==='spill')&&dreamTile('dream-water',x,y,t,q[0]+q[1]*3))continue;
+          if(gx){if(q[1]===gx[2]||q[1]===gx[3])dreamTile('glass-crack',x,y,t,0);if(q[0]===gx[0]||q[0]===gx[1])dreamTile('glass-crack',x,y,t,0,true);continue;} // along the row, turned for the column
           if(pool){g.globalAlpha=.8;g.drawImage(pool.i,(STILL?0:Math.floor(t*1000/pool.ms+q[0])%Math.max(1,Math.floor(pool.i.width/32)))*32,0,32,pool.i.height,Math.round(x),Math.round(y+32-pool.i.height),32,pool.i.height);g.globalAlpha=1;
             if(!STILL&&hsh(q[0],q[1],Math.floor(t*7))>.8){g.fillStyle='#e8fbff';g.fillRect(Math.round(x+6+hsh(q[0],q[1],Math.floor(t*7)+1)*20),Math.round(y+8+hsh(q[1],q[0],Math.floor(t*7))*16),3,1);}}
           else{const pu=.55+.45*Math.sin(t*6+q[0]+q[1]);for(let i=0;i<8;i++){const a=hsh(q[0]*9+i,q[1],5)*8-4,b=hsh(q[0],q[1]*9+i,6)*8-4;g.fillStyle='#120604';g.fillRect(Math.round(x+i*4),Math.round(y+15+a),5,3);g.fillRect(Math.round(x+15+b),Math.round(y+i*4),3,5);g.fillStyle=`rgba(255,150,50,${pu.toFixed(2)})`;g.fillRect(Math.round(x+i*4),Math.round(y+16+a),4,1);g.fillRect(Math.round(x+16+b),Math.round(y+i*4),1,4);}}}}}
-    function drawBolts(dt){if(!bolts.length)return;g.globalCompositeOperation='lighter';for(const b of bolts){b.t+=dt/.5;if(b.t<0||b.t>=1||Math.floor(b.t*9)%3===2)continue;const x=b.x-camX,y=b.y-camY;let px=x+(hsh(b.x,b.y,1)-.5)*30,py=y-170;g.strokeStyle=`rgba(190,235,255,${(1-b.t).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.moveTo(px,py);for(let i=1;i<=8;i++){px=i===8?x:x+(hsh(b.x+i,b.y,Math.floor(b.t*9))-.5)*26;py=y-170+i*21.2;g.lineTo(px,py);}g.stroke();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();glow(g,x,y,26,'170,225,255',(1-b.t));}
+    /* v0.65: the ghostly bell and the lightning of the last fight, each played once with its foot on the tile. Reduced motion: one still picture */
+    let onces=[];const onceArt=n=>SA['fx/'+n];
+    const playOnce=(n,c,r,wait)=>{if(!onceArt(n))return false;onces.push({n,x:(c+.5)*TS,y:(r+1)*TS-5,t:-(wait||0)});return true;};
+    function drawOnce(dt){for(const o of onces){o.t+=dt;const im=onceArt(o.n),e=SLOT('fx/'+o.n),h=im.height,w=64,n=Math.floor(im.width/w),ms=(e&&e.ms||80)/1000;o.end=o.t>=n*ms;if(o.t<0||o.end)continue;const i=STILL?1:Math.floor(o.t/ms);
+        g.drawImage(im,i*w,0,w,h,Math.round(o.x-camX-w/2),Math.round(o.y-camY-h),w,h);}onces=onces.filter(o=>!o.end);}
+    function drawBolts(dt){drawOnce(dt);if(!bolts.length)return;g.globalCompositeOperation='lighter';for(const b of bolts){b.t+=dt/.5;if(b.t<0||b.t>=1||Math.floor(b.t*9)%3===2)continue;const x=b.x-camX,y=b.y-camY;let px=x+(hsh(b.x,b.y,1)-.5)*30,py=y-170;g.strokeStyle=`rgba(190,235,255,${(1-b.t).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.moveTo(px,py);for(let i=1;i<=8;i++){px=i===8?x:x+(hsh(b.x+i,b.y,Math.floor(b.t*9))-.5)*26;py=y-170+i*21.2;g.lineTo(px,py);}g.stroke();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();glow(g,x,y,26,'170,225,255',(1-b.t));}
       g.globalCompositeOperation='source-over';g.lineWidth=1;bolts=bolts.filter(b=>b.t<1);}
     function ev(f){if(!on)return;const F=fpos();ev13(f);
-      if(f.type==='weavefall'){const k=f.val.k;shake=Math.max(shake,k==='lull'?5:11);flash=Math.max(flash,k==='flood'||k==='spill'?.4:.2);if(k==='flood'||k==='spill')f.val.t.forEach((p,i)=>{if(i%2===0)bolts.push({x:(p[0]+.5)*TS,y:(p[1]+.6)*TS,t:-(i%5)*.12});});
-        else if(k==='bell'||k==='echo'){const x=(f.val.at[0]+.5)*TS,y=(f.val.at[1]+.6)*TS;rings.push({x,y,t:-.4,d:.55,r:60,col:k==='echo'?'232,216,255':'255,210,110'});rings.push({x,y,t:-.6,d:.55,r:38,col:'255,255,255'});}
+      if(f.type==='weavefall'){const k=f.val.k;shake=Math.max(shake,k==='lull'?5:11);flash=Math.max(flash,k==='flood'||k==='spill'?.4:.2);if((k==='flood'||k==='spill')&&onceArt('dream-bolt'))(k==='flood'&&f.val.from||f.val.t.filter((_,i)=>i%4===0)).slice(0,6).forEach((p,i)=>playOnce('dream-bolt',p[0],p[1],i*.07));else if(k==='flood'||k==='spill')f.val.t.forEach((p,i)=>{if(i%2===0)bolts.push({x:(p[0]+.5)*TS,y:(p[1]+.6)*TS,t:-(i%5)*.12});});
+        else if(k==='bell'||k==='echo'){playOnce('dream-bell',f.val.at[0],f.val.at[1]);const x=(f.val.at[0]+.5)*TS,y=(f.val.at[1]+.6)*TS;rings.push({x,y,t:-.4,d:.55,r:60,col:k==='echo'?'232,216,255':'255,210,110'});rings.push({x,y,t:-.6,d:.55,r:38,col:'255,255,255'});}
         else if(k==='lull')rings.push({x:F[0],y:F[1],t:0,d:.9,r:230,col:'220,132,230'});}
       if(f.who==='hero'&&(f.type==='windup'||f.type==='lunge')&&H.act<0){H.act=0;const dx=F[0]-H.x,dy=F[1]-H.y;H.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2);}
       if(f.type==='shoot'&&!FX8.shot(f.val,f.who)){const me=f.who==='hero',a=me?[H.x,H.y-30]:[F[0],F[1]-F[2]*20],b=me?[F[0],F[1]-F[2]*18]:[H.x,H.y-26];projs.push({k:f.val,x0:a[0],y0:a[1],x1:b[0],y1:b[1],t:0,d:f.val==='arrow'||f.val==='stone'?.16:.26});}

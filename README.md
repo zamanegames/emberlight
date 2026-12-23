@@ -1,3 +1,5 @@
+<p align="center"><img src="art/showcase/oruun-v065.png" alt="Version 0.65: drawn floor marks in the last fight" width="100%"></p>
+<p align="center"><sub>The last fight with batch 15, captured from version 0.65.</sub></p>
 <p align="center"><img src="art/showcase/menus-v063.png" alt="Version 0.63: the map and seven menus after the clean-up" width="100%"></p>
 <p align="center"><sub>The new menus and navigation, captured from version 0.63.</sub></p>
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
@@ -41,40 +43,21 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.63** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.65** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.63)
+## Where we are now (23 December 2026, v0.65)
 
 | Area | Status |
 |---|---|
-| Valley, 12 demigods and Oruun, quests, loot, talents, village | ✅ Playable, improved by daily development runs |
-| Surface map and surface fights in pixel art | ✅ Done |
-| Our own art: cottage, trees, 12 weapons (batch 1) | ✅ In the game |
-| Our own art: monsters, champions, quest bosses, village buildings, deep floor and walls, icons, title, Mothling flutter (batches 02 and 03) | ✅ Approved and in the game ([02](art/batch-02-integration.md), [03](art/batch-03-integration.md)) |
-| Our own art: villagers, interface frames, meters, icons, cave floor edges (batch 04) | ✅ In the game ([04](art/batch-04-integration.md)) |
-| Movement and Deep scenery (batch 05): villager and monster idles, Mothling attack and hurt, deep props, stairs, moss, wall corners | 🟡 In the game, not yet play-tested ([05](art/batch-05-integration.md)) |
-| Male Warrior, ground, water, bridge, shore details, villager walks (batch 06) | 🟡 In the game, not yet play-tested ([06](art/batch-06-integration.md)) |
-| Class special attacks: Warrior's Heavy, Ranger's Pinning shot, Mage's Spellburst | ✅ All three in the game (v0.56) |
-| Character, path and talent screens in Dark Walnut and Antique Brass (v0.56) | 🟡 In the game; not checked on a phone |
-| Boss moves that use the arena: Corve's fire arrow, Cinder's raked coal, the Twin breaking a pillar, Hob's drying pool (v0.60); Oruun weaves the tricks of all twelve demigods (v0.61) | ✅ Full balance test and browser tests passed; not checked on a phone |
-| Menus and navigation: one slim top line, one fixed tab bar, short lists you tap to read (v0.63) | ✅ Browser tests passed; not checked on a phone |
-| Nine repainted arenas and eight changing features (batch 14, v0.60) | 🟡 In the game; not checked on a phone ([14](art/batch-14-integration.md)) |
-| Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
-| Vessa, Hob and Cinder with animation, fight effects, monster attacks, village and nature scenery, earned landmarks (batch 08) | 🟡 In the game, not yet play-tested ([08](art/batch-08-integration.md)) |
-| Flat arenas for Vessa, Hob and Cinder, with animated lamps, pools and coals, and a redrawn hedge (batch 09) | 🟡 In the game, not yet play-tested ([09](art/batch-09-integration.md)) |
-| Art list: new drawings drop in by slot, with no code changes (v0.48) | 🟡 Built; no real delivery through it yet |
-| Title screen "Emberfall at Dusk" (v0.49) | 🟡 In the game, both button states captured; not checked on a phone |
-| The Ranger's Pinning shot (v0.50) | ✅ Full test passed |
-| Dark Walnut and Antique Brass interface (v0.51) | 🟡 In the game, quick test passed; not checked on a phone |
-| Painted Warrior woman and Pinning shot icon (v0.52) | 🟡 In the game, quick test passed; not checked on a phone |
-| All six heroes in our own art (v0.57) | 🟡 In the game; not checked on a phone |
-| All 12 demigods and their arenas, and the champions' attacks, in our own art (v0.57) | 🟡 In the game; not checked on a phone |
-| 45 drawn fight effects (v0.58) | 🟡 In the game; not checked on a phone |
-| Oruun and the last fight, and 32 new icons (v0.59) | 🟡 In the game; not checked on a phone |
+| Valley, 12 demigods and Oruun, quests, loot, talents, village | ✅ Playable |
+| Class special attacks: Heavy, Pinning shot, Spellburst | ✅ In the game |
+| Boss moves that use the arena; Oruun weaves the tricks of all twelve demigods | ✅ In the game |
+| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 15) | ✅ In the game; reports in [`art/`](art/) |
+| Menus and navigation | ✅ In the game, tested by tapping every tab |
+| A warning when the game cannot be saved | ✅ In the game (v0.65) |
+| Quests with a choice or someone to protect; rare loot moments; the Stir reaching Rising once | ⏳ Next |
 
-**Next art:** the main pictures are complete. Smaller pieces follow with new game features.
-
-**Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
+**Tested:** every version with bots and in a phone-sized browser. **Not tested:** nothing since v0.43 has been checked on a real phone.
 
 ## The art
 

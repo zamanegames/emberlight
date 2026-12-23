@@ -61,7 +61,7 @@ function render(){
   if(world)world.sync();
   try{
     if(S.screen==='ending'||S.screen==='title'){if(S.screen==='ending')localStorage.removeItem(SAVE);}
-    else localStorage.setItem(SAVE,JSON.stringify(S));
+    else save();
   }catch(e){}
 }
 

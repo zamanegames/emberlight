@@ -196,3 +196,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Design or implementation updates:** team and rules in `AI_WORKFLOW.md`; briefs for the ChatGPT agents in `docs/code-review-guide.md` and `docs/next-art-order.md`.
 - **Questions / blockers:** nothing since v0.43 has been checked on a real phone.
 - **Next:** batch 15 (floor marks for Oruun's fight); even out the Ranger; quests with a choice; loot moments.
+
+## 2026-12-23, afternoon
+
+- **Focus / task:** batch 15 and the first code review (v0.65); the daily run's v0.64 saved here first.
+- **Progress / outcome:** all eight pictures in the last fight; a failed save is announced; menus tested by tapping; outdated pages corrected. Outcome of every review finding: `notes/CODE_REVIEWS.md`.
+- **Questions / blockers:** the director decides on the ambient strips and the Emberfall map concept. A real phone check is still open.
+- **Next:** the Stir reaching Rising once; quests with a choice; loot moments.

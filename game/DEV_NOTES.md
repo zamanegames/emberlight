@@ -325,3 +325,9 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - sim.js: three trips on one stair in one turn make the bot wait a turn (the rare freeze at d 30,11; not seen in 120 games this morning). The summary prints "stair waits" when it happens.
 - world.js overlay: a netted foe (rooted) cannot step, so its red danger tiles are its reach only.
 - check.sh full plays Cinder and the Twin 10 turns with each class (arena50.py DIR OUT bosses turns) and fails on any button below 800 px: `fightthru`.
+
+## v0.65: batch 15 and the first code review
+- px.js: dreamTile() draws a floor strip from arena/oruun/* in any arena (cracks turned for columns); playOnce/drawOnce play fx/dream-bolt and fx/dream-bell. Each falls back to the code-drawn mark if its art is missing. dropart.py knows the eight slots and keeps frame_ms for fx/.
+- save() is the only place that writes the save; it returns false on failure and shows #unsaved. render() uses it too.
+- menus.py taps the real controls (44 steps, `--walk`), checks where each tap lands, and forces one failed save. It runs in check.sh quick and full.
+- To film a strike, play a real turn (act('guard')): calling omenFall() and render() alone does not play the queued effects.

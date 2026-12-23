@@ -35,7 +35,7 @@ At most ten findings, worst first. For each:
 - **Suggested fix**, as small as possible.
 - **How sure you are:** confirmed by running it, or read only.
 
-End with the commit you read. If you found nothing serious, say that; do not fill the list. Check earlier findings first and do not repeat one that is fixed.
+End with the commit you read. If you found nothing serious, say that; do not fill the list. Check [`../notes/CODE_REVIEWS.md`](../notes/CODE_REVIEWS.md) first: it says what became of earlier findings. Do not repeat one that is settled.
 
 ## Not faults
 

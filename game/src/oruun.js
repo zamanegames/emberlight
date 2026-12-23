@@ -41,7 +41,7 @@ function weaveSet(ks,mem){const c=S.c;if(!c||c.hp<=0||S.hp<=0)return;
 const weaveHits=(o,x,z)=>o.parts.some(p=>p.t.some(q=>q[0]===x&&q[1]===z));
 function weaveFall(o){const c=S.c,hits=o.parts.filter(p=>p.t.some(q=>q[0]===c.hx&&q[1]===c.hz));let next=[],mem=null;
   c.brace=0;
-  for(const p of o.parts){fx('weavefall','foe',{k:p.k,t:p.t,at:p.at});fxT+=p===o.parts[0]?460:260;
+  for(const p of o.parts){fx('weavefall','foe',{k:p.k,t:p.t,at:p.at,from:p.from});fxT+=p===o.parts[0]?460:260;
     if(p.k==='bell'||p.k==='glass'){const kind=p.k==='bell'?'thorn':'fire';for(const [x,z] of p.t){if(x===c.fx&&z===c.fz)continue;c.fires=(c.fires||[]).filter(f=>!(f.c===x&&f.r===z));c.fires.push({c:x,r:z,n:3,k:kind});}}
     if(p.k==='bell')next.push('echo');if(p.k==='flood'){next.push('spill');mem=p;}}
   if(hits.length){const d=Math.max(4,Math.round((c.atk+12+5*(hits.length-1))*(c.guard?.6:1))-S.def),k=hits[0].k;S.hp-=d;c.scorch=true;S.flags.woven=(S.flags.woven||0)+1;fx('hit','hero',d);fxT+=220;

@@ -85,3 +85,4 @@
 #app[data-mn] .tweb .trow,#app[data-mn] .tweb>p.dim.sm{display:none}
 #app[data-mn] #main>.panel.tweb{padding:0}
 .mempty{display:flex;align-items:center;gap:10px;padding:9px;opacity:.75;border-style:dashed}.mempty img{width:32px;height:32px;opacity:.5;image-rendering:pixelated}.mempty span{display:flex;flex-direction:column;font-size:14px;color:#cbb594}.mempty b{font:700 16px/1.2 EFHead,Georgia,serif}.mempty :is(em,small){font-style:normal}
+#unsaved{margin:0;padding:5px 10px;background:#7a2414;color:#fff0d8;font:14px/1.25 EF11,sans-serif;text-align:center;flex:none}#unsaved[hidden]{display:none}

@@ -1,0 +1,109 @@
+{
+ "batch": "15",
+ "assets": [
+  {
+   "slot": "arena/oruun/quiet-star",
+   "name": "quiet-star.png",
+   "frame_ms": 130,
+   "frames": 4,
+   "cell": [
+    32,
+    32
+   ],
+   "mode": "loop",
+   "bytes": 654,
+   "sha256": "b3c791a1b0c96ee5dc87521eefb6aa3e32bc79349b5184cc4126aa994da0b6bc"
+  },
+  {
+   "slot": "arena/oruun/bell-shadow",
+   "name": "bell-shadow.png",
+   "frame_ms": 150,
+   "frames": 4,
+   "cell": [
+    32,
+    32
+   ],
+   "mode": "loop",
+   "bytes": 611,
+   "sha256": "71b40adc6034e074796d73302df43bd2f34995458ea33e7acaefaf717504b8b5"
+  },
+  {
+   "slot": "arena/oruun/dream-thorns",
+   "name": "dream-thorns.png",
+   "frame_ms": 135,
+   "frames": 4,
+   "cell": [
+    32,
+    32
+   ],
+   "mode": "loop",
+   "bytes": 577,
+   "sha256": "7585bede122070aa3b9ff5f1a5c9826efa7b98e8bd092e6c5f4250a933891808"
+  },
+  {
+   "slot": "arena/oruun/dream-water",
+   "name": "dream-water.png",
+   "frame_ms": 95,
+   "frames": 4,
+   "cell": [
+    32,
+    32
+   ],
+   "mode": "loop",
+   "bytes": 1964,
+   "sha256": "7d33be82552c2d82379a3bcc869670a6ab11afed3a4d07ae23d2d95d97305130"
+  },
+  {
+   "slot": "arena/oruun/glass-crack",
+   "name": "glass-crack.png",
+   "frame_ms": 125,
+   "frames": 4,
+   "cell": [
+    32,
+    32
+   ],
+   "mode": "loop",
+   "bytes": 542,
+   "sha256": "d9a790f990d2866c3b90d5ee27c7aab1df6355e68411260ebdfd287bc68e84ec"
+  },
+  {
+   "slot": "arena/oruun/ground-fire",
+   "name": "ground-fire.png",
+   "frame_ms": 80,
+   "frames": 4,
+   "cell": [
+    32,
+    32
+   ],
+   "mode": "loop",
+   "bytes": 991,
+   "sha256": "05df24c09794a8c9c03ac12e3c90504959c4374b07784c8d98aac424d7224c5d"
+  },
+  {
+   "slot": "fx/dream-bolt",
+   "name": "dream-bolt.png",
+   "frame_ms": 65,
+   "frames": 4,
+   "cell": [
+    64,
+    128
+   ],
+   "mode": "once",
+   "bytes": 2925,
+   "sha256": "b021a57b89a87d1b138135edad2fec8bf3e3448247c80183d902680e1e62f5f4"
+  },
+  {
+   "slot": "fx/dream-bell",
+   "name": "dream-bell.png",
+   "frame_ms": 95,
+   "frames": 4,
+   "cell": [
+    64,
+    64
+   ],
+   "mode": "once",
+   "bytes": 1290,
+   "sha256": "43fbf1ebcd24362cd53d405a81f5182d2ca9a4b1dcbc11c40bab41cff04c53e0"
+  }
+ ]
+}
