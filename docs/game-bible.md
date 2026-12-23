@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.56 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.60 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -206,17 +206,17 @@ A fight with a demigod, a crowned champion or Oruun loads that boss's own arena:
 
 - Lamps (Vessa): two lamp posts, solid; standing within 1 tile (diagonals count) of one makes Dust Veil fail: the blow lands. v0.27: so does Vessa standing beside one, and she drifts to a lamp to strike. Thorn walls (Brakka): six, solid, block sight; his Briar Coat grows only beside one and he walks back to one for it; fire on him burns the walls beside him (3 damage each, the coat ends); his heavy blow at a hero beside a wall lands at half and tears it out; a hero beside a wall when the coat grows is lashed for 7 less defense. Pools (Hob): two pool tiles; ending a round in one he heals 2 and is soaked (lightning x2); he moves to a free pool when he can; you can stand in one to deny it. Pools count as water (put out fire).
 - Vessa, the Moth-Mother: Beside a lamp, you or she, her dust cannot hide her.
-- Hob Mire, the Drowned Son: He drinks from his two pools, +2 a round: stand in one and he cannot. The dry hummock is high ground for bow and spell.
-- Maudie Cinder: She walks into her coals to feed, +2 a round. Water puts a coal out: soak her in one, or use the butts.
+- Hob Mire, the Drowned Son: He drinks from his pools, +2 a round. Stand in one: he drains it dry. The dry hummock is high ground for bow and spell.
+- Maudie Cinder: She walks into her coals to feed, +2 a round. Water puts a coal out: soak her in one, or use the butts. A coal that glows white is raked at you: leave the red tiles.
 - Brakka Thornhide: Fire on him burns the hedge walls beside him. By a wall when he swings hard: it takes half, and he tears it out. Not while he grows thorns: then they lash.
 - Saint Aldous the Hollow: His toll carries two tiles in here. Beside a rope when it falls: the tower answers, and he is rung. Once rung he goes for your rope. He cuts ropes: red tiles, then the bell.
 - Skarn Stormcrow: Behind a cairn his lightning cannot find you, nor your shots him. From a ledge you see over the cairns. So does he.
 - The Rust Knight: Under a standard when he settles, your blade goes in unanswered. Then he cuts down any standard you run to. His shield turns arrows and spells while he waits.
-- Corve the Huntsman: A reed stand hides you once: no pin, and a blow out of it is an Opening.
+- Corve the Huntsman: A reed stand hides you once: no pin, and a blow out of it is an Opening. He sets stands alight: leave the red tiles.
 - Mother Silk: In daylight her web binds nothing and lands softer. Then she spins that well shut.
 - Gorm the Root-King: On a flagstone his quake lands at half. Then his roots drag you off the stone, toward him.
 - Nhal, the Glass Saint: She catches the weapon you strike with: for two turns it comes back. Change weapons, or stand by a pane: it takes it once and bursts.
-- The Twin in the Quarry: Its second blow strikes a pillar beside you instead, and cracks it. The ledges are high ground for bow and spell.
+- The Twin in the Quarry: Its second blow strikes a pillar beside you instead, and cracks it. A pillar that shines will break first: use another. The ledges are high ground for bow and spell.
 - Hunting (v0.16, v0.19 champions only): a crowned champion that cannot reach you gains a Hunt stack (max 3: +1 fight move, +20% next blow). Demigods do not hunt. Scars were removed in v0.19: every boss starts every fight fresh.
 
 ## Character creation (v0.19)
@@ -581,6 +581,9 @@ Hidden until found: when you walk within 4 tiles motes rise from the spot; walk 
 | The old skeps | living | s 1,23 | Behind the last apple trees, three straw skeps sit on a plank, half sunk in nettles. They should be empty. They are humming. Wenna's mother kept bees here before the lamps went out, (hero), and nobody ever told the bees.The comb is heavy and dark gold. You take a piece and leave the rest. They let you. |
 | The Gate-warden's cell | loot | d 12,9 | Halfway down the west walk, the wall has a door in it, iron, rusted to the frame. It gives on the third shove, (hero). A cell: a cot, a peg, a slate of names with every name struck through but one, and his own at the bottom, not struck. "Kept the road. Kept the lamp. Waited."On the peg hang three rings on a cord: one scratched with an axe, one with a bow, one with an eye. You take yours. The other two you leave for whoever comes next. |
 | The children's wall | story | d 17,25 | Low down on the wall, at the height a child would reach: chalk. A big face asleep in a lake, drawn round and round until the chalk ran out. Twelve small people round it holding hands, each with a mouth drawn open, singing. Under them, in careful letters: THE TWELVE SING HIM DOWN.Someone has rubbed out three of the twelve and drawn them again, crooked and with teeth. At the very edge, smaller, a thirteenth with a lamp and no face. Under that, in a grown-up's hand: whoever comes.You find you know the tune they were singing, (hero). You hum it on the way out. |
+
+## The arenas turn on you (v0.60)
+Warned the turn before with a chip, a sound and red tiles. Corve: after a plain or heavy blow he sights a fire arrow on the reed stand nearest you; it and the four tiles round it burn 2 turns. Maudie Cinder: after a plain blow a coal within 4 tiles of you glows white; the tiles round it burn 2 turns. The Twin: once a fight, while all four pillars stand, it breaks the pillar beside you before the echo. Hob Mire: the pool you end a turn in runs dry, and he drinks 6 from it. Oruun: at 75, 50 and 25% a child climbs out (40 health, +16 a stage), keeps between you and him, takes blows aimed at him while it is nearer to you, and claws. Lightning, quakes and a falling bell go over it.
 
 ## Stands in front of a hurt friend (v0.36)
 When a brood monster (not a champion, a story boss or a Nightmare, never in your first fight) drops to 40% health or less and another of its own kind stands within 3 tiles of you (or the one it called is already beside you), that one steps in front of it, once a fight ("steps in front!", footfalls and a scrape, chip "Guards its hurt mate"). The hurt one limps back, grey, onto the tile its brood-mate left; the brood-mate fights you fresh (stepping in is its turn). When it falls, the hurt one is cornered and fights on with the health it had (it cannot run). A net or a snare on the hurt one keeps it in front. The foe bar shows a small mark for each of its kind within 7 tiles (red: coming to help; grey: the hurt one behind).

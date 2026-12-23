@@ -38,6 +38,8 @@ def slots(G):
         z=(a['w']*32,a['h']*32);S[f'arena/{k}/den']=(f'arena {k}: the painted floor and walls',lambda w,h,z=z:(w,h)==z,f'{z[0]}x{z[1]}, one plate over the map in arenas.js')
         S[f'arena/{k}/arch']=(f'arena {k}: arch over the north wall',lambda w,h:w%2==0 and w<=160 and h<=96,'64x64 usual')
         for f in a['f']:S[f'arena/{k}/{f}']=(f'arena {k}: {f}',lambda w,h:w%32==0 and h in(32,48,64),'strip of 32 px wide frames, 32, 48 or 64 px high')
+    for s,h in {'corve/reeds-warn':32,'corve/reeds-burning':32,'corve/reeds-burnt':32,'twin/pillar-cracking':48,'twin/pillar-broken':48,'hob/pool-draining':32,'hob/pool-dry':32,'cinder/coal-hot':32}.items():
+        S['arena/'+s]=(f'arena {s}: a change during the fight (px.js LOOKS)',lambda w,k,h=h:(w,k)==(128,h),f'128x{h}, four 32 px wide frames')
     for i in ('stage1','stage2','stage3','stage4','hurt'):S[f'god/oruun/{i}']=(f'Oruun rising out of his lake: {i}',lambda w,h:(w,h)==(1280,256),'1280x256, four 320x256 frames, bottom edge = the waterline')
     S['icon-sheet']=('32 icons in one sheet (names: ICON_SHEET in art-load.js)',lambda w,h:(w,h)==(256,128),'256x128, 32x32 cells, 8 columns')
     return S

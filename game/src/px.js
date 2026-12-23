@@ -76,7 +76,7 @@
       const ff=B6.fireflies;if(ff&&NK>0){g.globalAlpha=Math.min(1,NK);for(const s of shore)if(s.n==='sedge'&&onScreen(s.c,s.r)&&hsh(s.c,s.r,66)<.45)cellOf(ff,(ph+s.r)%8,64,64,s.c*TS-16-camX,s.r*TS-24-camY);g.globalAlpha=1;}
       const lf=B6['falling-leaf'];if(lf)for(const p of props)if(p.f==='tree'&&onScreen(p.c,p.r)&&(isW(p.c+1,p.r)||isW(p.c-1,p.r)||isW(p.c,p.r+1))){const f=once(t,p.c,p.r,9,14);if(f>=0)cellOf(lf,f,32,32,p.c*TS-camX,p.r*TS-28+f*4-camY);}}
     /* ---- batch 07 (ChatGPT, 22 Dec): the Deep and the champions' dens in the flat view, px/b7/. Art only: layout, sight and rules stay in the game's own code. ---- */
-    const B7={},B7N=["greywing-stone","greywing-wall","greywing-props","greywing-arch","greywing-den","bloated-stone","bloated-wall","bloated-props","bloated-arch","bloated-den","bramblejack-stone","bramblejack-wall","bramblejack-props","bramblejack-arch","bramblejack-den","cairn-stone","cairn-wall","cairn-props","cairn-arch","cairn-den","gravedigger-stone","gravedigger-wall","gravedigger-props","gravedigger-arch","gravedigger-den","weaver-stone","weaver-wall","weaver-props","weaver-arch","weaver-den","deep-stone","deep-wall","flame","feature-coals","feature-shard","feature-rock","deep-crystal","deep-water","deep-trim","tactics"];
+    const B7={},B7N=["greywing-arch","greywing-den","bloated-arch","bloated-den","bramblejack-arch","bramblejack-den","cairn-arch","cairn-den","gravedigger-arch","gravedigger-den","weaver-arch","weaver-den","deep-stone","deep-wall","flame","feature-coals","feature-shard","feature-rock","deep-crystal","deep-water","deep-trim","tactics"];
     if(!window.NOFX)B7N.forEach(n=>{const i=new Image();i.onload=()=>{B7[n]=i;};i.src=SRC('b7/'+n,'px/b7/'+n+'.png');});
     const DEEPNEED=['deep-stone','deep-wall','deep-trim','deep-water','deep-crystal','tactics','feature-coals','feature-shard','feature-rock'];
     const DEEPB5=['ascent','glow-moss-1','glow-moss-2','glow-moss-3','deep-column','deep-rock','deep-mushrooms','deep-web-gate','deep-rubble'];
@@ -162,8 +162,17 @@
       const im=ART.img['b5:'+DEEPUP[p.k]];g.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height));}
     /* a fight's live features: coals, the high rock, the ember shard. Spent ones are not drawn. */
     const FEATART={coals:'feature-coals',rock:'feature-rock',shard:'feature-shard'};
+    /* v0.60: how a feature looks while a fight changes it: [first look, how long it plays in ms (0: until the state ends), then this look] */
+    const LOOK=new WeakMap(),CRACKING=['pillar-cracking',0],LOOKS={'reeds!':['reeds-warn',0],burning:['reeds-burning',0],burnt:['reeds-burnt',0],'pillar!':CRACKING,rubble:['pillar-cracking',200,'pillar-broken'],pooldry:['pool-draining',420,'pool-dry'],'coals!':['coal-hot',0]};
+    function featLook(f){const o=S.c.omen,k=f.k+(o&&o.k!=='kid'&&o.c===f.c&&o.r===f.r?'!':'');let L=LOOK.get(f);if(!L||L.k!==k){L={k,t:clock*1000,n:LOOKS[k],once:k==='reeds!'};LOOK.set(f,L);}return L;}
     function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
-      const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){const a=!f.used&&featOf(bk,f.k);if(a)g.drawImage(a.i,(STILL?0:Math.floor(t*1000/a.ms)%Math.max(1,Math.floor(a.i.width/32)))*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}return;}
+      const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){if(f.used)continue;const L=featLook(f),d=t*1000-L.t,a=(L.n&&L.n[0]&&(!L.n[1]||d<L.n[1])&&featOf(bk,L.n[0]))||(L.n&&L.n[2]&&featOf(bk,L.n[2]))||featOf(bk,f.k);
+        if(a){const n=Math.max(1,Math.floor(a.i.width/32)),hold=L.n&&L.n[1]&&d<L.n[1],i=STILL?0:hold?Math.min(n-1,Math.floor(d/(L.n[1]/n))):L.once?Math.min(n-1,Math.floor(d/a.ms)):L.n===CRACKING?Math.floor(t*5)%3:Math.floor(t*1000/a.ms)%n;
+          g.drawImage(a.i,i*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}}
+      for(const q of S.c.fires||[]){if(S.c.feat.some(f=>f.k==='burning'&&f.c===q.c&&f.r===q.r))continue;const x=q.c*TS-camX,y=q.r*TS-camY; // v0.60: ground on fire
+        g.fillStyle='rgba(60,16,6,.45)';g.beginPath();g.ellipse(x+16,y+20,14,9,0,0,7);g.fill();g.globalCompositeOperation='lighter';glow(g,x+16,y+16,20,'255,110,30',.4);g.globalCompositeOperation='source-over';
+        for(let i=0;i<5;i++){const fx0=x+4+i*6,ph=t*9+i*2.1+q.c*3+q.r,h=(6+4*Math.sin(ph)+(i%2?4:0))|0,by=y+(i%2?27:22);for(let j=0;j<h;j++){const w=Math.max(1,Math.round((1-j/h)*5));g.fillStyle=j<h*.35?'#ffe890':j<h*.7?'#ff9a30':'#e04820';g.fillRect(Math.round(fx0-w/2+Math.sin(ph+j*.4)),by-j,w,1);}}}
+      return;}
       for(const f of F){const im=!f.used&&B7[FEATART[f.k]];if(!im)continue;strip(im,STILL?0:Math.floor(t/.14)%(im.width/32),f.c*TS-camX,f.r*TS-camY);}}
     /* the den: one painted plate 15x10 tiles at map cell 9,11, the arch over its north wall and two braziers */
     function drawDen(key,t,dt){const X=9*TS-camX,Y=11*TS-camY,fl=B7.flame;
@@ -174,7 +183,8 @@
     /* move and danger tiles as corner marks: danger first, then where you can step */
     function drawMarks(){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,im=B7.tactics;
       for(let i=0;i<p.length;i+=12){const x=Math.floor(p[i])*TS-camX,y=Math.floor(p[i+2])*TS-camY;if(x<-TS||y<-TS||x>BW||y>BH)continue;
-        const G=cl[i+1],B=cl[i+2],move=B>.5||G>.35&&G<.6,danger=G<.6;
+        const G=cl[i+1],B=cl[i+2];if(G<.19&&B<.07){const pu=.5+.5*Math.sin(clock*5);g.fillStyle=`rgba(210,30,14,${(.26+.16*pu).toFixed(2)})`;g.fillRect(x+1,y+1,30,30);g.fillStyle=`rgba(255,96,60,${(.6+.4*pu).toFixed(2)})`;g.fillRect(x+1,y+1,30,1);g.fillRect(x+1,y+30,30,1);g.fillRect(x+1,y+1,1,30);g.fillRect(x+30,y+1,1,30);continue;} // v0.60: something lands here next turn, or it burns
+        const move=B>.5||G>.35&&G<.6,danger=G<.6;
         if(danger){g.globalAlpha=move?1:.6;strip(im,1,x,y);g.globalAlpha=1;}if(move)strip(im,0,x,y);}}
     let lastLayer=null;
     /* ---- ground: dirt everywhere, sand in the quarry, grass and water blended over it (LPC 3x3 + inner corners) ---- */
@@ -410,8 +420,8 @@
       if(clock-insetT>.25||clock<insetT){insetT=clock;const v=$('view').getBoundingClientRect(),a=$('foebar').getBoundingClientRect(),b=$('fmove').getBoundingClientRect();
         inset=[a.height?Math.max(0,a.bottom-v.top):0,b.height?Math.max(0,v.bottom-b.top):0];}
       const im=F.material.map&&F.material.map.image,k=F.userData.size>=2.2?2:F.userData.size>=1.45?1.5:1,fh=(im&&im.art||32*k)*1.04,fy=(F.userData.base.z+.1)*TS,hy=(hu.base.z+.1)*TS;
-      const god=S.L==='A_oruun',top=Math.min(fy-fh,hy-54,god?(16-(ARENAS.oruun.rows.length>>1))*TS+GODY-196:1e9)-3,bot=Math.max(fy,hy)+7,clear=Math.max(90,vh-inset[0]-inset[1]);
-      const want=Math.max(416,Math.min(god?736:640,Math.ceil((bot-top)*vw/clear/32)*32));if(!denW||want>denW||denW-want>=64)denW=want;
+      const god=S.L==='A_oruun',top=Math.min(fy-fh,hy-54,god?(16-(ARENAS.oruun.rows.length>>1))*TS+GODY-196:1e9)-3,bot=Math.max(fy,hy)+7+(S.c&&(S.c.omen&&S.c.omen.k!=='pillar'||S.c.fires&&S.c.fires.length)?28:0),clear=Math.max(90,vh-inset[0]-inset[1]);
+      const want=Math.max(416,Math.min(736,Math.ceil((bot-top)*vw/clear/32)*32));if(!denW||want>denW||denW-want>=64)denW=want;
       const s=denW/vw;return {nw:denW,y:(top+bot)/2-(inset[0]+clear/2)*s};}
     let lastHX=null,lastHY=null,clock=0,lastKey=null;
     function draw(ms,dt,hu,F,fight){const t=ms/1000;clock=t;const vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
@@ -448,7 +458,7 @@
       // the dream
       if(surf&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
       // a fight: the ground outside the arena sinks into shadow (the 3D stage mesh), then move and danger tiles (the overlay mesh)
-      if(stage.visible&&stGeo.attributes.position){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;g.fillStyle=dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
+      if(stage.visible&&stGeo.attributes.position){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;if(den&&S.c&&S.c.feat&&S.c.feat.some(f=>f.c===Math.floor(p[i])&&f.r===Math.floor(p[i+2])))continue;g.fillStyle=den?(dk?'rgba(4,2,10,.3)':'rgba(10,6,20,.12)'):dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
       if(!surf&&ov.visible&&ovGeo.attributes.position)drawMarks();
       else if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
         const k=i/3,rr=cl[k*3]*255|0,gg=cl[k*3+1]*255|0,bb=cl[k*3+2]*255|0;g.fillStyle=`rgba(${rr},${gg},${bb},.13)`;g.fillRect(x0+2,y0+2,x1-x0-4,y2-y0-4);g.fillStyle=`rgba(${rr},${gg},${bb},${(.8*pulse).toFixed(2)})`;const w_=x1-x0,h_=y2-y0;for(const[a,b,cw,ch]of[[2,2,6,1],[2,2,1,6],[w_-8,2,6,1],[w_-3,2,1,6],[2,h_-3,6,1],[2,h_-8,1,6],[w_-8,h_-3,6,1],[w_-3,h_-8,1,6]])g.fillRect(x0+a,y0+b,cw,ch);}}
@@ -462,7 +472,7 @@
       const L=[];
       if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
       for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
-        if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
+        if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?LOOKS[m.userData.k]||featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
         const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
         if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
@@ -471,7 +481,8 @@
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2],o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];if(fight&&S.mobs[mobs.indexOf(m)]&&S.mobs[mobs.indexOf(m)].kid){const x=m.userData.base.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;g.globalCompositeOperation='lighter';glow(g,x,y-14,34,'220,120,255',.5+.12*Math.sin(t*4));g.globalCompositeOperation='source-over';} // v0.60: Oruun's child glows
+        const o=fight&&F&&m!==F&&near(m,F)&&!((S.mobs[mobs.indexOf(m)]||{}).kid);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
         const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;

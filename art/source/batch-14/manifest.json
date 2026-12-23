@@ -1,0 +1,403 @@
+{
+ "batch": "14",
+ "assets": [
+  {
+   "slot": "arena/brakka/den",
+   "name": "brakka-den.png",
+   "bytes": 118253,
+   "sha256": "abef77e89877405743cf7930d130046bbc48a2b1d5eacf2db9e6cef89ab178c6",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing brakka fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #t.x,,,x.t#  ",
+    " #..T.....T..# ",
+    "#t.....B.....t#",
+    "#..T...:...T..#",
+    "#.....:::.....#",
+    "#x.T...:...T.x#",
+    " #.....H.....# ",
+    "  #t.,...,.t#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "60ca8ecdd0ae8323b4f66eb42ded48854e023ca3402cf26330339a02811e6a0f"
+  },
+  {
+   "slot": "arena/aldous/den",
+   "name": "aldous-den.png",
+   "bytes": 106623,
+   "sha256": "a9bee1e37fa366504bbfa3a6be303c958f671e45e2263cbc9db2cecb5f793570",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing aldous fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #g.c...c.g#  ",
+    " #c....:....c# ",
+    "#g..Y.:B:.Y..g#",
+    "#....:::::....#",
+    "#c...:::::...c#",
+    "#..Y..:::..Y..#",
+    " #c....H....c# ",
+    "  #g.c...c.g#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "6795c5ef267a8cd6ebd9a68dd01b6895e9e1e337ca8ee547353847d21547d4ec"
+  },
+  {
+   "slot": "arena/skarn/den",
+   "name": "skarn-den.png",
+   "bytes": 116459,
+   "sha256": "473351b757ba0e3580bc42b41a4a12e9b4f3d6127bc177b674599fa2cd148c8b",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing skarn fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #o..,,,..o#  ",
+    " #o.=.....=.o# ",
+    "#.....:B:.....#",
+    "#.Q..=,:,=..Q.#",
+    "#.....:Q:.....#",
+    "#..Q..,:,..Q..#",
+    " #...=,H,=...# ",
+    "  #o.......o#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "19b12a7e171c36112f72344ba7813ae22ae994ed44c9b9a75ca690310810d065"
+  },
+  {
+   "slot": "arena/rust/den",
+   "name": "rust-den.png",
+   "bytes": 113724,
+   "sha256": "84fd6c5a4c7b709babb40b9c05b793558aaf28dc7810a5ce6294b76ffd55c8d7",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing rust fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #f.g...g.f#  ",
+    " #f..,,:,,..f# ",
+    "#g..W..B..W..g#",
+    "#....,:::,....#",
+    "#o...,,:,,...o#",
+    "#..f...W...f..#",
+    " #g...,H,...g# ",
+    "  #f.......f#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "48ec03f8de4bb73b1a4dd91ccbc8893f226a66160bfc5585f786f584a7e1e9af"
+  },
+  {
+   "slot": "arena/corve/den",
+   "name": "corve-den.png",
+   "bytes": 116892,
+   "sha256": "58c3dd705a8f10e73bc3c255accfe39ead6e958c311a19ef2a301023ba9eecee",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing corve fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   ~~~~~~~~~   ",
+    "  ~~,,,B,,,~~  ",
+    " ~~,,.....,,~~ ",
+    "~~,.N.,,,.N.,~~",
+    "~~,...:::...,~~",
+    "~,.,,.:=:.,,.,~",
+    "~~,...:::...,~~",
+    "~~,.N.,H,.N.,~~",
+    " ~~,,.....,,~~ ",
+    "   ~~~~~~~~~   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "099a88f260e2f37cd9441c608011cb243fd0a0ca49c688ab04cfb62f2f0df9a6"
+  },
+  {
+   "slot": "arena/twin/den",
+   "name": "twin-den.png",
+   "bytes": 115677,
+   "sha256": "90828de785a540c05db951edabee949f671ee9c1009a25f706aba350ca22c4c1",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing twin fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #o..===..o#  ",
+    " #o.=.....=.o# ",
+    "#..=...B...=..#",
+    "#.E..,,:,,..E.#",
+    "#....,:::,....#",
+    "#=..E..:..E..=#",
+    " #=...,H,...=# ",
+    "  #o.......o#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "38eaf52378f812670f96ade320ff488249107e12e0ac65e464988319d54530f9"
+  },
+  {
+   "slot": "arena/silk/den",
+   "name": "silk-den.png",
+   "bytes": 112794,
+   "sha256": "95c53ce0b34a1ba62626f75b45a8319a62ab3a6ca254755479748e6fa6407a2a",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing silk fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #C..~~~..C#  ",
+    " #m.,.....,.m# ",
+    "#c..D..B..D..c#",
+    "#....,:::,....#",
+    "#m...:::::...m#",
+    "#..D..:::..D..#",
+    " #c....H....c# ",
+    "  #m.......m#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "243d331eebd83011ad270427713b33f6c65fab3423cd43ab4cfcd5fe6e26e0a2"
+  },
+  {
+   "slot": "arena/gorm/den",
+   "name": "gorm-den.png",
+   "bytes": 118974,
+   "sha256": "ade53d62e307e263df2b53224273cbeb0d1ee06ab943477642ba5d3cbc39701f",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing gorm fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #t..m.m..t#  ",
+    " #t.,.....,.t# ",
+    "#m..F..B..F..m#",
+    "#....,:::,....#",
+    "#t...::F::...t#",
+    "#..F..:::..F..#",
+    " #m....H....m# ",
+    "  #t.......t#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "acf97e471b3ef43879b30cc147df4224fddf5402c87f4a34da23593bb5fe95bc"
+  },
+  {
+   "slot": "arena/nhal/den",
+   "name": "nhal-den.png",
+   "bytes": 108769,
+   "sha256": "f624cecd4f57a2098ad87603fd576e35ae1a3e2f97bec91b95eb1e7c31776a82",
+   "frame_ms": 0,
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "trigger": "Replace the existing nhal fight background for the entire encounter. Top left at world (0,0). No new map placement or rule.",
+   "layout": [
+    "   #########   ",
+    "  #C.c...c.C#  ",
+    " #C.,,,:,,,.C# ",
+    "#c..G..B..G..c#",
+    "#....,:::,....#",
+    "#C...,,:,,...C#",
+    "#..G..:::..G..#",
+    " #c....H....c# ",
+    "  #C.......C#  ",
+    "   #########   "
+   ],
+   "cell_px": 32,
+   "replaces_pixel_sha256_rgba": "7e76b4029d3134d1f59b85de4c81d4356e43995efc0c297362d1776a1ab14e57"
+  },
+  {
+   "slot": "arena/corve/reeds-warn",
+   "name": "corve-reeds-warn.png",
+   "bytes": 1767,
+   "sha256": "9a01b56399983294d110602141e1b0dd52c2b89ef2d027c14284b53c318c0dff",
+   "frame_ms": 100,
+   "frame_width": 32,
+   "frame_height": 32,
+   "frames": 4,
+   "anchor": [
+    16,
+    32
+   ],
+   "mode": "once_hold",
+   "trigger": "Ember landing on the targeted standing reed during a confirmed fire telegraph. Cancel back to intact if interrupted."
+  },
+  {
+   "slot": "arena/corve/reeds-burning",
+   "name": "corve-reeds-burning.png",
+   "bytes": 1898,
+   "sha256": "d24d06fbf71d037f23179de26be84e241462dff3d0cb7a1c83031829ed76025d",
+   "frame_ms": 90,
+   "frame_width": 32,
+   "frame_height": 32,
+   "frames": 4,
+   "anchor": [
+    16,
+    32
+   ],
+   "mode": "loop",
+   "trigger": "Replace warned reeds at ignition until extinguished or spent."
+  },
+  {
+   "slot": "arena/corve/reeds-burnt",
+   "name": "corve-reeds-burnt.png",
+   "bytes": 472,
+   "sha256": "43abe64d0dd422c9607c92f9b7fdbb9fb5be87979a997400e4d466ee460c2bc1",
+   "frame_ms": 240,
+   "frame_width": 32,
+   "frame_height": 32,
+   "frames": 4,
+   "anchor": [
+    16,
+    32
+   ],
+   "mode": "loop",
+   "trigger": "Charred remains after burning ends. Never use for ordinary trampling."
+  },
+  {
+   "slot": "arena/twin/pillar-cracking",
+   "name": "twin-pillar-cracking.png",
+   "bytes": 2679,
+   "sha256": "c94d42b1c56de6c67bde6b4f7be71aa1fe8aefeeddf1e1e2009a98c893aa6844",
+   "frame_ms": 50,
+   "frame_width": 32,
+   "frame_height": 48,
+   "frames": 4,
+   "anchor": [
+    16,
+    48
+   ],
+   "mode": "once",
+   "trigger": "Start at the echoed pillar break event at the original pillar coordinate. Four frames in 200 ms, then broken."
+  },
+  {
+   "slot": "arena/twin/pillar-broken",
+   "name": "twin-pillar-broken.png",
+   "bytes": 721,
+   "sha256": "4e0c28043a237eafed3f979c3ac6801936ac7496e164d620dca2082f57fe50c7",
+   "frame_ms": 230,
+   "frame_width": 32,
+   "frame_height": 48,
+   "frames": 4,
+   "anchor": [
+    16,
+    48
+   ],
+   "mode": "loop",
+   "trigger": "Rubble left after cracking, even though the pillar has already been removed logically."
+  },
+  {
+   "slot": "arena/hob/pool-draining",
+   "name": "hob-pool-draining.png",
+   "bytes": 802,
+   "sha256": "a9ccd95c0c27e9916e4601a444de7d182673efb88168d089bfb8c0d1b7e2b3b9",
+   "frame_ms": 105,
+   "frame_width": 32,
+   "frame_height": 32,
+   "frames": 4,
+   "anchor": [
+    16,
+    32
+   ],
+   "mode": "once",
+   "trigger": "Start at confirmed depletion. After 420 ms show dry if still depleted. Healing alone is not proof of depletion."
+  },
+  {
+   "slot": "arena/hob/pool-dry",
+   "name": "hob-pool-dry.png",
+   "bytes": 573,
+   "sha256": "84c23e26e441d247bd9cd6628b2819f0005215e777d373c3cff6055cd7ad2c24",
+   "frame_ms": 240,
+   "frame_width": 32,
+   "frame_height": 32,
+   "frames": 4,
+   "anchor": [
+    16,
+    32
+   ],
+   "mode": "loop",
+   "trigger": "Empty basin until refill or encounter end. Restore shared pool on refill."
+  },
+  {
+   "slot": "arena/cinder/coal-hot",
+   "name": "cinder-coal-hot.png",
+   "bytes": 1118,
+   "sha256": "52bd0e3cbc28e19b6d7c3c15683854e8a86dcad773be9d2c64b9df87bbc0fbfa",
+   "frame_ms": 90,
+   "frame_width": 32,
+   "frame_height": 32,
+   "frames": 4,
+   "anchor": [
+    16,
+    32
+   ],
+   "mode": "loop",
+   "trigger": "Only on a designated white-hot active coal. Revert to base coals on cooling, hide on dousing."
+  }
+ ]
+}

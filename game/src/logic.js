@@ -772,6 +772,7 @@ const PHASE=[null,{style:'magic',pat:['hit','sleep','heavy','hit']},{style:'mele
  {style:'ranged',pat:['pin','undertow','storm','web','hit']},{style:'magic',pat:['veil','kindle','quake','prism','heavy']}];
 const PHASENAME=['','','his children of the blade','his children of the bow and the spit','his children of the spell'];
 function startFight(key,node,mob,charge){
+  kidClear();
   const e=EN[key],bonus=e.boss?0:e.mob?[0,1,2][band()]:[0,2,3][band()];
   const grow=e.boss||(e.mob&&!e.champ)?0:sealsDone();
   // v0.08: demigods hit harder (+1 for the first, up to +3 from the third) and grow faster with every broken seal
@@ -821,7 +822,8 @@ const FEAT={
  pillar:{name:'Echo pillar',tip:'<b>Pillars</b> take its echo if you stand beside one.'},rubble:{name:'Cracked pillar',tip:''},
  // v0.26: Corve's isle. Stand in a reed bed and his shot loses you; he poles round for the angle, and that bed is trodden flat after
  hedge:{name:'Thorn wall',tip:''},ash:{name:'Burnt hedge',tip:''}, // v0.27: Brakka's hedge
- reeds:{name:'Reed bed',tip:'<b>Reeds</b>: no pin, or an Opening.'},trodden:{name:'Trodden reeds',tip:''},
+ reeds:{name:'Reed bed',tip:'<b>Reeds</b>: no pin, or an Opening.'},trodden:{name:'Trodden reeds',tip:''},burning:{name:'Burning reeds',tip:''},burnt:{name:'Burnt reeds',tip:''},pooldry:{name:'Dry pool',tip:''}, // v0.60
+
  rope:{name:'Bell rope',tip:''},rope0:{name:'Pulled rope',tip:''}, // v0.28: Aldous's belfry
  cairn:{name:'Storm cairn',tip:''}, // v0.29: Skarn's perch: solid, hides you unless one of you is on a ledge
  shaft:{name:'Well shaft',tip:''},shaft0:{name:'Woven well',tip:''}, // v0.30: Mother Silk's well-bottom: daylight burns her web once, then she spins it shut
@@ -845,24 +847,24 @@ const shaftIn=()=>{const C=S.c;return C&&C.feat&&C.key==='silk'?C.feat.find(f=>f
 const ropeBy=()=>{const C=S.c;return C&&C.feat&&C.key==='aldous'?C.feat.find(f=>f.k==='rope'&&Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1)||null:null;}; // v0.28: a bell rope beside you
 const ropeAt=(x,z)=>{const C=S.c;return !!C&&!!C.feat&&C.key==='aldous'&&C.feat.some(f=>f.k==='rope'&&Math.max(Math.abs(f.c-x),Math.abs(f.r-z))<=1);}; // the bot's test: a bell rope beside (x,z)
 const tollFar=()=>{const C=S.c;return !!C&&C.key==='aldous'&&!!C.arena;}; // v0.28: in his belfry the toll carries two tiles
-const pillarBy=()=>{const C=S.c;return C&&C.feat?C.feat.find(f=>f.k==='pillar'&&Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1)||null:null;}; // v0.25
+const pillarBy=()=>{const C=S.c;return C&&C.feat?C.feat.find(f=>f.k==='pillar'&&!(C.omen&&C.omen.c===f.c&&C.omen.r===f.r)&&Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1)||null:null;}; // v0.25
 const lampLit=()=>{const C=S.c;return !!C&&!!C.feat&&C.feat.some(f=>f.k==='lamp'&&(Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1||byLamp(f,C.fx,C.fz)));}; // v0.27: or if SHE is beside one
 const byLamp=(f,x,z)=>Math.max(Math.abs(f.c-x),Math.abs(f.r-z))<=1;
 const featAt=(c,r)=>{const C=S.c;if(!C||!C.feat)return '';const f=C.feat.find(f=>f.c===c&&f.r===r&&!f.used);return f?f.k:'';};
 const wetAt=(c,r)=>{if(featAt(c,r)==='pool')return true;const g=groundOf(S.L,c,r);return g==='water'||g==='marsh';};
 const ARENATXT={ // v0.36 (review 3 cut 3): one short line per arena rule on the boss card
  vessa:['Beside a lamp, you or she, her dust cannot hide her.'],
- hob:['He drinks from his two pools, +2 a round: stand in one and he cannot.','The dry hummock is high ground for bow and spell.'],
- cinder:['She walks into her coals to feed, +2 a round.','Water puts a coal out: soak her in one, or use the butts.'],
+ hob:['He drinks from his pools, +2 a round. Stand in one: he drains it dry.','The dry hummock is high ground for bow and spell.'],
+ cinder:['She walks into her coals to feed, +2 a round.','Water puts a coal out: soak her in one, or use the butts.','A coal that glows white is raked at you: leave the red tiles.'],
  brakka:['Fire on him burns the hedge walls beside him.','By a wall when he swings hard: it takes half, and he tears it out.','Not while he grows thorns: then they lash.'],
  aldous:['His toll carries two tiles in here.','Beside a rope when it falls: the tower answers, and he is rung.','Once rung he goes for your rope. He cuts ropes: red tiles, then the bell.'],
  skarn:['Behind a cairn his lightning cannot find you, nor your shots him.','From a ledge you see over the cairns. So does he.'],
  rust:['Under a standard when he settles, your blade goes in unanswered.','Then he cuts down any standard you run to.','His shield turns arrows and spells while he waits.'],
- corve:['A reed stand hides you once: no pin, and a blow out of it is an Opening.'],
+ corve:['A reed stand hides you once: no pin, and a blow out of it is an Opening.','He sets stands alight: leave the red tiles.'],
  silk:['In daylight her web binds nothing and lands softer.','Then she spins that well shut.'],
  gorm:['On a flagstone his quake lands at half.','Then his roots drag you off the stone, toward him.'],
  nhal:['She catches the weapon you strike with: for two turns it comes back.','Change weapons, or stand by a pane: it takes it once and bursts.'],
- twin:['Its second blow strikes a pillar beside you instead, and cracks it.','The ledges are high ground for bow and spell.']}; // v0.24
+ twin:['Its second blow strikes a pillar beside you instead, and cracks it.','A pillar that shines will break first: use another.','The ledges are high ground for bow and spell.']}; // v0.24
 const FEED={hob:'pool',cinder:'coals'}; // v0.24: the ground a demigod feeds on
 const ARENA={ // v0.16: a demigod's own ground. Vessa keeps two lamps lit; Hob keeps two pools to drink from
  vessa:(take,between)=>{take('lamp',t=>t[2]>=3&&t[3]>=2&&between(t))||take('lamp',t=>t[2]>=2&&t[3]>=2);take('lamp',t=>t[2]>=2&&t[3]>=2);},
@@ -889,6 +891,7 @@ function groundTurn(){ // v0.15: what the ground does at the end of a round
   const C=S.c;
   if(featAt(C.hx,C.hz)==='coals'&&S.hp>0){const b=burnOnYou();S.hp-=b;C.log.push('The coals burn you for '+b+'.');fx('burn','hero',b);fxT+=200;}
   else if(wetAt(C.hx,C.hz)&&C.pburn>0){C.pburn=0;C.log.push('The water puts out the fire on you.');}
+  fireTurn(); // v0.60
   if(C.hp<=0)return;
   if(featAt(C.fx,C.fz)==='coals'&&C.key==='cinder'){if(C.hp<C.maxHp){const h=Math.min(2,C.maxHp-C.hp);C.hp+=h;C.log.push('<span class="bad">Cinder stands in her coals and they feed her: +'+h+'.</span>');fx('kindle','foe');fx('heal','foe',h);fxT+=200;}} // v0.24: her own coals do not burn her, they feed her
   else if(featAt(C.fx,C.fz)==='coals'){const b=Math.max(3,burnOnYou());C.hp=Math.max(0,C.hp-b);C.log.push(C.name+' is in the coals and burns for '+b+'.');fx('burn','foe',b);fxT+=200;}
@@ -984,10 +987,10 @@ function stepIn(){ // walk to the nearest striking tile before a Strike that is 
   C.ap-=cReach().d[k];C.hx=k%W;C.hz=(k/W)|0;sfx('st_'+groundOf(S.L,C.hx,C.hz));fx('hmove','hero',[C.hx,C.hz]);fxT+=280;arrive();return true;
 }
 function canHit(kind,hx,hz){ // '' if you can use this from (hx,hz), otherwise why not
-  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const d=mdist(hx,hz,C.fx,C.fz);let hi;
+  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const kd=kind==='strike'&&kidFirst(hx,hz),tx=kd?kd.c:C.fx,tz=kd?kd.r:C.fz,d=mdist(hx,hz,tx,tz);let hi; // v0.60: a strike meets his child first
   if(kind==='strike')hi=RANGE[weapon().style][1];else if(SKRANGE[kind])hi=SKRANGE[kind];else if(BREW[kind]&&BREW[kind].range)hi=BREW[kind].range;else return '';
   if(d>hi)return 'Out of range: '+d+' tiles away, reach '+hi;
-  if(d>1&&!sight(S.L,hx,hz,C.fx,C.fz))return 'Something blocks your line of sight';
+  if(d>1&&!sight(S.L,hx,hz,tx,tz))return 'Something blocks your line of sight';
   return '';
 }
 const posMult=style=>{const C=S.c;if(!C)return 1;let m=1;if(style==='ranged'&&dist()<=1)m*=.5;if(style!=='melee'&&tileH(S.L,C.hx,C.hz)>=tileH(S.L,C.fx,C.fz)+.5)m*=1.2;if(featAt(C.hx,C.hz)==='rock')m*=1.25;return m;}; // v0.23: shown as one bonus, high ground (numbers as v0.22)
@@ -1055,7 +1058,7 @@ const SETS={lamp:{name:"Lamplighter's set",pieces:['lampcoat','lantern'],text:'K
 const setOn=k=>SETS[k].pieces.every(worn);
 const setLine=k=>{const I=ITEM[k],X=I&&I.set&&SETS[I.set];if(!X)return '';const n=X.pieces.filter(worn).length;return ' <span class="setl'+(n===X.pieces.length?' on':'')+'">'+X.name+' ('+n+' of '+X.pieces.length+' worn): '+X.text+'</span>';};
 function strikeFoe(d,msg,o){
-  const c=S.c;o=o||{};
+  const c=S.c;o=o||{};if(kidTakes(d,o))return; // v0.60: his child steps into it
   if(!o.ranged){fx('lunge','hero');if(o.touch)fx('slash','foe',wtype(weapon(),fbody()));}
   {const hs=o.magic?'magic':o.touch?'melee':o.ranged&&!o.sure?'ranged':''; // v0.33: what style this blow is, for her prism
    if(prismHits(hs)){const pn=paneBy();
@@ -1117,7 +1120,7 @@ function playerAct(a,v){
       if(rb&&!c.ambush){rb.k='trodden';c.ambush=true;c.log.push('<span class="gold">Out of the reeds.</span> He is watching the water; you come at him from somewhere else.');fx('mark','hero','opening');} }
     if(w.style==='melee'&&c.riposte&&c.key==='rust'&&!c.colourwise&&colourIn()){const cl=colourIn();c.riposte=false;c.brace=0;c.colourwise=true;cl.k='colours0'; // v0.32: he will not cut at his own colours, once
       c.log.push('<span class="gold">He sees his own colours over you</span> and checks his blade. Yours goes in. Then he looks closer, and cuts the standard down.');fx('mark','foe','colours');fxT+=320;}
-    if(w.style==='melee'&&c.riposte){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
+    if(w.style==='melee'&&c.riposte&&!kidFirst()){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
@@ -1165,6 +1168,7 @@ function enemyAct(again){
   const c=S.c,e=EN[c.key];
   if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(c.hp<=0)return win();fxT+=200;}
   if(c.bellAt){bellFall();if(S.hp<=0){defeat();if(!S.c)return;}if(c.hp<=0)return win();} // v0.34 (answer 79): the bell he cut comes down
+  if(c.omen){omenFall();if(S.hp<=0){defeat();if(!S.c)return;}} // v0.60: what it warned you of
   if(phaseCheck())return endTurn();
   if(c.tr==='frenzied'&&!c.frenzy&&c.hp<=c.maxHp/2){c.frenzy=true;c.atk+=3;c.log.push('<span class="bad">It shrieks and turns savage: +3 attack.</span>');fx('frenzy','foe');fxT+=420;}
   if(c.stun){c.stun=false;c.log.push(c.name+' reels and loses its move.');fx('stun','foe');return endTurn();}
@@ -1236,6 +1240,7 @@ function enemyAct(again){
       else if(t==='web'){c.webbed=2;c.log.push('Silk binds your gifts for two turns.');fx('web','hero');}
     }
   }
+  if(it.raw!=='echo')omenSet(t); // v0.60
   if(t==='hit')bellCut(); // v0.34 (answer 79): after a plain blow in his belfry, Aldous cuts a rope near you
   if(it.raw!=='echo')c.lastT=t;
   endTurn();
@@ -1246,10 +1251,12 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
   if(want<=c.phase)return false;
   c.phase=want;c.i=0;c.brace=0;c.veil=false;c.briar=0;c.riposte=false;c.prism=0;fxT+=200;fx('roar','foe');
   c.log.push('He wakes a little further, into '+PHASENAME[want]+'. He fights '+STYLE[PHASE[want].style].name.toLowerCase()+' now.');
+  kidCall(); // v0.60 (answer 89)
   return true;
 }
 function endTurn(){
   const c=S.c;
+  kidTurn();
   c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!--c.rooted)c.pinF=0;
@@ -1271,7 +1278,7 @@ function questKill(kind,lines){
   }
 }
 function win(){
-  const c=S.c,e=EN[c.key];c.hp=0;fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
+  const c=S.c,e=EN[c.key];c.hp=0;kidClear();fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
   if(e.boss){S.powers.push('dream');S.end='win';S.screen='ending';return;}
   const T=TEMPER[c.tr]||null,rew=T?T.rew:1,xpG=Math.round(e.xp*rew);
   const gold=Math.round(e.gold*[1,1.5,2][band()]*rew);
@@ -1790,7 +1797,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.59.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.60.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1952,7 +1959,7 @@ const r=rarOf(k);
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
   const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],
     c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],thenMove()&&!c.stun&&['Then: '+(THENN[thenMove()]||thenMove()),'m'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
-    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
+    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),kidChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
   const reachTxt=needsRange(it.t)&&!c.stun?(foeCanHit(it.style,c.fx,c.fz)||it.t==='toll'&&tollFar()&&dist()<=2?' <span class="bad">It can reach you.</span>':' <span class="dim">It must move to reach you.</span>'):'';
   const sw=canHit('strike'),nb=brewCount(),ap=sw?approachTile('strike'):-1,apd=ap>=0?mdist(c.hx,c.hz,ap%W,(ap/W)|0):0;

@@ -295,3 +295,10 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - art-load.js ICON_SHEET cuts icon-sheet into i_* icons (a single icon/<name> slot still wins).
 - dropart.py knows god/oruun, arena/oruun/den and icon-sheet, reads ChatGPT's preview pages (.html) too, and warns about pale leftover background. fxatlas.py SOURCE DELIVERY takes fx/ strips, packs them and rewrites FX13.
 - Removed as never used: campfire, rain ring and splash, two star-lake pictures, icon-eye, cap50.py.
+
+## v0.60: the arenas turn on you
+- foes.js: c.omen={k,c,r} is what lands at the start of the foe's next turn (omenSet after its plain blow, omenFall in enemyAct); c.fires are burning tiles with rounds left (fireTurn, from groundTurn). hotZone() feeds the red tiles, omenChip() the chip. Pillars under an omen no longer count for pillarBy().
+- Oruun's children: one entry in S.mobs marked kid (layer A_oruun), health in c.kid. kidFirst() says whether it is nearer to you than he is; strikeFoe hands it the blow unless the blow is `sure`. canHit('strike') measures to the child then. kidTurn runs at the start of endTurn. KID holds the numbers.
+- px.js LOOKS maps a feature's state to its art slot: [first look, ms, next look]. A new changing feature needs one line there and its slot in dropart.py.
+- Why the Twin swings: his echo repeats his last blow at double, so the echo of a heavy blow does about 90 of 120 health, and nothing beside a pillar. All but one of the 12 falls counted there were that blow. So he breaks a pillar only while all four stand. Whether to change the echo is question 18.
+- tools/bossmoves.py films all five moves at 390x800.

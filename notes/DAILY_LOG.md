@@ -174,3 +174,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** ChatGPT's complete batch 13 (57 pictures) built in as v0.59.
 - **Progress / outcome:** the last fight is painted; every large picture in the game is our own art. Art by ChatGPT, integration by Claude.
 - **Next:** Oruun harder with his children, Corve's fire arrow (development).
+
+## 2026-12-23, night (8)
+
+- **Focus / task:** batch 14 (17 pictures) and the five boss moves the director picked on 21 Dec, built together as v0.60.
+- **Progress / outcome:** nine arenas repainted; Corve, Cinder, the Twin, Hob and Oruun use their arenas against you. Full balance test and browser tests passed. Art by ChatGPT, integration by Claude.
+- **Questions / blockers:** the Twin's doubled heavy echo (question 18). Not checked on a real phone.
+- **Next:** even out the Ranger (2.3 falls a game), quest variety, loot moments.

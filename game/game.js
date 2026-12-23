@@ -140,6 +140,14 @@ const audio=(()=>{
     arrives(t){[0,.09,.18].forEach((d,i)=>noise(t+d,.05,.22,500+i*90,220,2,'lowpass'));tone(196,t+.05,.3,'sawtooth',.05,147);}, // v0.35: the one it called is here, footfalls and a snarl
     cornered(t){noise(t,.15,.3,700,200,1.5,'lowpass');tone(147,t,.25,'sawtooth',.06,196);}, // v0.34: it turns, with nowhere to run
     ropecut(t){noise(t,.05,.45,3600,900,2.5);noise(t+.07,.05,.35,3000,800,2.5);tone(110,t+.1,.6,'triangle',.12,82);noise(t+.2,.5,.12,1200,400,1,'lowpass');}, // v0.34: an axe into a bell rope, and the timbers groan
+    reedwarn(t){noise(t,.12,.3,1800,4200,3);for(let i=0;i<6;i++)noise(t+.12+i*.07,.03,.22,3200,2400,6);}, // v0.60: a pitch arrow catches and crackles
+    reedfire(t){noise(t,.9,.45,500,2600,1,'bandpass');for(let i=0;i<9;i++)noise(t+.1+i*.08,.03,.25,2800,1800,6);},
+    coalhiss(t){noise(t,.8,.32,5200,2600,2);tone(180,t,.7,'triangle',.1,320);},
+    pillarcrack(t){noise(t,.05,.5,2400,900,3);noise(t+.18,.05,.4,2000,800,3);noise(t+.25,.7,.35,260,140,1,'lowpass');tone(70,t+.2,.7,'sawtooth',.08,52);},
+    pillarfall(t){noise(t,.7,.7,700,90,1,'lowpass');for(let i=0;i<5;i++)noise(t+.15+i*.09,.06,.35,900,400,2);},
+    pooldry(t){tone(420,t,.7,'sine',.2,90);noise(t,.8,.28,1400,250,2);tone(160,t+.55,.25,'sine',.2,60);},
+    kidstir(t){tone(110,t,.9,'sine',.22,150);tone(165,t+.1,.8,'triangle',.1,220);noise(t,.8,.15,500,900,2);},
+    kidrise(t){noise(t,.5,.35,300,1600,1);tone(130,t+.1,.6,'sawtooth',.1,260);tone(620,t+.3,.5,'sine',.1,410);},
     bellfall(t){noise(t,.25,.12,600,2600,1,'bandpass');[1,1.48,2.01,2.63].forEach((m,i)=>tone(73*m,t+.24,1.4/(i+1),'sine',.34/(i+1)));noise(t+.24,.3,.5,900,200,1,'lowpass');}, // v0.34: a bell drops and strikes stone
     shields(t){[0,.1].forEach((d,i)=>noise(t+d,.06,.28,420-i*80,180,2,'lowpass'));noise(t+.16,.22,.12,2600,1200,1.5,'bandpass');tone(262,t+.18,.22,'square',.03,196);}, // v0.36: a brood-mate steps in front of the hurt one: footfalls and a scrape (an effect, not music)
     clear(t){tone(523,t,.1,'triangle',.07);tone(784,t+.07,.16,'triangle',.06);}, // v0.34: you were out of the way
@@ -1799,6 +1807,7 @@ const PHASE=[null,{style:'magic',pat:['hit','sleep','heavy','hit']},{style:'mele
  {style:'ranged',pat:['pin','undertow','storm','web','hit']},{style:'magic',pat:['veil','kindle','quake','prism','heavy']}];
 const PHASENAME=['','','his children of the blade','his children of the bow and the spit','his children of the spell'];
 function startFight(key,node,mob,charge){
+  kidClear();
   const e=EN[key],bonus=e.boss?0:e.mob?[0,1,2][band()]:[0,2,3][band()];
   const grow=e.boss||(e.mob&&!e.champ)?0:sealsDone();
   // v0.08: demigods hit harder (+1 for the first, up to +3 from the third) and grow faster with every broken seal
@@ -1848,7 +1857,8 @@ const FEAT={
  pillar:{name:'Echo pillar',tip:'<b>Pillars</b> take its echo if you stand beside one.'},rubble:{name:'Cracked pillar',tip:''},
  // v0.26: Corve's isle. Stand in a reed bed and his shot loses you; he poles round for the angle, and that bed is trodden flat after
  hedge:{name:'Thorn wall',tip:''},ash:{name:'Burnt hedge',tip:''}, // v0.27: Brakka's hedge
- reeds:{name:'Reed bed',tip:'<b>Reeds</b>: no pin, or an Opening.'},trodden:{name:'Trodden reeds',tip:''},
+ reeds:{name:'Reed bed',tip:'<b>Reeds</b>: no pin, or an Opening.'},trodden:{name:'Trodden reeds',tip:''},burning:{name:'Burning reeds',tip:''},burnt:{name:'Burnt reeds',tip:''},pooldry:{name:'Dry pool',tip:''}, // v0.60
+
  rope:{name:'Bell rope',tip:''},rope0:{name:'Pulled rope',tip:''}, // v0.28: Aldous's belfry
  cairn:{name:'Storm cairn',tip:''}, // v0.29: Skarn's perch: solid, hides you unless one of you is on a ledge
  shaft:{name:'Well shaft',tip:''},shaft0:{name:'Woven well',tip:''}, // v0.30: Mother Silk's well-bottom: daylight burns her web once, then she spins it shut
@@ -1872,24 +1882,24 @@ const shaftIn=()=>{const C=S.c;return C&&C.feat&&C.key==='silk'?C.feat.find(f=>f
 const ropeBy=()=>{const C=S.c;return C&&C.feat&&C.key==='aldous'?C.feat.find(f=>f.k==='rope'&&Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1)||null:null;}; // v0.28: a bell rope beside you
 const ropeAt=(x,z)=>{const C=S.c;return !!C&&!!C.feat&&C.key==='aldous'&&C.feat.some(f=>f.k==='rope'&&Math.max(Math.abs(f.c-x),Math.abs(f.r-z))<=1);}; // the bot's test: a bell rope beside (x,z)
 const tollFar=()=>{const C=S.c;return !!C&&C.key==='aldous'&&!!C.arena;}; // v0.28: in his belfry the toll carries two tiles
-const pillarBy=()=>{const C=S.c;return C&&C.feat?C.feat.find(f=>f.k==='pillar'&&Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1)||null:null;}; // v0.25
+const pillarBy=()=>{const C=S.c;return C&&C.feat?C.feat.find(f=>f.k==='pillar'&&!(C.omen&&C.omen.c===f.c&&C.omen.r===f.r)&&Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1)||null:null;}; // v0.25
 const lampLit=()=>{const C=S.c;return !!C&&!!C.feat&&C.feat.some(f=>f.k==='lamp'&&(Math.max(Math.abs(f.c-C.hx),Math.abs(f.r-C.hz))<=1||byLamp(f,C.fx,C.fz)));}; // v0.27: or if SHE is beside one
 const byLamp=(f,x,z)=>Math.max(Math.abs(f.c-x),Math.abs(f.r-z))<=1;
 const featAt=(c,r)=>{const C=S.c;if(!C||!C.feat)return '';const f=C.feat.find(f=>f.c===c&&f.r===r&&!f.used);return f?f.k:'';};
 const wetAt=(c,r)=>{if(featAt(c,r)==='pool')return true;const g=groundOf(S.L,c,r);return g==='water'||g==='marsh';};
 const ARENATXT={ // v0.36 (review 3 cut 3): one short line per arena rule on the boss card
  vessa:['Beside a lamp, you or she, her dust cannot hide her.'],
- hob:['He drinks from his two pools, +2 a round: stand in one and he cannot.','The dry hummock is high ground for bow and spell.'],
- cinder:['She walks into her coals to feed, +2 a round.','Water puts a coal out: soak her in one, or use the butts.'],
+ hob:['He drinks from his pools, +2 a round. Stand in one: he drains it dry.','The dry hummock is high ground for bow and spell.'],
+ cinder:['She walks into her coals to feed, +2 a round.','Water puts a coal out: soak her in one, or use the butts.','A coal that glows white is raked at you: leave the red tiles.'],
  brakka:['Fire on him burns the hedge walls beside him.','By a wall when he swings hard: it takes half, and he tears it out.','Not while he grows thorns: then they lash.'],
  aldous:['His toll carries two tiles in here.','Beside a rope when it falls: the tower answers, and he is rung.','Once rung he goes for your rope. He cuts ropes: red tiles, then the bell.'],
  skarn:['Behind a cairn his lightning cannot find you, nor your shots him.','From a ledge you see over the cairns. So does he.'],
  rust:['Under a standard when he settles, your blade goes in unanswered.','Then he cuts down any standard you run to.','His shield turns arrows and spells while he waits.'],
- corve:['A reed stand hides you once: no pin, and a blow out of it is an Opening.'],
+ corve:['A reed stand hides you once: no pin, and a blow out of it is an Opening.','He sets stands alight: leave the red tiles.'],
  silk:['In daylight her web binds nothing and lands softer.','Then she spins that well shut.'],
  gorm:['On a flagstone his quake lands at half.','Then his roots drag you off the stone, toward him.'],
  nhal:['She catches the weapon you strike with: for two turns it comes back.','Change weapons, or stand by a pane: it takes it once and bursts.'],
- twin:['Its second blow strikes a pillar beside you instead, and cracks it.','The ledges are high ground for bow and spell.']}; // v0.24
+ twin:['Its second blow strikes a pillar beside you instead, and cracks it.','A pillar that shines will break first: use another.','The ledges are high ground for bow and spell.']}; // v0.24
 const FEED={hob:'pool',cinder:'coals'}; // v0.24: the ground a demigod feeds on
 const ARENA={ // v0.16: a demigod's own ground. Vessa keeps two lamps lit; Hob keeps two pools to drink from
  vessa:(take,between)=>{take('lamp',t=>t[2]>=3&&t[3]>=2&&between(t))||take('lamp',t=>t[2]>=2&&t[3]>=2);take('lamp',t=>t[2]>=2&&t[3]>=2);},
@@ -1916,6 +1926,7 @@ function groundTurn(){ // v0.15: what the ground does at the end of a round
   const C=S.c;
   if(featAt(C.hx,C.hz)==='coals'&&S.hp>0){const b=burnOnYou();S.hp-=b;C.log.push('The coals burn you for '+b+'.');fx('burn','hero',b);fxT+=200;}
   else if(wetAt(C.hx,C.hz)&&C.pburn>0){C.pburn=0;C.log.push('The water puts out the fire on you.');}
+  fireTurn(); // v0.60
   if(C.hp<=0)return;
   if(featAt(C.fx,C.fz)==='coals'&&C.key==='cinder'){if(C.hp<C.maxHp){const h=Math.min(2,C.maxHp-C.hp);C.hp+=h;C.log.push('<span class="bad">Cinder stands in her coals and they feed her: +'+h+'.</span>');fx('kindle','foe');fx('heal','foe',h);fxT+=200;}} // v0.24: her own coals do not burn her, they feed her
   else if(featAt(C.fx,C.fz)==='coals'){const b=Math.max(3,burnOnYou());C.hp=Math.max(0,C.hp-b);C.log.push(C.name+' is in the coals and burns for '+b+'.');fx('burn','foe',b);fxT+=200;}
@@ -2011,10 +2022,10 @@ function stepIn(){ // walk to the nearest striking tile before a Strike that is 
   C.ap-=cReach().d[k];C.hx=k%W;C.hz=(k/W)|0;sfx('st_'+groundOf(S.L,C.hx,C.hz));fx('hmove','hero',[C.hx,C.hz]);fxT+=280;arrive();return true;
 }
 function canHit(kind,hx,hz){ // '' if you can use this from (hx,hz), otherwise why not
-  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const d=mdist(hx,hz,C.fx,C.fz);let hi;
+  const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const kd=kind==='strike'&&kidFirst(hx,hz),tx=kd?kd.c:C.fx,tz=kd?kd.r:C.fz,d=mdist(hx,hz,tx,tz);let hi; // v0.60: a strike meets his child first
   if(kind==='strike')hi=RANGE[weapon().style][1];else if(SKRANGE[kind])hi=SKRANGE[kind];else if(BREW[kind]&&BREW[kind].range)hi=BREW[kind].range;else return '';
   if(d>hi)return 'Out of range: '+d+' tiles away, reach '+hi;
-  if(d>1&&!sight(S.L,hx,hz,C.fx,C.fz))return 'Something blocks your line of sight';
+  if(d>1&&!sight(S.L,hx,hz,tx,tz))return 'Something blocks your line of sight';
   return '';
 }
 const posMult=style=>{const C=S.c;if(!C)return 1;let m=1;if(style==='ranged'&&dist()<=1)m*=.5;if(style!=='melee'&&tileH(S.L,C.hx,C.hz)>=tileH(S.L,C.fx,C.fz)+.5)m*=1.2;if(featAt(C.hx,C.hz)==='rock')m*=1.25;return m;}; // v0.23: shown as one bonus, high ground (numbers as v0.22)
@@ -2082,7 +2093,7 @@ const SETS={lamp:{name:"Lamplighter's set",pieces:['lampcoat','lantern'],text:'K
 const setOn=k=>SETS[k].pieces.every(worn);
 const setLine=k=>{const I=ITEM[k],X=I&&I.set&&SETS[I.set];if(!X)return '';const n=X.pieces.filter(worn).length;return ' <span class="setl'+(n===X.pieces.length?' on':'')+'">'+X.name+' ('+n+' of '+X.pieces.length+' worn): '+X.text+'</span>';};
 function strikeFoe(d,msg,o){
-  const c=S.c;o=o||{};
+  const c=S.c;o=o||{};if(kidTakes(d,o))return; // v0.60: his child steps into it
   if(!o.ranged){fx('lunge','hero');if(o.touch)fx('slash','foe',wtype(weapon(),fbody()));}
   {const hs=o.magic?'magic':o.touch?'melee':o.ranged&&!o.sure?'ranged':''; // v0.33: what style this blow is, for her prism
    if(prismHits(hs)){const pn=paneBy();
@@ -2144,7 +2155,7 @@ function playerAct(a,v){
       if(rb&&!c.ambush){rb.k='trodden';c.ambush=true;c.log.push('<span class="gold">Out of the reeds.</span> He is watching the water; you come at him from somewhere else.');fx('mark','hero','opening');} }
     if(w.style==='melee'&&c.riposte&&c.key==='rust'&&!c.colourwise&&colourIn()){const cl=colourIn();c.riposte=false;c.brace=0;c.colourwise=true;cl.k='colours0'; // v0.32: he will not cut at his own colours, once
       c.log.push('<span class="gold">He sees his own colours over you</span> and checks his blade. Yours goes in. Then he looks closer, and cuts the standard down.');fx('mark','foe','colours');fxT+=320;}
-    if(w.style==='melee'&&c.riposte){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
+    if(w.style==='melee'&&c.riposte&&!kidFirst()){const back=Math.round(Math.max(1,S.atk+w.pow-S.def)*1.5);c.riposte=false;S.hp-=back;fx('lunge','hero');fxT+=200;fx('block','foe');fx('hit','hero',back);
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
@@ -2192,6 +2203,7 @@ function enemyAct(again){
   const c=S.c,e=EN[c.key];
   if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(c.hp<=0)return win();fxT+=200;}
   if(c.bellAt){bellFall();if(S.hp<=0){defeat();if(!S.c)return;}if(c.hp<=0)return win();} // v0.34 (answer 79): the bell he cut comes down
+  if(c.omen){omenFall();if(S.hp<=0){defeat();if(!S.c)return;}} // v0.60: what it warned you of
   if(phaseCheck())return endTurn();
   if(c.tr==='frenzied'&&!c.frenzy&&c.hp<=c.maxHp/2){c.frenzy=true;c.atk+=3;c.log.push('<span class="bad">It shrieks and turns savage: +3 attack.</span>');fx('frenzy','foe');fxT+=420;}
   if(c.stun){c.stun=false;c.log.push(c.name+' reels and loses its move.');fx('stun','foe');return endTurn();}
@@ -2263,6 +2275,7 @@ function enemyAct(again){
       else if(t==='web'){c.webbed=2;c.log.push('Silk binds your gifts for two turns.');fx('web','hero');}
     }
   }
+  if(it.raw!=='echo')omenSet(t); // v0.60
   if(t==='hit')bellCut(); // v0.34 (answer 79): after a plain blow in his belfry, Aldous cuts a rope near you
   if(it.raw!=='echo')c.lastT=t;
   endTurn();
@@ -2273,10 +2286,12 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
   if(want<=c.phase)return false;
   c.phase=want;c.i=0;c.brace=0;c.veil=false;c.briar=0;c.riposte=false;c.prism=0;fxT+=200;fx('roar','foe');
   c.log.push('He wakes a little further, into '+PHASENAME[want]+'. He fights '+STYLE[PHASE[want].style].name.toLowerCase()+' now.');
+  kidCall(); // v0.60 (answer 89)
   return true;
 }
 function endTurn(){
   const c=S.c;
+  kidTurn();
   c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=cMove();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!--c.rooted)c.pinF=0;
@@ -2298,7 +2313,7 @@ function questKill(kind,lines){
   }
 }
 function win(){
-  const c=S.c,e=EN[c.key];c.hp=0;fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
+  const c=S.c,e=EN[c.key];c.hp=0;kidClear();fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
   if(e.boss){S.powers.push('dream');S.end='win';S.screen='ending';return;}
   const T=TEMPER[c.tr]||null,rew=T?T.rew:1,xpG=Math.round(e.xp*rew);
   const gold=Math.round(e.gold*[1,1.5,2][band()]*rew);
@@ -2817,7 +2832,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.59.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.60.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -2979,7 +2994,7 @@ const r=rarOf(k);
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
   const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],
     c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],thenMove()&&!c.stun&&['Then: '+(THENN[thenMove()]||thenMove()),'m'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
-    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
+    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),kidChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
   const reachTxt=needsRange(it.t)&&!c.stun?(foeCanHit(it.style,c.fx,c.fz)||it.t==='toll'&&tollFar()&&dist()<=2?' <span class="bad">It can reach you.</span>':' <span class="dim">It must move to reach you.</span>'):'';
   const sw=canHit('strike'),nb=brewCount(),ap=sw?approachTile('strike'):-1,apd=ap>=0?mdist(c.hx,c.hz,ap%W,(ap/W)|0):0;
@@ -3295,6 +3310,74 @@ function bellFall(){ // the start of his next turn
   if(Math.max(Math.abs(c.fx-x),Math.abs(c.fz-z))<=1&&c.hp>0){const d=Math.max(1,Math.round(c.maxHp*.08));c.hp=Math.max(0,c.hp-d);fx('hit','foe',d);c.log.push('It catches him too: '+d+'.');}
 }
 const bellChip=()=>{const c=S.c;return c&&c.bellAt?[bellZone(c.hx,c.hz)?'Bell falls on you next turn: move':'Bell falls by the cut rope','b']:null;};
+
+/* ---------- v0.60 (answers 85 to 89): the arenas turn on you. Each is warned the turn before by a chip, a look, a sound and red tiles.
+   c.omen={k,c,r}: what is coming at the start of its next turn. 'reeds' Corve's fire arrow, 'coal' Cinder's raked coal, 'pillar' the
+   Twin breaks the pillar beside you before its echo, 'kid' a child of Oruun climbs out of the lake. c.fires: tiles that burn, n rounds left. */
+const cheb=(a,b,c,d)=>Math.max(Math.abs(a-c),Math.abs(b-d));
+const omenHits=(o,x,z)=>o.k==='reeds'?mdist(x,z,o.c,o.r)<=1:o.k==='coal'?cheb(x,z,o.c,o.r)<=1:o.k==='kid'?x===o.c&&z===o.r:false;
+const omenZone=(x,z)=>{const c=S.c;return !!(c&&c.omen)&&omenHits(c.omen,x,z);};
+const fireAt=(x,z)=>{const c=S.c;return !!(c&&c.fires)&&c.fires.some(f=>f.c===x&&f.r===z);};
+const hotZone=(x,z)=>bellZone(x,z)||omenZone(x,z)||fireAt(x,z);
+const omenChip=()=>{const c=S.c;if(!c)return null;const o=c.omen;
+  if(o)return o.k==='pillar'?['Pillar will break','b']:o.k==='kid'?['A child climbs out next turn','b']:[(o.k==='reeds'?'Fire arrow: ':'Coal comes for you: ')+(omenHits(o,c.hx,c.hz)?'leave the red':'keep off the red'),'b'];
+  return fireAt(c.hx,c.hz)?['In the fire!','b']:null;};
+function omenSet(t){ // after its plain blow
+  const c=S.c;if(!c||c.omen||!c.arena||!c.feat||c.hp<=0||S.hp<=0||t!=='hit'&&!(t==='heavy'&&c.key==='corve'))return;
+  const near=(k,d)=>c.feat.filter(f=>f.k===k&&!f.used&&mdist(f.c,f.r,c.hx,c.hz)<=d).sort((a,b)=>mdist(a.c,a.r,c.hx,c.hz)-mdist(b.c,b.r,c.hx,c.hz))[0];
+  const f=c.key==='corve'?near('reeds',99):c.key==='cinder'?near('coals',4):c.key==='twin'&&c.feat.filter(f=>f.k==='pillar').length>=4?pillarBy():null;if(!f)return; // once a fight, while all four stand: the echo of his heavy blow is most of your health
+  const k={corve:'reeds',cinder:'coal',twin:'pillar'}[c.key];c.omen={k,c:f.c,r:f.r};S.flags['om_'+k]=(S.flags['om_'+k]||0)+1;
+  fxT+=240;fx('omen','foe',[f.c,f.r,k]);fxT+=360;
+  c.log.push(k==='reeds'?'<span class="bad">He lights an arrow and sights on the reeds nearest you.</span> They burn next turn: keep off the red.':k==='coal'?'<span class="bad">The coal by you glows white and hisses.</span> She rakes it at you next turn: keep off the red.':'<span class="bad">A crack of light runs up the pillar beside you.</span> It breaks before the echo: find another, or guard.');}
+function omenFall(){ // the start of its next turn
+  const c=S.c,o=c.omen,f=c.feat.find(f=>f.c===o.c&&f.r===o.r);c.omen=null;
+  if(o.k==='kid')return kidRise(o);
+  if(o.k==='pillar'){if(f&&f.k==='pillar'){f.k='rubble';fx('omenfall','hero',[o.c,o.r,'pillar']);fxT+=420;c.log.push('<span class="bad">The pillar comes down</span> before the echo.');}return;}
+  const hit=omenHits(o,c.hx,c.hz);fx('omenfall','hero',[o.c,o.r,o.k]);fxT+=420;
+  c.fires=(c.fires||[]).filter(q=>!omenHits(o,q.c,q.r));
+  for(let z=o.r-1;z<=o.r+1;z++)for(let x=o.c-1;x<=o.c+1;x++)if(omenHits(o,x,z)&&(inArena(x,z)||x===c.hx&&z===c.hz)&&!(o.k==='coal'&&x===o.c&&z===o.r)&&!wetFloor(x,z))c.fires.push({c:x,r:z,n:2});
+  if(o.k==='reeds'&&f)f.k='burning';
+  if(hit){const d=Math.max(3,Math.round((c.atk+2)*(c.guard?.6:1))-S.def);S.hp-=d;c.pburn=Math.max(c.pburn,2);c.scorch=true;S.flags.scorched=(S.flags.scorched||0)+1;fx('burn','hero',d);fxT+=200;
+    c.log.push('<span class="bad">'+(o.k==='reeds'?'The reeds go up round you':'The coal bursts over you')+'</span> for '+d+(c.guard?' through your guard':'')+'. You are burning.');}
+  else c.log.push('<span class="gold">'+(o.k==='reeds'?'The reeds go up':'The coal bursts')+' where you stood.</span> The ground burns for 2 turns.');}
+const wetFloor=(x,z)=>featAt(x,z)==='pool'||groundOf(S.L,x,z)==='water';
+function fireTurn(){ // from groundTurn: the end of the round
+  const c=S.c;
+  if(fireAt(c.hx,c.hz)&&S.hp>0&&!c.scorch){const b=burnOnYou();S.hp-=b;c.pburn=Math.max(c.pburn,1);c.log.push('You stand in the fire: '+b+'.');fx('burn','hero',b);fxT+=200;}
+  c.scorch=false;
+  if(c.fires&&c.fires.length){c.fires.forEach(f=>f.n--);c.fires=c.fires.filter(f=>f.n>0);if(!c.fires.length)c.feat.forEach(f=>{if(f.k==='burning')f.k='burnt';});}
+  if(c.key==='hob'&&c.arena&&c.hp>0&&S.hp>0){const f=c.feat.find(f=>f.k==='pool'&&f.c===c.hx&&f.r===c.hz);
+    if(f){f.k='pooldry';S.flags.dried=(S.flags.dried||0)+1;fx('pooldry','hero',[f.c,f.r]);fxT+=460;const h=Math.min(DRINK,c.maxHp-c.hp);if(h>0){c.hp+=h;fx('heal','foe',h);}
+      c.log.push('<span class="bad">The water sinks away from under you.</span> '+(h>0?'He has drunk it from below: +'+h+'. ':'')+'That pool is dry.');}}}
+const DRINK=6;
+
+/* Oruun's children (answer 89): one climbs out as he wakes at 75, 50 and 25%. It keeps itself between you and him and takes any blow aimed at
+   him while it stands nearer to you than he does. Work round it, kill it, or use what goes over it (lightning, quakes, a falling bell).
+   It lives in S.mobs as one entry marked kid, so the arena treats it as a body in the way and the world draws it. */
+const KID={hp:40,step:16,spd:4,atk:1.2};
+const kidMob=()=>S.mobs&&S.mobs.find(m=>m.kid&&m.alive)||null;
+const kidClear=()=>{if(S.mobs)S.mobs.forEach(m=>{if(m.kid)m.alive=false;});};
+const kidOn=()=>{const c=S.c;return c&&c.kid&&c.kid.hp>0?kidMob():null;};
+const kidFirst=(x,z)=>{const c=S.c,m=kidOn();if(!m)return null;if(x===undefined){x=c.hx;z=c.hz;}return mdist(m.c,m.r,x,z)<mdist(c.fx,c.fz,x,z)?m:null;};
+const kidChip=()=>{const c=S.c,m=kidOn();return m?[(kidFirst()?'Child shields him: ':'Child beside him: ')+c.kid.hp,kidFirst()?'b':'n']:null;};
+function kidSpot(){const c=S.c;let b=null,bd=1e9;for(let z=c.az-c.ar;z<=c.az+c.ar;z++)for(let x=c.ax-c.ar;x<=c.ax+c.ar;x++){if(!inArena(x,z)||x===c.fx&&z===c.fz||x===c.hx&&z===c.hz)continue;const v=mdist(x,z,c.fx,c.fz)+(mdist(x,z,c.hx,c.hz)<2?4:0)+z*.1;if(v<bd){bd=v;b=[x,z];}}return b;}
+function kidCall(){const c=S.c;if(!c.arena)return;const p=kidSpot();if(!p)return;c.omen={k:'kid',c:p[0],r:p[1]};fxT+=300;fx('omen','foe',[p[0],p[1],'kid']);fxT+=300;
+  c.log.push('<span class="bad">Something stirs in the lake beside him.</span> One of his children climbs out next turn, and it will stand in front of him.');}
+function kidRise(o){const c=S.c;if(o.c===c.hx&&o.r===c.hz||o.c===c.fx&&o.r===c.fz||!inArena(o.c,o.r)){const p=kidSpot();if(!p)return;o.c=p[0];o.r=p[1];}
+  let m=S.mobs.find(m=>m.kid);if(!m){m={k:'nightmare',kid:true,once:true,tr:'',dead:0};S.mobs.push(m);}
+  const hp=KID.hp+KID.step*((c.phase||2)-2);c.kid={hp,max:hp,fresh:true};Object.assign(m,{L:S.L,c:o.c,r:o.r,hc:o.c,hr:o.r,alive:true});S.flags.kids=(S.flags.kids||0)+1;
+  fx('omenfall','foe',[o.c,o.r,'kid']);fxT+=520;c.log.push('<span class="bad">A child of the dream climbs out</span> and puts itself between you and him.');}
+function kidHurt(d,why){const c=S.c,m=kidOn();if(!m)return;c.kid.hp=Math.max(0,c.kid.hp-d);const dead=c.kid.hp<=0;fx('kidhit','hero',[m.c,m.r,d,dead]);fxT+=160;
+  if(dead){m.alive=false;S.flags.kidsDown=(S.flags.kidsDown||0)+1;}c.log.push((why||'His child takes the blow: ')+d+'.'+(dead?' <span class="gold">It comes apart like smoke.</span> He stands alone.':''));}
+function kidTakes(d,o){const c=S.c;if(o.sure||!kidFirst())return false;kidHurt(d);c.veilMiss=true;c.lastBlow=0;
+  if(c.bt&&c.hp>0){const s=Math.max(1,Math.round(d*BURST.share));c.hp=Math.max(0,c.hp-s);fx('hit','foe',s);c.log.push('<span class="gold">Spellburst:</span> it washes over the child and into him for '+s+'.');}c.bt=0;return true;}
+function kidTurn(){ // the end of his turn: it steps between you, and claws if you are beside it
+  const c=S.c,m=kidOn();if(!m||c.hp<=0||S.hp<=0)return;if(c.kid.fresh)c.kid.fresh=false;
+  const score=(x,z)=>{const dh=mdist(x,z,c.hx,c.hz),df=mdist(x,z,c.fx,c.fz);return (dh<mdist(c.fx,c.fz,c.hx,c.hz)?0:6)+dh+Math.max(0,df-2)*3;};
+  const d={},q=[[m.c,m.r]];d[m.r*W+m.c]=0;let b=[m.c,m.r],bs=score(m.c,m.r);
+  while(q.length){const [x,z]=q.shift(),k=z*W+x;if(d[k]>=KID.spd)continue;for(const [a,y] of DIRS4){const cc=x+a,rr=z+y,n=rr*W+cc;if(n in d||!inArena(cc,rr)||cc===c.hx&&rr===c.hz||cc===c.fx&&rr===c.fz)continue;d[n]=d[k]+1;q.push([cc,rr]);const s=score(cc,rr);if(s<bs-.01){bs=s;b=[cc,rr];}}}
+  m.c=b[0];m.r=b[1];
+  if(mdist(m.c,m.r,c.hx,c.hz)<=1){const dm=Math.max(3,Math.round(c.atk*KID.atk*(c.guard?.5:1))-S.def);fxT+=260;S.hp-=dm;fx('kidclaw','hero',[m.c,m.r]);fx('hit','hero',dm);fxT+=160;c.log.push('<span class="bad">His child claws you</span> for '+dm+(c.guard?' through your guard.':'.'));}}
 
 /* ---------- v0.35 (weekly review 3, plan item 1, behaviour 2): it calls its brood ----------
    A hurt brood monster (80% health or less since v0.56, 60% before: it almost always fell before help came; still above the runner's 30%) with another of its own kind within CALLR tiles spends its
@@ -4138,8 +4221,9 @@ function buildWorld(){
   let wdoor=null,wlamp=null,wdoorOpen=false; // v0.39: the Gate-warden's door and his lamp in the deep's west walk
   let skep=null; // v0.38: the old skeps stand in the orchard once found (finds.js SECRETS.bees)
   const cartCard=card('cart',1.3);cartCard.userData.base.copy(at('s',VILLAGE[0]+2,VILLAGE[1]+1));cartCard.userData.kind='house';cartCard.visible=false;
-  function featMesh(i,k){let m=featM[i];if(m&&m.userData.k===k)return m;if(m){scene.remove(m);if(m.userData.sh)scene.remove(m.userData.sh);if(m.userData.glow)scene.remove(m.userData.glow);}
+  function featMesh(i,k){let m=featM[i];if(m&&m.userData.k===k)return m;if(m){m.visible=false;scene.remove(m);if(m.userData.sh)scene.remove(m.userData.sh);if(m.userData.glow)scene.remove(m.userData.glow);}
     if(k==='pool'){m=new THREE.Mesh(new THREE.PlaneGeometry(1.02,1.02),new THREE.MeshBasicMaterial({map:poolTex[0],transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.renderOrder=3;scene.add(m);m.userData={k};return featM[i]=m;}
+    if(k==='burning'||k==='burnt'||k==='pooldry'){m=card({burning:'reedbed',burnt:'reedtrod',pooldry:'thornash'}[k],k==='burning'?1.45:.5);m.userData.k=k;m.userData.kind='house';return featM[i]=m;} // v0.60
     if(k==='pillar'){m=card('echopillar',1.9);m.userData.k=k;m.userData.kind='house';return featM[i]=m;} // v0.25: the Twin's echo pillars
     if(k==='rubble'){m=card('rubble',1.05);m.userData.k=k;m.userData.kind='house';return featM[i]=m;}
     if(k==='hedge'||k==='ash'){m=card(k==='hedge'?'thornwall':'thornash',k==='hedge'?1.5:.8);m.userData.k=k;m.userData.kind='house';return featM[i]=m;} // v0.27: Brakka's thorn walls
@@ -4169,7 +4253,7 @@ function buildWorld(){
         if(!still&&Math.random()<.12)emit(new THREE.Vector3(f.c+.2+Math.random()*.6,p.y+.1,f.r+.3+Math.random()*.5),{n:1,colors:['#ffb040','#ff7a2a','#ffe080'],up:.9,speed:.15,life:.8,size:.07});}
       else if(f.k==='rock')m.position.set(f.c+.5,p.y,f.r+.5);
       else if(f.k==='pool'){m.position.set(f.c+.5,p.y+.06,f.r+.5);m.material.map=poolTex[Math.floor(ms/420)%2];if(!still&&Math.random()<.05)emit(new THREE.Vector3(f.c+.3+Math.random()*.4,p.y+.1,f.r+.4+Math.random()*.3),{n:1,colors:['#cff4ff','#9ae8f0'],up:.35,speed:.08,life:.6,size:.05});}
-      else if(f.k==='reeds'||f.k==='trodden'){m.userData.base.copy(p);upd(m,null,ms,.016);m.scale.y=1;if(f.k==='reeds'&&!still)m.rotation.z=Math.sin(ms/700+f.c)*.035;} // the reeds lean in the wind off the water
+      else if(f.k==='reeds'||f.k==='trodden'||f.k==='burning'||f.k==='burnt'||f.k==='pooldry'){m.userData.base.copy(p);upd(m,null,ms,.016);m.scale.y=1;if(f.k==='reeds'&&!still)m.rotation.z=Math.sin(ms/700+f.c)*.035;} // the reeds lean in the wind off the water
       else if(f.k==='hedge'||f.k==='ash'){m.userData.base.copy(p);upd(m,null,ms,.016);m.scale.y=1;if(!still){if(f.k==='hedge'){const near=S.c.briar>0&&Math.max(Math.abs(f.c-S.c.fx),Math.abs(f.r-S.c.fz))<=1;m.rotation.z=Math.sin(ms/(near?90:900)+f.c)*(near?.05:.015);}else if(Math.random()<.08)emit(new THREE.Vector3(f.c+.3+Math.random()*.4,p.y+.25,f.r+.6),{n:1,colors:['#ffb040','#ff7a2a','#8a8078'],up:.8,speed:.15,life:1,size:.07});}} // the hedge shivers when he wears it
       else if(f.k==='rope'||f.k==='rope0'){m.userData.base.copy(p);upd(m,null,ms,.016);m.scale.y=1;if(f.k==='rope'&&!still&&S.c.bellAt&&S.c.bellAt[0]===f.c&&S.c.bellAt[1]===f.r){m.rotation.z=Math.sin(ms/45)*.12;if(Math.random()<.3)emit(new THREE.Vector3(f.c+.3+Math.random()*.4,p.y+2.4,f.r+.5),{n:1,colors:['#8a7a68','#b8a890','#e07a6a'],up:-1.2,speed:.15,life:1,size:.07});} /* v0.34: the cut rope shudders and sheds */ else if(f.k==='rope'&&!still){const it=S.c.i!==undefined?intent():null,tl=it&&it.t==='toll';m.rotation.z=Math.sin(ms/(tl?120:1100)+f.c)*(tl?.06:.02);if(tl&&Math.random()<.05)emit(new THREE.Vector3(f.c+.5,p.y+2.2,f.r+.5),{n:1,colors:['#8a7a68','#b8a890'],up:-.6,speed:.1,life:1.2,size:.07});}} // the ropes sway; when the toll is coming they shiver and dust falls
       else if(f.k==='shaft'){m.position.set(f.c+.5,p.y+3,f.r+.5);m.material.opacity=.15+.04*Math.sin(ms/700+f.c);const gl=m.userData.glow;gl.visible=true;gl.position.set(f.c+.5,p.y+.05,f.r+.5);gl.material.opacity=.5+.08*Math.sin(ms/500+f.r); // v0.30: dust turns slowly in the light
@@ -4208,8 +4292,8 @@ function buildWorld(){
       const E=C.ar+4,sp=[],sc=[],si=[]; // v0.15: the fight is a lit stage: the ground beyond the arena sinks into shadow
       const dark=(k,cl)=>{const c=k%W,r=Math.floor(k/W),y=hgt(L,c,r)*YS+.06,n=sp.length/3;sp.push(c,y,r,c+1,y,r,c+1,y,r+1,c,y,r+1);for(let j=0;j<4;j++)sc.push(...cl);si.push(n,n+3,n+2,n,n+2,n+1);};
       for(let r=C.az-E;r<=C.az+E;r++)for(let c=C.ax-E;c<=C.ax+E;c++){if(c<0||r<0||c>=W||r>=HH)continue;const k=r*W+c,o=Math.max(Math.abs(c-C.ax),Math.abs(r-C.az));
-        if(!inArena(c,r)){if(!((c===C.hx&&r===C.hz)||(c===C.fx&&r===C.fz)))dark(k,o>C.ar+1?[0,0,.02]:[.05,.03,.1]);continue;}
-        if(bellZone(c,r)){add(k,[1,.18,.06],.03,1);continue;} // v0.34: where the cut bell will fall, plain red
+        if(!inArena(c,r)){const kd=kidOn();if(kd&&kd.c===c&&kd.r===r)continue;if(!((c===C.hx&&r===C.hz)||(c===C.fx&&r===C.fz)))dark(k,o>C.ar+1?[0,0,.02]:[.05,.03,.1]);continue;}
+        if(hotZone(c,r)){add(k,[1,.18,.06],.03,1);continue;} // v0.34: where the cut bell will fall, plain red
         if(k in R.d&&k!==C.hz*W+C.hx)add(k,featAt(c,r)==='coals'?[1,.4,.15]:danger.has(k)?[1,.55,.4]:[.7,.92,1],.04);else if(danger.has(k))add(k,[.85,.2,.15],.18);}
       ovGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ovGeo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));ovGeo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ovGeo.setIndex(idx);ovGeo.computeBoundingSphere();ov.visible=true;
       stGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stGeo.setAttribute('color',new THREE.Float32BufferAttribute(sc,3));stGeo.setIndex(si);stGeo.computeBoundingSphere();stage.visible=true;return;
@@ -4327,7 +4411,7 @@ function buildWorld(){
       chests.forEach((m,i)=>m.visible=m.userData.L===L&&!S.loot[i]);
       frags.forEach((m,i)=>m.visible=m.userData.L===L&&!S.frags[i]&&S.seen[L][FRAGS[i][2]*W+FRAGS[i][1]]==='1');
       ensureMobs();
-      mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&S.seen[L][o.r*W+o.c]==='1'&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
+      mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&(o.kid||S.seen[L][o.r*W+o.c]==='1')&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
       bldCards.forEach(m=>{const l=bld(m.userData.bk),[c,r]=m.userData.cr;m.visible=L==='s'&&l>0&&S.seen.s[r*W+c]==='1';if(m.userData.bk==='wall')m.material.map=wallTex[l>=2?1:0];});
       {const gs=S.guards||[],on=manned();gs.forEach((g,i)=>{gCard(i).visible=L==='s'&&g.up&&on&&S.seen.s[g.r*W+g.c]==='1';});for(let i=gs.length;i<gCards.length;i++)gCards[i].visible=false;}
       hCards.forEach((m,i)=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&i<homes()&&S.seen.s[r*W+c]==='1';m.material.map=homeTex[homesLit()?0:1];}); // v0.23
@@ -4479,6 +4563,13 @@ function buildWorld(){
     else if(f.type==='shatter'){const q=at(S.L,f.val[0],f.val[1]);q.y+=1.1;emit(q,{n:40,colors:['#a8d0f0','#c8b8f0','#f0c8dc','#b8ecdc','#ffffff'],speed:3.2,up:1.6,life:.8,size:.11,grav:-7,spread:.5});emit(q,{n:14,colors:['#ffffff','#e8f4ff'],ring:.8,speed:1.8,life:.4,size:.16,grow:1.4,alpha:.8});shake=Math.max(shake,.45);const fl=$('flash');fl.style.background='#dfe8ff';fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');number(hero,'the glass takes it!','#e0d0ff','tag',44);sfx('shatter');} // v0.33: a pane takes her throw-back and bursts
     else if(f.type==='woven'){const q=at(S.L,f.val[0],f.val[1]);q.y+=1.2;emit(q,{n:30,colors:['#fff0c0','#ffd860','#ffffff'],speed:1.6,up:1.6,life:.6,size:.12,spread:.4});emit(q,{n:18,colors:['#e8e4f0','#c8c0d8','#a8a0b8'],speed:.6,up:-1.2,life:1.2,size:.1,spread:.6});number(tgt,'the light burns it!','#ffe8a0','tag',44);sfx('woven');} // v0.30: her thread burns in the shaft; the well is spun shut
     else if(f.type==='echoed'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.8;emit(q,{n:26,colors:['#a8a49c','#d8d0c0','#6e6a64','#e8d8ff'],speed:2.8,up:1,life:.7,size:.15,grav:-6});emit(q,{n:12,colors:['#e8d8ff','#ffffff'],ring:.7,speed:1.4,life:.5,size:.18,grow:1.4,alpha:.7});shake=Math.max(shake,.5);number(tgt,'the stone takes it!','#cfe4f0','tag',44);} // v0.25
+    else if(f.type==='omen'){const k=f.val[2],q=at(S.L,f.val[0],f.val[1]);q.y+=k==='pillar'?.9:.4;emit(q,{n:22,colors:k==='pillar'?['#fff0b0','#ffd860','#ffffff']:k==='kid'?['#dc84e6','#7a48b0','#f0c0ff']:['#fff0b0','#ff9a3a','#e04a2a'],speed:.7,up:1.1,life:.9,size:.1,spread:.4});shake=Math.max(shake,k==='pillar'?.4:.2); // v0.60: the warning
+      number(tgt,{reeds:'fire arrow!',coal:'a coal wakes!',pillar:'the pillar cracks!',kid:'a child stirs!'}[k],'#ffb060','tag',40);sfx({reeds:'reedwarn',coal:'coalhiss',pillar:'pillarcrack',kid:'kidstir'}[k]);}
+    else if(f.type==='omenfall'){const k=f.val[2],q=at(S.L,f.val[0],f.val[1]);q.y+=.3;emit(q,{n:k==='kid'?26:44,colors:k==='pillar'?['#a8a49c','#d8d0c0','#6e6a64']:k==='kid'?['#dc84e6','#7a48b0','#3a2a5a','#ffffff']:['#fff0b0','#ff9a3a','#e04a2a','#5a4038'],ring:k==='pillar'?.5:1.1,speed:2.2,up:k==='pillar'?.8:1.6,life:.8,size:.15,grav:k==='pillar'?-6:-1});shake=Math.max(shake,k==='kid'?.35:.6);
+      sfx({reeds:'reedfire',coal:'boom',pillar:'pillarfall',kid:'kidrise'}[k]);}
+    else if(f.type==='pooldry'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.1;emit(q,{n:26,colors:['#6ad0c8','#3a8a90','#c8f0ec'],ring:.8,speed:-.6,up:.1,life:.8,size:.1});number(hero,'the pool runs dry!','#8ad0d8','tag',44);sfx('pooldry');}
+    else if(f.type==='kidhit'){const q=at(S.L,f.val[0],f.val[1]);q.y+=.6;emit(q,{n:f.val[3]?46:16,colors:['#dc84e6','#7a48b0','#ffffff'],speed:f.val[3]?2.4:1.4,up:.8,life:f.val[3]?1:.5,size:.13});const km=mobs[S.mobs.findIndex(m=>m.kid)];if(km){km.userData.flash=1;number(km,'-'+f.val[2],'#f0c0ff');if(f.val[3])number(km,'gone!','#ffe8a0','tag',44);}sfx(f.val[3]?'shatter':'h_crush');}
+    else if(f.type==='kidclaw'){const km=mobs[S.mobs.findIndex(m=>m.kid)];if(km)km.userData.lunge=1;}
     else if(f.type==='ropecut'){const q=at(S.L,f.val[0],f.val[1]);q.y+=2.3;u.sq=1.2;emit(q,{n:18,colors:['#b8a890','#8a7a68','#e07a6a'],speed:1.3,up:-.3,life:1,size:.08,grav:-5});emit(mid,{n:10,colors:['#e07a6a','#ffd0c0'],ring:.6,speed:1.4,life:.5,size:.12});shake=Math.max(shake,.3);number(tgt,'he cuts a rope!','#e07a6a','tag',40);sfx('ropecut');} // v0.34 (answer 79): Aldous hacks at a bell rope
     else if(f.type==='bellfall'){const q=at(S.L,f.val[0],f.val[1]),from=q.clone();from.y+=6;bell.visible=true;bell.userData.base.copy(from);bellDrop={t:0,from,to:q.clone().setY(q.y+.35),mid:q.clone().setY(q.y+.3)};sfx('bellfall');setTimeout(()=>{emit(q,{n:26,colors:['#8a7a68','#b8a890','#5a4a3a'],ring:1.4,speed:2.6,up:.5,life:.7,size:.16,grav:-5});},230);} // v0.34: its bell comes down
     else if(f.type==='ropebell'){const q=at(S.L,f.val[0],f.val[1]);q.y+=1.2;bell.visible=false;bellDrop=null;u.flash=1;u.sq=.9;shake=Math.max(shake,.7); // v0.28: the tower's bell answers his
@@ -4762,7 +4853,7 @@ function buildWorld(){
       const ff=B6.fireflies;if(ff&&NK>0){g.globalAlpha=Math.min(1,NK);for(const s of shore)if(s.n==='sedge'&&onScreen(s.c,s.r)&&hsh(s.c,s.r,66)<.45)cellOf(ff,(ph+s.r)%8,64,64,s.c*TS-16-camX,s.r*TS-24-camY);g.globalAlpha=1;}
       const lf=B6['falling-leaf'];if(lf)for(const p of props)if(p.f==='tree'&&onScreen(p.c,p.r)&&(isW(p.c+1,p.r)||isW(p.c-1,p.r)||isW(p.c,p.r+1))){const f=once(t,p.c,p.r,9,14);if(f>=0)cellOf(lf,f,32,32,p.c*TS-camX,p.r*TS-28+f*4-camY);}}
     /* ---- batch 07 (ChatGPT, 22 Dec): the Deep and the champions' dens in the flat view, px/b7/. Art only: layout, sight and rules stay in the game's own code. ---- */
-    const B7={},B7N=["greywing-stone","greywing-wall","greywing-props","greywing-arch","greywing-den","bloated-stone","bloated-wall","bloated-props","bloated-arch","bloated-den","bramblejack-stone","bramblejack-wall","bramblejack-props","bramblejack-arch","bramblejack-den","cairn-stone","cairn-wall","cairn-props","cairn-arch","cairn-den","gravedigger-stone","gravedigger-wall","gravedigger-props","gravedigger-arch","gravedigger-den","weaver-stone","weaver-wall","weaver-props","weaver-arch","weaver-den","deep-stone","deep-wall","flame","feature-coals","feature-shard","feature-rock","deep-crystal","deep-water","deep-trim","tactics"];
+    const B7={},B7N=["greywing-arch","greywing-den","bloated-arch","bloated-den","bramblejack-arch","bramblejack-den","cairn-arch","cairn-den","gravedigger-arch","gravedigger-den","weaver-arch","weaver-den","deep-stone","deep-wall","flame","feature-coals","feature-shard","feature-rock","deep-crystal","deep-water","deep-trim","tactics"];
     if(!window.NOFX)B7N.forEach(n=>{const i=new Image();i.onload=()=>{B7[n]=i;};i.src=SRC('b7/'+n,'px/b7/'+n+'.png');});
     const DEEPNEED=['deep-stone','deep-wall','deep-trim','deep-water','deep-crystal','tactics','feature-coals','feature-shard','feature-rock'];
     const DEEPB5=['ascent','glow-moss-1','glow-moss-2','glow-moss-3','deep-column','deep-rock','deep-mushrooms','deep-web-gate','deep-rubble'];
@@ -4848,8 +4939,17 @@ function buildWorld(){
       const im=ART.img['b5:'+DEEPUP[p.k]];g.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height));}
     /* a fight's live features: coals, the high rock, the ember shard. Spent ones are not drawn. */
     const FEATART={coals:'feature-coals',rock:'feature-rock',shard:'feature-shard'};
+    /* v0.60: how a feature looks while a fight changes it: [first look, how long it plays in ms (0: until the state ends), then this look] */
+    const LOOK=new WeakMap(),CRACKING=['pillar-cracking',0],LOOKS={'reeds!':['reeds-warn',0],burning:['reeds-burning',0],burnt:['reeds-burnt',0],'pillar!':CRACKING,rubble:['pillar-cracking',200,'pillar-broken'],pooldry:['pool-draining',420,'pool-dry'],'coals!':['coal-hot',0]};
+    function featLook(f){const o=S.c.omen,k=f.k+(o&&o.k!=='kid'&&o.c===f.c&&o.r===f.r?'!':'');let L=LOOK.get(f);if(!L||L.k!==k){L={k,t:clock*1000,n:LOOKS[k],once:k==='reeds!'};LOOK.set(f,L);}return L;}
     function drawFeats(t){const F=S.screen==='combat'&&S.c&&S.c.feat;if(!F)return;
-      const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){const a=!f.used&&featOf(bk,f.k);if(a)g.drawImage(a.i,(STILL?0:Math.floor(t*1000/a.ms)%Math.max(1,Math.floor(a.i.width/32)))*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}return;}
+      const bk=S.L.slice(2);if(isDemi(bk)){for(const f of F){if(f.used)continue;const L=featLook(f),d=t*1000-L.t,a=(L.n&&L.n[0]&&(!L.n[1]||d<L.n[1])&&featOf(bk,L.n[0]))||(L.n&&L.n[2]&&featOf(bk,L.n[2]))||featOf(bk,f.k);
+        if(a){const n=Math.max(1,Math.floor(a.i.width/32)),hold=L.n&&L.n[1]&&d<L.n[1],i=STILL?0:hold?Math.min(n-1,Math.floor(d/(L.n[1]/n))):L.once?Math.min(n-1,Math.floor(d/a.ms)):L.n===CRACKING?Math.floor(t*5)%3:Math.floor(t*1000/a.ms)%n;
+          g.drawImage(a.i,i*32,0,32,a.i.height,Math.round(f.c*TS-camX),Math.round(f.r*TS-camY+32-a.i.height),32,a.i.height);}}
+      for(const q of S.c.fires||[]){if(S.c.feat.some(f=>f.k==='burning'&&f.c===q.c&&f.r===q.r))continue;const x=q.c*TS-camX,y=q.r*TS-camY; // v0.60: ground on fire
+        g.fillStyle='rgba(60,16,6,.45)';g.beginPath();g.ellipse(x+16,y+20,14,9,0,0,7);g.fill();g.globalCompositeOperation='lighter';glow(g,x+16,y+16,20,'255,110,30',.4);g.globalCompositeOperation='source-over';
+        for(let i=0;i<5;i++){const fx0=x+4+i*6,ph=t*9+i*2.1+q.c*3+q.r,h=(6+4*Math.sin(ph)+(i%2?4:0))|0,by=y+(i%2?27:22);for(let j=0;j<h;j++){const w=Math.max(1,Math.round((1-j/h)*5));g.fillStyle=j<h*.35?'#ffe890':j<h*.7?'#ff9a30':'#e04820';g.fillRect(Math.round(fx0-w/2+Math.sin(ph+j*.4)),by-j,w,1);}}}
+      return;}
       for(const f of F){const im=!f.used&&B7[FEATART[f.k]];if(!im)continue;strip(im,STILL?0:Math.floor(t/.14)%(im.width/32),f.c*TS-camX,f.r*TS-camY);}}
     /* the den: one painted plate 15x10 tiles at map cell 9,11, the arch over its north wall and two braziers */
     function drawDen(key,t,dt){const X=9*TS-camX,Y=11*TS-camY,fl=B7.flame;
@@ -4860,7 +4960,8 @@ function buildWorld(){
     /* move and danger tiles as corner marks: danger first, then where you can step */
     function drawMarks(){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,im=B7.tactics;
       for(let i=0;i<p.length;i+=12){const x=Math.floor(p[i])*TS-camX,y=Math.floor(p[i+2])*TS-camY;if(x<-TS||y<-TS||x>BW||y>BH)continue;
-        const G=cl[i+1],B=cl[i+2],move=B>.5||G>.35&&G<.6,danger=G<.6;
+        const G=cl[i+1],B=cl[i+2];if(G<.19&&B<.07){const pu=.5+.5*Math.sin(clock*5);g.fillStyle=`rgba(210,30,14,${(.26+.16*pu).toFixed(2)})`;g.fillRect(x+1,y+1,30,30);g.fillStyle=`rgba(255,96,60,${(.6+.4*pu).toFixed(2)})`;g.fillRect(x+1,y+1,30,1);g.fillRect(x+1,y+30,30,1);g.fillRect(x+1,y+1,1,30);g.fillRect(x+30,y+1,1,30);continue;} // v0.60: something lands here next turn, or it burns
+        const move=B>.5||G>.35&&G<.6,danger=G<.6;
         if(danger){g.globalAlpha=move?1:.6;strip(im,1,x,y);g.globalAlpha=1;}if(move)strip(im,0,x,y);}}
     let lastLayer=null;
     /* ---- ground: dirt everywhere, sand in the quarry, grass and water blended over it (LPC 3x3 + inner corners) ---- */
@@ -5096,8 +5197,8 @@ function buildWorld(){
       if(clock-insetT>.25||clock<insetT){insetT=clock;const v=$('view').getBoundingClientRect(),a=$('foebar').getBoundingClientRect(),b=$('fmove').getBoundingClientRect();
         inset=[a.height?Math.max(0,a.bottom-v.top):0,b.height?Math.max(0,v.bottom-b.top):0];}
       const im=F.material.map&&F.material.map.image,k=F.userData.size>=2.2?2:F.userData.size>=1.45?1.5:1,fh=(im&&im.art||32*k)*1.04,fy=(F.userData.base.z+.1)*TS,hy=(hu.base.z+.1)*TS;
-      const god=S.L==='A_oruun',top=Math.min(fy-fh,hy-54,god?(16-(ARENAS.oruun.rows.length>>1))*TS+GODY-196:1e9)-3,bot=Math.max(fy,hy)+7,clear=Math.max(90,vh-inset[0]-inset[1]);
-      const want=Math.max(416,Math.min(god?736:640,Math.ceil((bot-top)*vw/clear/32)*32));if(!denW||want>denW||denW-want>=64)denW=want;
+      const god=S.L==='A_oruun',top=Math.min(fy-fh,hy-54,god?(16-(ARENAS.oruun.rows.length>>1))*TS+GODY-196:1e9)-3,bot=Math.max(fy,hy)+7+(S.c&&(S.c.omen&&S.c.omen.k!=='pillar'||S.c.fires&&S.c.fires.length)?28:0),clear=Math.max(90,vh-inset[0]-inset[1]);
+      const want=Math.max(416,Math.min(736,Math.ceil((bot-top)*vw/clear/32)*32));if(!denW||want>denW||denW-want>=64)denW=want;
       const s=denW/vw;return {nw:denW,y:(top+bot)/2-(inset[0]+clear/2)*s};}
     let lastHX=null,lastHY=null,clock=0,lastKey=null;
     function draw(ms,dt,hu,F,fight){const t=ms/1000;clock=t;const vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
@@ -5134,7 +5235,7 @@ function buildWorld(){
       // the dream
       if(surf&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
       // a fight: the ground outside the arena sinks into shadow (the 3D stage mesh), then move and danger tiles (the overlay mesh)
-      if(stage.visible&&stGeo.attributes.position){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;g.fillStyle=dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
+      if(stage.visible&&stGeo.attributes.position){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;if(den&&S.c&&S.c.feat&&S.c.feat.some(f=>f.c===Math.floor(p[i])&&f.r===Math.floor(p[i+2])))continue;g.fillStyle=den?(dk?'rgba(4,2,10,.3)':'rgba(10,6,20,.12)'):dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
       if(!surf&&ov.visible&&ovGeo.attributes.position)drawMarks();
       else if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
         const k=i/3,rr=cl[k*3]*255|0,gg=cl[k*3+1]*255|0,bb=cl[k*3+2]*255|0;g.fillStyle=`rgba(${rr},${gg},${bb},.13)`;g.fillRect(x0+2,y0+2,x1-x0-4,y2-y0-4);g.fillStyle=`rgba(${rr},${gg},${bb},${(.8*pulse).toFixed(2)})`;const w_=x1-x0,h_=y2-y0;for(const[a,b,cw,ch]of[[2,2,6,1],[2,2,1,6],[w_-8,2,6,1],[w_-3,2,1,6],[2,h_-3,6,1],[2,h_-8,1,6],[w_-8,h_-3,6,1],[w_-3,h_-8,1,6]])g.fillRect(x0+a,y0+b,cw,ch);}}
@@ -5148,7 +5249,7 @@ function buildWorld(){
       const L=[];
       if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
       for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
-        if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
+        if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?LOOKS[m.userData.k]||featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
         const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
         if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
@@ -5157,7 +5258,8 @@ function buildWorld(){
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2],o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      for(const e of L){if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];if(fight&&S.mobs[mobs.indexOf(m)]&&S.mobs[mobs.indexOf(m)].kid){const x=m.userData.base.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;g.globalCompositeOperation='lighter';glow(g,x,y-14,34,'220,120,255',.5+.12*Math.sin(t*4));g.globalCompositeOperation='source-over';} // v0.60: Oruun's child glows
+        const o=fight&&F&&m!==F&&near(m,F)&&!((S.mobs[mobs.indexOf(m)]||{}).kid);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
         const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;

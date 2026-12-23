@@ -140,6 +140,14 @@ const audio=(()=>{
     arrives(t){[0,.09,.18].forEach((d,i)=>noise(t+d,.05,.22,500+i*90,220,2,'lowpass'));tone(196,t+.05,.3,'sawtooth',.05,147);}, // v0.35: the one it called is here, footfalls and a snarl
     cornered(t){noise(t,.15,.3,700,200,1.5,'lowpass');tone(147,t,.25,'sawtooth',.06,196);}, // v0.34: it turns, with nowhere to run
     ropecut(t){noise(t,.05,.45,3600,900,2.5);noise(t+.07,.05,.35,3000,800,2.5);tone(110,t+.1,.6,'triangle',.12,82);noise(t+.2,.5,.12,1200,400,1,'lowpass');}, // v0.34: an axe into a bell rope, and the timbers groan
+    reedwarn(t){noise(t,.12,.3,1800,4200,3);for(let i=0;i<6;i++)noise(t+.12+i*.07,.03,.22,3200,2400,6);}, // v0.60: a pitch arrow catches and crackles
+    reedfire(t){noise(t,.9,.45,500,2600,1,'bandpass');for(let i=0;i<9;i++)noise(t+.1+i*.08,.03,.25,2800,1800,6);},
+    coalhiss(t){noise(t,.8,.32,5200,2600,2);tone(180,t,.7,'triangle',.1,320);},
+    pillarcrack(t){noise(t,.05,.5,2400,900,3);noise(t+.18,.05,.4,2000,800,3);noise(t+.25,.7,.35,260,140,1,'lowpass');tone(70,t+.2,.7,'sawtooth',.08,52);},
+    pillarfall(t){noise(t,.7,.7,700,90,1,'lowpass');for(let i=0;i<5;i++)noise(t+.15+i*.09,.06,.35,900,400,2);},
+    pooldry(t){tone(420,t,.7,'sine',.2,90);noise(t,.8,.28,1400,250,2);tone(160,t+.55,.25,'sine',.2,60);},
+    kidstir(t){tone(110,t,.9,'sine',.22,150);tone(165,t+.1,.8,'triangle',.1,220);noise(t,.8,.15,500,900,2);},
+    kidrise(t){noise(t,.5,.35,300,1600,1);tone(130,t+.1,.6,'sawtooth',.1,260);tone(620,t+.3,.5,'sine',.1,410);},
     bellfall(t){noise(t,.25,.12,600,2600,1,'bandpass');[1,1.48,2.01,2.63].forEach((m,i)=>tone(73*m,t+.24,1.4/(i+1),'sine',.34/(i+1)));noise(t+.24,.3,.5,900,200,1,'lowpass');}, // v0.34: a bell drops and strikes stone
     shields(t){[0,.1].forEach((d,i)=>noise(t+d,.06,.28,420-i*80,180,2,'lowpass'));noise(t+.16,.22,.12,2600,1200,1.5,'bandpass');tone(262,t+.18,.22,'square',.03,196);}, // v0.36: a brood-mate steps in front of the hurt one: footfalls and a scrape (an effect, not music)
     clear(t){tone(523,t,.1,'triangle',.07);tone(784,t+.07,.16,'triangle',.06);}, // v0.34: you were out of the way
