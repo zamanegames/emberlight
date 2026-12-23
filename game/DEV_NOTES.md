@@ -284,3 +284,4 @@ First delivery through the art list (`tools/dropart.py --apply`): `art-list.js`,
 - px.js frameDen(): frames foe top to hero feet between #foebar and #fmove; denW (416 to 640 world px) steps back when they stand apart; insets re-read 4 times a second.
 - Silk, Gorm and Nhal came with pale background between their limbs. tools/cleanmatte.py removed it in px/slots; the originals are unchanged in art/source/batch-12/complete.
 - V.create hides Skin and Hair once every class has a painted walk sheet for that body. The 3D arena view is now only a fallback (and Oruun's own view is separate).
+- The live game may hold at most 512 files. The 30 stand-in hero sheets (px/b_*.png, LPC) were removed in v0.57: all six painted heroes replace them. They stay in the git history.
