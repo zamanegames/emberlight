@@ -475,6 +475,7 @@ main:has(.efStart){padding:0!important;overflow:auto;background:#040520;display:
 #app[data-ui11=menu] .tinfo small{font:700 13px/1.1 EF11,sans-serif;text-transform:none;letter-spacing:0}
 #app[data-ui11=menu] .tinfo b{font:700 20px/1.15 EFHead,Georgia,serif;color:var(--gold)}
 #app[data-ui11=menu] .tinfo span{font-size:16px}
+/*@MENUS*/
 </style>
 </head>
 <body>
@@ -484,8 +485,10 @@ main:has(.efStart){padding:0!important;overflow:auto;background:#040520;display:
   <div id="view"><canvas id="gl"></canvas><div id="fxl"></div><div id="place"></div><div id="tip" role="status"></div><button id="goal" data-a="goal" aria-label="Walk toward your next goal" style="display:none"></button><button id="vpill" data-a="pill" style="display:none"></button><div id="foebar"></div><div id="fmove"></div>
     <div id="flash"></div><div id="vig"></div>
     <canvas id="mini" width="99" height="99" aria-label="Map of the explored valley"></canvas>
-    <div id="hud"><p id="stat"></p><div class="hb"><button data-a="wait" class="go"><b>End turn</b></button><button data-a="gifts"><b>Kit</b></button><button data-a="quests"><b>Journal</b></button><button data-a="zoom"><b>Zoom</b></button><button data-a="sound" id="snd"><b>Sound</b></button></div></div></div>
+    <div id="hud"><div class="hs"><p id="stat"></p><button data-a="zoom"><b>Zoom</b></button><button data-a="sound" id="snd"><b>Sound</b></button></div><div class="hb"><button data-a="gifts" id="hkit"><b>Kit</b></button><button data-a="quests"><b>Journal</b></button><button data-a="wait" class="go"><b>End turn</b></button></div></div></div>
+  <div id="mtop"></div>
   <main id="main"></main>
+  <nav id="mnav" aria-label="Menu"></nav>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="art-load.js"></script><!-- v0.34 (answer 78): the game code lives in game.js beside this page; build.py writes both -->

@@ -1615,8 +1615,8 @@ function act(a,v){
     else S.screen=t;}
   else if(a==='fight'){const n=NODES[S.scene];startFight(n.enemy,n.id);sfx('gong');}
   else if(a==='leave'){S.scene=null;S.px=S.prev[0];S.pz=S.prev[1];if(backToMap())return;}
-  else if(a==='stir'){if(S.screen!=='map')return;S.back='map';S.screen='quests';jumpTo='stirp';sfx('hint');}
-  else if(a==='gifts'||a==='quests'||a==='seals'){if(!['gifts','quests','seals','talents'].includes(S.screen))S.back=S.screen;S.screen=a;}
+  else if(a==='stir'){if(S.screen!=='map')return;S.back='map';S.screen='quests';S.jsec='stir';jumpTo='stirp';sfx('hint');}
+  else if(a==='gifts'||a==='quests'||a==='seals'){if(!['gifts','quests','seals','talents'].includes(S.screen))S.back=['smith','bforge','still'].includes(S.screen)?'village':S.screen;else if(S.screen!==a&&S.back==='village'&&a!=='quests')S.back='map';S.screen=a;}
   else if(a==='back'){const b=S.back||'map';if(b==='map'){if(backToMap())return;}else S.screen=b;}
   else if(a==='equip'){if(!has(v))return;const i=S.equip.indexOf(v);if(i>=0)S.equip.splice(i,1);else if(S.equip.length<SLOTS)S.equip.push(v);else return;}
   else if(a==='wear'){if(!equipItem(v))return;}
@@ -1627,6 +1627,8 @@ function act(a,v){
   else if(a==='vsel'){if(S.screen!=='village')return;S.vsel=S.vsel===v?'-':v;}
   else if(a==='jsec'){if(S.screen!=='quests')return;S.jsec=S.jsec===v?'':v;sfx('ui');} // v0.37: open one Journal line
   else if(a==='smith'){S.screen='smith';}
+  else if(a==='mtab'){const [g,t]=v.split(':');(S.mt=S.mt||{})[g]=t;S.mo='';if(g==='shop')S.screen='smith';sfx('ui');} // v0.63 (menus.js)
+  else if(a==='mopen'){S.mo=S.mo===v?'':v;sfx('ui');}
   else if(a==='still'){S.screen='still';}
   else if(a==='brewmake'){const B=BREW[v];if(!B||!canBrew(v))return;for(const m in B.need)S.mats[m]-=B.need[m];if(B.drink)S.potions++;else S.brews[v]=(S.brews[v]||0)+1;sfx('chest');}
   else if(a==='candle'){if(!(S.brews.candle>0)||S.screen!=='gifts'||S.back!=='map'&&S.back!=='village')return;S.brews.candle--;addStir(-6);sfx('heal');
@@ -1646,7 +1648,7 @@ function act(a,v){
     if(S.end==='fallen'){S.screen='ending';render();return;}}
   else if(a==='shrine'){const g=shrineCost();if(S.gold<g)return;S.gold-=g;S.flags.offer=(S.flags.offer||0)+1;addStir(-10,null,'shrine');sfx('stepdown');}
   else if(a==='stirup'){addStir(10);sfx('stir');}
-  else if(a==='bforge'){if(!bld('forge'))return;S.screen='bforge';} // v0.26: Benna's forge (the old wpn, arm and boots upgrades are gone, review cleanup 6)
+  else if(a==='bforge'){if(!bld('forge'))return;S.screen='smith';(S.mt=S.mt||{}).shop='forge';} // v0.26: Benna's forge (the old wpn, arm and boots upgrades are gone, review cleanup 6)
   else if(a==='mark'){const [k,m]=String(v).split(':');if(!(k==='armour'?setAMark(m):setWMark(k,m)))return;sfx('forge');setTimeout(()=>sfx('build'),260);}
   else if(a==='buy'){if(S.gold<12)return;S.gold-=12;S.potions++;}
   else if(a==='title'){S={screen:'title'};}
@@ -1664,7 +1666,7 @@ let walking=false;const walk_active=()=>walking;
 function applyFx(f){ // sound and health bars, in step with the animation
   sfx(f.type);
   const h=$('hpt'),hb=$('hpb'),ft=$('fht'),fb=$('fhb');
-  if(h){h.textContent='Health '+Math.max(0,f.hp)+'/'+S.maxHp;hb.style.width=Math.max(0,f.hp)/S.maxHp*100+'%';}
+  if(h){h.textContent=Math.max(0,f.hp)+'/'+S.maxHp;hb.style.width=Math.max(0,f.hp)/S.maxHp*100+'%';}
   if(ft){ft.textContent=f.fhp+'/'+f.fmax;fb.style.width=f.fhp/f.fmax*100+'%';}
 }
 
@@ -1690,8 +1692,8 @@ function head(){ // v0.20: one clock. The Stir in five named steps, the step you
   $('god').innerHTML=eye()+`<div class="meta"><div class="row"><span>Stir <b class="stirstep" style="color:${P.col}">${P.name}</b></span><span class="val num" style="color:${P.col}">${st}<small class="dim">/100</small>${S.screen==='map'?'<i class="gtap">›</i>':''}</span></div><div class="stirbar" aria-label="The Stir: ${st} of 100, ${P.name}">${STEPS.map((q,i)=>`<i class="${i===k?'now':''}"><b style="width:${Math.max(0,Math.min(100,(st-i*20)*5))}%;background:${q.col}"></b></i>`).join('')}</div></div>`;
   const show=!['title','ending','create','path'].includes(S.screen);
   $('stats').style.display=show?'flex':'none';
-  if(show)$('stats').innerHTML=`<div class="hp"><span class="num" id="hpt">Health ${Math.max(0,S.hp)}/${S.maxHp}</span><div class="bar h"><i id="hpb" style="width:${Math.max(0,S.hp)/S.maxHp*100}%"></i></div></div>
-   <span class="lv">Lv ${S.lvl}<i class="xpb" title="Experience"><i style="width:${Math.min(100,S.xp/need()*100)}%"></i></i></span>${S.screen==='combat'?`<span class="ttl" style="color:${REGION[titleOf()].col}">${S.name?S.name+' · ':''}${titleName()}</span>`:`<span class="num">Atk ${S.atk} Def ${S.def} Move ${S.move}</span>`}<span class="g num">${S.gold}g</span><span class="num">${S.potions} pot</span><span class="stir num">Seals ${sealsDone()}/12</span>`;
+  if(show){const ic=n=>'<img alt="" src="px/b11/icon-'+n+'.png">'; // v0.63: one slim line; attack, defense and level live in the Kit
+    $('stats').innerHTML=`<div class="hp">${ic('heart')}<div class="bar h"><i id="hpb" style="width:${Math.max(0,S.hp)/S.maxHp*100}%"></i><span class="num" id="hpt" aria-label="Health">${Math.max(0,S.hp)}/${S.maxHp}</span></div></div><span class="g num u11-gold" aria-label="Gold">${ic('coin')}${S.gold}</span><span class="num u11-pot" aria-label="Potions">${ic('pot')}${S.potions}</span>${S.screen==='combat'?'':`<span class="stir num u11-seals" aria-label="Seals broken">${ic('seal')}${sealsDone()}/12</span>`}`;}
 }
 const btn=(a,v,title,sub,cls,dis,ic)=>`<button data-a="${a}"${v!==''&&v!==undefined?` data-v="${v}"`:''} class="${cls||''}"${dis?' disabled':''}>${ic?`<img class="ic" alt="" src="${url(ic)}">`:''}<span class="tx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
 const soundBtn=()=>btn('sound','',audio.isOn()?'Sound: on':'Sound: off','','');
@@ -1796,7 +1798,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.62.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.63.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

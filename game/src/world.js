@@ -34,6 +34,7 @@ function slateEdge(cv,m){const A=typeof window!=='undefined'&&window.ART&&ART.im
   if(!(m&1))cut(0,0,32,E);if(!(m&4))cut(0,32-E,32,E);if(!(m&8))cut(0,0,E,32);if(!(m&2))cut(32-E,0,E,32);
   if((m&3)===3&&!(m&16))cut(32-E,0,E,E);if((m&6)===6&&!(m&32))cut(32-E,32-E,E,E);if((m&12)===12&&!(m&64))cut(0,32-E,E,E);if((m&9)===9&&!(m&128))cut(0,0,E,E);
   return cv;}
+let lastMenu='';
 function render(){
   if(S.end==='fallen'&&S.screen==='map'){S.c=null;S.screen='ending';} // v0.20: at 100 Stir Emberfall falls asleep
   head();
@@ -47,12 +48,13 @@ function render(){
     if(world)$('foebar').innerHTML=`<div class="nm"><b>${c.name}</b><small class="num" id="fht">${c.hp}/${c.maxHp}</small></div><div class="bar e"><i id="fhb" style="width:${c.hp/c.maxHp*100}%"></i></div><div class="kd"><small>${e.kind}</small>${mateRow(c,e)}</div>`;
     else html=`<div class="panel row"><img class="portrait" alt="" src="${portrait(e.spr)}"><div><h2>${c.name}</h2><span class="dim num">${e.kind}. <span id="fht">${c.hp}/${c.maxHp}</span></span><div class="bar e"><i id="fhb" style="width:${c.hp/c.maxHp*100}%"></i></div></div></div>`+html;
   }else $('foebar').innerHTML='';
-  $('main').innerHTML=html;$('main').classList.toggle('fight',S.screen==='combat');
+  const keepTop=$('main').scrollTop;$('main').innerHTML=html;$('main').classList.toggle('fight',S.screen==='combat');
   {const mb=fight?$('main').querySelector('.movebar'):null,ch=fight?$('main').querySelector('.fchips'):null,fm=$('fmove');if(fm){fm.innerHTML='';if(ch)fm.appendChild(ch);if(mb)fm.appendChild(mb);}} // v0.31: and the state chips above them // v0.29 (review 2 cleanup 3): moves and distance sit on the fight picture, so Strike and Guard move up
-  $('main').scrollTop=0;if(jumpTo){const el=document.getElementById(jumpTo);jumpTo='';if(el)el.scrollIntoView({block:'start'});} // v0.28: the Stir card
-  $('snd').firstElementChild.textContent=audio.isOn()?'Sound':'Muted';
+  {const k=menuKey();if(k!==lastMenu)$('main').scrollTop=0;else $('main').scrollTop=keepTop;lastMenu=k;}if(jumpTo){const el=document.getElementById(jumpTo);jumpTo='';if(el)el.scrollIntoView({block:'start'});} // v0.28: the Stir card
+  $('snd').firstElementChild.textContent=audio.isOn()?'Sound':'Muted';if($('snd').classList)$('snd').classList.toggle('muted',!audio.isOn());{const hk=$('hkit');if(hk&&hk.classList)hk.classList.toggle('has',S.tp>0);}
   if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings
   if(S.screen==='combat'&&lastScr!=='combat'&&S.c)fightIntro(S.c);lastScr=S.screen; // v0.11: every fight opens with a wipe; bosses with their own intro
+  menuBars(); // v0.63
   ui11(); // batch 11: before anything is measured or drawn
   audio.setMode(S.screen==='combat'?'fight':'calm');audio.setStir((S.stir||0)/100);
   fitFight(); // v0.50: the picture gives way so every fight button stays on screen (classes.js)
@@ -626,9 +628,9 @@ function buildWorld(){
     if(S.px===undefined)return;
     mapTip();
     const p=$('stat');p.innerHTML=`<b>${regionName(S.L,S.px,S.pz)}</b>${S.L==='s'&&dreamAt(S.px,S.pz)?' <span class="stir">(dreaming)</span>':''} · Day ${dayNum()}, ${dayPart().toLowerCase()}${S.msg?'<br><span>'+S.msg+'</span>':''}`;
-    {const vp=$('vpill'),pi=pillInfo();if(vp){if(pi){vp.style.display='';vp.className=pi.cls||'';vp.innerHTML=`<img alt="" src="${url(pi.ic)}"><span><b>${pi.t}</b><small>${pi.s}</small></span><i>›</i>`;if(pi.k!==pillKey)sfx(pi.cls?'gutter':'hint');}else vp.style.display='none';pillKey=pi?pi.k:'';}} // v0.25: the Emberfall pill
+    {const vp=$('vpill'),pi=pillInfo();if(vp){if(pi){vp.style.display='';vp.className=pi.cls||'';if(vp.setAttribute)vp.setAttribute('aria-label',pi.t+': '+pi.s);vp.innerHTML=`<img alt="" src="${url(pi.ic)}"><span><b>${pi.t}</b><small>${pi.s}</small></span><i>›</i>`;if(pi.k!==pillKey)sfx(pi.cls?'gutter':'hint');}else vp.style.display='none';pillKey=pi?pi.k:'';}} // v0.25: the Emberfall pill
     const gl=$('goal'),g=nextGoal();
-    if(gl){if(g&&S.screen==='map'){gl.style.display='';gl.innerHTML=`<b>Next:</b> ${cap(g.name)} <small>${g.where} · ${g.d} tiles${g.dir?' '+g.dir:''}</small><span class="go">Go ›</span>`;}else gl.style.display='none';}
+    if(gl){const pb=pillInfo();if(g&&S.screen==='map'&&!(pb&&pb.cls==='bad')){gl.style.display='';gl.innerHTML=`<b>${cap(g.name)}</b><small>${g.d} ${g.dir||'tiles'}</small><span class="go">Go</span>`;}else gl.style.display='none';}
     minimap();
   }
   const focus=hero.userData.base.clone(),ray=new THREE.Raycaster(),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;

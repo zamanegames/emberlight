@@ -1,3 +1,5 @@
+<p align="center"><img src="art/showcase/menus-v063.png" alt="Version 0.63: the map and seven menus after the clean-up" width="100%"></p>
+<p align="center"><sub>The new menus and navigation, captured from version 0.63.</sub></p>
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
 <p align="center"><img src="art/showcase/oruun-v062.png" alt="Version 0.62: Oruun weaves the tricks of his twelve children, the demigods, into attacks that cover the floor" width="100%"></p>
 <p align="center"><sub>Oruun fights with everything his children taught you, captured from version 0.62.</sub></p>
@@ -39,9 +41,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.62** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.63** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.62)
+## Where we are now (23 December 2026, v0.63)
 
 | Area | Status |
 |---|---|
@@ -55,6 +57,7 @@
 | Class special attacks: Warrior's Heavy, Ranger's Pinning shot, Mage's Spellburst | ✅ All three in the game (v0.56) |
 | Character, path and talent screens in Dark Walnut and Antique Brass (v0.56) | 🟡 In the game; not checked on a phone |
 | Boss moves that use the arena: Corve's fire arrow, Cinder's raked coal, the Twin breaking a pillar, Hob's drying pool (v0.60); Oruun weaves the tricks of all twelve demigods (v0.61) | ✅ Full balance test and browser tests passed; not checked on a phone |
+| Menus and navigation: one slim top line, one fixed tab bar, short lists you tap to read (v0.63) | ✅ Browser tests passed; not checked on a phone |
 | Nine repainted arenas and eight changing features (batch 14, v0.60) | 🟡 In the game; not checked on a phone ([14](art/batch-14-integration.md)) |
 | Deep and champion dens in flat pixel art (batch 07) | 🟡 In the game, not yet play-tested ([07](art/batch-07-integration.md)) |
 | Vessa, Hob and Cinder with animation, fight effects, monster attacks, village and nature scenery, earned landmarks (batch 08) | 🟡 In the game, not yet play-tested ([08](art/batch-08-integration.md)) |
@@ -86,19 +89,27 @@ Designed by ChatGPT, approved by the director, built in by Claude. Originals are
 
 ```mermaid
 flowchart TB
-    D["🎬 <b>Director</b><br/>direction · a handover sent is approved"]
-    G["🎨 <b>ChatGPT</b> · art department<br/>artwork · visual design · asset production"]
-    C["💻 <b>Claude</b> · development department<br/>code · game design · asset integration · tests<br/><i>commits everything to this repo</i>"]
-    R[("📦 <b>This repository</b><br/>code · art · notes")]
-    D --> G
-    D --> C
-    G -- "art files + handover note<br/>(via the director)" --> C
-    C -- "screenshots + integration report" --> G
-    C -- "commits & pushes" --> R
-    G -. "reads" .-> R
+    D["🎬 <b>Director</b><br/>decides · a handover sent is approved"]
+    GM["💻 <b>Game Master</b> · Claude, main chat<br/>builds what is asked · puts art in<br/><i>the only one who writes to this repo</i>"]
+    DR["🔧 <b>Daily run</b> · Claude, scheduled<br/>tests, fixes, builds one job"]
+    WR["📋 <b>Weekly review</b> · Claude, scheduled<br/>tests on its own, reviews, plans"]
+    G["🎨 <b>Art department</b> · ChatGPT<br/>designs and draws"]
+    GA["🖌️ <b>Art assistant</b> · ChatGPT, scheduled<br/>helps the art department"]
+    CR["🔍 <b>Code reviewer</b> · ChatGPT, scheduled<br/>reads the code, finds faults, recommends"]
+    R[("📦 <b>This repository</b>")]
+    D <--> GM
+    D <--> G
+    GA --> G
+    G -- "art, via the director" --> GM
+    CR -- "findings, via the director" --> GM
+    DR -- "new version of the live game" --> GM
+    WR -- "plan and questions" --> GM
+    GM -- "saves everything" --> R
+    R -. "read by all" .-> CR
+    R -. "read by all" .-> GA
 ```
 
-ChatGPT can read this repository but cannot write to it yet, so Claude commits for both. Claude's scheduled **daily** run improves the game and pushes a copy here; the **weekly** run reviews the week and records the plan.
+Only the Game Master writes here; everyone else reads. The daily run changes the live game, and the Game Master copies that version over afterwards. How the agents work together: [`AI_WORKFLOW.md`](AI_WORKFLOW.md). Briefs for the ChatGPT agents: [`docs/code-review-guide.md`](docs/code-review-guide.md) and [`docs/next-art-order.md`](docs/next-art-order.md).
 
 ## How new art gets into the game
 

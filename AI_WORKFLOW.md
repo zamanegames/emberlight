@@ -3,6 +3,25 @@
 Use this page as the common operating note for every assistant working on
 Emberlight.
 
+## The team (23 December 2026)
+
+| Who | Runs | Job | Writes here? |
+|---|---|---|---|
+| Director | - | Decides. Carries messages and files between the two sides. | - |
+| **Game Master** (Claude, main chat) | when the director writes | Builds what he asks, puts art in, checks the reviewer's findings, writes the art orders, saves everything | **Yes, the only one** |
+| **Daily run** (Claude, scheduled) | every morning except Monday | Tests the newest version, fixes faults, builds one main job, updates the live game | No |
+| **Weekly review** (Claude, scheduled) | Monday | Tests on its own, reviews the week, plans, gathers questions | No |
+| **Art department** (ChatGPT) | when the director writes | Designs and draws, following the newest art order | No |
+| **Art assistant** (ChatGPT, scheduled) | its own schedule | Reads this repository and prepares or checks art for the art department. See `docs/next-art-order.md` | No |
+| **Code reviewer** (ChatGPT, scheduled) | its own schedule | Reads the code, finds faults, recommends fixes. See `docs/code-review-guide.md` | No |
+
+How it fits together:
+
+- The live game is always the newest version. This repository can be one version behind for a few hours after a daily run.
+- Agents who cannot write here give their work to the director, who passes it to the Game Master.
+- A reviewer's finding is a recommendation, not an instruction. The Game Master or the daily run confirms it in the code before changing anything, and it never overrules a decision in `notes/`.
+- Art the director hands over is approved. Ideas for new features or story are proposals until the director says yes.
+
 ## Before starting work
 
 1. Read `PROJECT_CONTEXT.md`.

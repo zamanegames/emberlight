@@ -308,3 +308,11 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - px.js: drawWeave (floor marks only; the demigods never appear in his fight, the director, v0.62), drawBolts, weavefall in ev(). world.js: weave and weavefall particles and sounds.
 - The kid code of v0.60 is gone; startFight still switches off one left in an old save.
 - The bot dodges every weave, so its health only shows the ordinary blows. A person will be hit more.
+
+## v0.63: menus and navigation
+- src/menus.js replaces the views of the Kit, smith, forge, stillroom, seals, Journal and village; the older ones in logic.js and journal.js are no longer shown. src/menus.css goes into index.html at build time (after the ui11fit rules).
+- menuBars() fills #mtop and #mnav. menuGroup() decides which bar. S.mt holds the open tabs, S.mo the open row, S.jsec the Journal tab or quest. render() keeps the scroll place while menuKey() stays the same.
+- mrow() is the one list row. Its button is always in the page, hidden until the row is open, so tests can count it.
+- walnut.css uses an id inside :is(), so a rule that must beat it needs `#app[data-ui11] #main ...`.
+- fitFight lets an arena picture grow into free space (c.fitH), and shrinks it again if the text grows.
+- tools/menus.py photographs every menu at 390x800 with a mid-game save.

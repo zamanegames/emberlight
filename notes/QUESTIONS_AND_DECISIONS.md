@@ -124,3 +124,8 @@ Link to related work where useful.
 - **Answer / decision:** The director: Oruun has no other children in the fight; he uses the mechanics of his demigods, combined into complex mechanics of his own. The game may be difficult.
 - **Impact / follow-up:** The lake children of v0.60 were removed and replaced in v0.61. No art is needed for them.
 - **Added the same night (v0.62):** the demigods do not appear in Oruun's fight; only their tricks do.
+
+### 2026-12-23: The team
+
+- **Answer / decision:** The director: one main Game Master (Claude); a daily and a weekly Claude agent for development, testing and reviews; ChatGPT for the art, with a scheduled agent to assist; a second scheduled ChatGPT agent that reads this repository, debugs the code and recommends fixes.
+- **Impact / follow-up:** Written into `AI_WORKFLOW.md`, `README.md`, `CHATGPT.md` and `docs/`. The reviewer's findings are recommendations; Claude confirms each one before changing code.

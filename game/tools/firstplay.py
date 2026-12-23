@@ -17,7 +17,7 @@ async def shot(pg,name,wait=700):
     print('%02d %-16s'%(n,name),st)
 async def click(pg,a,v=None):
     sel='[data-a="%s"]'%a+('[data-v="%s"]'%v if v else '')
-    b=pg.locator(sel).first
+    b=pg.locator(sel+':visible').first
     if await b.count()==0 or await b.is_disabled():return False
     await b.click();return True
 async def main():
@@ -75,7 +75,7 @@ async def main():
         # v0.20: the talent web: a new player taps a glowing node to read it, then taps it again to learn it
         if await pg.locator('.tweb g.tn.ok').count()>0:
             n=pg.locator('.tweb g.tn.ok').first;await n.click();await shot(pg,'web_read',300);await n.click();await shot(pg,'web_learned',300)
-        await pg.locator('main [data-a=gifts]').click()
+        await pg.locator('#mnav [data-a=gifts]').click()
         await click(pg,'back');await click(pg,'quests');await shot(pg,'journal',500)
         await click(pg,'back');await shot(pg,'map_again',800)
         # v0.13: seek out a monster with a temper (the Swift Mothling north-east of Emberfall) so the second fight is not the first one again
@@ -147,7 +147,7 @@ async def main():
         if await pg.evaluate("bld('forge')>0 || (S.salv||0)>=25"):
             await pg.evaluate("if(!bld('forge')&&canBuild('forge'))act('build','forge');document.querySelector('.hearth').scrollIntoView()");await shot(pg,'forge_built',600)
             await click(pg,'smith');await shot(pg,'smith_with_forge',400)
-            if await click(pg,'bforge'):
+            if await click(pg,'mtab','shop:forge'):
                 await shot(pg,'forge_screen',500)
                 await pg.evaluate("document.querySelectorAll('main [data-a=mark]')[0]&&document.querySelectorAll('main [data-a=mark]')[0].scrollIntoView({block:'center'})");await shot(pg,'forge_marks',300)
                 mk=await pg.evaluate("(()=>{const b=document.querySelector('main [data-a=mark]:not([disabled])');if(!b)return '';b.click();return b.dataset.v;})()")

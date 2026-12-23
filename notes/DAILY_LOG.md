@@ -188,3 +188,11 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** four woven attacks using all twelve demigods, then two at once. Full balance test and browser tests passed.
 - **Questions / blockers:** not checked on a real phone.
 - **Next:** even out the Ranger, quest variety, loot moments.
+
+## 2026-12-23, night (10): end of the session
+
+- **Focus / task:** menus and navigation (v0.63), and the team written down.
+- **Progress / outcome:** in this session v0.52 to v0.63: all six heroes, nine demigods, twelve repainted or new arenas, 45 effects, Oruun and 32 icons in our own art; the Mage's Spellburst; boss moves that use the arena; Oruun fighting with his children's tricks; new menus.
+- **Design or implementation updates:** team and rules in `AI_WORKFLOW.md`; briefs for the ChatGPT agents in `docs/code-review-guide.md` and `docs/next-art-order.md`.
+- **Questions / blockers:** nothing since v0.43 has been checked on a real phone.
+- **Next:** batch 15 (floor marks for Oruun's fight); even out the Ranger; quests with a choice; loot moments.
