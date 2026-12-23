@@ -92,5 +92,5 @@ const SPRINGWATER=15; // health from the spring, once a day, by walking up to it
 function springTake(){S.flags.spring=dayNum();const h=Math.min(SPRINGWATER,S.maxHp-S.hp);S.hp+=h;sfx('h_water');const [c,r]=SECRETS.spring.at;
   (S.gfx=S.gfx||[]).push({k:'honey',water:1,c,r,tc:c,tr:r,gi:-1,h});
   return '<span class="good">A cup from Orchard Spring'+(h?': +'+h+' health':'')+'.</span> <span class="calm">It is as good again tomorrow.</span>';}
-function springAt(){if(S.L!=='s'||!(S.flags&&S.flags.finds&&S.flags.finds.spring)||S.flags.spring===dayNum())return '';const [c,r]=SECRETS.spring.at;if(night())return '';/* v0.69: nobody drinks from it after dark */return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?springTake():'';}
+function springAt(){if(S.L!=='s'||!(S.flags&&S.flags.finds&&S.flags.finds.spring)||S.flags.spring===dayNum())return '';const [c,r]=SECRETS.spring.at;if(night())return '';/* v0.69: after dark you are asked: drink or look (places.js) */return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?springTake():'';}
 BARK.finds.spring=['Is the cup still on its nail, down at the spring? Good. Good.','Orchard Spring never froze, #, not even the year the well did.'];

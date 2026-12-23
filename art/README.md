@@ -38,6 +38,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 14 | 2026-12-23 | Nine repainted arenas, eight strips for features that change in a fight | **Approved**, in the game since v0.60 | [`source/batch-14/`](source/batch-14/) |
 | 15 | 2026-12-23 | Six floor strips, a lightning bolt and a ghostly bell for the last fight | **Approved**, in the game since v0.65; ambient strips since v0.66 | [`source/batch-15/`](source/batch-15/) |
 | 16 | 2026-12-23 | The 65 x 65 map, cliffs, crossings, buildings, water | **Approved**, in the game since v0.67 | [`source/batch-16/`](source/batch-16/) | [`batch-16-integration.md`](batch-16-integration.md) |
+| 17 | 2026-12-23 | The four quiet places: 12 pictures in one sheet | **Approved**, in the game since v0.69 | [`source/batch-17/`](source/batch-17/) | [`batch-17-integration.md`](batch-17-integration.md) |
 | Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 
 ## Asset list: batch 1

@@ -1,0 +1,369 @@
+{
+ "batch": 17,
+ "assets": [
+  {
+   "name": "b17.png",
+   "bytes": 53007,
+   "sha256": "7e1a3f281404e302a51c7b4716f87b4541a3f6bd6e8b1cd5fbf80406a2de771b",
+   "width": 768,
+   "height": 384,
+   "sprites": [
+    {
+     "slot": "place/pinefall/mark",
+     "x": 256,
+     "y": 288,
+     "width": 64,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "tile": [
+      13,
+      -4
+     ],
+     "anchor": "foot",
+     "layer": "rock overlay",
+     "atlas_tile": [
+      29,
+      12
+     ],
+     "mode": "static"
+    },
+    {
+     "slot": "place/pinefall/part",
+     "x": 0,
+     "y": 288,
+     "width": 32,
+     "height": 32,
+     "frames": 8,
+     "frame_ms": 85,
+     "still_frame": 3,
+     "rows": 1,
+     "tile": [
+      16,
+      -3
+     ],
+     "anchor": "top left",
+     "layer": "replace cascade",
+     "mode": "once",
+     "atlas_tile": [
+      32,
+      13
+     ]
+    },
+    {
+     "slot": "place/pinefall/room",
+     "x": 0,
+     "y": 192,
+     "width": 176,
+     "height": 96,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "layer": "card",
+     "display": [
+      352,
+      192
+     ],
+     "mode": "static",
+     "display_scale": 2
+    },
+    {
+     "slot": "place/landing/lamp",
+     "x": 464,
+     "y": 192,
+     "width": 32,
+     "height": 64,
+     "frames": 2,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "tile": [
+      -15,
+      13
+     ],
+     "anchor": "foot",
+     "layer": "depth sorted",
+     "states": [
+      "dark",
+      "lit"
+     ],
+     "atlas_tile": [
+      1,
+      29
+     ],
+     "mode": "state"
+    },
+    {
+     "slot": "place/landing/post",
+     "x": 176,
+     "y": 192,
+     "width": 32,
+     "height": 64,
+     "frames": 9,
+     "frame_ms": 160,
+     "still_frame": 1,
+     "rows": 1,
+     "tile": [
+      -11,
+      15
+     ],
+     "anchor": "foot",
+     "layer": "depth sorted",
+     "loop_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "bare_frame": 8,
+     "mode": "loop 0..7 only",
+     "atlas_tile": [
+      5,
+      31
+     ],
+     "still_frame_bare": 8
+    },
+    {
+     "slot": "place/landing/steps",
+     "x": 656,
+     "y": 192,
+     "width": 96,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "tile": [
+      -14,
+      14
+     ],
+     "anchor": "top left",
+     "layer": "ground",
+     "atlas_tile": [
+      2,
+      30
+     ],
+     "mode": "static"
+    },
+    {
+     "slot": "place/landing/things",
+     "x": 544,
+     "y": 288,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "tile": [
+      -15,
+      14
+     ],
+     "anchor": "foot",
+     "layer": "ground",
+     "variant_kept_scarf": {
+      "slot": "place/landing/folded-scarf",
+      "x": 608,
+      "y": 288,
+      "width": 32,
+      "height": 16,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "rows": 1,
+      "layer": "optional home dressing",
+      "requires": "Bram keeps scarf, use only at existing safe prop anchor"
+     },
+     "atlas_tile": [
+      1,
+      30
+     ],
+     "mode": "static"
+    },
+    {
+     "slot": "place/court/statue",
+     "x": 528,
+     "y": 192,
+     "width": 64,
+     "height": 96,
+     "frames": 2,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "tile": [
+      45,
+      7
+     ],
+     "anchor": "foot",
+     "layer": "depth sorted",
+     "states": [
+      "eroded",
+      "memory"
+     ],
+     "atlas_tile": [
+      61,
+      23
+     ],
+     "mode": "state"
+    },
+    {
+     "slot": "place/court/cups",
+     "x": 320,
+     "y": 288,
+     "width": 96,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "tile": [
+      44,
+      8
+     ],
+     "anchor": "top left",
+     "layer": "ground",
+     "atlas_tile": [
+      60,
+      24
+     ],
+     "mode": "static"
+    },
+    {
+     "slot": "place/court/light",
+     "x": 416,
+     "y": 288,
+     "width": 16,
+     "height": 16,
+     "frames": 8,
+     "frame_ms": 150,
+     "still_frame": 2,
+     "rows": 1,
+     "layer": "over cup",
+     "anchor": "centre",
+     "mode": "loop"
+    },
+    {
+     "slot": "place/spring/cup",
+     "x": 576,
+     "y": 288,
+     "width": 16,
+     "height": 16,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "rows": 1,
+     "tile": [
+      13,
+      36
+     ],
+     "anchor": "foot",
+     "layer": "after trunk",
+     "offset_from_tree_foot": [
+      -6,
+      -23
+     ],
+     "atlas_tile": [
+      29,
+      52
+     ],
+     "mode": "static",
+     "offset_definition": "top left = rendered tree bottom centre + [-6,-23]. Inherit tree sway."
+    },
+    {
+     "slot": "place/spring/night",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 64,
+     "frames": 8,
+     "frame_ms": 180,
+     "still_frame": 2,
+     "rows": 3,
+     "tile": [
+      15,
+      36
+     ],
+     "anchor": "top left",
+     "layer": "water below banks",
+     "moods": [
+      "Quiet / Restless",
+      "Waking / Rising",
+      "Oruun stirs"
+     ],
+     "row_stride": 64,
+     "atlas_tile": [
+      31,
+      52
+     ],
+     "mode": "loop",
+     "still_frames_by_row": [
+      2,
+      2,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "cup_centres": [
+  [
+   48,
+   8
+  ],
+  [
+   68,
+   11
+  ],
+  [
+   82,
+   20
+  ],
+  [
+   87,
+   32
+  ],
+  [
+   82,
+   44
+  ],
+  [
+   68,
+   53
+  ],
+  [
+   48,
+   56
+  ],
+  [
+   29,
+   53
+  ],
+  [
+   14,
+   44
+  ],
+  [
+   9,
+   32
+  ],
+  [
+   14,
+   20
+  ],
+  [
+   28,
+   11
+  ],
+  [
+   48,
+   32
+  ]
+ ]
+}

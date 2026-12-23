@@ -223,3 +223,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** the four quiet places (v0.68).
 - **Progress / outcome:** one secret at each, approved by the director; story, a small reward and village talk.
 - **Next:** perhaps one side quest through all four; a real phone check is still open.
+
+## 2026-12-23, evening (3)
+
+- **Focus / task:** batch 17, the four quiet places (v0.69).
+- **Progress / outcome:** all 12 pictures and the four stories are in the game (`art/batch-17-integration.md`). README with fresh pictures. 49 small pictures packed into one sheet.
+- **Questions / blockers:** a real phone check, the new sounds included.
+- **Next:** batch 18, small demigods for the map (`docs/batch-18-order.md`), if the director agrees.

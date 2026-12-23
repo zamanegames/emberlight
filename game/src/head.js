@@ -155,6 +155,8 @@ const audio=(()=>{
     cup(t){tone(1175,t,.9,'sine',.035);tone(1762,t+.05,.7,'sine',.018);}, // v0.69: a finger on a stone cup
     pl_water(t){noise(t,2.6,.022,900,1300,.6,'bandpass');noise(t+.2,2.2,.012,2600,2000,.8,'bandpass');}, // v0.69: small sounds that belong to a place
     pl_wind(t){noise(t,3.4,.026,260,520,.8,'bandpass');noise(t+.8,2.4,.014,600,340,1.2,'bandpass');},
+    pl_creak(t){tone(96+Math.random()*20,t,.5,'triangle',.022,84);noise(t+.05,.35,.012,420,260,4);},
+    pl_stone(t){noise(t,3,.013,380,240,1.4,'bandpass');},
     pl_crickets(t){for(let k=0;k<3;k++)for(let i=0;i<4;i++)tone(4300+k*120,t+k*.55+i*.045,.03,'sine',.008);},
     secret(t){[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.09,.4,'sine',.06));noise(t,.3,.06,5000,7000,1.5,'highpass');}, // v0.34: a secret found (an effect, not music)
     heavyup(t){tone(70,t,.42,'sawtooth',.16,140,null,.3);noise(t,.4,.18,180,900,1.2,'lowpass');tone(140,t+.28,.12,'triangle',.08,180);}, // v0.40: the Warrior's Heavy winds up: a rising growl
@@ -184,8 +186,9 @@ const audio=(()=>{
       nextT+=unit;beat++;
     }
   }
-  return {unlock,sfx,isOn:()=>on,setMode:m=>{mode=m;},setStir:k=>{stir=k;},
-    toggle(){on=!on;if(master)master.gain.value=on?.7:0;try{localStorage.setItem('oruun-sound',on?'on':'off');}catch(e){}},
+  function hush(sec){if(!ctx||!on)return;try{const t=ctx.currentTime,g=master.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.0001,t+.5);g.setValueAtTime(.0001,t+sec);g.linearRampToValueAtTime(on?.7:0,t+sec+1.2);}catch(e){}} // v0.69: everything goes silent for a moment, music too, then comes back
+  return {unlock,sfx,hush,isOn:()=>on,setMode:m=>{mode=m;},setStir:k=>{stir=k;},
+    toggle(){on=!on;if(master){master.gain.cancelScheduledValues(0);master.gain.value=on?.7:0;}try{localStorage.setItem('oruun-sound',on?'on':'off');}catch(e){}},
     level(){if(!an)return -1;const d=new Float32Array(an.fftSize);an.getFloatTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v));return m;},
     state:()=>ctx?ctx.state:'none'};
 })();

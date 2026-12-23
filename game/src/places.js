@@ -10,25 +10,33 @@ const PLACEAT={ledge:[14,-4],post:[-11,15],court:[45,7],spring:[14,37]};
 const PLACETAP={'13,-4':'ledge','-11,15':'post','45,7':'court','13,36':'spring','15,36':'spring','15,37':'spring','15,38':'spring'}; // things you can touch: rock, post, statue, tree and water
 const placeArt=n=>typeof PLACEART!=='undefined'&&PLACEART.s&&PLACEART.s[n]||null;
 /* a picture on a card, cut out of the sheet and shown twice as large */
-function placePic(n){const a=placeArt(n);if(!a)return '';const w=PLACEART.w,h=PLACEART.h;return '<div class="ppic" style="width:'+a.w*2+'px;height:'+a.h*2+'px;background:url(px/b17.png) -'+a.x*2+'px -'+a.y*2+'px/'+w*2+'px '+h*2+'px;image-rendering:pixelated;max-width:100%;margin:0 auto 10px"></div>';}
+function placePic(n,alt){const a=placeArt(n);if(!a)return '';const W_=PLACEART.w,H_=PLACEART.h;return '<div class="ppic" role="img" aria-label="'+(alt||'')+'" style="width:100%;max-width:'+a.w*2+'px;aspect-ratio:'+a.w+'/'+a.h+';background:url(px/b17.png) '+(a.x/(W_-a.w)*100).toFixed(3)+'% '+(a.y/(H_-a.h)*100).toFixed(3)+'%/'+(W_/a.w*100).toFixed(3)+'% '+(H_/a.h*100).toFixed(3)+'%;image-rendering:pixelated;margin:0 auto 10px"></div>';}
+const ROOMPIC=()=>placePic('place/pinefall/room','A small dry room behind a waterfall. Three carvings on the back wall: a lamp, a moon, a closed mouth. A smudge of soot low down.');
 const placeCard=(t,b)=>notice(t,herName(b),'map');
 
 /* -- Pinefall: the listening room -- */
 const LISTENSAY=['You wait. Behind the water there is nothing at all. You had forgotten what nothing sounds like.','You wait. Nothing. Then you catch yourself listening for him, and stop.','You wait. The water holds. You can feel him through the rock now, but you cannot hear him.','You wait. The water is only just loud enough tonight.','You wait. For the first time there is something under the sound of the water. You leave before you can make out the words.'];
 function ledgeCard(){const p=plGet();
-  if(p.quiet!==undefined)return placeCard('Behind the water',placePic('place/pinefall/room')+(night()?LISTENSAY[Math.min(4,stepOf())]:'The room is as you left it. By day it is only a dry place behind a waterfall. Someone has been sitting where you sat; or it is still your own mark in the dust.'));
-  placeCard('Behind the water',placePic('place/pinefall/room')+'The ledge goes further back than you thought. Somebody cut this: the marks of a lamp-miner\'s pick run along the wall, neat as knitting. A room, with nothing in it to say what it was for.<br><br>On the back wall are three carvings, worn almost flat. <i>A lamp. A moon. A closed mouth.</i><br><br>Low down beside them is a smudge of soot, where a small lamp stood. Whoever held it there was not very tall.');}
+  if(p.quiet!==undefined)return placeCard('Behind the water',ROOMPIC()+(night()?LISTENSAY[Math.min(4,stepOf())]:'The room is as you left it. By day it is only a dry place behind a waterfall. Someone has been sitting where you sat; or it is still your own mark in the dust.'));
+  placeCard('Behind the water',ROOMPIC()+'The ledge goes further back than you thought. Somebody cut this: the marks of a lamp-miner\'s pick run along the wall, neat as knitting. A room, with nothing in it to say what it was for.<br><br>On the back wall are three carvings, worn almost flat. <i>A lamp. A moon. A closed mouth.</i><br><br>Low down beside them is a smudge of soot, where a small lamp stood. Whoever held it there was not very tall.');}
+const canListen=()=>S.L==='s'&&foundIt('ledge')&&plGet().quiet===undefined&&night()&&near1(...PLACEAT.ledge);
 function placeWait(){ // End turn, standing by the ledge at night: the carvings asked for exactly this
-  const p=plGet();if(S.L!=='s'||!foundIt('ledge')||p.quiet!==undefined||!night()||!near1(...PLACEAT.ledge))return false;
-  const n=Math.min(nightRise(),S.stir);pl().quiet=S.turn;addStir(-n,null,'folk');S.flags.finds.quiet=S.turn;sfx('hush');S.pendingWorld=true;
-  placeCard('Nothing',placePic('place/pinefall/room')+'You put your lamp down where the soot is. You keep your mouth shut. You wait.<br><br>The water is loud, and then it is even, and then you stop hearing it. And under it, where there has been something every hour of every day since the dream began, there is nothing.<br><br>You had not known how loud he was, #. The miners knew. They cut a whole room so that one person at a time could sit in it and not hear him.<br><br><span class="calm">Tonight the Stir does not rise: −'+n+'.</span>');return true;}
+  if(!canListen())return false;if(pl().stay===S.turn)return false; // you said no a moment ago: End turn is End turn
+  S.ev={key:'listen'};S.screen='event';sfx('ui');return true;}
+EVENTS.listen={title:'Behind the water',bare:1,text:'The water comes down in front of you like a door. There is room on the ledge to sit.<br><br>Do you want to stay here until it gets light, #?',opts:[
+ {label:'Put the lamp down and wait',sub:'',cls:'w',run(){ // the night's rise has already been added at 21:00: it is taken back once. Then the hours pass as they do when you rest in Emberfall, dawn and all
+   const n=Math.min(nightRise(),S.stir),out=[];pl().quiet=S.turn;S.flags.finds.quiet=S.turn;addStir(-n,null,'folk');
+   for(let i=0;i<12&&hour()!==7;i++){S.turn++;stirTurn(out);if(S.end)break;}
+   audio.hush(2.6);
+   return ROOMPIC()+'You put your lamp where the soot is. You keep your mouth shut. You wait.<br><br>The water is loud, and then it is even, and then you stop hearing it. And under it, where there has been something every hour of every day since the dream began, there is nothing.<br><br>You had not known how loud he was, #. The miners knew. They cut a whole room so that one person at a time could sit in it and not hear him.<br><br>When you look up, it is getting light. <span class="calm">That night the Stir did not rise: −'+n+'.</span>';}},
+ {label:'Not now',sub:'',cls:'k',run(){pl().stay=S.turn+1;return 'You stay on your feet. It would be easy to sit down here and not get up for a while.';}}]};
 BARK.finds.quiet=['You look rested, #. Nobody looks rested. Where did you go?','My gran used to say the miners had a room for not listening. I thought it was a thing she said to make us be quiet.'];
 
 /* -- The Empty Landing: the scarf -- p.got: you carry it. p.scarf: 'bram' he keeps it, 'tie' you said you would take it back, 'post' it is back */
 const scarfOut=()=>{const p=plGet();return foundIt('landing')&&(p.scarf==='post'||!p.got&&!p.scarf&&S.turn>=S.flags.finds.landing+10);};
 const wetSteps=()=>{const h=hour(),p=plGet();if(!foundIt('landing')||S.turn<S.flags.finds.landing+10||p.scarf==='bram')return 0;return h>=21||h<7?1:h<12?(12-h)/6:0;}; // from the water to the lamp; dry by noon
 Object.assign(EVENTS,{
- scarf:{title:'A red scarf',text:'There is a red scarf on the mooring post. It was not here when you lit the lamp.<br><br>It is wet through, though it has not rained, and it is tied on with care: a double knot, the way you tie one on somebody else.',opts:[
+ scarf:{title:'A red scarf',bare:1,text:'There is a red scarf on the mooring post. It was not here when you lit the lamp.<br><br>It is wet through, though it has not rained, and it is tied on with care: a double knot, the way you tie one on somebody else.',opts:[
   {label:'Take it with you',sub:'',cls:'w',run(){pl().got=S.turn;return 'It comes undone at once, as if it had been waiting for that. It smells of the river and, very faintly, of bread. Somebody in Emberfall made this, #.';}},
   {label:'Leave it where it is',sub:'',cls:'k',run(){pl().seen=S.turn;return 'It is not yours. You leave it moving in the wind.';}}]},
  bramscarf:{title:'Old Bram',face:'p_bram',get text(){const w=S.cls==='warrior'&&S.quests&&S.quests.bram&&S.quests.bram.st>=3;return '"The thing about oak, #, is that you never want to cut it in the—" He stops. He is looking at the scarf.<br><br>It is a while before he says anything. "My mother made two. Same wool. He was always cold on the water."<br><br>'+(w?'You know that red. There is a rag of it on the haft of the axe he kept for you.<br><br>':'')+'"Forty years he ran that ferry. Last night he ran it, he took a girl over, with a lamp, and the boat came back. Just the boat." He puts out a hand and does not touch it. "I can keep it. Or you can tie it back where he left it. I cannot choose, #. You do it."';},opts:[
@@ -65,7 +73,7 @@ function courtCard(){const p=pl(),H=p.heard=p.heard||{},nw=cupsNew(),lit=cupsLit
   const nm=k=>EN[k].name.split(',')[0],say=k=>'<p><i>"'+CUPSAY[k]+'"</i><br><span class="dim sm">'+nm(k)+'</span></p>';
   let b=first?'You lay a hand on the stone. '+(lit?'In the ring of cups, '+(lit===1?'one holds':lit+' hold')+' a small, steady light.':'The twelve cups are dry.')+' There is a thirteenth hollow, hardly begun, that would not hold anything.<br><br>':'';
   if(nw.length){const t=nw.slice(0,CUPSATONCE);t.forEach(i=>{H[NODES[i].enemy]=S.turn;});b+=(first?'':'You touch the '+(t.length>1?'new lights':'new light')+'. ')+'It speaks, not loudly. It is a voice you know, but younger, and it is not angry yet.'+t.map(i=>say(NODES[i].enemy)).join('')+(nw.length>t.length?'<p class="calm">There are more. They have waited this long.</p>':'');}
-  else if(lit===12)b+='All twelve are lit. In that light the worn face can almost be made out. It is not a terrible face, #. It is an ordinary, tired one: somebody who has been up all night with children.'+say(NODES[SEALS[dayNum()%12]].enemy);
+  else if(lit===12&&(p.face=S.turn+1))b+='All twelve are lit. In that light the worn face can almost be made out. It is not a terrible face, #. It is an ordinary, tired one: somebody who has been up all night with children.'+say(NODES[SEALS[dayNum()%12]].enemy);
   else if(lit)b+='The lights are steady. You touch one again, for company.'+say(NODES[SEALS.filter(i=>S.cleared[i])[dayNum()%lit]].enemy);
   else b+='Nothing answers. Not yet.';
   if(lit===12&&!nw.length&&!foundIt('twelve'))S.flags.finds.twelve=S.turn;
@@ -83,9 +91,14 @@ function springDeed(){const o=[],l=SEALS.filter(i=>S.cleared[i]),F=(S.flags&&S.f
   return o[dayNum()%o.length];}
 function springCard(){
   if(!night())return placeCard('Orchard Spring',S.flags.spring===dayNum()?'Cold, clear water, and apples on the bottom. You have had your cup today. The cup is back on its nail.':'Cold, clear water, and apples on the bottom, red as the day they dropped.');
-  const m=springMood(),p=pl();p.night=dayNum();sfx(m===2?'hush':'shimmer');
-  placeCard(m===2?'Do not':'The water at night',m===2?'He is looking back.':m===1?'The water has stopped moving, and it is lit from underneath. The petals on it drift upstream.<br><br>'+springDeed()+'<br><br>The cup is on its nail. You find you are not thirsty, #.':
-   'After dark the water goes still and there is a sky in it. It is not tonight\'s sky. The stars turn while you watch, slowly, like something breathing in its sleep; and one of them is not a star. It is a lamp, a long way down, and it is walking.<br><br>'+springDeed()+'<br><br>The cup is on its nail. You find you are not thirsty, #.');}
+  pl().night=dayNum();S.ev={key:'springnight'};S.screen='event';sfx(springMood()===2?'hush':'shimmer');}
+EVENTS.springnight={title:'The spring after dark',bare:1,get text(){return ['The water has gone still. There is light in it, and it is not the moon.','The water has gone still. It is lit from underneath.','The water has gone still. There is no light in it at all.'][springMood()];},
+ get opts(){const had=(S.flags||{}).spring===dayNum();return [
+  {label:'Look into the water',sub:'',cls:'w',run(){const m=springMood();
+    return m===2?'There is something down there the size of the dark, and it has noticed you.':m===1?'The petals drift upstream. The light under them is violet, and it swells and sinks, slowly, like a chest.<br><br>'+springDeed():
+    'There is a sky in it, but it is not tonight\'s sky. The stars turn while you watch, like something breathing in its sleep; and one of them is not a star. It is a lamp, a long way down, and it is walking.<br><br>'+springDeed();}},
+  had?{label:'Leave it be',sub:'',cls:'k',run(){return 'You have had your cup today. You hang it back on its nail without a sound.';}}:
+   {label:'Drink',sub:'',cls:'k',run(){return 'You take the cup down and drink without looking. It tastes of apples and cold stone, the same as by day.<br><br>'+springTake();}}];}};
 
 /* -- touching a place: a tap on the thing itself, or (once, when there is something new) walking up to it -- */
 const placeTap=(L,c,r)=>{if(L!=='s')return '';const k=PLACETAP[c+','+r];return k&&foundIt(k==='post'?'landing':k)?k:'';};
@@ -98,4 +111,5 @@ function placeStep(L,c,r){if(L!=='s')return '';const p=plGet(),n=k=>Math.max(Mat
 /* small sounds that belong to a place (effects, not music): water at the falls, wind in the north, crickets in the far orchards at night. world.js asks now and then */
 function placeSound(){if(S.L!=='s'||S.screen!=='map')return '';const c=S.px,r=S.pz;
   if(RING.drops.some(d=>Math.max(Math.abs(d.fall[0]-c),Math.abs(d.fall[1]-r))<=5))return 'pl_water';
+  if(Math.max(Math.abs(-12-c),Math.abs(15-r))<=5)return Math.random()<.5?'pl_creak':'pl_water';if(Math.max(Math.abs(45-c),Math.abs(8-r))<=4)return 'pl_stone';
   if(inCore(c,r))return '';if(r>=CORE&&(night()||hour()>=19))return 'pl_crickets';if(r<0)return 'pl_wind';return c<0||c>=CORE?(Math.random()<.5?'pl_wind':''):'';}

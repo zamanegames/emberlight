@@ -1,22 +1,9 @@
-<p align="center"><img src="art/showcase/newland-v067.png" alt="Version 0.67: the new land round the valley, with waterfalls, an orchard and a deserted landing" width="100%"></p>
-<p align="center"><sub>The new land: Pinefall, Orchard Spring and the Empty Landing, captured from version 0.67.</sub></p>
-<p align="center"><img src="art/showcase/menus-v063.png" alt="Version 0.63: the map and seven menus after the clean-up" width="100%"></p>
-<p align="center"><sub>The new menus and navigation, captured from version 0.63.</sub></p>
-<p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/oruun-v062.png" alt="Version 0.62: Oruun weaves the tricks of his twelve children, the demigods, into attacks that cover the floor" width="100%"></p>
-<p align="center"><sub>Oruun fights with everything his children taught you, captured from version 0.62.</sub></p>
-<p align="center"><img src="art/showcase/arenas-v060.png" alt="Version 0.60: six of the nine repainted arenas, burning reeds and a raked coal" width="100%"></p>
-<p align="center"><sub>Repainted arenas and the new boss moves, captured from version 0.60.</sub></p>
-<p align="center"><img src="art/showcase/oruun-v059.png" alt="Version 0.59: Oruun wakes behind the arena, stage by stage, and the ending screen" width="100%"></p>
-<p align="center"><sub>The last fight, captured from version 0.59.</sub></p>
-<p align="center"><img src="art/showcase/demigod-arenas-v057.png" alt="Version 0.57: nine demigods in their painted arenas" width="100%"></p>
-<p align="center"><sub>Nine demigods in their own arenas, captured from version 0.57.</sub></p>
-<p align="center"><img src="art/showcase/game-v057.png" alt="Version 0.57: the character screen, the Mage's Spellburst and the Rust Knight" width="80%"></p>
-<p align="center"><img src="art/showcase/fight-effects-v058.png" alt="Version 0.58: nine of the 45 drawn fight effects" width="80%"></p>
-
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · built by a director, ChatGPT (art) and Claude (code)</b></p>
+
+<p align="center"><img src="art/showcase/v069-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
+<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.69</b> (23 December 2026).</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -36,26 +23,27 @@
 
 | | |
 |---|---|
-| **Genre** | Turn-based fantasy RPG: explore a hand-made valley, tactical fights on a grid, loot, a talent web, a village to rebuild |
+| **Genre** | Turn-based fantasy RPG: explore a hand-made land, tactical fights on a grid, loot, a talent web, a village to rebuild |
 | **Platform** | Phones, portrait, one thumb. Currently a browser prototype |
 | **The one clock** | **The Stir** (0 to 100) rises every night and with every broken seal. At 100, Emberfall falls asleep |
 | **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Damage types against monster bodies; read the enemy and choose |
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
-| **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.68** (23 December 2026). No deadline |
+| **Scope** | The free core game first: one map (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
+| **Stage** | Playable browser prototype, **v0.69** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.68)
+## Where we are now (23 December 2026, v0.69)
 
 | Area | Status |
 |---|---|
 | Valley, 12 demigods and Oruun, quests, loot, talents, village | ✅ Playable |
 | Class special attacks: Heavy, Pinning shot, Spellburst | ✅ In the game |
 | Boss moves that use the arena; Oruun weaves the tricks of all twelve demigods | ✅ In the game |
-| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 16) | ✅ In the game; reports in [`art/`](art/) |
+| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 17) | ✅ In the game; reports in [`art/`](art/) |
 | The map: 65 x 65 tiles, with new quiet land round the old valley | ✅ In the game (v0.67) |
-| A secret at each of the four quiet places in the new land | ✅ In the game (v0.68) |
-| A side quest through the new land | 💡 Idea |
+| Four quiet places in the new land: a listening room, a scarf and a choice, twelve cups, a spring that changes at night | ✅ In the game (v0.69) |
+| Small sounds that belong to a place: water, wind, crickets | ✅ In the game (v0.69) |
+| Next art: small demigods for the map ([batch 18](docs/batch-18-order.md)) | ⏳ Proposed |
 | Menus and navigation | ✅ In the game, tested by tapping every tab |
 | Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |
 | A warning when the game cannot be saved | ✅ In the game (v0.65) |
@@ -63,14 +51,21 @@
 
 **Tested:** every version with bots and in a phone-sized browser. **Not tested:** nothing since v0.43 has been checked on a real phone.
 
-## The art
+## See it
 
-<p align="center"><img src="art/showcase/title-v049.png" alt="The title screen: first visit, and with a saved game" width="70%"></p>
-<p align="center"><img src="art/showcase/batch-09-gallery.png" alt="Batch 09: three demigod arenas, the redrawn hedge, lamp, pool and coals" width="100%"></p>
-<p align="center"><img src="art/showcase/batch-08-gallery.png" alt="Batch 08: three demigods, monster attack frames, village pieces, scenery and fight effects" width="100%"></p>
-<p align="center"><img src="art/showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, shown at 2x" width="100%"></p>
+**The four quiet places** in the new land (batch 17). No quests lead here and nothing marks them; you find them by walking.
+<p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
 
-Designed by ChatGPT, approved by the director, built in by Claude. Originals are in [`art/source/`](art/source/); the whole art record is in [`art/`](art/).
+**The demigods**, each in an arena of its own, with a trick you can turn against it.
+<p align="center"><img src="art/showcase/v069-demigods.png" alt="Hob Mire, Brakka Thornhide, Skarn Stormcrow, Mother Silk and Nhal in their arenas" width="100%"></p>
+
+**The valley and the Deep.**
+<p align="center"><img src="art/showcase/v069-valley.png" alt="Emberfall, the Sunken Chapel, the crossing at night, the orchard and the Glass Cathedral" width="100%"></p>
+
+**The menus.**
+<p align="center"><img src="art/showcase/v069-menus.png" alt="The village, the smith, the talent web, the Stir and the twelve seals" width="100%"></p>
+
+Designed by ChatGPT, approved by the director, built in by Claude. Originals are in [`art/source/`](art/source/); the whole art record, batch by batch with older pictures, is in [`art/`](art/).
 
 ## Who does what
 
@@ -144,6 +139,6 @@ emberlight/
 
 ## Licences
 
-The game mixes our own art (ChatGPT's batches, made for this game) with free third-party pixel art (LPC) for the other five hero variants and some scenery until our own replaces it. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt); the credits must stay with the game. Some stand-ins are CC-BY-SA / GPL only and must be replaced before any app-store release: the mage's robe and long hair, and the old grave, statue and campfire sheet, which our batch 08 drawings now cover on screen but which still ships as a fallback.
+Nearly everything you see is our own art, made for this game by ChatGPT. The game still ships some free third-party pixel art (LPC): soft ground under our own tiles, and older drawings that only show if one of ours fails to load. **On the map one such picture is still in plain view, the stone column in the Sunken Chapel; it is on the list for batch 18.** Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt), and the credits must stay with the game. The pieces that are CC-BY-SA / GPL only (the old graves, statues and campfire sheet, which also holds that column) must be gone before any app-store release.
 
 **Visibility:** this repository is **public** (checked 2026-12-22): anyone can read it. Never put passwords, keys, other credentials or anything personal here.

@@ -356,11 +356,13 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - Tested in smoke.py ("v0.68 new land secrets"). The test bot does not walk out there, so its numbers do not move.
 - Next idea, not decided: one side quest through all four places.
 
-## v0.69 (branch batch-17, not live yet): more at the four quiet places
+## v0.69: more at the four quiet places (batch 17)
 
-- `places.js` holds the rules and texts, `place-art.js` the table of the sheet `px/b17.png` (empty until the art arrives). px.js, "batch 17", draws. Everything works without the art; only the scarf and the lights in the cups have a plain stand-in.
-- The delivery goes in with `python3 placeart.py FILE.json` (check only), then `--apply`, `python3 build.py`, `python3 placecheck.py --shots`. It refuses wrong sizes, empty pictures, missing pieces and missing cup centres.
-- What a save remembers: `S.flags.pl` = quiet, got, scarf (bram, tie, post), seen, heard, cups, night. Old saves need nothing.
+- `places.js` holds the rules and texts, `place-art.js` the table of the sheet `px/b17.png` (written by `placeart.py DELIVERY.json --apply`). px.js, "batch 17", draws. A missing picture is simply not drawn; the scarf and the lights in the cups have a plain stand-in.
+- What a save remembers: `S.flags.pl` = quiet, stay, got, scarf (bram, tie, post), seen, heard, cups, face, night. Old saves need nothing.
+- Pinefall: End turn beside the ledge at night asks first (EVENTS.listen), takes back that night's rise once and passes the hours with `stirTurn`, like sleeping in Emberfall. `audio.hush` fades all sound for a moment.
+- Event cards can have `bare:1` (no portrait) or `face` (a portrait), and `text` and `opts` may be getters.
 - Broken Court: one lamp moved (45,10 to 42,11) and two pines (46,11 and 47,10) taken away, so nothing stands over the ring of cups. `CLEAR` in px.js keeps bushes and grass off the places' own tiles.
-- Orchard Spring heals by day only. Place sounds: `placeSound` and `pl_*` in head.js (effects; the music is untouched).
-- `placecheck.py` is part of `check.sh`.
+- Place sounds: `placeSound` and `pl_*` in head.js (effects; the music is untouched).
+- `placecheck.py` is part of `check.sh`. `showcase.py OUTDIR` takes the README's pictures. `standin.py` lists stand-in art still seen on the map.
+- **File limit:** 49 small pictures of `px/b6/` now travel as one sheet, `px/b6-small.png` (`packb6.py`; table `B6AT` in px.js). The single files stay in the repository but are no longer in the live game. That is on purpose.
