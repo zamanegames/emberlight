@@ -279,3 +279,8 @@ First delivery through the art list (`tools/dropart.py --apply`): `art-list.js`,
 - playerAct clears c.hv, c.pn and c.bt first: a special parried by a riposte used to stay set.
 - ui11.js: mode `menu` = create, path, talents; the rules are in shell.html after the ui11fit block. Never put url() inside a CSS variable from the page: it is looked up from walnut.css's folder. Set border-image-source directly.
 - foes.js CALLAT .8 (was .6). sim.js: the Mage bot bursts whenever it is ready; NOBURST=1 switches it off for a control run. viewcheck.py has create, path and talents.
+
+## v0.57: batch 12 complete, arena camera
+- px.js frameDen(): frames foe top to hero feet between #foebar and #fmove; denW (416 to 640 world px) steps back when they stand apart; insets re-read 4 times a second.
+- Silk, Gorm and Nhal came with pale background between their limbs. tools/cleanmatte.py removed it in px/slots; the originals are unchanged in art/source/batch-12/complete.
+- V.create hides Skin and Hair once every class has a painted walk sheet for that body. The 3D arena view is now only a fallback (and Oruun's own view is separate).

@@ -32,6 +32,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 09 | 2026-12-22 | Flat arenas for Vessa, Hob and Cinder, lamp, pool and coal animations, redrawn hedge | **Approved**, in the game since v0.47 | [`source/batch-09/`](source/batch-09/) | [`batch-09-integration.md`](batch-09-integration.md) |
 | 11 | 2026-12-22 | Dark Walnut and Antique Brass interface: frames, icons, fonts, bubble tail, stylesheet | **Approved**, in the game since v0.51 | [`source/batch-11/`](source/batch-11/) | [`batch-11-integration.md`](batch-11-integration.md) |
 | 12 (part 1) | 2026-12-22 | Warrior woman (five sheets), Pinning shot icon | **Approved**, in the game since v0.52 | [`source/batch-12/`](source/batch-12/) | [`batch-12-integration.md`](batch-12-integration.md) |
+| 12 (complete) | 2026-12-23 | 87 pictures: six heroes, nine demigods, nine arenas, champions' attacks | **Approved**, in the game since v0.57 | [`source/batch-12/complete/`](source/batch-12/complete/) | [`batch-12-integration.md`](batch-12-integration.md) |
 | Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 
 ## Asset list: batch 1

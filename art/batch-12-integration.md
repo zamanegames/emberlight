@@ -29,3 +29,14 @@ Found: in the left and right rows the face and back are cut in a straight vertic
 
 ## Ranger woman side views (v0.55, 23 Dec 2026)
 Source, unchanged: `art/source/batch-12/ranger-f-profile/`. Only the walk sheet's left and right rows changed (18 cells). Compare `art/showcase/ranger-woman-profile-v055.png` (old above, new below). The flat cut is gone; nose, chin and hood are complete. Weaker: the cloak ends in two hard points behind the back and the shading is flatter than the other rows. Her other sheets and both Warriors still have cut side views. `check.sh quick` PASS.
+
+## Batch 12 complete (v0.57, 23 Dec 2026)
+One file, 87 slots, by ChatGPT; it replaces every earlier batch 12 sheet. Source, unchanged: `art/source/batch-12/complete/`. All 87 passed size, checksum, transparency and hand-point checks.
+- **Heroes (30):** six heroes, five sheets each. Side views are rounded, the Ranger's cloak is soft, both Mages read as mages at map size.
+- **Demigods (27):** Brakka, Aldous, Skarn, Rust, Corve, the Twin, Silk, Gorm, Nhal: idle, attack, hurt.
+- **Arenas (18):** nine dens and their features. Painted walls, props and water match the collision map on every cell.
+- **Champions (12):** attack and hurt for all six.
+
+Changed by Claude: pale leftover background removed from Silk, Gorm and Nhal (all three strips; `game/tools/cleanmatte.py`). Checked with frame sheets, a screenshot of every arena and a map overlay. Not checked on a real phone.
+
+Small notes for a later pass: some champion attack frames show a slightly different design from their idle frames (Greywing's face and wings, Cairn's smoother stone); the arena floors are plainer than the figures on them.

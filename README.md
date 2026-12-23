@@ -1,6 +1,7 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
-<p align="center"><img src="art/showcase/game-v056-classes.png" alt="Version 0.56: the character, path and talent screens in walnut and brass, and the Mage's Spellburst" width="100%"></p>
-<p align="center"><sub>Version 0.56, captured from the game.</sub></p>
+<p align="center"><img src="art/showcase/demigod-arenas-v057.png" alt="Version 0.57: nine demigods in their painted arenas" width="100%"></p>
+<p align="center"><sub>Nine demigods in their own arenas, captured from version 0.57.</sub></p>
+<p align="center"><img src="art/showcase/game-v057.png" alt="Version 0.57: the character screen, the Mage's Spellburst and the Rust Knight" width="80%"></p>
 
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
@@ -31,9 +32,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.56** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.57** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.56)
+## Where we are now (23 December 2026, v0.57)
 
 | Area | Status |
 |---|---|
@@ -55,10 +56,11 @@
 | The Ranger's Pinning shot (v0.50) | ✅ Full test passed |
 | Dark Walnut and Antique Brass interface (v0.51) | 🟡 In the game, quick test passed; not checked on a phone |
 | Painted Warrior woman and Pinning shot icon (v0.52) | 🟡 In the game, quick test passed; not checked on a phone |
-| The Ranger man and both Mages in our own art | ⏳ Requested |
-| The other nine demigods and Oruun in our own art | ⏳ Nine demigods requested; Oruun later |
+| All six heroes in our own art (v0.57) | 🟡 In the game; not checked on a phone |
+| All 12 demigods and their arenas, and the champions' attacks, in our own art (v0.57) | 🟡 In the game; not checked on a phone |
+| Oruun, his bed and his children in our own art | ⏳ Next |
 
-**Next art:** the Ranger man and both Mages (both Warriors and the Ranger woman are in), then the nine remaining demigods with their arenas, and the champions' attacks. All of it was requested as one order on 23 December.
+**Next art:** Oruun and the last fight, then the older icons and small pieces.
 
 **Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
 

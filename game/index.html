@@ -427,6 +427,11 @@ main:has(.efStart){padding:0!important;overflow:auto;background:#040520;display:
 #app[data-ui11=map] #vpill{top:96px}
 #app[data-ui11] button.go:not(:disabled):not(:active):not(.cls):not(.on){border-image-source:url(px/b11/frame-ember.png)!important} /* v0.56: set directly: a file path inside a variable is looked up from walnut.css's own folder, so this frame never loaded */
 #app[data-ui11=fight] #fmove .movebar{border:0;background:none}
+#app[data-ui11=fight] #fmove{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px;bottom:3px;border-width:6px!important;border-image-width:6px!important} /* v0.57: one row when it fits: more arena, less bar */
+#app[data-ui11=fight] #fmove:has(.fchips) .movebar .dim{display:none}
+#app[data-ui11=fight] #fmove .fchips{margin:0;justify-content:center}
+#app[data-ui11=fight] #fmove .movebar{padding:1px 4px}
+#app[data-ui11=fight] #view:not(.arena) #fmove{display:none!important}
 #app[data-ui11] .bark.u11-talk{max-width:190px;margin-top:-10px;animation-name:bark11}
 #app[data-ui11] .bark.u11-talk::after{border:0;margin:0;left:var(--speaker-x,50%)}
 @keyframes bark11{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}

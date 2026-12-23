@@ -13,15 +13,15 @@ Transparent background, exact size, no upscaling, light from the top left, no ba
 
 SLOTS
 foe/<name>/idle, /attack, /hurt   one row of square frames (demigods 96x96, 4 frames = 384x96), feet at the bottom edge
-   names still needed: brakka, aldous, skarn, rust, corve, twin, silk, gorm, nhal   (Oruun has his own view: not yet)
-   champions need attack and hurt: c_moth, c_bog, c_stone, c_thorn, c_ghoul, c_silk (64x64 frames = 256x64)
+   all nine later demigods are in since v0.57   (Oruun has his own view: not yet)
+   champions (attack and hurt in since v0.57): c_moth, c_bog, c_stone, c_thorn, c_ghoul, c_silk (64x64 frames = 256x64)
 arena/<boss>/den      480x320, the whole painted floor and walls, one plate, matching that boss's map in game/src/arenas.js
 arena/<boss>/arch     64x64, over the middle of the north wall (optional)
 arena/<boss>/<thing>  a strip of 32 px wide frames, 32, 48 or 64 px high:
    twin/pillar  corve/reeds  brakka/hedge  aldous/rope  skarn/cairn  silk/shaft  gorm/flag  rust/colours  nhal/pane
    (silk/shaft and gorm/flag must come with their den, or that arena stays in the old view)
 hero/<ranger|mage|warrior>/<m|f>/walk 576x256, slash 384x256, shoot 832x256, spellcast 448x256, hurt 384x64
-   64x64 frames, rows up, left, down, right, feet at (32,58), empty hands. Still needed: the Ranger man and both Mages
+   64x64 frames, rows up, left, down, right, feet at (32,58), empty hands. All six heroes are in since v0.57
 npc/<bram|hild|pell|orrin|benna|watch|basket|farmhand>/stand 64x256, idle 256x256, walk 576x256
 weapon/<id>  one upright drawing, at most 32x48      weapon-icon/<id>  32x32
 To redraw something already in the game: its folder and name without the version, same size, for example b8/gate or art/coins.

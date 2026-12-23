@@ -156,3 +156,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** bigger steps, as the director asked. The Mage's Spellburst and the character, path and talent screens, built in as v0.56.
 - **Decision:** art is ordered in whole sections from now on; ChatGPT does not stop for approval after each sheet.
 - **Next:** ChatGPT's heroes, demigods, arenas and champions; Corve's fire arrow and Oruun's children (development).
+
+## 2026-12-23, night (5)
+
+- **Focus / task:** ChatGPT's complete batch 12 (87 pictures) built in as v0.57, with a new arena camera.
+- **Progress / outcome:** every hero, demigod, arena and champion is our own art. Art by ChatGPT, integration by Claude.
+- **Next:** Oruun, his bed and his children (art and fight together); Corve's fire arrow (development).

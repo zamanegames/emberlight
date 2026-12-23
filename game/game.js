@@ -2817,16 +2817,17 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.56.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.57.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
+  const plain=typeof window==='undefined'||!window.ART_SLOT||Object.keys(CLASS).some(k=>!window.ART_SLOT('hero/'+k+'/'+lk.sex+'/walk')); // v0.57: a painted hero has its own skin and hair, so the two rows show only while one is still the small drawing
   return `<div class="panel"><h2>Who are you?</h2><p class="dim">How Emberfall will know you. Your path comes next.</p></div>
   <div class="panel looks"><div class="lkpre">${Object.keys(CLASS).map(k=>`<figure class="lkf">${heroPic(CLASS[k].style,k,'class="hp"',lk)}<figcaption>${CLASS[k].name}</figcaption></figure>`).join('')}</div>
   <label class="lkname">Name <input id="hname" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your name" value="${S.name||''}"></label>
   <div class="lkrow"><span>Body</span>${Object.keys(LOOK.sex).map(k=>`<button data-a="look" data-v="sex:${k}" class="lks${lk.sex===k?' on':''}" aria-pressed="${lk.sex===k}">${LOOK.sex[k]}</button>`).join('')}</div>
-  <div class="lkrow"><span>Skin</span>${LOOK.skin.map((c,i)=>sw('skin',i,c[0],c[1])).join('')}</div>
-  <div class="lkrow"><span>Hair</span>${LOOK.hair.map((c,i)=>sw('hair',i,c[0],c[2])).join('')}</div></div>
+  ${plain?`<div class="lkrow"><span>Skin</span>${LOOK.skin.map((c,i)=>sw('skin',i,c[0],c[1])).join('')}</div>
+  <div class="lkrow"><span>Hair</span>${LOOK.hair.map((c,i)=>sw('hair',i,c[0],c[2])).join('')}</div>`:''}</div>
   <div class="stack">${btn('looksok','','Next: choose your path','','go')}</div>`;},
  path(){ // v0.12: choose your path
   return `<div class="panel"><h2>${S.name?S.name+', what':'What'} are you best at?</h2><p class="dim">Emberfall has three kinds of stubborn. Pick one. You start with its one weapon and earn the other two.</p></div>
@@ -4843,7 +4844,7 @@ function buildWorld(){
     function drawMarks(){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,im=B7.tactics;
       for(let i=0;i<p.length;i+=12){const x=Math.floor(p[i])*TS-camX,y=Math.floor(p[i+2])*TS-camY;if(x<-TS||y<-TS||x>BW||y>BH)continue;
         const G=cl[i+1],B=cl[i+2],move=B>.5||G>.35&&G<.6,danger=G<.6;
-        if(danger)strip(im,1,x,y);if(move)strip(im,0,x,y);}}
+        if(danger){g.globalAlpha=move?1:.6;strip(im,1,x,y);g.globalAlpha=1;}if(move)strip(im,0,x,y);}}
     let lastLayer=null;
     /* ---- ground: dirt everywhere, sand in the quarry, grass and water blended over it (LPC 3x3 + inner corners) ---- */
     function autotile(c,same,ox,oy,ix,iy,isz,fills,I,J){I=I||IMG.terrain;J=J||I;
@@ -5050,13 +5051,24 @@ function buildWorld(){
       if(tapTile(c,r)){tapFx={c,r,t:0};sfx('ui');}else status();});
     let tapFx=null;
     /* ---- the frame ---- */
+    /* v0.57: in an arena the foe's name bar covers the top of the picture and the moves bar covers the bottom. Frame the foe's whole
+       figure and the hero between them, and step back (never past 640) when they stand far apart. */
+    let denY=null,denW=0,inset=[0,0],insetT=-1;
+    function frameDen(vw,vh,F,hu){
+      if(clock-insetT>.25||clock<insetT){insetT=clock;const v=$('view').getBoundingClientRect(),a=$('foebar').getBoundingClientRect(),b=$('fmove').getBoundingClientRect();
+        inset=[a.height?Math.max(0,a.bottom-v.top):0,b.height?Math.max(0,v.bottom-b.top):0];}
+      const im=F.material.map&&F.material.map.image,k=F.userData.size>=2.2?2:F.userData.size>=1.45?1.5:1,fh=(im&&im.art||32*k)*1.04,fy=(F.userData.base.z+.1)*TS,hy=(hu.base.z+.1)*TS;
+      const top=Math.min(fy-fh,hy-54)-3,bot=Math.max(fy,hy)+7,clear=Math.max(90,vh-inset[0]-inset[1]);
+      const want=Math.max(416,Math.min(640,Math.ceil((bot-top)*vw/clear/32)*32));if(!denW||want>denW||denW-want>=64)denW=want;
+      const s=denW/vw;return {nw:denW,y:(top+bot)/2-(inset[0]+clear/2)*s};}
     let lastHX=null,lastHY=null,clock=0,lastKey=null;
     function draw(ms,dt,hu,F,fight){const t=ms/1000;clock=t;const vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
       if(!ground){ground=buildGround();props=buildProps();buildWater();}
       const den=S.L.slice(0,2)==='A_',deep=S.L==='d',surf=!den&&!deep,dkey=den&&(S.c&&S.c.key||lastKey);if(dkey)lastKey=dkey;
       if(den&&!(dkey&&can(dkey)))return;
-      if(S.L!==lastLayer){lastLayer=S.L;camOk=false;lastHX=null;ps=[];projs=[];arcs=[];rings=[];charge=0;tapFx=null;}
-      const nw=den?Math.max(480,Math.ceil(352*vw/vh)):384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
+      if(S.L!==lastLayer){lastLayer=S.L;camOk=false;denY=null;denW=0;lastHX=null;ps=[];projs=[];arcs=[];rings=[];charge=0;tapFx=null;}
+      const fr_=den&&fight&&F?frameDen(vw,vh,F,hu):null;
+      const nw=fr_?fr_.nw:den?Math.max(480,Math.ceil(352*vw/vh)):384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
       // where things are
       const tx_=hu.base.x*TS,ty_=(hu.base.z+.1)*TS;if(lastHX===null||Math.hypot(tx_-H.x,ty_-H.y)>200){H.x=tx_;H.y=ty_;}
@@ -5067,7 +5079,7 @@ function buildWorld(){
       let fx_=H.x,fy_=H.y-16;if(fight&&F){fx_=(H.x+F.userData.base.x*TS)/2;fy_=(H.y+(F.userData.base.z+.1)*TS)/2-10;}
       const tcx=Math.max(0,Math.min(W*TS-BW,fx_-BW/2)),tcy=Math.max(0,Math.min(HH*TS-BH,fy_-BH/2));
       if(!camOk){camX=tcx;camY=tcy;camOk=true;}camX+=(tcx-camX)*Math.min(1,dt*6);camY+=(tcy-camY)*Math.min(1,dt*6);
-      if(den){camX=528-BW/2;camY=496-BH/2;} // the plate and its crest, centred
+      if(den){camX=528-BW/2;const cy=fr_?fr_.y:496-BH/2;denY=denY===null||!fr_?cy:denY+(cy-denY)*Math.min(1,dt*7);camY=denY;} // the plate and its crest, centred; in a fight, both fighters in the clear part of the picture
       const cX=Math.round(camX),cY=Math.round(camY);camX=cX;camY=cY;
       const c0=Math.max(0,Math.floor(camX/TS)-1),c1=Math.min(W-1,Math.ceil((camX+BW)/TS)+1),r0=Math.max(0,Math.floor(camY/TS)-1),r1=Math.min(HH-1,Math.ceil((camY+BH)/TS)+4);
       // ground
