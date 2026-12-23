@@ -129,3 +129,8 @@ Link to related work where useful.
 
 - **Answer / decision:** The director: one main Game Master (Claude); a daily and a weekly Claude agent for development, testing and reviews; ChatGPT for the art, with a scheduled agent to assist; a second scheduled ChatGPT agent that reads this repository, debugs the code and recommends fixes.
 - **Impact / follow-up:** Written into `AI_WORKFLOW.md`, `README.md`, `CHATGPT.md` and `docs/`. The reviewer's findings are recommendations; Claude confirms each one before changing code.
+
+### 2026-12-23: The map grows to 65 x 65
+
+- **Answer / decision:** The director set 65 x 65 tiles as the expansion target; the art department is working on it as batch 16.
+- **Impact / follow-up:** Proposed by the Game Master: today's 33 x 33 valley stays in the middle with 16 tiles of new land on every side (`docs/next-art-order.md`). Not built yet. What fills the new land is **Open**.
