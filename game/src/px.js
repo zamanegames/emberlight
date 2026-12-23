@@ -592,11 +592,13 @@
         if(H.tip)glow(lg,H.tip.x-camX,H.tip.y-camY,34*fl,H.tip.col,.7*Math.min(1,nk));
         BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(lg,c*TS+16-camX,r*TS+8-camY,110*fl,'255,150,70',.9*Math.min(1,nk));});
         if(homesLit())for(const p of props)if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk));
+        if(landingLit()){const [c,r]=SECRETS.landing.at;glow(lg,c*TS+16-camX,r*TS-10-camY,105*fl,'255,180,90',.95*Math.min(1,nk));} // v0.68: the landing lamp, once you have lit it
         for(const s of shore)if(s.n==='lantern'&&B6.lantern)glow(lg,s.c*TS+16-camX,s.r*TS-4-camY,60*fl,'255,180,90',.7*Math.min(1,nk));
         for(const p of props)if(p.f==='kiln'||p.f==='img'&&p.glow)glow(lg,p.c*TS+16-camX,p.y-20-camY,p.f==='kiln'?90:40,p.f==='kiln'?'255,150,70':'200,160,255',.7*Math.min(1,nk));
         for(const m of pCards)if(m.userData.kc&&m.userData.kc.visible)glow(lg,m.userData.kc.userData.base.x*TS-camX,(m.userData.kc.userData.base.z)*TS-camY,90*fl,'255,150,70',.8*Math.min(1,nk));
         if(S.dream)for(let r=r0;r<=r1;r+=2)for(let c=c0;c<=c1;c+=2)if(dreamAt(c,r))glow(lg,c*TS+16-camX,r*TS+16-camY,40,'170,80,220',.25);}
       g.globalCompositeOperation='multiply';g.drawImage(lmc,0,0);g.globalCompositeOperation='lighter';
+      if(nk>0&&landingLit()){const [c,r]=SECRETS.landing.at;glow(g,c*TS+16-camX,r*TS-14-camY,22*fl,'255,170,70',.45*Math.min(1,nk));}
       if(nk>0){BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(g,c*TS+16-camX,r*TS-camY,26*fl,'255,130,40',.4*Math.min(1,nk));});
         }
       }

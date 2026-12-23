@@ -71,3 +71,26 @@ SECRETS.chalk={L:'d',at:[17,25],name:"The children's wall",kind:'story',title:'C
  text:'Low down on the wall, at the height a child would reach: chalk. A big face asleep in a lake, drawn round and round until the chalk ran out. Twelve small people round it holding hands, each with a mouth drawn open, singing. Under them, in careful letters: <i>THE TWELVE SING HIM DOWN.</i><br><br>Someone has rubbed out three of the twelve and drawn them again, crooked and with teeth. At the very edge, smaller, a thirteenth with a lamp and no face. Under that, in a grown-up\'s hand: <i>whoever comes.</i><br><br>You find you know the tune they were singing, #. You hum it on the way out.',
  run(){addStir(-3,null,'folk');return '<span class="calm">Somewhere under the lake, he sleeps a little deeper: Stir −3.</span>';}};
 BARK.finds.chalk=['Do you know what the miners\' children used to sing, #? I didn\'t think I remembered it.','Somebody was humming the old lamp song in the square last night. Nobody owns up.','My gran said the twelve sang him to sleep once. Then they stopped singing.'];
+// v0.68: the new land round the valley (answer 109): one secret at each of its four quiet places. No foes, no new menus, art we already have.
+SECRETS.ledge={L:'s',at:[14,-4],name:'The dry ledge',kind:'loot',title:'Behind the water',
+ text:'There is a mark on the big rock, #, an arrow someone cut and someone else tried to rub out. It points at the waterfall. You put your arm through the water, then the rest of you.<br><br>A dry ledge, just wide enough to sleep on. A pack hangs from a root. In it, a purse, a stoppered potion, and a note: <i>"Lake is louder tonight. Going down to tell it to be quiet. Back by supper."</i><br><br>The bread beside it is older than you are.',
+ run(){S.gold+=30;S.potions+=1;return '<span class="calm">+30 gold, +1 potion.</span>';}};
+BARK.finds.ledge=['My great-uncle went up to Pinefall once to have a word with the lake. We still set him a plate, #.','They say you can stand behind the water at Pinefall and hear yourself think. I would not risk it.'];
+SECRETS.landing={L:'s',at:[-15,13],name:'The landing lamp',kind:'living',title:'A lamp nobody lights',
+ text:'The ferry tied up here. There is still a groove in the post where the rope ran, and a lamp on a pole with its glass wiped clean. No oil, no wick, no boat. But no dust either, #. Somebody comes and wipes the glass.<br><br>You fill it from your own flask and strike a light. It takes at once, as if it had only been waiting to be asked.',
+ run(){return (S.flags.finds.ferry?'You think of the ferryman\'s tally, and forty years of notches. ':'')+'<span class="calm">The landing lamp burns every night from now on.</span>';}};
+const landingLit=()=>!!(S.flags&&S.flags.finds&&S.flags.finds.landing);
+BARK.finds.landing=['There\'s a light on the west water, #. There hasn\'t been a light on the west water since my mother was small.','Bram stood at the fence last night, looking at the landing lamp. He said it was the wind in his eyes.','If the lamp\'s lit, the ferry\'s running. That\'s what we used to say. Nobody\'s said it out loud yet.'];
+SECRETS.court={L:'s',at:[45,7],name:'The broken court',kind:'story',title:'Words on the stone',
+ text:'The figure has no face left, but someone cut words round its feet, and moss has kept them. You clear it with your thumb. <i>"We were twelve and he was tired. We sang until he slept. None of us thought to ask what he would dream."</i><br><br>Below, twelve small cups are worn into the stone, in a ring, as if a great many people had stood here and touched each one in turn. You find you have done it too, #.',
+ run(){addStir(-3,null,'folk');return '<span class="calm">Far off, under the lake, something turns over and settles: Stir −3.</span>';}};
+BARK.finds.court=['Twelve cups in a ring, up at the old court. You touch every one, or none. My gran was firm about it, #.','They sang him to sleep, you know. You\'d think somebody would have written down the tune.'];
+SECRETS.spring={L:'s',at:[14,37],name:'Orchard Spring',kind:'living',title:'Cold water, sweet water',
+ text:'Below the little fall the pool goes still, and you can see right down to the stones. Apples from the old trees have rolled in and lie there, red as the day they dropped. A tin cup hangs from a nail in the bark. Somebody has scratched on it: <i>FOR ANYONE.</i><br><br>You are anyone, #. You drink.',
+ run(){return springTake();}};
+const SPRINGWATER=15; // health from the spring, once a day, by walking up to it
+function springTake(){S.flags.spring=dayNum();const h=Math.min(SPRINGWATER,S.maxHp-S.hp);S.hp+=h;sfx('h_water');const [c,r]=SECRETS.spring.at;
+  (S.gfx=S.gfx||[]).push({k:'honey',water:1,c,r,tc:c,tr:r,gi:-1,h});
+  return '<span class="good">A cup from Orchard Spring'+(h?': +'+h+' health':'')+'.</span> <span class="calm">It is as good again tomorrow.</span>';}
+function springAt(){if(S.L!=='s'||!(S.flags&&S.flags.finds&&S.flags.finds.spring)||S.flags.spring===dayNum())return '';const [c,r]=SECRETS.spring.at;return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?springTake():'';}
+BARK.finds.spring=['Is the cup still on its nail, down at the spring? Good. Good.','Orchard Spring never froze, #, not even the year the well did.'];

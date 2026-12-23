@@ -349,3 +349,9 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - `mapdata.js` is now edited by hand. Do not run the old genmap.py: it would bring back the small map. `RING` in it lists bridges, stairs, walls, lamps, scenery and the two waterfalls.
 - Art: one sheet, `px/b16.png`, table `S16` in px.js. Cliffs, stairs and low walls are painted into the ground picture once; only bridges and waterfalls are drawn each frame. A wall is a cliff where it runs east to west in the new land or along the valley's north and south edge; other walls stay hedges.
 - Heights in the new land follow the edge of the valley beside it, so a fight at an exit gets no false high ground.
+
+## v0.68: four secrets in the new land
+
+- All in finds.js: `SECRETS.ledge`, `landing`, `court`, `spring`. The spring works like the old skeps (`springTake`, `springAt`, `S.flags.spring` = the day you last drank). `landingLit()` switches on the lamp's light in px.js.
+- Tested in smoke.py ("v0.68 new land secrets"). The test bot does not walk out there, so its numbers do not move.
+- Next idea, not decided: one side quest through all four places.

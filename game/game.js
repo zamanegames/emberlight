@@ -2623,7 +2623,7 @@ function spreadBroods(){
 }
 function worldTurn(pre){ // the world takes its turn: time passes, the dream spreads, monsters move, things come back
   S.pendingWorld=false;S.turn++;
-  const out=pre?[pre]:[];{const h=honeyAt();if(h)out.push(h);} // v0.38: the old skeps (finds.js)
+  const out=pre?[pre]:[];{const h=honeyAt()||springAt();if(h)out.push(h);} // v0.38: the old skeps (finds.js)
   if(worn('bogwrap')&&S.hp<S.maxHp)S.hp++;
   stirTurn(out);
   if(S.end==='fallen'){S.screen='ending';render();return;}
@@ -2914,7 +2914,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.67.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.68.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3703,6 +3703,29 @@ SECRETS.chalk={L:'d',at:[17,25],name:"The children's wall",kind:'story',title:'C
  text:'Low down on the wall, at the height a child would reach: chalk. A big face asleep in a lake, drawn round and round until the chalk ran out. Twelve small people round it holding hands, each with a mouth drawn open, singing. Under them, in careful letters: <i>THE TWELVE SING HIM DOWN.</i><br><br>Someone has rubbed out three of the twelve and drawn them again, crooked and with teeth. At the very edge, smaller, a thirteenth with a lamp and no face. Under that, in a grown-up\'s hand: <i>whoever comes.</i><br><br>You find you know the tune they were singing, #. You hum it on the way out.',
  run(){addStir(-3,null,'folk');return '<span class="calm">Somewhere under the lake, he sleeps a little deeper: Stir −3.</span>';}};
 BARK.finds.chalk=['Do you know what the miners\' children used to sing, #? I didn\'t think I remembered it.','Somebody was humming the old lamp song in the square last night. Nobody owns up.','My gran said the twelve sang him to sleep once. Then they stopped singing.'];
+// v0.68: the new land round the valley (answer 109): one secret at each of its four quiet places. No foes, no new menus, art we already have.
+SECRETS.ledge={L:'s',at:[14,-4],name:'The dry ledge',kind:'loot',title:'Behind the water',
+ text:'There is a mark on the big rock, #, an arrow someone cut and someone else tried to rub out. It points at the waterfall. You put your arm through the water, then the rest of you.<br><br>A dry ledge, just wide enough to sleep on. A pack hangs from a root. In it, a purse, a stoppered potion, and a note: <i>"Lake is louder tonight. Going down to tell it to be quiet. Back by supper."</i><br><br>The bread beside it is older than you are.',
+ run(){S.gold+=30;S.potions+=1;return '<span class="calm">+30 gold, +1 potion.</span>';}};
+BARK.finds.ledge=['My great-uncle went up to Pinefall once to have a word with the lake. We still set him a plate, #.','They say you can stand behind the water at Pinefall and hear yourself think. I would not risk it.'];
+SECRETS.landing={L:'s',at:[-15,13],name:'The landing lamp',kind:'living',title:'A lamp nobody lights',
+ text:'The ferry tied up here. There is still a groove in the post where the rope ran, and a lamp on a pole with its glass wiped clean. No oil, no wick, no boat. But no dust either, #. Somebody comes and wipes the glass.<br><br>You fill it from your own flask and strike a light. It takes at once, as if it had only been waiting to be asked.',
+ run(){return (S.flags.finds.ferry?'You think of the ferryman\'s tally, and forty years of notches. ':'')+'<span class="calm">The landing lamp burns every night from now on.</span>';}};
+const landingLit=()=>!!(S.flags&&S.flags.finds&&S.flags.finds.landing);
+BARK.finds.landing=['There\'s a light on the west water, #. There hasn\'t been a light on the west water since my mother was small.','Bram stood at the fence last night, looking at the landing lamp. He said it was the wind in his eyes.','If the lamp\'s lit, the ferry\'s running. That\'s what we used to say. Nobody\'s said it out loud yet.'];
+SECRETS.court={L:'s',at:[45,7],name:'The broken court',kind:'story',title:'Words on the stone',
+ text:'The figure has no face left, but someone cut words round its feet, and moss has kept them. You clear it with your thumb. <i>"We were twelve and he was tired. We sang until he slept. None of us thought to ask what he would dream."</i><br><br>Below, twelve small cups are worn into the stone, in a ring, as if a great many people had stood here and touched each one in turn. You find you have done it too, #.',
+ run(){addStir(-3,null,'folk');return '<span class="calm">Far off, under the lake, something turns over and settles: Stir −3.</span>';}};
+BARK.finds.court=['Twelve cups in a ring, up at the old court. You touch every one, or none. My gran was firm about it, #.','They sang him to sleep, you know. You\'d think somebody would have written down the tune.'];
+SECRETS.spring={L:'s',at:[14,37],name:'Orchard Spring',kind:'living',title:'Cold water, sweet water',
+ text:'Below the little fall the pool goes still, and you can see right down to the stones. Apples from the old trees have rolled in and lie there, red as the day they dropped. A tin cup hangs from a nail in the bark. Somebody has scratched on it: <i>FOR ANYONE.</i><br><br>You are anyone, #. You drink.',
+ run(){return springTake();}};
+const SPRINGWATER=15; // health from the spring, once a day, by walking up to it
+function springTake(){S.flags.spring=dayNum();const h=Math.min(SPRINGWATER,S.maxHp-S.hp);S.hp+=h;sfx('h_water');const [c,r]=SECRETS.spring.at;
+  (S.gfx=S.gfx||[]).push({k:'honey',water:1,c,r,tc:c,tr:r,gi:-1,h});
+  return '<span class="good">A cup from Orchard Spring'+(h?': +'+h+' health':'')+'.</span> <span class="calm">It is as good again tomorrow.</span>';}
+function springAt(){if(S.L!=='s'||!(S.flags&&S.flags.finds&&S.flags.finds.spring)||S.flags.spring===dayNum())return '';const [c,r]=SECRETS.spring.at;return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?springTake():'';}
+BARK.finds.spring=['Is the cup still on its nail, down at the spring? Good. Good.','Orchard Spring never froze, #, not even the year the well did.'];
 
 /* ---------- v0.35 (weekly review 3, plan item 6; answer 64): every skill, weapon and piece of gear says which class it suits ----------
    A small pill after the name in the Kit and at the smith: the class colour from the talent web, a star when it suits your own class.
@@ -4332,7 +4355,7 @@ function buildWorld(){
     if(e.k==='wound'||e.k==='fell'){const t=a.clone();t.y+=.6;emit(t,{n:e.k==='fell'?26:10,colors:['#e07a6a','#a83a30','#dc84e6'],speed:2,up:.6,life:.5,size:.1,grav:-3});sfx(e.k==='fell'?'guardfall':'clash'); // v0.31: a guard wounded, or fallen
       if(e.k==='fell'){emit(t,{n:12,colors:['#ffe8a0','#ffd060'],up:1.2,speed:.3,life:1.6,size:.08,grav:1});number({userData:{base:a.clone(),size:.7}},e.nm+' falls','#e07a6a','tag',-4);}
       else if(G){G.userData.sq=-.9;number(G,'wounded','#e07a6a','tag',-4);}return;}
-    if(e.k==='honey'){const t=a.clone();t.y+=.5;emit(t,{n:18,colors:['#f0d060','#ffb020','#fff0b0'],ring:.4,speed:1.4,up:.6,life:.8,size:.1});if(e.h)number({userData:{base:a.clone(),size:.7}},'+'+e.h+' honey','#ffd060','tag',-4);return;} // v0.38: a comb from the old skeps
+    if(e.k==='honey'){const t=a.clone();t.y+=.5;emit(t,{n:18,colors:e.water?['#a8e0f0','#e8ffff','#5ab0d8']:['#f0d060','#ffb020','#fff0b0'],ring:.4,speed:1.4,up:.6,life:.8,size:.1});if(e.h)number({userData:{base:a.clone(),size:.7}},'+'+e.h+(e.water?' health':' honey'),e.water?'#a8e8ff':'#ffd060','tag',-4);return;} // v0.38: a comb from the old skeps
     if(e.k==='horn'){const t=a.clone();t.y+=.5;emit(t,{n:16,colors:['#ff6a5a','#dc84e6','#ffd060'],ring:.45,speed:2.2,life:.6,size:.12});emit(t,{n:1,colors:['#ff6a5a'],ring:.5,speed:1.2,life:.7,size:.5,grow:1.6,alpha:.6});number({userData:{base:a.clone(),size:.7}},'the watch!','#ffd060','tag',-4);sfx('horn');return;} // v0.37 (answer 74): a horn on the watchtower as a Nightmare comes in reach
     if(G){G.userData.sq=-.9;G.userData.face=b.x<a.x?-1:1;}
     emit(mid,{n:14,colors:e.hedge?['#4a8f32','#6ab044','#e04a3a']:['#ffffff','#fff0a0','#ffd060'],ring:.25,speed:2.8,life:.32,size:.1}); /* v0.24: the thorn hedge tears green */emit(mid,{n:6,colors:['#dc84e6','#ff8af0'],speed:1.4,life:.45,size:.09,grav:-3});sfx('clash');
@@ -5600,11 +5623,13 @@ function buildWorld(){
         if(H.tip)glow(lg,H.tip.x-camX,H.tip.y-camY,34*fl,H.tip.col,.7*Math.min(1,nk));
         BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(lg,c*TS+16-camX,r*TS+8-camY,110*fl,'255,150,70',.9*Math.min(1,nk));});
         if(homesLit())for(const p of props)if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk));
+        if(landingLit()){const [c,r]=SECRETS.landing.at;glow(lg,c*TS+16-camX,r*TS-10-camY,105*fl,'255,180,90',.95*Math.min(1,nk));} // v0.68: the landing lamp, once you have lit it
         for(const s of shore)if(s.n==='lantern'&&B6.lantern)glow(lg,s.c*TS+16-camX,s.r*TS-4-camY,60*fl,'255,180,90',.7*Math.min(1,nk));
         for(const p of props)if(p.f==='kiln'||p.f==='img'&&p.glow)glow(lg,p.c*TS+16-camX,p.y-20-camY,p.f==='kiln'?90:40,p.f==='kiln'?'255,150,70':'200,160,255',.7*Math.min(1,nk));
         for(const m of pCards)if(m.userData.kc&&m.userData.kc.visible)glow(lg,m.userData.kc.userData.base.x*TS-camX,(m.userData.kc.userData.base.z)*TS-camY,90*fl,'255,150,70',.8*Math.min(1,nk));
         if(S.dream)for(let r=r0;r<=r1;r+=2)for(let c=c0;c<=c1;c+=2)if(dreamAt(c,r))glow(lg,c*TS+16-camX,r*TS+16-camY,40,'170,80,220',.25);}
       g.globalCompositeOperation='multiply';g.drawImage(lmc,0,0);g.globalCompositeOperation='lighter';
+      if(nk>0&&landingLit()){const [c,r]=SECRETS.landing.at;glow(g,c*TS+16-camX,r*TS-14-camY,22*fl,'255,170,70',.45*Math.min(1,nk));}
       if(nk>0){BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(g,c*TS+16-camX,r*TS-camY,26*fl,'255,130,40',.4*Math.min(1,nk));});
         }
       }

@@ -43,9 +43,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.67** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.68** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.67)
+## Where we are now (23 December 2026, v0.68)
 
 | Area | Status |
 |---|---|
@@ -54,7 +54,8 @@
 | Boss moves that use the arena; Oruun weaves the tricks of all twelve demigods | ✅ In the game |
 | Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 16) | ✅ In the game; reports in [`art/`](art/) |
 | The map: 65 x 65 tiles, with new quiet land round the old valley | ✅ In the game (v0.67) |
-| Secrets and side quests in the new land | ⏳ Next |
+| A secret at each of the four quiet places in the new land | ✅ In the game (v0.68) |
+| A side quest through the new land | 💡 Idea |
 | Menus and navigation | ✅ In the game, tested by tapping every tab |
 | Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |
 | A warning when the game cannot be saved | ✅ In the game (v0.65) |

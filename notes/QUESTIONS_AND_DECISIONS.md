@@ -134,3 +134,5 @@ Link to related work where useful.
 
 - **Answer / decision:** The director set 65 x 65 tiles as the expansion target; the art department is working on it as batch 16.
 - **Impact / follow-up:** Proposed by the Game Master: today's 33 x 33 valley stays in the middle with 16 tiles of new land on every side (`docs/next-art-order.md`). In the game since v0.67. The new land is for secrets, side quests and beautiful places first, enemies and bosses maybe later; a richer world without overloading the game (the director, 23 December).
+
+**Decision, 23 December 2026:** each of the four quiet places in the new land gets one secret, with a short story and a small reward (the director). In the game since v0.68. A side quest through all four may follow; not decided.

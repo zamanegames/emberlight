@@ -217,3 +217,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** the map is in the game after a trial: old saves, distances, difficulty and speed checked (`art/batch-16-integration.md`).
 - **Questions / blockers:** what happens at the four quiet places; a real phone check is still open.
 - **Next:** secrets and side quests for the new land.
+
+## 2026-12-23, evening (2)
+
+- **Focus / task:** the four quiet places (v0.68).
+- **Progress / outcome:** one secret at each, approved by the director; story, a small reward and village talk.
+- **Next:** perhaps one side quest through all four; a real phone check is still open.
