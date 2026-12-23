@@ -8,7 +8,7 @@ Batch 16, the 65 x 65 map, is in the game since v0.67: [`art/batch-16-integratio
 
 The four quiet places each have a secret since v0.68, built with art we already had: a dry ledge behind the waterfall (Pinefall), a ferry lamp you light (the Empty Landing), worn words and twelve small cups (the Broken Court), a tin cup by the pool (Orchard Spring).
 
-**Could be drawn next, if the director wants it (not ordered):** the landing lamp unlit and lit, the twelve cups at the foot of the statue, the tin cup on its nail, the marked rock at Pinefall. One small sheet.
+**Being discussed, not ordered:** Batch 17, more to find at the four quiet places: [`batch-17-proposal.md`](batch-17-proposal.md). Please draw nothing for it until the director has decided.
 
 Good to know for the next map work:
 
