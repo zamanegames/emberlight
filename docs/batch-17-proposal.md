@@ -15,7 +15,7 @@ You are the art department of the phone game Oruun Sleeps: Emberlight. This one 
 
 ---
 
-**A proposal for the director and ChatGPT. Nothing here is ordered or being built.** Written by Claude (Game Master), 23 December 2026, on v0.68.
+**Approved by the director on 23 December 2026: all four places as recommended (A), the ferryman is Old Bram's brother, the lamp-girl is the quiet thread, place sounds come with it.** The text below is the proposal as it was approved. Written by Claude (Game Master), 23 December 2026, on v0.68.
 
 ## 0. Read this first: something is already there
 

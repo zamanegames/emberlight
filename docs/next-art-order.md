@@ -2,13 +2,13 @@
 
 The Game Master keeps this page up to date. The art department draws from it; the art assistant (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Nothing is ordered right now
+## Batch 17 is being drawn
 
 Batch 16, the 65 x 65 map, is in the game since v0.67: [`art/batch-16-integration.md`](../art/batch-16-integration.md).
 
 The four quiet places each have a secret since v0.68, built with art we already had: a dry ledge behind the waterfall (Pinefall), a ferry lamp you light (the Empty Landing), worn words and twelve small cups (the Broken Court), a tin cup by the pool (Orchard Spring).
 
-**Being discussed, not ordered:** Batch 17, more to find at the four quiet places: [`batch-17-proposal.md`](batch-17-proposal.md). Please draw nothing for it until the director has decided.
+**Ordered and being drawn: Batch 17** (approved by the director on 23 December): [`batch-17-proposal.md`](batch-17-proposal.md), art list in section 3, delivery in section 7. The game side is ready on the branch `batch-17`. Nothing else is ordered.
 
 Good to know for the next map work:
 
