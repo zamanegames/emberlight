@@ -1,0 +1,565 @@
+{
+ "batch": "13",
+ "message_to_claude": "Implement Batch 13 in full against the current Emberlight branch. Director forwarding authorizes the normal live update, repository, README, integration notes and log. This is one manifest with 57 game PNGs. Only assets[] goes into the game. previews[] is optional visual reference. No new gameplay, balance, AI, controls, combat delays or map changes. Leave Batch 12 intact except the two attack replacements. No approval pause. No playthrough or screenshot loops. Check hashes, dimensions, sheet registration, data wiring and build once. Report any blocker precisely and keep unrelated work moving.\n\nIMPORTANT v0.57: Do not feed the entire file to unmodified game/tools/dropart.py. Six slots already fit (three foe/oruun, two champion attacks, fx/pin). Add explicit support or route the remaining 51 assets through a dedicated loader before applying. Preserve the metadata in this JSON, since the current art list omits nonstandard fields. Register all assets by exact slot; avoid duplicate aliases, including icon-sheet. Use integer pixel positions, nearest-neighbour rendering, no matte removal on intentional bright stars. Keep old fallback art when a load fails. Check current code first in case hooks now exist.\n\nOruun: game/src/world.js V2 handles A_oruun separately. Keep its camera, toB, input, overlays, phase banners, godTell and ending. In place of the procedural head, loop god/oruun/stage{C.phase||1} at the given frame_ms. While headHurt is active select ONE frame from god/oruun/hurt at index clamp(phase,1,4)-1. Never cycle through those four as a hit. Return to current phase after hurt. Use the same selected frame for any existing lake reflection. Centre horizontally, aspect 5:4, bottom at waterline; fit to the available sky above the HUD and keep death sink. Avoid a second head, extra white rectangle or doubled flashes. The dream avatar is separate. At the existing F actor position, anchor 96px frames at bottom centre, scale to current apparent actor height. Use idle, existing enemy attack and hit events, then resume idle. Keep effects and turn cues readable.\n\nDen: accept arena/oruun/den explicitly (excluded from ordinary arena registration). Follow ARENAS.oruun.rows exactly, 15x10, no new obstacles. The PNG is opaque. Draw before the giant, with the giant's lower edge meeting open water above the playable tiles. The V2 240px board uses TS=16, TY=11 and only 8 visible rows in v0.57. Local map origin from buildArenas is (9,11). For current viewport draw each source cell at ((9+col-c0)*TS, FT+(11+row-r0)*TY), size TS by TY, or equivalent aligned plate transform. Never squeeze 10 rows into 8. Leave tap/reach positions tied to toB. Keep upper lake visible. Columns c and idols i are painted already, skip duplicate prop drawings. Do not cover the seams with procedural floor or opaque water. Keep actors, reach, warnings and labels on top.\n\nIcons: icon-sheet is one transparent 8x4 32px atlas. Follow icons[].rect and sprite keys, row-major. Use the same slices for HUD, kit, skills, rewards, crafting, stillroom and tooltips wherever those IDs occur. Map i_turn to hourglass, i_still to stillroom and i_burst to Spellburst. Preserve i_pin and all unrelated icons. Replace only attack for c_moth and c_stone. Keep their idle and hurt.\n\nCombat: use the per-asset event, placement, anchor and frame fields. fx/pin is the existing static shaft, not icon/i_pin. Keep pinT timer and its fade. The other 44 fx/ paths need explicit PNG strip support. Integrate with px.js and world.js FX8/V2 using a single event owner per active view. On mark.NAME match f.type==='mark' and f.val===NAME; otherwise use f.type, with the exceptions below. Use f.who for actor selection. Sample horizontal frames from elapsed time without blocking combat, draw at placement minus scaled anchor. On the flat map use native sizes in logical pixels; adapt to V2 projection. Ground effects below feet, signals clear of faces, UI and numbers above. Prefer specific class mark over simultaneous generic guard or miss on the same actor. Preserve sounds, tags, damage numbers, tells and existing Batch 08 projectile, slash, heavy-shock and death strips. Suppress only redundant primitive art when the replacement is loaded. Clear transient animations on fight exit or target change. Honour NOFX, reduced motion and STILL. No new timers affecting gameplay.\n\nHeavy: heavyup for windup, reels only when marked, offbal only when triggered. Pinning Shot: pinup on draw, pinned on confirmed root, fx/pin during pinT. Spellburst: burstup charge, burst centred on primary foe on mark.burst, burst-splash only on each [cc,rr] in that event's f.at, once after 120ms. burst-preview is the only persistent animated loop: while in combat, !busy and burstOk(), use only existing burstHits() targets. Never infer extra hits from the visual ring or invent arena splash. Guard health/status events against stale targets. For heal, show recovery only when actual healing occurs. Keep each slot's existing fallback until its art is available.\n\nReturn implemented slot count, version/commit, exceptions and any missing registration by exact slot. Do not run repeated gameplay checks.",
+ "note": "The 45 effects of this delivery are in the folder above.",
+ "assets": [
+  {
+   "slot": "god/oruun/stage1",
+   "name": "stage1.png",
+   "bytes": 80693,
+   "sha256": "89b839d7084498e3469f3198cd48200ac624150eae2c0fdc454a51044d84e7b9",
+   "frame_width": 320,
+   "frame_height": 256,
+   "frames": 4,
+   "frame_ms": 340,
+   "anchor": [
+    160,
+    256
+   ],
+   "mode": "loop",
+   "phase": 1
+  },
+  {
+   "slot": "god/oruun/stage2",
+   "name": "stage2.png",
+   "bytes": 88036,
+   "sha256": "336d6acaa267dea2b162056b3912aa457f181b8bd32bce5d5f83ee5d3c49299c",
+   "frame_width": 320,
+   "frame_height": 256,
+   "frames": 4,
+   "frame_ms": 280,
+   "anchor": [
+    160,
+    256
+   ],
+   "mode": "loop",
+   "phase": 2
+  },
+  {
+   "slot": "god/oruun/stage3",
+   "name": "stage3.png",
+   "bytes": 87787,
+   "sha256": "7010cef59a493f4233cd0e44740e2245699ea34a5f96deff7bd21ad891053620",
+   "frame_width": 320,
+   "frame_height": 256,
+   "frames": 4,
+   "frame_ms": 220,
+   "anchor": [
+    160,
+    256
+   ],
+   "mode": "loop",
+   "phase": 3
+  },
+  {
+   "slot": "god/oruun/stage4",
+   "name": "stage4.png",
+   "bytes": 86725,
+   "sha256": "9fe9bb2ab8908d2e6372f9abf90ec6dea009ce9a8dbc32925ac4c4c9168829e6",
+   "frame_width": 320,
+   "frame_height": 256,
+   "frames": 4,
+   "frame_ms": 165,
+   "anchor": [
+    160,
+    256
+   ],
+   "mode": "loop",
+   "phase": 4
+  },
+  {
+   "slot": "god/oruun/hurt",
+   "name": "god-hurt.png",
+   "bytes": 104419,
+   "sha256": "ed1eb30db8e7ad8ba6dd91d65ab6d718a1a5fb63e55708f4145a1183e888776d",
+   "frame_width": 320,
+   "frame_height": 256,
+   "frames": 4,
+   "frame_ms": 0,
+   "anchor": [
+    160,
+    256
+   ],
+   "mode": "select phase minus one during headHurt"
+  },
+  {
+   "slot": "foe/oruun/idle",
+   "name": "foe-idle.png",
+   "bytes": 8047,
+   "sha256": "a3e43ef004493e7a041f65c547d423245ba008e188a2d138f53dc3b85305b1e9",
+   "frame_width": 96,
+   "frame_height": 96,
+   "frames": 4,
+   "frame_ms": 270,
+   "anchor": [
+    48,
+    96
+   ],
+   "mode": "loop",
+   "cell": 96
+  },
+  {
+   "slot": "foe/oruun/attack",
+   "name": "foe-attack.png",
+   "bytes": 15972,
+   "sha256": "9c3da906933469ad32174317273778d0b98acada3a181549f61c9d9c4d17b51e",
+   "frame_width": 96,
+   "frame_height": 96,
+   "frames": 4,
+   "frame_ms": 115,
+   "anchor": [
+    48,
+    96
+   ],
+   "mode": "once",
+   "cell": 96
+  },
+  {
+   "slot": "foe/oruun/hurt",
+   "name": "foe-hurt.png",
+   "bytes": 18939,
+   "sha256": "7ea7cfddbcac36d58dbb0b794b1350fa9975e450ef28683c581c7c0c84a82de0",
+   "frame_width": 96,
+   "frame_height": 96,
+   "frames": 4,
+   "frame_ms": 85,
+   "anchor": [
+    48,
+    96
+   ],
+   "mode": "once",
+   "cell": 96
+  },
+  {
+   "slot": "arena/oruun/den",
+   "name": "den.png",
+   "bytes": 127780,
+   "sha256": "d783ceced72f8671d514bb12915575d9a4b2c92c3f34ff0d0bd58ec059618674",
+   "frame_width": 480,
+   "frame_height": 320,
+   "frames": 1,
+   "frame_ms": 0,
+   "anchor": [
+    0,
+    0
+   ],
+   "mode": "static",
+   "layout": [
+    "    ~~~~~~~    ",
+    "  ~~~~~~~~~~~  ",
+    " ~~c.......c~~ ",
+    "~~..i..B..i..~~",
+    "~...=.....=...~",
+    "~c.....,.....c~",
+    "~~..,,,,,,,..~~",
+    " ~~i..,H,..i~~ ",
+    "  ~~~.....~~~  ",
+    "    ~~~~~~~    "
+   ],
+   "tile": 32
+  },
+  {
+   "slot": "icon-sheet",
+   "name": "icon-sheet.png",
+   "bytes": 5725,
+   "sha256": "b6e9dbb40a476ca485fd99bcc3e3ed97f52d4f01f75f627927d07538137682e6",
+   "frame_width": 32,
+   "frame_height": 32,
+   "frames": 32,
+   "frame_ms": 0,
+   "anchor": [
+    16,
+    16
+   ],
+   "mode": "atlas",
+   "columns": 8,
+   "rows": 4,
+   "icons": [
+    {
+     "index": 0,
+     "label": "veil",
+     "sprite": "i_veil",
+     "rect": [
+      0,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 1,
+     "label": "wave",
+     "sprite": "i_wave",
+     "rect": [
+      32,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 2,
+     "label": "thorn",
+     "sprite": "i_thorn",
+     "rect": [
+      64,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 3,
+     "label": "bolt",
+     "sprite": "i_bolt",
+     "rect": [
+      96,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 4,
+     "label": "flame",
+     "sprite": "i_flame",
+     "rect": [
+      128,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 5,
+     "label": "echo",
+     "sprite": "i_echo",
+     "rect": [
+      160,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 6,
+     "label": "moon",
+     "sprite": "i_moon",
+     "rect": [
+      192,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 7,
+     "label": "scroll",
+     "sprite": "i_scroll",
+     "rect": [
+      224,
+      0,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 8,
+     "label": "riposte",
+     "sprite": "i_riposte",
+     "rect": [
+      0,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 9,
+     "label": "snare",
+     "sprite": "i_snare",
+     "rect": [
+      32,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 10,
+     "label": "quake",
+     "sprite": "i_quake",
+     "rect": [
+      64,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 11,
+     "label": "boots",
+     "sprite": "i_boots",
+     "rect": [
+      96,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 12,
+     "label": "hourglass",
+     "sprite": "i_turn",
+     "rect": [
+      128,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 13,
+     "label": "candle",
+     "sprite": "i_candle",
+     "rect": [
+      160,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 14,
+     "label": "still",
+     "sprite": "i_still",
+     "rect": [
+      192,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 15,
+     "label": "ring",
+     "sprite": "i_ring",
+     "rect": [
+      224,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 16,
+     "label": "cloak",
+     "sprite": "i_cloak",
+     "rect": [
+      0,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 17,
+     "label": "mail",
+     "sprite": "i_mail",
+     "rect": [
+      32,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 18,
+     "label": "talisman",
+     "sprite": "i_tali",
+     "rect": [
+      64,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 19,
+     "label": "eye",
+     "sprite": "i_eye",
+     "rect": [
+      96,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 20,
+     "label": "experience",
+     "sprite": "i_xp",
+     "rect": [
+      128,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 21,
+     "label": "lantern",
+     "sprite": "i_lantern",
+     "rect": [
+      160,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 22,
+     "label": "lantern coat",
+     "sprite": "i_lcoat",
+     "rect": [
+      192,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 23,
+     "label": "provisions",
+     "sprite": "i_prov",
+     "rect": [
+      224,
+      64,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 24,
+     "label": "salvage",
+     "sprite": "i_salv",
+     "rect": [
+      0,
+      96,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 25,
+     "label": "keen edge",
+     "sprite": "i_mkeen",
+     "rect": [
+      32,
+      96,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 26,
+     "label": "weighted head",
+     "sprite": "i_mweight",
+     "rect": [
+      64,
+      96,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 27,
+     "label": "banked fire",
+     "sprite": "i_mbank",
+     "rect": [
+      96,
+      96,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 28,
+     "label": "rivets",
+     "sprite": "i_mriv",
+     "rect": [
+      128,
+      96,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 29,
+     "label": "quilting",
+     "sprite": "i_mquilt",
+     "rect": [
+      160,
+      96,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 30,
+     "label": "light cut",
+     "sprite": "i_mlight",
+     "rect": [
+      192,
+      96,
+      32,
+      32
+     ]
+    },
+    {
+     "index": 31,
+     "label": "spellburst",
+     "sprite": "i_burst",
+     "rect": [
+      224,
+      96,
+      32,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "foe/c_moth/attack",
+   "name": "c_moth.png",
+   "bytes": 7336,
+   "sha256": "a1af9477c1478b8bd62d062ae2f3437463f0c694f4d10646ed81ef5302819181",
+   "frame_width": 64,
+   "frame_height": 64,
+   "frames": 4,
+   "frame_ms": 110,
+   "anchor": [
+    32,
+    60
+   ],
+   "mode": "once",
+   "cell": 64
+  },
+  {
+   "slot": "foe/c_stone/attack",
+   "name": "c_stone.png",
+   "bytes": 9442,
+   "sha256": "ded154ffdd21f63e774c6dbd1f2b05b9f19774509331a23842f4a529353df869",
+   "frame_width": 64,
+   "frame_height": 64,
+   "frames": 4,
+   "frame_ms": 110,
+   "anchor": [
+    32,
+    60
+   ],
+   "mode": "once",
+   "cell": 64
+  }
+ ]
+}

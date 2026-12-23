@@ -27,7 +27,7 @@
   const DEMI=['vessa','hob','cinder'],FOES={bogspawn:'bog-spawn',stonekin:'stone-kin',thornling:'thornling',ghoul:'crypt-ghoul',silkling:'silkling',stray:'nightmare'};
   const b8=[...DEMI.flatMap(n=>[n+'-idle',n+'-attack',n+'-hurt']),...Object.values(FOES).flatMap(n=>[n+'-attack',n+'-hurt'])];
   Promise.all([...files.map(f=>get(f,ART_SRC('art/'+f,'px/art/'+f+'.png'))),...b5.map(f=>get('b5:'+f,ART_SRC('b5/'+f,'px/b5/'+f+'-v05.png'))),...b8.map(f=>get('b8:'+f,'px/b8/'+f+'-v08.png')),
-    ...(window.ART_LIST||[]).filter(e=>/^(foe|icon|fx)\//.test(e.slot)).map(e=>get('slot:'+e.slot,'px/slots/'+e.file))]).then(()=>{
+    ...(window.ART_LIST||[]).filter(e=>/^((foe|icon|fx)\/|icon-sheet$)/.test(e.slot)).map(e=>get('slot:'+e.slot,'px/slots/'+e.file))]).then(()=>{
     const sh8=(key,act,file,cell,ms)=>{const i=A.img['b8:'+file];if(i)(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms};};
     for(const k in FOES){sh8(k,'attack',FOES[k]+'-attack',64,110);sh8(k,'hurt',FOES[k]+'-hurt',64,85);}
     for(const n of DEMI){const i=A.img['b8:'+n+'-idle'];if(!i)continue; // a demigod's still picture is the first idle frame
@@ -37,6 +37,9 @@
     sheet('ghoul','idle','crypt-ghoul-idle',64,720);sheet('stray','idle','nightmare-idle',64,720);sheet('silkling','idle','silkling-idle',64,720);sheet('stonekin','idle','stone-kin-idle',64,720);
     sheet('mothling','attack','mothling-attack-48',48,120);sheet('mothling','hurt','mothling-hurt-48',48,120);
     // from the art list: foe/<sprite>/<idle|attack|hurt> (four or more square frames in a row) and icon/<sprite>
+    // icon-sheet: 32x32 cells, 8 a row, cut up here in this order
+    const ICON_SHEET=['veil','wave','thorn','bolt','flame','echo','moon','scroll','riposte','snare','quake','boots','turn','candle','still','ring','cloak','mail','tali','eye','xp','lantern','lcoat','prov','salv','mkeen','mweight','mbank','mriv','mquilt','mlight','burst'];
+    if(A.img['slot:icon-sheet'])ICON_SHEET.forEach((n,k)=>{const c=document.createElement('canvas');c.width=c.height=32;c.getContext('2d').drawImage(A.img['slot:icon-sheet'],k%8*32,(k>>3)*32,32,32,0,0,32,32);A.img['sheet:i_'+n]=c;map['i_'+n]='sheet:i_'+n;});
     for(const e of window.ART_LIST||[]){const [kind,key,act]=e.slot.split('/'),i=A.img['slot:'+e.slot];if(!i)continue;
       if(kind==='icon'){map[key]='slot:'+e.slot;continue;}
       if(kind!=='foe')continue;

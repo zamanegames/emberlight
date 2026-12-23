@@ -1038,8 +1038,9 @@ function buildWorld(){
     requestAnimationFrame(frame);
     const raw=ms-last,dt=Math.min(.05,raw/1000);last=ms;if(raw>0&&raw<500)fpsAvg=fpsAvg*.95+(1000/raw)*.05;
     const fight=(S.screen==='combat'||busy)&&arena,map=S.screen==='map'&&!fight;
-    V2.set(!!fight&&S.L==='A_oruun'&&!window.NO2D);
-    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&(S.L==='A_den'||arena.key!=='oruun'&&S.L==='A_'+arena.key)&&PX.can(arena.key))); // batch 07 and 09: the Deep, the dens and every demigod arena whose drawings are there are flat
+    const bed=PX.can('oruun')&&!window.NOPX; // the painted last fight, once its art is in
+    V2.set(!!fight&&S.L==='A_oruun'&&!window.NO2D&&!bed);
+    PX.set(!window.NO2D&&!window.NOPX&&((!!fight||map)&&(S.L==='s'||S.L==='d'&&PX.can('deep'))||!!fight&&(S.L==='A_den'||(arena.key!=='oruun'||bed)&&S.L==='A_'+arena.key)&&PX.can(arena.key))); // batch 07 and 09: the Deep, the dens and every demigod arena whose drawings are there are flat
     if(!fight&&!map)return;
     if(stopT>0&&!still){stopT-=raw/1000;hero.material.userData.uf.value=hero.userData.white>0?1:0;if(V2.on)V2.draw(ms,0,hero,foeMesh());else if(PX.on)PX.draw(ms,0,hero.userData,foeMesh(),fight);else PP.draw(still?0:ms);return;} // freeze frame on impact
     const L=S.L,lay=LAY[L],tick=Math.floor(ms/330);

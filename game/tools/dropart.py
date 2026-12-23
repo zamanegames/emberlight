@@ -18,7 +18,7 @@ def write(L):
 def game():  # names come from the game itself, so a new boss, weapon or arena is known at once
     js="""const fs=require('fs');const el=()=>({innerHTML:'',style:{},classList:{add(){},remove(){},toggle(){}},firstElementChild:{},appendChild(){},getContext(){return {}}});
     global.document={getElementById:()=>el(),addEventListener(){},createElement(){throw 0}};global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
-    const G=new Function(fs.readFileSync(process.argv[1],'utf8')+';return {EN,WPN,ARENAS}')();const a={};for(const k in G.ARENAS){if(['oruun','ring','hall','den'].includes(k))continue;const A=G.ARENAS[k];a[k]={w:A.rows[0].length,h:A.rows.length,f:[...new Set(A.feat.map(f=>f.k))]}}
+    const G=new Function(fs.readFileSync(process.argv[1],'utf8')+';return {EN,WPN,ARENAS}')();const a={};for(const k in G.ARENAS){if(['ring','hall','den'].includes(k))continue;const A=G.ARENAS[k];a[k]={w:A.rows[0].length,h:A.rows.length,f:[...new Set(A.feat.map(f=>f.k))]}}
     const foes={};for(const k in G.EN)foes[G.EN[k].spr||k]=foes[G.EN[k].spr||k]||G.EN[k].name||k;console.log(JSON.stringify({foes,wpn:Object.fromEntries(Object.entries(G.WPN).map(([k,w])=>[k,w.name])),arenas:a}))"""
     return json.loads(subprocess.check_output(['node','-e',js,D+'game.js']))
 HERO={'walk':(576,256),'slash':(384,256),'shoot':(832,256),'spellcast':(448,256),'hurt':(384,64)}
@@ -38,6 +38,8 @@ def slots(G):
         z=(a['w']*32,a['h']*32);S[f'arena/{k}/den']=(f'arena {k}: the painted floor and walls',lambda w,h,z=z:(w,h)==z,f'{z[0]}x{z[1]}, one plate over the map in arenas.js')
         S[f'arena/{k}/arch']=(f'arena {k}: arch over the north wall',lambda w,h:w%2==0 and w<=160 and h<=96,'64x64 usual')
         for f in a['f']:S[f'arena/{k}/{f}']=(f'arena {k}: {f}',lambda w,h:w%32==0 and h in(32,48,64),'strip of 32 px wide frames, 32, 48 or 64 px high')
+    for i in ('stage1','stage2','stage3','stage4','hurt'):S[f'god/oruun/{i}']=(f'Oruun rising out of his lake: {i}',lambda w,h:(w,h)==(1280,256),'1280x256, four 320x256 frames, bottom edge = the waterline')
+    S['icon-sheet']=('32 icons in one sheet (names: ICON_SHEET in art-load.js)',lambda w,h:(w,h)==(256,128),'256x128, 32x32 cells, 8 columns')
     return S
 # any other drawing already in the game: art/<name>, b5/<name> ... b9/<name> (same name, same size) and icon/<sprite>
 def known(slot,S):
@@ -55,7 +57,10 @@ def load(p):
         for a in A:
             f=os.path.join(p,os.path.basename(a.get('name','')));a['_png']=open(f,'rb').read() if os.path.isfile(f) else None
         return A
-    mf=json.load(open(p));A=mf['assets'];A=A if isinstance(A,list) else [dict(v,name=v.get('name',k)) for k,v in A.items()]
+    if p.endswith('.html'): # ChatGPT's preview page holds the same list as: const data=[...]
+        s=open(p,encoding='utf8').read();mf={'assets':json.JSONDecoder().raw_decode(s[s.index('const data=')+11:])[0]}
+    else:mf=json.load(open(p))
+    A=mf['assets'];A=A if isinstance(A,list) else [dict(v,name=v.get('name',k)) for k,v in A.items()]
     for a in A:
         b=next((a[k] for k in('base64','data','png_base64','content_base64','data_base64') if isinstance(a.get(k),str)),None);a['_png']=base64.b64decode(b.split(',')[-1]) if b else None
     return A
@@ -73,16 +78,23 @@ def check(a,S):
     if not any(p[3] for p in px):e.append('is empty')
     soft=sum(0<p[3]<255 for p in px)/n
     if soft>.02:w.append(f'{soft:.0%} half-see-through pixels: edges may look soft')
-    if slot.split('/')[0] in('foe','hero','npc','weapon','icon') and all(p[3]==255 for p in px):e.append('has no transparent background')
+    if slot.split('/')[0] in('foe','hero','npc','weapon','icon','god','icon-sheet') and all(p[3]==255 for p in px):e.append('has no transparent background')
     p=slot.split('/')
     if p[0]=='hero' and p[3]!='hurt':
         H=a.get('hands')
         if not H:e.append('needs "hands": where the weapon hand is in every frame')
         elif len(H)!=4 or any(len(x)!=FRAMES[p[3]] for x in H) or any(len(q)<2 or not(0<=q[0]<64 and 0<=q[1]<64) for x in H for q in x):e.append(f'"hands" must be 4 rows of {FRAMES[p[3]]} points inside the 64 px frame')
-    if p[0]=='foe':
-        c=im.size[1]
+    if p[0]in('foe','god'):
+        c=320 if p[0]=='god' else im.size[1]
         for i in range(im.size[0]//c):
-            if not r.crop((i*c,0,i*c+c,c)).getbbox():e.append(f'frame {i+1} is empty')
+            if not r.crop((i*c,0,i*c+c,im.size[1])).getbbox():e.append(f'frame {i+1} is empty')
+    if p[0]in('foe','god'):
+        q=r.load();W,H=r.size;f=0
+        for y in range(1,H-1):
+            for x in range(1,W-1):
+                c=q[x,y]
+                if c[3]>250 and min(c[:3])>150 and max(c[:3])-min(c[:3])<=16 and all(q[x+i,y+j][3]>250 and max(abs(q[x+i,y+j][k]-c[k]) for k in range(3))<=10 for i,j in((1,0),(-1,0),(0,1),(0,-1))):f+=1
+        if f>W*H*.004:w.append(f'{f} flat pale pixels: look for leftover background (cleanmatte.py)')
     return e,w,im
 def main():
     v=sys.argv[1:]
@@ -114,6 +126,7 @@ def main():
     seen=set()
     for a in A:
         if not a.get('slot'):left.append(a.get('name','?'));continue
+        if a['slot'].startswith('fx/') and a.get('frame_width'):left.append(a['slot']+' (fight effect: fxatlas.py packs it)');continue
         e,w,im=check(a,S)
         if a['slot'] in seen:e.append('this slot appears twice')
         seen.add(a['slot'])

@@ -288,3 +288,10 @@ First delivery through the art list (`tools/dropart.py --apply`): `art-list.js`,
 
 ## v0.58: drawn fight effects (batch 13)
 px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the figures, the rest over them). One sheet, px/fx13.png, packed by `python3 fxatlas.py art/source/batch-13 px/fx13.png`; paste the printed table into FX13. A new effect: add the strip and its manifest line, pack again, and it plays for the event (or mark) of the same name. If the sheet fails to load, the older sparks and rings show.
+
+## v0.59: Oruun's Bed in the main view
+- px.js drawGod(): god/oruun/stage1 to 4 by c.phase (frame time from the art list), one hurt frame per stage, glow on waking, sinks when he falls. can('oruun') needs the den, four stages and foe/oruun/idle; without them world.js falls back to V2.
+- fitFight gives the last fight's picture the room Retreat leaves. frameDen steps back to 736 there.
+- art-load.js ICON_SHEET cuts icon-sheet into i_* icons (a single icon/<name> slot still wins).
+- dropart.py knows god/oruun, arena/oruun/den and icon-sheet, reads ChatGPT's preview pages (.html) too, and warns about pale leftover background. fxatlas.py SOURCE DELIVERY takes fx/ strips, packs them and rewrites FX13.
+- Removed as never used: campfire, rain ring and splash, two star-lake pictures, icon-eye, cap50.py.

@@ -18,7 +18,10 @@
    "name": "pin.png",
    "sha256": "8c369fb72e0b0b7e5aceec7c0e3172a214f267eb45b5983d5c574bb8d1e6772f",
    "slot": "fx/pin",
-   "supported": true
+   "supported": true,
+   "bytes": 288,
+   "route": "stock pinMark",
+   "delay_ms": 0
   },
   {
    "id": "heavyup",
@@ -36,7 +39,10 @@
    "name": "heavyup.png",
    "sha256": "1f47f7555506dffd46d5dea19a9c79cfd8a420f0d9f2ac4a26a0c48becf46516",
    "slot": "fx/heavyup",
-   "supported": false
+   "supported": false,
+   "bytes": 2093,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "pinup",
@@ -54,7 +60,10 @@
    "name": "pinup.png",
    "sha256": "40663ac3e473d0f38c5a2fc88aa6d39e2346b4390c1a9b628d74fda6eecadd9b",
    "slot": "fx/pinup",
-   "supported": false
+   "supported": false,
+   "bytes": 1155,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "burstup",
@@ -72,7 +81,10 @@
    "name": "burstup.png",
    "sha256": "af8dfecd76b06ff40d491669be02e0c43d7ac1061e91947666bc68871d45d9f9",
    "slot": "fx/burstup",
-   "supported": false
+   "supported": false,
+   "bytes": 1787,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "pinned",
@@ -90,7 +102,10 @@
    "name": "pinned.png",
    "sha256": "60c7786c44b62e5e415709db6b968922e90c35bd1e3b4670480a29ca50d2c75c",
    "slot": "fx/pinned",
-   "supported": false
+   "supported": false,
+   "bytes": 1399,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "burst",
@@ -108,7 +123,10 @@
    "name": "burst.png",
    "sha256": "03dc06f101d46e6af25f5c2fb07314ba13904ca8875e9875fe24d3931d6907fc",
    "slot": "fx/burst",
-   "supported": false
+   "supported": false,
+   "bytes": 6219,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "burst-splash",
@@ -126,7 +144,10 @@
    "name": "burst-splash.png",
    "sha256": "f9134b9c6042e133e5d40d8537d3609fa3993048504af43c3948e90142aa5d4d",
    "slot": "fx/burst-splash",
-   "supported": false
+   "supported": false,
+   "bytes": 986,
+   "route": "new FX strip",
+   "delay_ms": 120
   },
   {
    "id": "burst-preview",
@@ -144,7 +165,10 @@
    "name": "burst-preview.png",
    "sha256": "ad125cffc9f0a4e913cae5edd7d5289171068e336b3a184b4cac517f6f13c577",
    "slot": "fx/burst-preview",
-   "supported": false
+   "supported": false,
+   "bytes": 893,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "offbal",
@@ -162,7 +186,10 @@
    "name": "offbal.png",
    "sha256": "f1adb58f38d0c09fb8d0c98c6c308363675a8b4ca99d027daf52c2dc18ff7563",
    "slot": "fx/offbal",
-   "supported": false
+   "supported": false,
+   "bytes": 820,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "reels",
@@ -180,7 +207,10 @@
    "name": "reels.png",
    "sha256": "3359cef066e48c4e9e3eb863149c95cadda917d5375e64249dc8756350d6b763",
    "slot": "fx/reels",
-   "supported": false
+   "supported": false,
+   "bytes": 718,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "foresee",
@@ -198,7 +228,10 @@
    "name": "foresee.png",
    "sha256": "edca5ba718e88488097f474d3fea3f2f757445793ee1c5c4ee7fc3e40e3b7cbf",
    "slot": "fx/foresee",
-   "supported": false
+   "supported": false,
+   "bytes": 929,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "guard",
@@ -216,7 +249,10 @@
    "name": "guard.png",
    "sha256": "30fede67d196860bf5b3f3c1fbdf3d1a0b12402a297c5435d48da4e3349f6db4",
    "slot": "fx/guard",
-   "supported": false
+   "supported": false,
+   "bytes": 3050,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "block",
@@ -234,7 +270,10 @@
    "name": "block.png",
    "sha256": "22a8e52e86aaba2fe432f0e322d4f13d2dcdfa742290fce5cf856a85f4c6eea6",
    "slot": "fx/block",
-   "supported": false
+   "supported": false,
+   "bytes": 2640,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "guardbreak",
@@ -252,7 +291,10 @@
    "name": "guardbreak.png",
    "sha256": "be441c0b8b65edf348ce4e768ffdcd7e93cff37c6224dd410510b15e93da0f4c",
    "slot": "fx/guardbreak",
-   "supported": false
+   "supported": false,
+   "bytes": 2458,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "heal",
@@ -270,7 +312,10 @@
    "name": "heal.png",
    "sha256": "6fe68d481338713435d693799eea1f510eb7d55d67a1e93326996b587a7580ca",
    "slot": "fx/heal",
-   "supported": false
+   "supported": false,
+   "bytes": 1848,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "web",
@@ -288,7 +333,10 @@
    "name": "web.png",
    "sha256": "dcec4ba94879be8bf296360bdc4f4319dd2f90a3697eb06026fd9771c6a79b2c",
    "slot": "fx/web",
-   "supported": false
+   "supported": false,
+   "bytes": 2172,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "thorns",
@@ -306,7 +354,10 @@
    "name": "thorns.png",
    "sha256": "db953daa21443cef8ea69f7439ed8a2e6930ba8ecc15d41a04167ed42044718c",
    "slot": "fx/thorns",
-   "supported": false
+   "supported": false,
+   "bytes": 1782,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "plant",
@@ -324,7 +375,10 @@
    "name": "plant.png",
    "sha256": "d1721489bc42e73a6c2e4cefbd1379779975c02fe9c1dccbbaf3652b15579979",
    "slot": "fx/plant",
-   "supported": false
+   "supported": false,
+   "bytes": 3086,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "stand",
@@ -342,7 +396,10 @@
    "name": "stand.png",
    "sha256": "d508ad2a8a366c743b9952654df8f10a550e2fbf0be778e0624b7011ecada0b5",
    "slot": "fx/stand",
-   "supported": false
+   "supported": false,
+   "bytes": 2117,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "shield",
@@ -360,7 +417,10 @@
    "name": "shield.png",
    "sha256": "d1721489bc42e73a6c2e4cefbd1379779975c02fe9c1dccbbaf3652b15579979",
    "slot": "fx/shield",
-   "supported": false
+   "supported": false,
+   "bytes": 3086,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "aim",
@@ -378,7 +438,10 @@
    "name": "aim.png",
    "sha256": "9c537c66930dadee779b0e72adf89e3c096a57af3a67181598b5bd9986e635c0",
    "slot": "fx/aim",
-   "supported": false
+   "supported": false,
+   "bytes": 2555,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "opening",
@@ -396,7 +459,10 @@
    "name": "opening.png",
    "sha256": "7f7ed2fb47d82ea30b4db55444f21662bd67648345b43b20659e02118de144f9",
    "slot": "fx/opening",
-   "supported": false
+   "supported": false,
+   "bytes": 2989,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "mirror",
@@ -414,7 +480,10 @@
    "name": "mirror.png",
    "sha256": "6d7eddf7e4c7bb4d7d4063a0a8d4c38ec7ee8d7e008c565d6ac557c79ef93cba",
    "slot": "fx/mirror",
-   "supported": false
+   "supported": false,
+   "bytes": 2883,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "sigil",
@@ -432,7 +501,10 @@
    "name": "sigil.png",
    "sha256": "6c662cfb991dbb1ad67acd455c705e51bf123eb8597abd010a4a36356323d5d7",
    "slot": "fx/sigil",
-   "supported": false
+   "supported": false,
+   "bytes": 2457,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "forge",
@@ -450,7 +522,10 @@
    "name": "forge.png",
    "sha256": "d4f4416ee71e7b525ba36aa4c99f719680bd1d77c3a406458b19c09ca03647a4",
    "slot": "fx/forge",
-   "supported": false
+   "supported": false,
+   "bytes": 1909,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "bare",
@@ -468,7 +543,10 @@
    "name": "bare.png",
    "sha256": "35a452b8bdb14e637bc4a53f41ea457dc556e7d0144cc02c84a146c84c4c2f18",
    "slot": "fx/bare",
-   "supported": false
+   "supported": false,
+   "bytes": 1966,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "held",
@@ -486,7 +564,10 @@
    "name": "held.png",
    "sha256": "d1721489bc42e73a6c2e4cefbd1379779975c02fe9c1dccbbaf3652b15579979",
    "slot": "fx/held",
-   "supported": false
+   "supported": false,
+   "bytes": 3086,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "shadowstep",
@@ -504,7 +585,10 @@
    "name": "shadowstep.png",
    "sha256": "082182bfd7be7ab7adc635a77c19a4e9dcc7c3c27081dbae62fe02c3b25bbb4c",
    "slot": "fx/shadowstep",
-   "supported": false
+   "supported": false,
+   "bytes": 726,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "darts",
@@ -522,7 +606,10 @@
    "name": "darts.png",
    "sha256": "8ee0daa7f476398bdf4a9626c3e9e6b16d4825de51d6b65cf388fe9160417f95",
    "slot": "fx/darts",
-   "supported": false
+   "supported": false,
+   "bytes": 684,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "miss",
@@ -540,7 +627,10 @@
    "name": "miss.png",
    "sha256": "f1e4c2a840f6edad4b3a7a5f3f92f8ca658dd4e8ebae34f46c0a85d34b9196b3",
    "slot": "fx/miss",
-   "supported": false
+   "supported": false,
+   "bytes": 687,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "stagger",
@@ -558,7 +648,10 @@
    "name": "stagger.png",
    "sha256": "845b4492a4dfd09a8fe474cb7fbdd5e09d0e47716a9832bef49808f08a8011d8",
    "slot": "fx/stagger",
-   "supported": false
+   "supported": false,
+   "bytes": 683,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "perch",
@@ -576,7 +669,10 @@
    "name": "perch.png",
    "sha256": "200275099041be059c103f5e94d0543110c540c24a5f9653e2b5886b847fc12f",
    "slot": "fx/perch",
-   "supported": false
+   "supported": false,
+   "bytes": 495,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "cut",
@@ -594,7 +690,10 @@
    "name": "cut.png",
    "sha256": "f652f1f1a26db1daf85ea9e3ed07d09084d1cd5413a2b1952dd31add085e8316",
    "slot": "fx/cut",
-   "supported": false
+   "supported": false,
+   "bytes": 1180,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "colours",
@@ -612,7 +711,10 @@
    "name": "colours.png",
    "sha256": "2a0b84fca6cf09da34920ccde8ef3863562b6d7e99169abccc03c342843e4d14",
    "slot": "fx/colours",
-   "supported": false
+   "supported": false,
+   "bytes": 864,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "stun",
@@ -630,7 +732,10 @@
    "name": "stun.png",
    "sha256": "5ad18ead46e8fdf1009cfe12ef85d31ed4c98b11cf4f3408117c483e23c4bc42",
    "slot": "fx/stun",
-   "supported": false
+   "supported": false,
+   "bytes": 1071,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "sleep",
@@ -648,7 +753,10 @@
    "name": "sleep.png",
    "sha256": "30a08024b738b44b42338f975fc6a3edab8b5c07936f094465e92b58e74db654",
    "slot": "fx/sleep",
-   "supported": false
+   "supported": false,
+   "bytes": 1196,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "frenzy",
@@ -666,7 +774,10 @@
    "name": "frenzy.png",
    "sha256": "3ad1a19d4136f651ff28a472e1547f79026a51a654f501666182d8e1cf9a2806",
    "slot": "fx/frenzy",
-   "supported": false
+   "supported": false,
+   "bytes": 2961,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "burn",
@@ -684,7 +795,10 @@
    "name": "burn.png",
    "sha256": "79f8a47e64b40a3968aac87169747f852ac235b3de6be07d673e190579232080",
    "slot": "fx/burn",
-   "supported": false
+   "supported": false,
+   "bytes": 2420,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "douse",
@@ -702,7 +816,10 @@
    "name": "douse.png",
    "sha256": "96784a5968ebfd27c85dc63ab7a6b265b5618eeaa84dc34aca0b672361654d2f",
    "slot": "fx/douse",
-   "supported": false
+   "supported": false,
+   "bytes": 1749,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "crack",
@@ -720,12 +837,15 @@
    "name": "crack.png",
    "sha256": "7ce31066a29ebc4c6ca4fe66978756c63b0e9881e171d3516f4faede5bfc3fdd",
    "slot": "fx/crack",
-   "supported": false
+   "supported": false,
+   "bytes": 1343,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "shatter",
    "event": "shatter",
-   "placement": "event tile",
+   "placement": "f.val [c,r], tile centre",
    "frame_width": 64,
    "frame_height": 64,
    "frames": 8,
@@ -738,12 +858,15 @@
    "name": "shatter.png",
    "sha256": "0f623dd9f0ae7ca4c39c78a88edea5b13bceab69bdd5b67d1851815b2d4f8ef7",
    "slot": "fx/shatter",
-   "supported": false
+   "supported": false,
+   "bytes": 2244,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "woven",
    "event": "woven",
-   "placement": "event tile",
+   "placement": "f.val [c,r], tile centre",
    "frame_width": 64,
    "frame_height": 64,
    "frames": 8,
@@ -756,7 +879,10 @@
    "name": "woven.png",
    "sha256": "bac7731298db14dddc195605ab6a34bd446232a52174e5d67b009a7415ec7066",
    "slot": "fx/woven",
-   "supported": false
+   "supported": false,
+   "bytes": 1476,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "echo",
@@ -774,12 +900,15 @@
    "name": "echo.png",
    "sha256": "2739c212fabd619a1d96d29e07982eda51bce3fb4e4f857314250b52a71b50f1",
    "slot": "fx/echo",
-   "supported": false
+   "supported": false,
+   "bytes": 3033,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "rootdrag",
    "event": "rootdrag",
-   "placement": "event tile",
+   "placement": "f.val [c0,r0,c1,r1], interpolated floor centre from source to destination",
    "frame_width": 64,
    "frame_height": 64,
    "frames": 8,
@@ -792,7 +921,10 @@
    "name": "rootdrag.png",
    "sha256": "7ef5e7cd25255414315155a5838b01b88fb30f0bc608e8d2d865092a67e2825e",
    "slot": "fx/rootdrag",
-   "supported": false
+   "supported": false,
+   "bytes": 1470,
+   "route": "new FX strip",
+   "delay_ms": 0
   },
   {
    "id": "storm",
@@ -810,7 +942,10 @@
    "name": "storm.png",
    "sha256": "ee5b71124cfbbb402475403c1204873815d7eacd5c86a8c6c85c2be649466c7f",
    "slot": "fx/storm",
-   "supported": false
+   "supported": false,
+   "bytes": 2717,
+   "route": "new FX strip",
+   "delay_ms": 0
   }
  ]
 }

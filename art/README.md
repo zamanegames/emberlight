@@ -34,6 +34,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 12 (part 1) | 2026-12-22 | Warrior woman (five sheets), Pinning shot icon | **Approved**, in the game since v0.52 | [`source/batch-12/`](source/batch-12/) | [`batch-12-integration.md`](batch-12-integration.md) |
 | 12 (complete) | 2026-12-23 | 87 pictures: six heroes, nine demigods, nine arenas, champions' attacks | **Approved**, in the game since v0.57 | [`source/batch-12/complete/`](source/batch-12/complete/) | [`batch-12-integration.md`](batch-12-integration.md) |
 | 13 | 2026-12-23 | 45 fight effects | **Approved**, in the game since v0.58 | [`source/batch-13/`](source/batch-13/) | [`batch-13-integration.md`](batch-13-integration.md) |
+| 13 (complete) | 2026-12-23 | Oruun and the last fight, 32 icons, two champion attacks, final effects | **Approved**, in the game since v0.59 | [`source/batch-13/complete/`](source/batch-13/complete/) | [`batch-13-integration.md`](batch-13-integration.md) |
 | Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 
 ## Asset list: batch 1

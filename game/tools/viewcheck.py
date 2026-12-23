@@ -13,7 +13,7 @@ V={}
 for c in ['warrior','ranger','mage']:
     V[c+'_fight']=(cls(P.FIGHT,c),2300)
     V[c+'_boss']=(cls(P.SETUP,c)+P.TIPS+"S.L='s';S.scene=1;S.screen='scene';render();act('fight')",4000)
-for i,k in enumerate(['corve','silk','nhal']): # v0.57: the painted arenas of the later demigods, one a class
+for i,k in enumerate(['corve','silk','oruun']): # v0.57: the painted arenas of the later demigods, one a class
     V[k+'_boss']=(cls(P.SETUP,['ranger','warrior','mage'][i])+P.TIPS+"(()=>{const id=Object.keys(NODES).find(i=>NODES[i].enemy==='%s');S.L=NODES[id].L;S.scene=+id;S.screen='scene';render();act('fight')})()"%k,3500)
 # the Deep: stand beside the way up, wherever it is, on a floor tile the hero can walk
 V['deep']=(P.SETUP+P.TIPS+"S.L='d';(()=>{for(let z=0;z<HH;z++)for(let x=0;x<W;x++)if(passable('d',x,z)&&[[1,0],[0,1],[-1,0],[0,-1]].every(d=>passable('d',x+d[0],z+d[1]))){S.px=x;S.pz=z;S.prev=[x,z];return}})();"+SEE,2300)

@@ -1,4 +1,6 @@
 <p align="center"><img src="art/showcase/game-v047-fights.png" alt="Version 0.47: the new flat arenas of Vessa, Hob and Cinder, and two champion dens" width="100%"></p>
+<p align="center"><img src="art/showcase/oruun-v059.png" alt="Version 0.59: Oruun wakes behind the arena, stage by stage, and the ending screen" width="100%"></p>
+<p align="center"><sub>The last fight, captured from version 0.59.</sub></p>
 <p align="center"><img src="art/showcase/demigod-arenas-v057.png" alt="Version 0.57: nine demigods in their painted arenas" width="100%"></p>
 <p align="center"><sub>Nine demigods in their own arenas, captured from version 0.57.</sub></p>
 <p align="center"><img src="art/showcase/game-v057.png" alt="Version 0.57: the character screen, the Mage's Spellburst and the Rust Knight" width="80%"></p>
@@ -33,9 +35,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one valley (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.58** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.59** (23 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.58)
+## Where we are now (23 December 2026, v0.59)
 
 | Area | Status |
 |---|---|
@@ -60,9 +62,9 @@
 | All six heroes in our own art (v0.57) | 🟡 In the game; not checked on a phone |
 | All 12 demigods and their arenas, and the champions' attacks, in our own art (v0.57) | 🟡 In the game; not checked on a phone |
 | 45 drawn fight effects (v0.58) | 🟡 In the game; not checked on a phone |
-| Oruun, his bed and his children in our own art | ⏳ Next |
+| Oruun and the last fight, and 32 new icons (v0.59) | 🟡 In the game; not checked on a phone |
 
-**Next art:** Oruun and the last fight, then the older icons and small pieces.
+**Next art:** the main pictures are complete. Smaller pieces follow with new game features.
 
 **Not verified:** the v0.47 arenas and the v0.49 title have been captured, but not play-tested or checked on a real phone.
 

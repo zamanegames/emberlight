@@ -168,3 +168,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** ChatGPT's 45 fight effects (batch 13), built in as v0.58.
 - **Progress / outcome:** every fight event has its own drawn effect. Art by ChatGPT, integration by Claude.
 - **Next:** Oruun and the last fight (art and code), Corve's fire arrow (development).
+
+## 2026-12-23, night (7)
+
+- **Focus / task:** ChatGPT's complete batch 13 (57 pictures) built in as v0.59.
+- **Progress / outcome:** the last fight is painted; every large picture in the game is our own art. Art by ChatGPT, integration by Claude.
+- **Next:** Oruun harder with his children, Corve's fire arrow (development).
