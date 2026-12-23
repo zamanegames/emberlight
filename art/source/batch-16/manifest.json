@@ -1,0 +1,1537 @@
+{
+ "batch": 16,
+ "revision": "R2",
+ "assets": [
+  {
+   "slot": "terrain/cliffs",
+   "name": "cliffs-v16.png",
+   "bytes": 41812,
+   "sha256": "850e986f7c72803c744509b86c31575805b76effe52bbdb8b62b885911e93d8a",
+   "frame_ms": 0,
+   "sprites": [
+    {
+     "name": "straight-1h-1",
+     "x": 0,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-left-1h-1",
+     "x": 32,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-right-1h-1",
+     "x": 64,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-left-1h-1",
+     "x": 96,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-right-1h-1",
+     "x": 128,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-left-1h-1",
+     "x": 160,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-right-1h-1",
+     "x": 192,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "foot-grass-1h-1",
+     "x": 224,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "foot-water-1h-1",
+     "x": 256,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "straight-2h-1",
+     "x": 0,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-left-2h-1",
+     "x": 32,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-right-2h-1",
+     "x": 64,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-left-2h-1",
+     "x": 96,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-right-2h-1",
+     "x": 128,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-left-2h-1",
+     "x": 160,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-right-2h-1",
+     "x": 192,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "foot-grass-2h-1",
+     "x": 224,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "foot-water-2h-1",
+     "x": 256,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "straight-1h-2",
+     "x": 0,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-left-1h-2",
+     "x": 32,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-right-1h-2",
+     "x": 64,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-left-1h-2",
+     "x": 96,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-right-1h-2",
+     "x": 128,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-left-1h-2",
+     "x": 160,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-right-1h-2",
+     "x": 192,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "foot-grass-1h-2",
+     "x": 224,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "foot-water-1h-2",
+     "x": 256,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "straight-2h-2",
+     "x": 0,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-left-2h-2",
+     "x": 32,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-right-2h-2",
+     "x": 64,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-left-2h-2",
+     "x": 96,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-right-2h-2",
+     "x": 128,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-left-2h-2",
+     "x": 160,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-right-2h-2",
+     "x": 192,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "foot-grass-2h-2",
+     "x": 224,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "foot-water-2h-2",
+     "x": 256,
+     "y": 128,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "straight-1h-3",
+     "x": 0,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-left-1h-3",
+     "x": 32,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-right-1h-3",
+     "x": 64,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-left-1h-3",
+     "x": 96,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-right-1h-3",
+     "x": 128,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-left-1h-3",
+     "x": 160,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-right-1h-3",
+     "x": 192,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "foot-grass-1h-3",
+     "x": 224,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "foot-water-1h-3",
+     "x": 256,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "straight-2h-3",
+     "x": 0,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-left-2h-3",
+     "x": 32,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "outer-right-2h-3",
+     "x": 64,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-left-2h-3",
+     "x": 96,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "inner-right-2h-3",
+     "x": 128,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-left-2h-3",
+     "x": 160,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "end-right-2h-3",
+     "x": 192,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "foot-grass-2h-3",
+     "x": 224,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "foot-water-2h-3",
+     "x": 256,
+     "y": 224,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    }
+   ]
+  },
+  {
+   "slot": "terrain/crossings",
+   "name": "crossings-v16.png",
+   "bytes": 22719,
+   "sha256": "a96060427983e3b0768c3498de59367cd91e9f858ad2cbff19194ef59fc7cab7",
+   "frame_ms": 0,
+   "sprites": [
+    {
+     "name": "stair-2",
+     "x": 0,
+     "y": 0,
+     "width": 64,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "ramp-2",
+     "x": 0,
+     "y": 32,
+     "width": 64,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "stair-3",
+     "x": 64,
+     "y": 0,
+     "width": 96,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "ramp-3",
+     "x": 64,
+     "y": 32,
+     "width": 96,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "wood-ew",
+     "x": 160,
+     "y": 0,
+     "width": 64,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "wood-ns",
+     "x": 160,
+     "y": 64,
+     "width": 64,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "stone-ew",
+     "x": 224,
+     "y": 0,
+     "width": 64,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "stone-ns",
+     "x": 224,
+     "y": 64,
+     "width": 64,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "quay",
+     "x": 288,
+     "y": 0,
+     "width": 96,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    },
+    {
+     "name": "river-span",
+     "x": 288,
+     "y": 64,
+     "width": 64,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    }
+   ]
+  },
+  {
+   "slot": "terrain/buildings",
+   "name": "buildings-v16.png",
+   "bytes": 40279,
+   "sha256": "ae2b9b06265d12b4209f11536944b57720ddac5ac093df92ff83707354cef8f3",
+   "frame_ms": 0,
+   "sprites": [
+    {
+     "name": "bell-terrace",
+     "x": 0,
+     "y": 0,
+     "width": 128,
+     "height": 160,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "name": "mill",
+     "x": 128,
+     "y": 0,
+     "width": 128,
+     "height": 128,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    {
+     "name": "cottage-1",
+     "x": 0,
+     "y": 160,
+     "width": 96,
+     "height": 96,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": [
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "cottage-2",
+     "x": 96,
+     "y": 160,
+     "width": 96,
+     "height": 96,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": [
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "wall",
+     "x": 256,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "all"
+    },
+    {
+     "name": "lamp",
+     "x": 288,
+     "y": 0,
+     "width": 32,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "name": "garden",
+     "x": 320,
+     "y": 0,
+     "width": 64,
+     "height": 64,
+     "frames": 1,
+     "frame_ms": 0,
+     "solid": "none"
+    }
+   ]
+  },
+  {
+   "slot": "terrain/water",
+   "name": "water-v16.png",
+   "bytes": 2119,
+   "sha256": "2ed152e32f9c0d1d3140d4d312cebfcf6969fc78e0ed1f33a0df798db1ac9ef8",
+   "frame_ms": 0,
+   "sprites": [
+    {
+     "name": "waterfall-top",
+     "x": 0,
+     "y": 0,
+     "width": 32,
+     "height": 32,
+     "frames": 4,
+     "frame_ms": 110,
+     "solid": "all"
+    },
+    {
+     "name": "waterfall-middle",
+     "x": 0,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "frames": 4,
+     "frame_ms": 110,
+     "solid": "all"
+    },
+    {
+     "name": "waterfall-foot",
+     "x": 0,
+     "y": 64,
+     "width": 32,
+     "height": 32,
+     "frames": 4,
+     "frame_ms": 110,
+     "solid": "all"
+    },
+    {
+     "name": "rapids",
+     "x": 0,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "frames": 4,
+     "frame_ms": 110,
+     "solid": "all"
+    }
+   ]
+  }
+ ],
+ "legend": {
+  "source": "game/src/mapdata.js. Inherit all existing letters. # includes cliff walls. b is a bridge cell. o also anchors solid roadside decorations in the explicit override list. Render those instead of rocks.",
+  "S": "One passable stone stair lane, paired horizontally. Traverse north/south like path.",
+  "=": "One passable ramp lane, paired horizontally. Traverse north/south like path."
+ },
+ "core_changes": [
+  {
+   "x": 20,
+   "y": 16,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 21,
+   "y": 16,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 22,
+   "y": 16,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 40,
+   "y": 16,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 41,
+   "y": 16,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 42,
+   "y": 16,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 16,
+   "y": 20,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 16,
+   "y": 21,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 48,
+   "y": 21,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 16,
+   "y": 22,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 48,
+   "y": 22,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 48,
+   "y": 23,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 33,
+   "y": 30,
+   "old": "~",
+   "to": "b",
+   "why": "Second bridge lane"
+  },
+  {
+   "x": 16,
+   "y": 39,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 30,
+   "y": 39,
+   "old": "h",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 31,
+   "y": 39,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 32,
+   "y": 39,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 34,
+   "y": 39,
+   "old": "i",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 16,
+   "y": 40,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 32,
+   "y": 40,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 16,
+   "y": 41,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 30,
+   "y": 41,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 31,
+   "y": 41,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 32,
+   "y": 41,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 48,
+   "y": 41,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 32,
+   "y": 42,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 33,
+   "y": 42,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 34,
+   "y": 42,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 48,
+   "y": 42,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 32,
+   "y": 43,
+   "old": ":",
+   "to": ".",
+   "why": "Green"
+  },
+  {
+   "x": 48,
+   "y": 43,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 23,
+   "y": 48,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 24,
+   "y": 48,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 25,
+   "y": 48,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 40,
+   "y": 48,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 41,
+   "y": 48,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  },
+  {
+   "x": 42,
+   "y": 48,
+   "old": "#",
+   "to": ":",
+   "why": "Ring approach"
+  }
+ ],
+ "placement": {
+  "coordinates": "zero-based column,row. Render at x*32,y*32. Multi-cell crossings and falls use top left. Naming is proposed.",
+  "exits_centres": [
+   [
+    21,
+    16
+   ],
+   [
+    41,
+    16
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    16,
+    40
+   ],
+   [
+    48,
+    22
+   ],
+   [
+    48,
+    42
+   ],
+   [
+    24,
+    48
+   ],
+   [
+    41,
+    48
+   ]
+  ],
+  "clearings_7x7_centres": [
+   [
+    8,
+    8
+   ],
+   [
+    23,
+    7
+   ],
+   [
+    44,
+    7
+   ],
+   [
+    56,
+    8
+   ],
+   [
+    7,
+    25
+   ],
+   [
+    57,
+    24
+   ],
+   [
+    7,
+    40
+   ],
+   [
+    57,
+    40
+   ],
+   [
+    8,
+    56
+   ],
+   [
+    24,
+    56
+   ],
+   [
+    41,
+    56
+   ],
+   [
+    56,
+    56
+   ]
+  ],
+  "green_5x5_centre": [
+   32,
+   41
+  ],
+  "crossings": [
+   [
+    31,
+    8,
+    "stone-ew"
+   ],
+   [
+    32,
+    56,
+    "wood-ew"
+   ],
+   [
+    8,
+    32,
+    "wood-ns"
+   ],
+   [
+    56,
+    32,
+    "stone-ns"
+   ],
+   [
+    21,
+    13,
+    "stair-2"
+   ],
+   [
+    41,
+    13,
+    "ramp-2"
+   ],
+   [
+    56,
+    13,
+    "ramp-2"
+   ],
+   [
+    8,
+    51,
+    "stair-2"
+   ],
+   [
+    24,
+    51,
+    "ramp-2"
+   ],
+   [
+    41,
+    51,
+    "stair-2"
+   ],
+   [
+    56,
+    51,
+    "stair-2"
+   ],
+   [
+    8,
+    17,
+    "stair-2"
+   ],
+   [
+    56,
+    17,
+    "stair-2"
+   ],
+   [
+    8,
+    46,
+    "ramp-2"
+   ],
+   [
+    56,
+    46,
+    "ramp-2"
+   ],
+   [
+    32,
+    30,
+    "river-span"
+   ]
+  ],
+  "cliff_rows_x0_x1_y": [
+   [
+    1,
+    29,
+    13
+   ],
+   [
+    35,
+    63,
+    13
+   ],
+   [
+    1,
+    30,
+    51
+   ],
+   [
+    35,
+    63,
+    51
+   ],
+   [
+    1,
+    15,
+    17
+   ],
+   [
+    49,
+    63,
+    17
+   ],
+   [
+    1,
+    15,
+    46
+   ],
+   [
+    49,
+    63,
+    46
+   ]
+  ],
+  "waterfall_top": [
+   [
+    32,
+    12
+   ],
+   [
+    32,
+    50
+   ]
+  ],
+  "falls_order": [
+   "upstream base water",
+   "amb15 cascade",
+   "pool base water",
+   "rapids"
+  ],
+  "roadside_overrides_bottom_left": [
+   [
+    1,
+    29,
+    "lamp"
+   ],
+   [
+    5,
+    30,
+    "wall"
+   ],
+   [
+    61,
+    22,
+    "wall"
+   ],
+   [
+    62,
+    22,
+    "wall"
+   ],
+   [
+    63,
+    22,
+    "wall"
+   ],
+   [
+    63,
+    23,
+    "wall"
+   ],
+   [
+    63,
+    24,
+    "wall"
+   ],
+   [
+    61,
+    26,
+    "lamp"
+   ],
+   [
+    28,
+    54,
+    "wall"
+   ],
+   [
+    29,
+    54,
+    "wall"
+   ],
+   [
+    30,
+    54,
+    "wall"
+   ]
+  ],
+  "scenic_existing_sprites_bottom_centre": [
+   [
+    29,
+    12,
+    "rock-64x64"
+   ],
+   [
+    35,
+    12,
+    "rock-64x64"
+   ],
+   [
+    29,
+    15,
+    "pine"
+   ],
+   [
+    36,
+    15,
+    "pine"
+   ],
+   [
+    61,
+    23,
+    "statue"
+   ],
+   [
+    62,
+    27,
+    "pine"
+   ],
+   [
+    29,
+    52,
+    "red"
+   ],
+   [
+    35,
+    53,
+    "gold"
+   ],
+   [
+    35,
+    55,
+    "red"
+   ],
+   [
+    2,
+    36,
+    "gold"
+   ]
+  ],
+  "green_facades": [
+   {
+    "old": "h",
+    "anchor": [
+     30,
+     39
+    ],
+    "draw_base": [
+     30,
+     38
+    ]
+   },
+   {
+    "old": "i",
+    "anchor": [
+     34,
+     39
+    ],
+    "draw_base": [
+     34,
+     38
+    ]
+   }
+  ]
+ },
+ "drops": [
+  {
+   "site": "Pinefall",
+   "direction": "south",
+   "upper": [
+    32,
+    12
+   ],
+   "cascade_cell": [
+    32,
+    13
+   ],
+   "pool": [
+    32,
+    14
+   ],
+   "rapids": [
+    32,
+    15
+   ],
+   "relative_visual_drop_px": 32,
+   "collision": "water, impassable; cliff banks on both sides",
+   "seed": 0
+  },
+  {
+   "site": "Orchard Spring",
+   "direction": "south",
+   "upper": [
+    32,
+    50
+   ],
+   "cascade_cell": [
+    32,
+    51
+   ],
+   "pool": [
+    32,
+    52
+   ],
+   "rapids": [
+    32,
+    53
+   ],
+   "relative_visual_drop_px": 32,
+   "collision": "water, impassable; cliff banks on both sides",
+   "seed": 0.5
+  }
+ ],
+ "sites": [
+  {
+   "name": "Pinefall",
+   "view": [
+    30,
+    12
+   ],
+   "purpose": "Northern lookout. The paired boulders frame the channel. Optional secret idea only: a faded trail mark on the west boulder."
+  },
+  {
+   "name": "The Empty Landing",
+   "view": [
+    3,
+    30
+   ],
+   "purpose": "West bank. One lamp beside a deserted jetty. Possible future clue for an existing villager. No quest trigger."
+  },
+  {
+   "name": "The Broken Court",
+   "view": [
+    62,
+    24
+   ],
+   "purpose": "Eastern clearing. A low stone corner shelters an old statue. Possible future inscription. No interaction required."
+  },
+  {
+   "name": "Orchard Spring",
+   "view": [
+    30,
+    53
+   ],
+   "purpose": "Southern spring drops into a pool between autumn trees. Remnant orchard wall. Scenic rest only."
+  }
+ ]
+}

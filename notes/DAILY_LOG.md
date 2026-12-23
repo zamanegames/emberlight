@@ -210,3 +210,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** smoke, leaves, fireflies and Corve's fire arrow are in; the small waterfall waits for the big map. The new land of the 65 x 65 map is for secrets, side quests and beautiful places first.
 - **Questions / blockers:** a real phone check is still open.
 - **Next:** batch 16, the 65 x 65 map.
+
+## 2026-12-23, evening
+
+- **Focus / task:** batch 16, the 65 x 65 map (v0.67).
+- **Progress / outcome:** the map is in the game after a trial: old saves, distances, difficulty and speed checked (`art/batch-16-integration.md`).
+- **Questions / blockers:** what happens at the four quiet places; a real phone check is still open.
+- **Next:** secrets and side quests for the new land.

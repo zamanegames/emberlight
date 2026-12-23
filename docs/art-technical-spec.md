@@ -18,7 +18,7 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
 
 - **Platform:** a web page (HTML, CSS and JavaScript) for phones in portrait, later wrapped as an app. No game engine.
 - **World view:** a flat 2D canvas, top-down three-quarter view (like Stardew Valley), drawn at a low resolution and scaled up crisp (nearest-neighbour). The world view is **384 pixels wide** (12 tiles), and its height follows the phone.
-- **Tiles:** 32 × 32 px, square grid. The map is 33 × 33 tiles. Ground types blend at their edges with **autotiles** (see below).
+- **Tiles:** 32 × 32 px, square grid. The surface map is 65 × 65 tiles; the Deep is 33 × 33. Ground types blend at their edges with **autotiles** (see below).
 - **Characters:** drawn in **64 × 64 px frames**, with feet about 4 px from the bottom and the body about 40 to 48 px tall. Big bosses: 128 × 128 or 192 × 192 frames.
 - **Light is done in code.** The game tints everything for dusk (gold) or night (blue) and adds light pools for lamps, windows and fires. So **draw all assets in neutral daylight.** No baked night, no baked glows around lamps (the flame itself can be bright), and **no baked ground shadows** (the game adds soft shadows under characters).
 - **Effects are done in code:** particles, arrows, slashes, damage numbers, screen shake and hit flashes. Painted effect sheets (fire, magic, impacts) are welcome as extras.

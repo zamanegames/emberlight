@@ -19,7 +19,7 @@
 
 ## 2. The world: the Emberlight valley
 
-A 33 × 33 tile valley split into rooms by walls (hedgerows and cliffs), with paths between them. Key places:
+A 65 × 65 tile map (since v0.67): the old 33 × 33 valley in the middle and quiet new land on every side. The valley is split into rooms by walls (hedgerows and cliffs), with paths between them. Key places:
 
 | Place | What it looks like |
 |---|---|

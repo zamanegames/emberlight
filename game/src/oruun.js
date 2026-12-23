@@ -20,8 +20,8 @@ const WAKEATK=4; // he hits harder each time he wakes a little further
 const godTile=(x,z)=>{const c=S.c;return inArena(x,z)||x===c.hx&&z===c.hz||x===c.fx&&z===c.fz;};
 const godAll=ok=>{const c=S.c,t=[];for(let z=c.az-c.ar;z<=c.az+c.ar;z++)for(let x=c.ax-c.ar;x<=c.ax+c.ar;x++)if(godTile(x,z)&&ok(x,z))t.push([x,z]);return t;};
 function godReach(){ // where you can stand when it lands: this turn's steps, less Silk's thread
-  const c=S.c,mv=Math.max(1,cMove()-(c.legs||0)),d={},q=[[c.hx,c.hz]],out=[[c.hx,c.hz]];d[c.hz*W+c.hx]=0;
-  while(q.length){const [x,z]=q.shift(),k=z*W+x;if(d[k]>=mv)continue;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=rr*W+cc;if(n in d||!inArena(cc,rr)||cc===c.fx&&rr===c.fz)continue;d[n]=d[k]+1;q.push([cc,rr]);out.push([cc,rr]);}}
+  const c=S.c,mv=Math.max(1,cMove()-(c.legs||0)),d={},q=[[c.hx,c.hz]],out=[[c.hx,c.hz]];d[kAt(c.hx,c.hz)]=0;
+  while(q.length){const [x,z]=q.shift(),k=kAt(x,z);if(d[k]>=mv)continue;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=kAt(cc,rr);if(n in d||!inArena(cc,rr)||cc===c.fx&&rr===c.fz)continue;d[n]=d[k]+1;q.push([cc,rr]);out.push([cc,rr]);}}
   return out;}
 function weavePart(k,mem){const c=S.c,near=(p,r)=>godAll((x,z)=>p.some(q=>mdist(x,z,q[0],q[1])<=r)),h=[c.hx,c.hz];
   if(k==='lull'){const R=godReach().filter(p=>mdist(p[0],p[1],...h)>=2&&!fireAt(p[0],p[1])),a=R.length?R[Math.floor(Math.random()*R.length)]:h,far=godAll((x,z)=>mdist(x,z,a[0],a[1])>=5&&!(x===c.fx&&z===c.fz)),b=far.length?far[Math.floor(Math.random()*far.length)]:a;

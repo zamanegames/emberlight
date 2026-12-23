@@ -246,13 +246,13 @@ const ARENAHG={};
 function buildArenas(){ // called from logic.js once W and HH exist
   for(const k in ARENAS){const A=ARENAS[k],L='A_'+k,h=A.rows.length,w=A.rows[0].length,oc=16-(w>>1),or=16-(h>>1),grid=[];
     A.L=L;A.feat=[];A.ar=Math.max(w,h);A.ax=16;A.az=16;
-    for(let r=0;r<HH;r++){let row='';for(let c=0;c<W;c++){const i=c-oc,j=r-or;let t=(i>=0&&j>=0&&i<w&&j<h)?A.rows[j][i]||' ':' ';
+    for(let r=LO;r<HI;r++){let row='';for(let c=LO;c<HI;c++){const i=c-oc,j=r-or;let t=(i>=0&&j>=0&&i<w&&j<h)?A.rows[j][i]||' ':' ';
       if(t==='H'){A.hero=[c,r];t='.';}else if(t==='B'){A.boss=[c,r];t='.';}
       else if('LPkReENTYQDFWG'.includes(t)){A.feat.push({k:{L:'lamp',P:'pool',k:'coals',R:'rock',e:'shard',E:'pillar',N:'reeds',T:'hedge',Y:'rope',Q:'cairn',D:'shaft',F:'flag',W:'colours',G:'pane'}[t],c,r});t='.';} // v0.26: N a reed bed
       row+=t;}grid.push(row);}
     MAPS[L]=grid;
     const H=ARENAHG[L]=new Float32Array(W*HH);
-    for(let r=0;r<HH;r++)for(let c=0;c<W;c++){const t=grid[r][c],n=(c*7+r*13)%3;H[r*W+c]=t===' '?-3.2:t==='#'?1.3+n*.3:t==='~'?-.45:t==='='?.6:0;}
+    for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++){const t=grid[r-LO][c-LO],n=(c*7+r*13)%3;H[kAt(c,r)]=t===' '?-3.2:t==='#'?1.3+n*.3:t==='~'?-.45:t==='='?.6:0;}
   }
 }
 const isArenaL=L=>!!L&&L[0]==='A';

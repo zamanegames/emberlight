@@ -4,7 +4,7 @@ const els={};
 global.document={getElementById:id=>els[id]||(els[id]=el()),addEventListener(){},createElement(){throw new Error('no dom')}};
 global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 const src=fs.readFileSync(require('path').join(__dirname,'game.js'),'utf8');
-const G=new Function(src+';return {cMove,omenZone,fireAt,foeReach,foeSpd,heavyOk,heavyEst,HEAVY,burstOk,burstEst,burstHits,BURST,pinOk,pinEst,PIN,canWorn,wornKills,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,comboMult,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
+const G=new Function(src+';return {cMove,omenZone,fireAt,foeReach,foeSpd,heavyOk,heavyEst,HEAVY,burstOk,burstEst,burstHits,BURST,pinOk,pinEst,PIN,canWorn,wornKills,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,kAt,kC,kR,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,comboMult,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
 process.argv.filter(a=>/^\w+=[\d.]+$/.test(a)).forEach(a=>{const [k,v]=a.split('=');G.STIRR[k]=+v;}); // v0.21: try Stir numbers from the command line, e.g. seal=6 night=4
 const PREF={armour:['runemail','mail','cairnplate','glass','lampcoat','brigandine','boghide','barkhide','leathers','silkvest','jerkin','robe'],talisman:['gravelamp','lantern','lullaby','focus','wardstone','emberheart'],back:['warcloak','dustcloak','weavershawl','stormmantle','quiver','ashmantle','bogwrap','travcloak','huntcloak'],
  ring:['r_root','r_bramble','r_stone','r_grey','r_tide','r_bone','r_flint','r_coal','r_feather','r_iron','r_grit','r_moth','r_salt','r_thorn']};
@@ -67,7 +67,7 @@ function arm(){ // v0.18: hold the weapon of each style that hits this body hard
 function tactical(){
   if(opts0.weapons!==false)arm();
   const S=G.S,c=S.c,it=G.intent(),R=G.cReach();
-  const tiles=[[c.hz*G.W+c.hx]].concat(Object.keys(R.d).map(k=>[+k]));
+  const tiles=[[G.kAt(c.hx,c.hz)]].concat(Object.keys(R.d).map(k=>[+k]));
   let best=null,bv=-1e9;
   const styles=c.pinned>0?[S.style]:['melee','ranged','magic'].filter(s=>S.wield[s]); /* v0.27: one weapon at the start */
   const fool=(x,z)=>c.key==='rust'&&c.riposte&&!c.colourwise&&(c.feat||[]).some(f=>f.k==='colours'&&f.c===x&&f.r===z); // v0.32: under his colours a blade goes in, once
@@ -75,7 +75,7 @@ function tactical(){
     if(s==='melee'&&(c.briar>0&&S.hp<20))continue;
     if(G.prismHits(s)&&!G.prismReads())continue;
     const oldS=S.style;S.style=s;
-    for(const [k] of tiles){const x=k%G.W,z=(k/G.W)|0,ox=c.hx,oz=c.hz;if(s==='melee'&&c.riposte&&!fool(x,z))continue;if(G.prismHits(s)&&!G.paneBy(x,z))continue; /* v0.33: a caught style only from beside a pane */c.hx=x;c.hz=z;
+    for(const [k] of tiles){const x=G.kC(k),z=G.kR(k),ox=c.hx,oz=c.hz;if(s==='melee'&&c.riposte&&!fool(x,z))continue;if(G.prismHits(s)&&!G.paneBy(x,z))continue; /* v0.33: a caught style only from beside a pane */c.hx=x;c.hz=z;
       let v=-1;if(!G.canHit('strike'))v=G.strikeEst();
       for(const p of S.equip){const P=G.POW[p];if(!P||P.style!==s||c.cd[p]>0||c.webbed>0||G.canHit(p))continue;
         v=Math.max(v,p==='quake'?G.quakeDmg():p==='storm'?G.stormDmg():p==='undertow'?G.tideDmg()*1.3:p==='toll'?G.bellDmg()/2:0);}
@@ -134,7 +134,7 @@ function route(tL,tc,tr){
     const t=G.tileAt(L,c,r);
     if((t==='v'||t==='^')&&!(L===S.L&&c===S.px&&r===S.pz)){const n=[t==='v'?'d':'s',c,r],k=key(...n);if(!(k in prev)){prev[k]=key(L,c,r);q.push(n);}}
     for(const [a,b] of [[0,-1],[1,0],[0,1],[-1,0]]){const n=[L,c+a,r+b],k=key(...n);if(k in prev||!G.passable(L,c+a,r+b)||L==='s'&&Object.values(G.PEOPLE).some(p=>p.at[0]===c+a&&p.at[1]===r+b))continue;
-      const id=G.SITE[L][(r+b)*G.W+c+a];if(id!==undefined&&id>0&&!S.cleared[id]&&!(L===tL&&c+a===tc&&r+b===tr))continue;prev[k]=key(L,c,r);q.push(n);}}
+      const id=G.SITE[L][G.kAt(c+a,r+b)];if(id!==undefined&&id>0&&!S.cleared[id]&&!(L===tL&&c+a===tc&&r+b===tr))continue;prev[k]=key(L,c,r);q.push(n);}}
   return null;
 }
 const LOADOUT={vessa:['veil'],hob:['veil','undertow','kindle'],cinder:['undertow','veil','storm'],brakka:['kindle','undertow','storm','veil'],aldous:['storm','veil','undertow','toll'],skarn:['veil','undertow','kindle'],

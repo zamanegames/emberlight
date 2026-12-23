@@ -338,3 +338,14 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - The old 3D smoke squares stay only for the kiln and for the 3D view (`window.__AMB` and `PX.on` in world.js).
 - `cascade` is in the sheet but not drawn: today's map has no drop of water. First use: the 65 x 65 map.
 - Corve's fire arrow is the `firearrow` projectile, sent on `omenfall` with 'reeds'.
+
+## v0.67: the 65 x 65 map
+
+- **The old valley keeps its own numbers, 0 to 32.** The new land has numbers from `LO` (-16) to `HI`-1 (48). ChatGPT's own numbers are these plus 16. Nothing in quests, places or saves had to move.
+- Never write `r*W+c`, `k%W` or `MAPS[L][r][c]` again. Use `kAt(c,r)`, `kC(k)`, `kR(k)`, `mapAt(L,c,r)` or `tileAt(L,c,r)`, `inMap(c,r)`, `inCore(c,r)` (the old valley). Loops over the whole map run from `LO` to `HI`.
+- Every layer is held 65 x 65. The deep and the arenas still use 0 to 32; the rest of them is empty.
+- The dream, nests and Nightmares stay `inCore`. New land for secrets and side quests first (the director).
+- `growSeen` in logic.js lays an old save's 33 x 33 seen tiles into the new map. A hero standing where a house now stands wakes in the square.
+- `mapdata.js` is now edited by hand. Do not run the old genmap.py: it would bring back the small map. `RING` in it lists bridges, stairs, walls, lamps, scenery and the two waterfalls.
+- Art: one sheet, `px/b16.png`, table `S16` in px.js. Cliffs, stairs and low walls are painted into the ground picture once; only bridges and waterfalls are drawn each frame. A wall is a cliff where it runs east to west in the new land or along the valley's north and south edge; other walls stay hedges.
+- Heights in the new land follow the edge of the valley beside it, so a fight at an exit gets no false high ground.

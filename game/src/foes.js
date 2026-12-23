@@ -11,12 +11,12 @@ const FLEE=.3;
 const canFlee=()=>{const c=S.c,e=c&&EN[c.key];return !!e&&c.mob>=0&&!!e.mob&&!e.champ&&!e.qb&&c.key!=='nightmare'&&c.tr!=='frenzied'&&!nestOf()&&S.kills>0&&!c.fled&&c.hp>0&&c.hp<=c.maxHp*FLEE&&!(c.rooted>0)&&!(c.snared>0);};
 const caught=()=>{const c=S.c;return dist()<=1||c.rooted>0||c.snared>0;}; // what keeps a running monster from getting away
 function fleeHome(){ // it turns and runs for home, two tiles at most: a hero who steps in can still catch it
-  const c=S.c,m=S.mobs[c.mob],home=m?[m.hc,m.hr]:[c.fx,c.fz],sp=Math.min(2,foeSpd()),d={},q=[[c.fx,c.fz]];d[c.fz*W+c.fx]=0;
-  while(q.length){const [x,z]=q.shift(),k=z*W+x;if(d[k]>=sp)continue;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=rr*W+cc;if(n in d||(cc===c.hx&&rr===c.hz)||!inArena(cc,rr))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
-  let best=null,bs=-1e9;for(const k in d){const x=k%W,z=(k/W)|0,v=mdist(x,z,c.hx,c.hz)*2-mdist(x,z,home[0],home[1])*.5-(featAt(x,z)==='coals'?6:0);if(v>bs){bs=v;best=+k;}}
+  const c=S.c,m=S.mobs[c.mob],home=m?[m.hc,m.hr]:[c.fx,c.fz],sp=Math.min(2,foeSpd()),d={},q=[[c.fx,c.fz]];d[kAt(c.fx,c.fz)]=0;
+  while(q.length){const [x,z]=q.shift(),k=kAt(x,z);if(d[k]>=sp)continue;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=kAt(cc,rr);if(n in d||(cc===c.hx&&rr===c.hz)||!inArena(cc,rr))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
+  let best=null,bs=-1e9;for(const k in d){const x=kC(k),z=kR(k),v=mdist(x,z,c.hx,c.hz)*2-mdist(x,z,home[0],home[1])*.5-(featAt(x,z)==='coals'?6:0);if(v>bs){bs=v;best=+k;}}
   c.fled=1;S.flags.flee=(S.flags.flee||0)+1;
   fx('mark','foe','flees');fxT+=240;
-  if(best!==null&&best!==c.fz*W+c.fx){c.fx=best%W;c.fz=(best/W)|0;fx('fmove','foe',[c.fx,c.fz]);fxT+=340;}
+  if(best!==null&&best!==kAt(c.fx,c.fz)){c.fx=kC(best);c.fz=kR(best);fx('fmove','foe',[c.fx,c.fz]);fxT+=340;}
   c.log.push('<span class="bad">Hurt, it breaks and runs for its brood.</span> Catch it now, or it gets away.');
 }
 function escapeHome(){ // its next turn, and you have not caught it: it is gone, back to its brood, and you win nothing
@@ -33,8 +33,8 @@ function fleeTurn(){ // called by enemyAct before the monster acts; true if its 
   return false;
 }
 // the path a foe would walk to reach you, round walls (answer 69: a slow monster never walked round a wall, it stood still)
-function pathFrom(){const c=S.c,d={},q=[[c.hx,c.hz]];d[c.hz*W+c.hx]=0;
-  while(q.length){const [x,z]=q.shift(),k=z*W+x;if(d[k]>40)continue;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=rr*W+cc;if(n in d||!(inArena(cc,rr)||(cc===c.fx&&rr===c.fz)))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
+function pathFrom(){const c=S.c,d={},q=[[c.hx,c.hz]];d[kAt(c.hx,c.hz)]=0;
+  while(q.length){const [x,z]=q.shift(),k=kAt(x,z);if(d[k]>40)continue;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=kAt(cc,rr);if(n in d||!(inArena(cc,rr)||(cc===c.fx&&rr===c.fz)))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
   return d;}
 
 // Aldous's falling bell
@@ -106,13 +106,13 @@ function helperFor(){const c=S.c,e=c&&EN[c.key];if(!e||c.mob<0||!e.mob||e.champ|
   let best=-1,bd=1e9;S.mobs.forEach((m,i)=>{if(i===c.mob||!m.alive||m.L!==S.L||m.k!==c.key)return;const d=mdist(m.c,m.r,c.fx,c.fz);if(d<=CALLR&&d<bd){bd=d;best=i;}});return best;}
 const canCall=()=>{const c=S.c;return !!c&&c.called===undefined&&c.hp>c.maxHp*FLEE&&c.hp<=c.maxHp*CALLAT&&!c.fled&&!(c.rooted>0)&&helperFor()>=0;};
 function helpStep(final){ // the one it called walks in: a share of the way each turn, beside you on the last
-  const c=S.c,m=S.mobs[c.called];if(!m||!m.alive)return;const L=S.L,d={},prev={},q=[[m.c,m.r]];d[m.r*W+m.c]=0;let goal=null;
+  const c=S.c,m=S.mobs[c.called];if(!m||!m.alive)return;const L=S.L,d={},prev={},q=[[m.c,m.r]];d[kAt(m.c,m.r)]=0;let goal=null;
   const free=(x,z)=>passable(L,x,z)&&!'v^uWFRG'.includes(tileAt(L,x,z))&&siteAt(L,x,z)===undefined&&!(x===c.hx&&z===c.hz)&&!(x===c.fx&&z===c.fz)&&!S.mobs.some((o,j)=>o.alive&&o.L===L&&o.c===x&&o.r===z&&j!==c.called);
-  if(mdist(m.c,m.r,c.hx,c.hz)===1)goal=m.r*W+m.c;
-  while(q.length&&goal===null){const [x,z]=q.shift(),k=z*W+x;if(d[k]>24)break;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=rr*W+cc;if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;if(mdist(cc,rr,c.hx,c.hz)===1){goal=n;break;}q.push([cc,rr]);}}
+  if(mdist(m.c,m.r,c.hx,c.hz)===1)goal=kAt(m.c,m.r);
+  while(q.length&&goal===null){const [x,z]=q.shift(),k=kAt(x,z);if(d[k]>24)break;for(const [a,b] of DIRS4){const cc=x+a,rr=z+b,n=kAt(cc,rr);if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;if(mdist(cc,rr,c.hx,c.hz)===1){goal=n;break;}q.push([cc,rr]);}}
   if(goal===null)return;const path=[];{let k=goal;while(k in prev){path.unshift(k);k=prev[k];}}
-  const n=final?path.length:Math.ceil(path.length/(c.help+1)),to=path[Math.min(path.length,n)-1];if(to!==undefined){m.c=to%W;m.r=(to/W)|0;}
-  c.helpPath=path.slice(Math.min(path.length,n)).map(k=>[k%W,(k/W)|0]);}
+  const n=final?path.length:Math.ceil(path.length/(c.help+1)),to=path[Math.min(path.length,n)-1];if(to!==undefined){m.c=kC(to);m.r=kR(to);}
+  c.helpPath=path.slice(Math.min(path.length,n)).map(k=>[kC(k),kR(k)]);}
 function callTurn(){ // from enemyAct after fleeTurn: true if its turn is spent calling
   const c=S.c;
   if(c.called>=0&&c.help>0){c.help--;helpStep(c.help===0);const m=S.mobs[c.called];
@@ -203,8 +203,8 @@ function nestStand(){ // called from fleeTurn: where another would run, the one 
   const c=S.c;if(c.nestStood||!nestOf()||c.hp>c.maxHp*FLEE||c.hp<=0)return;c.nestStood=1;
   c.log.push('<span class="gold">It will not leave its nest.</span> It plants itself over the eggs.');fx('mark','foe','guards its eggs');sfx('tell');fxT+=240;}
 function nestSpot(m){ // a free tile beside the nest for a young one
-  const occ=new Set(S.mobs.filter(o=>o.alive).map(o=>o.L+(o.r*W+o.c)));
-  for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const c=m.hc+a,r=m.hr+b;if(c<1||r<1||c>=W-1||r>=HH-1||!passable(m.L,c,r)||occ.has(m.L+(r*W+c))||'v^suWFRGbh'.includes(tileAt(m.L,c,r)))continue;
+  const occ=new Set(S.mobs.filter(o=>o.alive).map(o=>o.L+(kAt(o.c,o.r))));
+  for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const c=m.hc+a,r=m.hr+b;if(c<1||r<1||c>=CORE-1||r>=CORE-1||!passable(m.L,c,r)||occ.has(m.L+(kAt(c,r)))||'v^suWFRGbh'.includes(tileAt(m.L,c,r)))continue;
     if(siteAt(m.L,c,r)!==undefined||chestAt(m.L,c,r)>=0||fragAt(m.L,c,r)>=0||beaconAt(m.L,c,r)>=0||(m.L===S.L&&c===S.px&&r===S.pz))continue;return [c,r];}
   return null;}
 function nestDawn(out){ // at dawn, from worldTurn: every unbroken nest lays; a full one hatches

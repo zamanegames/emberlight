@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made valley, tactical grid fights, loot, a talent web, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.66 (23 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.67 (23 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -36,8 +36,9 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun (v0.61), menus (v0.63), 
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Brief: [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (23 December 2026, v0.66)
+## Current state (23 December 2026, v0.67)
 
+- **v0.67:** the surface map is 65 x 65: the old valley in the middle, new quiet land on every side (batch 16). Coordinates: `game/DEV_NOTES.md`, last section.
 - **v0.66:** chimney smoke, drifting leaves, fireflies and a drawn fire arrow (batch 15 extras).
 - **v0.65:** batch 15 floor marks for the last fight; a failed save is announced; menus tested by tapping.
 - **v0.64:** daily run: a netted foe's danger tiles, a fight-through test, a better test bot.

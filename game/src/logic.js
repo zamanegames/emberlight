@@ -1,5 +1,10 @@
 /* ---------- places ---------- */
-const W=33,HH=33;
+const CORE=33,LO=-16,HI=49,W=HI-LO,HH=W; // v0.67: every layer is held 65 x 65; the old valley and the deep are 0..32 of it (mapdata.js)
+const kAt=(c,r)=>(r-LO)*W+(c-LO),kC=k=>k%W+LO,kR=k=>Math.floor(k/W)+LO; // a tile's key in seen, dream and path lists, and back
+const inMap=(c,r)=>c>=LO&&r>=LO&&c<HI&&r<HI,inCore=(c,r)=>c>=0&&r>=0&&c<CORE&&r<CORE;
+{const v=' '.repeat(-LO),e=' '.repeat(W),p=Array(-LO).fill(e);MAPS.d=[...p,...MAPS.d.map(r=>v+r+v),...p];}
+const mapAt=(L,c,r)=>{const q=MAPS[L][r-LO];return q&&q[c-LO];}; // undefined outside
+const hAt=(c,r)=>{const lim=n=>Math.max(1,Math.min(CORE-2,n)),x=lim(c),y=lim(r);if(x===c&&y===r)return +SHGT[r][c];return +SHGT[y][x]||+SHGT[y][x-1]||+SHGT[y][x+1]||0;}; // the new land lies level with the edge of the valley beside it
 const NODES=[
  {id:0,name:'Emberfall'},
  {id:1,name:'Mill Road',enemy:'vessa'},
@@ -20,18 +25,20 @@ const NODES=[
  {id:16,name:'Dream Spring',event:'spring'}
 ];
 NODES.forEach(n=>{const p=PLACE[n.id];n.L=p[0];n.c=p[1];n.r=p[2];});
-const SITE={s:{},d:{}};NODES.forEach(n=>SITE[n.L][n.r*W+n.c]=n.id);
+const SITE={s:{},d:{}};NODES.forEach(n=>SITE[n.L][kAt(n.c,n.r)]=n.id);
 const START=[16,27],GATE=[16,9],DOOR=[30,11],SEALS=[1,2,3,4,5,6,7,8,9,10,11,12],VILLAGE=[16,25];
 const BEACONS=[[16,19],[13,10],[7,11],[6,5],[24,7],[26,16],[8,22],[25,23]];
 const BEACON_SAFE=3,VILLAGE_SAFE=2;
 const SOLID='#~tpoahcgxfwMiKCm ';
 buildArenas();
-const tileAt=(L,c,r)=>(c<0||r<0||c>=W||r>=HH)?'#':MAPS[L][r][c];
+const tileAt=(L,c,r)=>{const t=mapAt(L,c,r);return t===undefined||t===' '&&L==='d'?'#':t;};
+const RINGPLACE=[[14,-4,'Pinefall'],[-13,14,'The Empty Landing'],[46,8,'The Broken Court'],[14,37,'Orchard Spring']]; // v0.67: four quiet, beautiful places in the new land
 function regionName(L,c,r){
   if(isArenaL(L))return arenaOfL(L).name; // v0.19
   if(L==='d'){
     if(c<=9&&r<=10)return 'The Crypt';if(c<=9&&r<=20)return 'Silk Hollows';if(c>=23&&r<=9)return 'Echo Quarry';
     if(c>=12&&c<=20&&r>=12&&r<=19)return 'Glass Cathedral';if(c>=23&&r>=22)return 'Root Halls';if(c<=13&&r>=22)return 'Under the Well';return 'The Deep Ways';}
+  if(!inCore(c,r)){for(const [x,z,n] of RINGPLACE)if(Math.max(Math.abs(c-x),Math.abs(r-z))<=4)return n;return r<0?'The High Pines':r>=CORE?'The Far Orchards':c<0?'The West Road':'The East Road';} // v0.67
   if(r<=9){if(c<=10)return 'Sunken Chapel';if(c<=22)return r===9?'The Gate':"Oruun's Shore";return c>=28&&r<=4?"Stormcrow's Perch":'The Rustfield';}
   if(r<=21){if(c<=4&&r>=18)return 'The Old Kiln';if(c<=10)return 'Reed Marsh';if(c<=22)return 'The Crossing';return r<=13?'Old Quarry':'Thornwood';}
   if(c<=10)return 'Orchard and Mere';if(c<=22)return 'Emberfall';return 'Pinewood';
@@ -481,7 +488,12 @@ function fresh(){
   Object.keys(QUESTS).forEach(k=>s.quests[k]={st:QUESTS[k].all?1:0,n:0});
   return s;
 }
-function fixSave(d){if(d&&d.hp!==undefined){if(!d.cls){d.cls='warrior';d.tal=['m1'];d.tp=Math.max(0,(d.lvl||1)-1);}if(!d.items)d.items=[];if(!d.gear)d.gear={armour:null,talisman:null,back:null,ring1:null,ring2:null};if(!d.mats)d.mats={};if(!d.brews)d.brews={};if(!d.diff)d.diff='standard';if(d.quests)Object.keys(QUESTS).forEach(k=>{if(!d.quests[k])d.quests[k]={st:QUESTS[k].all||QUESTS[k].cls&&QUESTS[k].cls===d.cls?1:0,n:QUESTS[k].all?Math.min(QUESTS[k].need-1,Object.keys(d.lit||{}).length):0};});if(d.quests&&d.quests.lamp&&d.quests.lamp.n>=1&&!d.items.includes('lantern'))d.items.push('lantern');(d.mobs||[]).forEach(m=>{if(m.tr===undefined){m.tr='';m.born=d.turn||1;}});
+/* v0.67: a save from before the big map holds 33 x 33 tiles of what you have seen. Lay them into the middle of the new map; everything else keeps its numbers. */
+function growSeen(d){if(!d||!d.seen)return;for(const L in d.seen){const a=d.seen[L];if(typeof a!=='string'||a.length===W*HH)continue;
+  if(isArenaL(L)){d.seen[L]='1'.repeat(W*HH);continue;}const b=new Array(W*HH).fill('0');if(a.length===CORE*CORE)for(let k=0;k<a.length;k++)if(a[k]==='1')b[kAt(k%CORE,(k/CORE)|0)]='1';d.seen[L]=b.join('');}
+  if(d.dream&&d.dream.length!==W*HH)d.dream='0'.repeat(W*HH); // refreshDream draws it again
+  if(!d.c&&d.L==='s'&&SOLID.includes(tileAt('s',d.px,d.pz))){d.px=START[0];d.pz=START[1];d.prev=START.slice();}}
+function fixSave(d){growSeen(d);if(d&&d.hp!==undefined){if(!d.cls){d.cls='warrior';d.tal=['m1'];d.tp=Math.max(0,(d.lvl||1)-1);}if(!d.items)d.items=[];if(!d.gear)d.gear={armour:null,talisman:null,back:null,ring1:null,ring2:null};if(!d.mats)d.mats={};if(!d.brews)d.brews={};if(!d.diff)d.diff='standard';if(d.quests)Object.keys(QUESTS).forEach(k=>{if(!d.quests[k])d.quests[k]={st:QUESTS[k].all||QUESTS[k].cls&&QUESTS[k].cls===d.cls?1:0,n:QUESTS[k].all?Math.min(QUESTS[k].need-1,Object.keys(d.lit||{}).length):0};});if(d.quests&&d.quests.lamp&&d.quests.lamp.n>=1&&!d.items.includes('lantern'))d.items.push('lantern');(d.mobs||[]).forEach(m=>{if(m.tr===undefined){m.tr='';m.born=d.turn||1;}});
   if(d.ward!==undefined||d.tideAcc!==undefined){ // v0.20: the dream tide and the ward merge into the one Stir. Old seals now count against it, a worn ward adds to it
     const sl=SEALS.filter(i=>d.cleared&&d.cleared[i]).length;d.stir=Math.max(5,Math.min(90,Math.round(STIRR.start+sl*STIRR.seal+Math.max(0,100-(d.ward??100))*.5+Math.max(0,(d.stir||20)-20)*.3)));
     delete d.ward;delete d.tideAcc;if(d.prov===undefined){d.prov=10+sl*20;d.salv=sl*40;}if(d.woke)d.woke=false;}
@@ -515,23 +527,23 @@ const STEPS=[{name:'Quiet',col:'#7fc8d8',say:'Oruun sleeps deep. The Nightmares 
  {name:'Oruun stirs',col:'#ff5a6a',say:'He is nearly awake. At 100 Emberfall falls asleep for good.'}];
 const stepOf=v=>Math.max(0,Math.min(4,Math.floor((v===undefined?S.stir:v)/20)));
 const band=()=>[0,0,1,1,2][stepOf()]; // what his children gain: nothing while Quiet or Restless, more from Waking and Rising on
-function initDream(){const a=new Array(W*HH).fill('0');for(let r=1;r<=9;r++)for(let c=11;c<=21;c++){const t=MAPS.s[r][c];if(t!=='#'&&t!=='~')a[r*W+c]='1';}return a.join('');}
-const dreamAt=(c,r)=>!!S.dream&&S.dream[r*W+c]==='1';
+function initDream(){const a=new Array(W*HH).fill('0');for(let r=1;r<=9;r++)for(let c=11;c<=21;c++){const t=mapAt('s',c,r);if(t!=='#'&&t!=='~')a[kAt(c,r)]='1';}return a.join('');}
+const dreamAt=(c,r)=>!!S.dream&&S.dream[kAt(c,r)]==='1';
 const dreamCount=()=>S.dream?S.dream.split('1').length-1:0;
 const stepCost=(L,c,r)=>L==='s'&&dreamAt(c,r)&&!worn('emberheart')?2:1;
 function safeTile(c,r){
   if((c-VILLAGE[0])**2+(r-VILLAGE[1])**2<=VILLAGE_SAFE*VILLAGE_SAFE+1)return true;
   return BEACONS.some(([bc,br],i)=>S.lit[i]&&(c-bc)**2+(r-br)**2<=beaconR(i)*beaconR(i)+1); // v0.25: a lamplighter's light reaches 1 tile further
 }
-const dreamable=(c,r)=>{const t=MAPS.s[r]&&MAPS.s[r][c];return !!t&&t!=='#'&&t!=='~'&&t!=='F'&&!safeTile(c,r);};
+const dreamable=(c,r)=>{const t=mapAt('s',c,r);return inCore(c,r)&&!!t&&t!=='#'&&t!=='~'&&t!=='F'&&!safeTile(c,r);};
 let DD=null; // steps from the lake to every surface tile, walking over open ground (the dream's road toward Emberfall)
 function dreamDist(){if(DD)return DD;DD=new Int16Array(W*HH).fill(999);const a=initDream(),q=[];
   for(let k=0;k<W*HH;k++)if(a[k]==='1'){DD[k]=0;q.push(k);}
-  while(q.length){const k=q.shift(),c=k%W,r=(k/W)|0;for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const cc=c+x,rr=r+y,n=rr*W+cc;if(cc<0||rr<0||cc>=W||rr>=HH||DD[n]<999)continue;const t=MAPS.s[rr][cc];if(t==='#'||t==='~'||t==='F')continue;DD[n]=DD[k]+1;q.push(n);}}
+  while(q.length){const k=q.shift(),c=kC(k),r=kR(k);for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const cc=c+x,rr=r+y,n=kAt(cc,rr);if(!inCore(cc,rr)||DD[n]<999)continue;const t=mapAt('s',cc,rr);if(t==='#'||t==='~'||t==='F')continue;DD[n]=DD[k]+1;q.push(n);}}
   return DD;}
-const dreamReach=()=>Math.round(Math.min(100,S.stir)/100*(dreamDist()[VILLAGE[1]*W+VILLAGE[0]]-VILLAGE_SAFE)); // at 100 the dream is at the fences
+const dreamReach=()=>Math.round(Math.min(100,S.stir)/100*(dreamDist()[kAt(VILLAGE[0],VILLAGE[1])]-VILLAGE_SAFE)); // at 100 the dream is at the fences
 function refreshDream(){if(!S||!S.lit)return;const D=dreamDist(),R=dreamReach(),a=initDream().split('');
-  for(let k=0;k<W*HH;k++){if(a[k]==='1')continue;const c=k%W,r=(k/W)|0;if(D[k]<=R&&dreamable(c,r))a[k]='1';}S.dream=a.join('');}
+  for(let k=0;k<W*HH;k++){if(a[k]==='1')continue;const c=kC(k),r=kR(k);if(D[k]<=R&&dreamable(c,r))a[k]='1';}S.dream=a.join('');}
 const villageThreat=()=>{const n=S.mobs.filter(m=>m.alive&&m.k==='nightmare'&&m.L==='s'&&Math.abs(m.c-VILLAGE[0])+Math.abs(m.r-VILLAGE[1])<=3).length;return {d:0,n};};
 const unlit=()=>BEACONS.length-Object.keys(S.lit||{}).length;
 // Emberfall's Hearth: how much Stir the village pushes back every dawn (a strength, not a second clock). Buildings add to it from the next step
@@ -546,7 +558,7 @@ function addStir(n,out,why){if(!n||S.end)return;const was=S.stir;if(window.NOFX)
 function stirTurn(out){ // one hour of the Nightmare pressing on the valley
   const st=stepOf(),live=S.mobs.filter(m=>m.alive&&m.k==='nightmare').length;
   if(S.turn>=STIRR.firstNm&&S.turn%STIRR.every[st]===0&&live<STIRR.cap[st]){ // Nightmares climb out of the edge of the dream: more, more often, with every step
-    const edge=[];for(let k=0;k<W*HH;k++){if(S.dream[k]!=='1')continue;const c=k%W,r=(k/W)|0;if(r<=9||!passable('s',c,r)||mobAt('s',c,r)>=0||siteAt('s',c,r)!==undefined)continue;if(S.L==='s'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<5)continue;
+    const edge=[];for(let k=0;k<W*HH;k++){if(S.dream[k]!=='1')continue;const c=kC(k),r=kR(k);if(r<=9||!passable('s',c,r)||mobAt('s',c,r)>=0||siteAt('s',c,r)!==undefined)continue;if(S.L==='s'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<5)continue;
       if(!dreamAt(c-1,r)||!dreamAt(c+1,r)||!dreamAt(c,r-1)||!dreamAt(c,r+1))edge.push([c,r]);}
     if(edge.length){const [c,r]=edge[Math.floor(Math.random()*edge.length)];const tg=stepOf()>=2&&Math.random()<LIGHTSHARE?lightTarget(c,r):-1; /* v0.37 (answer 74): most march on Emberfall itself */S.mobs.push({k:'nightmare',L:'s',c,r,hc:c,hr:r,alive:true,dead:0,once:true,tgt:tg});out.push(tg>=0?'A Nightmare climbs out of the dream and turns toward the Emberlight at '+lightName(tg)+'.':'A Nightmare climbs out of the dream and turns toward Emberfall.');}
   }
@@ -660,22 +672,22 @@ const emptyPosts=()=>(S.flags&&S.flags.empty)||0;
 const canRecruit=()=>emptyPosts()>0&&(S.prov||0)>=GUARD.recruit;
 function recruit(){if(!canRecruit())return false;S.prov-=GUARD.recruit;S.flags.empty--;const nm=newGuard();deed('recruit',nm);return nm;}
 function gstep(g,tc,tr,steps,occ,adj){ // walk a guard up to `steps` tiles toward (tc,tr), or to beside it, keeping near Emberfall
-  const ok=(c,r)=>mdist(c,r,VILLAGE[0],VILLAGE[1])<=GUARD.reach+1&&passable('s',c,r)&&!'vG^'.includes(tileAt('s',c,r))&&siteAt('s',c,r)===undefined&&!occ.has(r*W+c);
-  const st=g.r*W+g.c,prev={},q=[st];prev[st]=-1;let goal=-1;
-  while(q.length){const k=q.shift(),c=k%W,r=(k/W)|0;if(adj?mdist(c,r,tc,tr)===1:(c===tc&&r===tr)){goal=k;break;}
-    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in prev||!ok(cc,rr))continue;prev[n]=k;q.push(n);}}
-  if(goal<0||goal===st)return;const path=[];for(let k=goal;k!==st;k=prev[k])path.unshift(k);const k=path[Math.min(steps,path.length)-1];g.c=k%W;g.r=(k/W)|0;}
+  const ok=(c,r)=>mdist(c,r,VILLAGE[0],VILLAGE[1])<=GUARD.reach+1&&passable('s',c,r)&&!'vG^'.includes(tileAt('s',c,r))&&siteAt('s',c,r)===undefined&&!occ.has(kAt(c,r));
+  const st=kAt(g.c,g.r),prev={},q=[st];prev[st]=-1;let goal=-1;
+  while(q.length){const k=q.shift(),c=kC(k),r=kR(k);if(adj?mdist(c,r,tc,tr)===1:(c===tc&&r===tr)){goal=k;break;}
+    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in prev||!ok(cc,rr))continue;prev[n]=k;q.push(n);}}
+  if(goal<0||goal===st)return;const path=[];for(let k=goal;k!==st;k=prev[k])path.unshift(k);const k=path[Math.min(steps,path.length)-1];g.c=kC(k);g.r=kR(k);}
 function guardTurn(out){
   if(!manned())return;
   const nms=S.mobs.filter(m=>m.alive&&m.k==='nightmare'&&m.L==='s'&&mdist(m.c,m.r,VILLAGE[0],VILLAGE[1])<=GUARD.reach);
   watchCall(nms,out); // v0.37 (answer 74)
-  const occ=new Set(S.mobs.filter(m=>m.alive&&m.L==='s').map(m=>m.r*W+m.c));if(S.L==='s')occ.add(S.pz*W+S.px);onWatch().forEach(g=>occ.add(g.r*W+g.c));
+  const occ=new Set(S.mobs.filter(m=>m.alive&&m.L==='s').map(m=>kAt(m.c,m.r)));if(S.L==='s')occ.add(kAt(S.px,S.pz));onWatch().forEach(g=>occ.add(kAt(g.c,g.r)));
   onWatch().forEach((g,i)=>{
     let t=null,bd=99;nms.forEach(m=>{if(!m.alive)return;const d=mdist(g.c,g.r,m.c,m.r);if(d<bd){bd=d;t=m;}});
-    occ.delete(g.r*W+g.c);
+    occ.delete(kAt(g.c,g.r));
     if(t&&bd>1){gstep(g,t.c,t.r,GUARD.step,occ,1);bd=mdist(g.c,g.r,t.c,t.r);}
     else if(!t){const R=gring();if(R.length){if(g.p===undefined)g.p=(i*Math.floor(R.length/3))%R.length;if(g.c===R[g.p][0]&&g.r===R[g.p][1])g.p=(g.p+1)%R.length;gstep(g,R[g.p][0],R[g.p][1],1,occ,0);}}
-    occ.add(g.r*W+g.c);
+    occ.add(kAt(g.c,g.r));
     if(!t||bd!==1)return;
     t.wh=(t.wh||0)+(hasMark('aldous')&&night()?2:1);const kill=t.wh>=guardHits(); /* v0.24: the Moth lantern and the Bell tower */(S.gfx=S.gfx||[]).push({k:kill?'kill':'clash',c:g.c,r:g.r,tc:t.c,tr:t.r,gi:S.guards.indexOf(g)});
     if(kill){t.alive=false;t.dead=S.turn;g.kills=(g.kills||0)+1;S.flags.watchKills=(S.flags.watchKills||0)+1;deed('watch',g.nm);const d=dirFrom(t.c,t.r);out.push('<span class="gold">'+g.nm+' of the watch spears a Nightmare'+(d?' in the '+d+' fields':' at the fences')+'.</span>');}
@@ -899,7 +911,7 @@ function groundTurn(){ // v0.15: what the ground does at the end of a round
   if(wetAt(C.fx,C.fz)){if(C.burn>0){C.burn=0;C.log.push('The water puts out its fire.');}if(!C.wet)C.log.push(C.name+' stands in water: soaked. Lightning hits it twice as hard.');C.wet=true;C.soaked=Math.max(C.soaked,1);}else C.wet=false;
 }
 /* v0.15: first-time tips. Each shows once, the first time you meet the thing it explains: in a fight as a line in the panel, on the map as a toast. */
-const dreamNear=()=>{for(let r=S.pz-3;r<=S.pz+3;r++)for(let c=S.px-3;c<=S.px+3;c++)if(c>=0&&r>=0&&c<W&&r<HH&&dreamAt(c,r))return true;return false;};
+const dreamNear=()=>{for(let r=S.pz-3;r<=S.pz+3;r++)for(let c=S.px-3;c<=S.px+3;c++)if(inMap(c,r)&&dreamAt(c,r))return true;return false;};
 const TIPS={
  read:{on:'combat',when:()=>EN[S.c.key].mob&&!EN[S.c.key].champ,text:()=>'<b>Read it:</b> what hurts it goes in your <b>Bestiary</b>.'},
  swap:{on:'combat',when:()=>S.weapons.filter(k=>WPN[k].style===S.style).length>1,text:()=>'Two '+STYLE[S.style].name.toLowerCase()+' weapons: tap <b>'+STYLE[S.style].name+'</b> again to swap. Free.'},
@@ -952,7 +964,7 @@ function intent(){
 const RANGE={melee:[1,1],ranged:[1,5],magic:[1,4]};
 const SKRANGE={undertow:4,kindle:4,storm:5,snare:5,quake:3};
 const BLOCKS_SIGHT='#tpahcMKoGx';
-const tileH=(L,c,r)=>(typeof HG!=='undefined'&&HG[L])?HG[L][r*W+c]:0;
+const tileH=(L,c,r)=>(typeof HG!=='undefined'&&HG[L])?HG[L][kAt(c,r)]:0;
 const mdist=(a,b,c2,d)=>Math.abs(a-c2)+Math.abs(b-d);
 function sight(L,x0,y0,x1,y1){ // Bresenham line; the two end tiles never block
   let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,err=dx+dy,x=x0,y=y0;
@@ -970,21 +982,21 @@ function inArena(c,r){
   return !S.mobs.some((m,i)=>m.alive&&m.L===L&&m.c===c&&m.r===r&&i!==C.mob);
 }
 function cReach(){ // tiles you can step to this turn in a fight
-  const C=S.c,L=S.L,d={},prev={},st=C.hz*W+C.hx,bk=[[st]];d[st]=0;
+  const C=S.c,L=S.L,d={},prev={},st=kAt(C.hx,C.hz),bk=[[st]];d[st]=0;
   for(let cost=0;cost<bk.length;cost++){const b=bk[cost];if(!b)continue;
-    for(const k of b){if(d[k]!==cost)continue;const c=k%W,r=(k/W)|0;
-      for(const [a,bb] of DIRS4){const cc=c+a,rr=r+bb,n=rr*W+cc;if((cc===C.fx&&rr===C.fz)||!inArena(cc,rr))continue;
+    for(const k of b){if(d[k]!==cost)continue;const c=kC(k),r=kR(k);
+      for(const [a,bb] of DIRS4){const cc=c+a,rr=r+bb,n=kAt(cc,rr);if((cc===C.fx&&rr===C.fz)||!inArena(cc,rr))continue;
         const nc=cost+stepCost(L,cc,rr);if(nc>C.ap||(n in d&&d[n]<=nc))continue;d[n]=nc;prev[n]=k;(bk[nc]||(bk[nc]=[])).push(n);}}}
   return {d,prev};
 }
 function approachTile(kind){ // v0.09: the nearest tile you can step to this turn from which you can strike (archers avoid point-blank)
   const C=S.c;if(!C||!canHit(kind))return -1;const R=cReach(),rng=weapon().style==='ranged';let best=-1,bc=1e9;
-  for(const k in R.d){const c=k%W,r=(k/W)|0;if(canHit(kind,c,r))continue;const fk=featAt(c,r),cost=R.d[k]+(rng&&mdist(c,r,C.fx,C.fz)<=1?10:0)-(rng?mdist(c,r,C.fx,C.fz)*.01:0)+(fk==='coals'?8:fk==='rock'?-1.5:fk==='shard'?-1.5:0);if(cost<bc){bc=cost;best=+k;}}
+  for(const k in R.d){const c=kC(k),r=kR(k);if(canHit(kind,c,r))continue;const fk=featAt(c,r),cost=R.d[k]+(rng&&mdist(c,r,C.fx,C.fz)<=1?10:0)-(rng?mdist(c,r,C.fx,C.fz)*.01:0)+(fk==='coals'?8:fk==='rock'?-1.5:fk==='shard'?-1.5:0);if(cost<bc){bc=cost;best=+k;}}
   return best;
 }
 function stepIn(){ // walk to the nearest striking tile before a Strike that is out of reach
   const C=S.c;if(!C||!canHit('strike'))return true;const k=approachTile('strike');if(k<0)return false;
-  C.ap-=cReach().d[k];C.hx=k%W;C.hz=(k/W)|0;sfx('st_'+groundOf(S.L,C.hx,C.hz));fx('hmove','hero',[C.hx,C.hz]);fxT+=280;arrive();return true;
+  C.ap-=cReach().d[k];C.hx=kC(k);C.hz=kR(k);sfx('st_'+groundOf(S.L,C.hx,C.hz));fx('hmove','hero',[C.hx,C.hz]);fxT+=280;arrive();return true;
 }
 function canHit(kind,hx,hz){ // '' if you can use this from (hx,hz), otherwise why not
   const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const d=mdist(hx,hz,C.fx,C.fz);let hi;
@@ -998,10 +1010,10 @@ const needsRange=t=>!!MULT[t]||t==='sleep';
 const foeReach=st=>st==='melee'?1:st==='ranged'?5:4;
 const foeCanHit=(st,fx,fz)=>{const C=S.c,d=mdist(fx,fz,C.hx,C.hz);return d>=1&&d<=foeReach(st)&&(d<=1||sight(S.L,fx,fz,C.hx,C.hz));};
 function dartOff(){ // v0.33: a Swift one bites and darts up to two tiles off, away from you. A net or a snare holds it
-  const C=S.c,d={},q=[[C.fx,C.fz]];d[C.fz*W+C.fx]=0;
-  while(q.length){const [c,r]=q.shift(),k=r*W+c;if(d[k]>=2)continue;for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in d||(cc===C.hx&&rr===C.hz)||!inArena(cc,rr))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
-  let best=null,bd=1;for(const k in d){const c=k%W,r=(k/W)|0,dd=mdist(c,r,C.hx,C.hz)-(featAt(c,r)==='coals'?5:0);if(dd>bd){bd=dd;best=+k;}}
-  if(best===null)return false;fxT+=160;C.fx=best%W;C.fz=(best/W)|0;fx('fmove','foe',[C.fx,C.fz]);fxT+=300;fx('mark','foe','darts');C.log.push('It darts off out of reach.');return true;}
+  const C=S.c,d={},q=[[C.fx,C.fz]];d[kAt(C.fx,C.fz)]=0;
+  while(q.length){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>=2)continue;for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||(cc===C.hx&&rr===C.hz)||!inArena(cc,rr))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
+  let best=null,bd=1;for(const k in d){const c=kC(k),r=kR(k),dd=mdist(c,r,C.hx,C.hz)-(featAt(c,r)==='coals'?5:0);if(dd>bd){bd=dd;best=+k;}}
+  if(best===null)return false;fxT+=160;C.fx=kC(best);C.fz=kR(best);fx('fmove','foe',[C.fx,C.fz]);fxT+=300;fx('mark','foe','darts');C.log.push('It darts off out of reach.');return true;}
 function foeMove(it){ // brutes close in; archers and casters keep a few tiles away
   const C=S.c,L=S.L,st=it.style,pref=st==='melee'?1:3,cur=mdist(C.fx,C.fz,C.hx,C.hz);
   const feed=FEED[C.key],wantPool=!!feed&&C.hp<C.maxHp&&featAt(C.fx,C.fz)!==feed&&C.feat&&C.feat.some(f=>f.k===feed&&!f.used&&!(f.c===C.hx&&f.r===C.hz)&&mdist(f.c,f.r,C.fx,C.fz)<=foeSpd()); // v0.16: Hob goes for his pools. v0.24: Cinder for her coals
@@ -1011,15 +1023,15 @@ function foeMove(it){ // brutes close in; archers and casters keep a few tiles a
   const hold=C.key==='aldous'&&it.t==='toll'&&C.arena&&C.rung?ropeBy():null,far2=it.t==='toll'&&tollFar(); // v0.28 (answer 50): once a rope has rung him, Aldous goes to put a hand on the rope beside you
   if((foeCanHit(st,C.fx,C.fz)||far2&&cur<=2)&&(st==='melee'||cur>=2)&&!wantPool&&!coat&&!(lampW&&!atLamp(C.fx,C.fz))&&!(hold&&!byLamp(hold,C.fx,C.fz)))return false;
   if(C.rooted>0)return false;
-  const d={},q=[[C.fx,C.fz]];d[C.fz*W+C.fx]=0;
-  while(q.length){const [c,r]=q.shift(),k=r*W+c;if(d[k]>=foeSpd())continue;
-    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in d||(cc===C.hx&&rr===C.hz)||!inArena(cc,rr))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
+  const d={},q=[[C.fx,C.fz]];d[kAt(C.fx,C.fz)]=0;
+  while(q.length){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>=foeSpd())continue;
+    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||(cc===C.hx&&rr===C.hz)||!inArena(cc,rr))continue;d[n]=d[k]+1;q.push([cc,rr]);}}
   let best=null,bs=1e9;const pd=pathFrom(); // v0.34 (answer 69): walk round walls, not into them
-  for(const k in d){const c=k%W,r=(k/W)|0,dd=mdist(c,r,C.hx,C.hz),hit=foeCanHit(st,c,r)||far2&&dd<=2;
+  for(const k in d){const c=kC(k),r=kR(k),dd=mdist(c,r,C.hx,C.hz),hit=foeCanHit(st,c,r)||far2&&dd<=2;
     const score=(featAt(c,r)==='coals'&&feed!=='coals'?40:0)+(wantPool&&featAt(c,r)===feed?-6:0)+(lampW&&!atLamp(c,r)?9:0)+(coat&&hedgeBy(c,r)?-5000+d[k]*20:0)+(hold&&!byLamp(hold,c,r)?30:0)+(perch&&hit&&tileAt(L,c,r)==='='?-8:0)+(hit?(st!=='melee'&&dd<2?50:0)+d[k]*2+Math.abs(dd-pref):1000+(pd[k]??dd+30)*10+d[k]);
     if(score<bs){bs=score;best=+k;}}
-  if(best===null||best===C.fz*W+C.fx)return false;
-  const was=tileAt(L,C.fx,C.fz);C.fx=best%W;C.fz=(best/W)|0;fx('fmove','foe',[C.fx,C.fz]);fxT+=340;
+  if(best===null||best===kAt(C.fx,C.fz))return false;
+  const was=tileAt(L,C.fx,C.fz);C.fx=kC(best);C.fz=kR(best);fx('fmove','foe',[C.fx,C.fz]);fxT+=340;
   if(perch&&was!=='='&&tileAt(L,C.fx,C.fz)==='='){C.log.push('<span class="bad">He takes the high ledge.</span> From up there he sees over the cairns.');fx('mark','foe','perch');fxT+=200;}
   return true;
 }
@@ -1338,7 +1350,7 @@ function nextGoal(){
   if(key===goalKey)return goalVal;goalKey=key;
   const far=bfs(999).d,cand=[];
   NODES.forEach(n=>{if(!n.enemy||S.cleared[n.id]||n.L!==S.L)return;if(n.boss&&done<12)return;
-    let best=1e9;for(const [a,b] of DIRS4){const k=(n.r+b)*W+n.c+a;if(k in far)best=Math.min(best,far[k]+1);}
+    let best=1e9;for(const [a,b] of DIRS4){const k=kAt(n.c+a,n.r+b);if(k in far)best=Math.min(best,far[k]+1);}
     if(mdist(n.c,n.r,S.px,S.pz)===0)best=0;if(best<1e9)cand.push([n,best]);});
   cand.sort((x,y)=>(x[0].id===1?-1e6:0)+x[1]-((y[0].id===1?-1e6:0)+y[1]));
   if(!cand.length)return goalVal=null;
@@ -1368,40 +1380,40 @@ const gateWhy=(L,c,r)=>{const t=tileAt(L,c,r);
   if(t==='G')return 'The Gate. '+sealsDone()+' of its 12 seals are broken.';
   if(L==='s'&&c===DOOR[0]&&r===DOOR[1])return 'A sealed slab of quarry stone. You cannot shift it by hand.';
   return '';};
-const siteAt=(L,c,r)=>(SITE[L]||{})[r*W+c];
+const siteAt=(L,c,r)=>(SITE[L]||{})[kAt(c,r)];
 const blocksSite=(L,c,r)=>{const id=siteAt(L,c,r);return id!==undefined&&id>0&&!S.cleared[id];};
 const mobAt=(L,c,r)=>S.mobs.findIndex(m=>m.alive&&m.L===L&&m.c===c&&m.r===r);
 const fragAt=(L,c,r)=>FRAGS.findIndex(f=>f[0]===L&&f[1]===c&&f[2]===r);
 const chestAt=(L,c,r)=>CHESTS.findIndex(f=>f[0]===L&&f[1]===c&&f[2]===r);
 function bfs(maxD){ // tiles you can reach this turn; dream ground costs 2; you cannot walk through monsters or past an unbeaten demigod
-  const L=S.L,d={},prev={},start=S.pz*W+S.px,bk=[[start]];d[start]=0;
-  const occ=new Set(S.mobs.filter(m=>m.alive&&m.L===L).map(m=>m.r*W+m.c));
+  const L=S.L,d={},prev={},start=kAt(S.px,S.pz),bk=[[start]];d[start]=0;
+  const occ=new Set(S.mobs.filter(m=>m.alive&&m.L===L).map(m=>kAt(m.c,m.r)));
   for(let cost=0;cost<bk.length;cost++){const b=bk[cost];if(!b)continue;
-    for(const k of b){if(d[k]!==cost||cost>=maxD)continue;const c=k%W,r=(k/W)|0;
+    for(const k of b){if(d[k]!==cost||cost>=maxD)continue;const c=kC(k),r=kR(k);
       if(k!==start&&(blocksSite(L,c,r)||'v^'.includes(tileAt(L,c,r))))continue;
-      for(const [a,bb] of DIRS4){const cc=c+a,rr=r+bb,n=rr*W+cc;
-        if(cc<0||rr<0||cc>=W||rr>=HH||!passable(L,cc,rr)||occ.has(n))continue;
+      for(const [a,bb] of DIRS4){const cc=c+a,rr=r+bb,n=kAt(cc,rr);
+        if(!inMap(cc,rr)||!passable(L,cc,rr)||occ.has(n))continue;
         const nc=cost+stepCost(L,cc,rr);if(nc>maxD||(n in d&&d[n]<=nc))continue;d[n]=nc;prev[n]=k;(bk[nc]||(bk[nc]=[])).push(n);}}}
   return {d,prev};
 }
 function budget(path){const out=[];let used=0;for(const p of path){used+=stepCost(S.L,p[0],p[1]);if(used>S.move)break;out.push(p);}return out;}
-function trace(prev,k){const out=[];while(k in prev){out.unshift([k%W,Math.floor(k/W)]);k=prev[k];}return out;}
+function trace(prev,k){const out=[];while(k in prev){out.unshift([kC(k),kR(k)]);k=prev[k];}return out;}
 function reachable(){return bfs(S.move).d;}
 let walk=null,zoomed=false,worldBusy=false;
 function plan(c,r){ // returns {path, charge} for a tap on (c,r)
   const L=S.L,mi=mobAt(L,c,r);
   if(mi>=0){
     const {d,prev}=bfs(S.move);let best=null;
-    for(const [a,b] of DIRS4){const k=(r+b)*W+c+a;if(k in d&&(best===null||d[k]<d[best]))best=k;}
-    if(best!==null&&!blocksSite(L,best%W,Math.floor(best/W)))return {path:trace(prev,best),charge:mi};
-    const far=bfs(999);let b2=null;for(const [a,b] of DIRS4){const k=(r+b)*W+c+a;if(k in far.d&&(b2===null||far.d[k]<far.d[b2]))b2=k;}
+    for(const [a,b] of DIRS4){const k=kAt(c+a,r+b);if(k in d&&(best===null||d[k]<d[best]))best=k;}
+    if(best!==null&&!blocksSite(L,kC(best),kR(best)))return {path:trace(prev,best),charge:mi};
+    const far=bfs(999);let b2=null;for(const [a,b] of DIRS4){const k=kAt(c+a,r+b);if(k in far.d&&(b2===null||far.d[k]<far.d[b2]))b2=k;}
     return b2===null?null:{path:budget(trace(far.prev,b2))};
   }
   if(!passable(L,c,r))return null;
-  const all=bfs(999),k=r*W+c;if(!(k in all.d))return null;
+  const all=bfs(999),k=kAt(c,r);if(!(k in all.d))return null;
   return {path:budget(trace(all.prev,k))};
 }
-function planTo(c,r){const all=bfs(999);let b=null;for(const [x,y] of DIRS4){const k=(r+y)*W+c+x;if(k in all.d&&siteAt(S.L,c+x,r+y)===undefined&&(b===null||all.d[k]<all.d[b]))b=k;}return b===null?null:{path:budget(trace(all.prev,b))};} // v0.27: up to someone, not onto them
+function planTo(c,r){const all=bfs(999);let b=null;for(const [x,y] of DIRS4){const k=kAt(c+x,r+y);if(k in all.d&&siteAt(S.L,c+x,r+y)===undefined&&(b===null||all.d[k]<all.d[b]))b=k;}return b===null?null:{path:budget(trace(all.prev,b))};} // v0.27: up to someone, not onto them
 function tapTile(c,r){
   if(S.screen!=='map'||worldBusy||busy||walking)return false;
   const L=S.L,mi=mobAt(L,c,r),pid=mi<0?personAt(L,c,r):'';
@@ -1434,7 +1446,7 @@ function finishMove(charge){
 }
 function reveal(){
   const rad=S.L==='d'?4:night()?4:6,a=S.seen[S.L].split('');
-  for(let r=S.pz-rad;r<=S.pz+rad;r++)for(let c=S.px-rad;c<=S.px+rad;c++)if(c>=0&&r>=0&&c<W&&r<HH&&(c-S.px)**2+(r-S.pz)**2<=rad*rad+1)a[r*W+c]='1';
+  for(let r=S.pz-rad;r<=S.pz+rad;r++)for(let c=S.px-rad;c<=S.px+rad;c++)if(inMap(c,r)&&(c-S.px)**2+(r-S.pz)**2<=rad*rad+1)a[kAt(c,r)]='1';
   S.seen[S.L]=a.join('');
 }
 function openSlab(){
@@ -1500,8 +1512,8 @@ function spreadBroods(){
   S.flags.kk=S.flags.kk||{};if(S.mobs.filter(m=>m.nest&&m.alive).length>=5)return '';
   const ks=BROODS.filter(k=>S.mobs.filter(m=>m.alive&&m.k===k).length>=3&&S.turn-(S.flags.kk[k]||0)>=48);if(!ks.length||Math.random()>.45)return '';
   const k=ks[Math.floor(Math.random()*ks.length)],par=S.mobs.filter(m=>m.alive&&m.k===k&&!m.nest),p=par[Math.floor(Math.random()*par.length)];if(!p)return '';
-  const occ=new Set(S.mobs.filter(m=>m.alive).map(m=>m.L+(m.r*W+m.c))),L=p.L,vd=(c,r)=>L==='s'?Math.abs(c-VILLAGE[0])+Math.abs(r-VILLAGE[1]):0,cand=[];
-  for(let r=1;r<HH-1;r++)for(let c=1;c<W-1;c++){const d=Math.abs(c-p.hc)+Math.abs(r-p.hr);if(d<4||d>7||!passable(L,c,r)||'v^suWFRGbh'.includes(tileAt(L,c,r))||occ.has(L+(r*W+c))||siteAt(L,c,r)!==undefined||fragAt(L,c,r)>=0||chestAt(L,c,r)>=0||beaconAt(L,c,r)>=0)continue;
+  const occ=new Set(S.mobs.filter(m=>m.alive).map(m=>m.L+(kAt(m.c,m.r)))),L=p.L,vd=(c,r)=>L==='s'?Math.abs(c-VILLAGE[0])+Math.abs(r-VILLAGE[1]):0,cand=[];
+  for(let r=1;r<CORE-1;r++)for(let c=1;c<CORE-1;c++){const d=Math.abs(c-p.hc)+Math.abs(r-p.hr);if(d<4||d>7||!passable(L,c,r)||'v^suWFRGbh'.includes(tileAt(L,c,r))||occ.has(L+(kAt(c,r)))||siteAt(L,c,r)!==undefined||fragAt(L,c,r)>=0||chestAt(L,c,r)>=0||beaconAt(L,c,r)>=0)continue;
     if(L==='s'&&(vd(c,r)<=VILLAGE_SAFE+3||BEACONS.some(([bc,br],i)=>S.lit[i]&&(c-bc)**2+(r-br)**2<=(BEACON_SAFE+1)**2)))continue;if(L===S.L&&Math.abs(c-S.px)+Math.abs(r-S.pz)<4)continue;cand.push([c,r,vd(c,r)]);}
   if(!cand.length)return '';cand.sort((a,b)=>a[2]-b[2]);const [c,r]=cand[Math.floor(Math.random()*Math.min(4,cand.length))];
   const m={k,L,c,r,hc:c,hr:r,alive:true,dead:0,once:true,born:S.turn,tr:'',nest:true};rollTemper(m);S.mobs.push(m);S.flags.nests=(S.flags.nests||0)+1;sfx('tell');
@@ -1516,32 +1528,32 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   const wasNight=night();
   S.mobs.forEach(m=>{if(!m.alive&&!m.once&&S.turn-m.dead>=40&&(m.L!==S.L||Math.abs(m.hc-S.px)+Math.abs(m.hr-S.pz)>7)){m.alive=true;m.hurt=0;m.c=m.hc;m.r=m.hr;rollTemper(m);}});
   // plan every monster's move
-  const occ=new Set(S.mobs.filter(m=>m.alive).map(m=>m.L+m.r*W+m.c));
+  const occ=new Set(S.mobs.filter(m=>m.alive).map(m=>m.L+kAt(m.c,m.r)));
   const moves=[];
   S.mobs.forEach((m,i)=>{
     if(!m.alive)return;const e=EN[m.k],L=m.L;
-    const free=(c,r)=>passable(L,c,r)&&!'v^uWFRG'.includes(tileAt(L,c,r))&&siteAt(L,c,r)===undefined&&fragAt(L,c,r)<0&&chestAt(L,c,r)<0&&beaconAt(L,c,r)<0&&!personAt(L,c,r)&&Math.abs(c-m.hc)+Math.abs(r-m.hr)<=(e.leash||6)&&!occ.has(L+(r*W+c))&&!(L===S.L&&c===S.px&&r===S.pz)&&!(m.k==='nightmare'&&lightBars(m,c,r)); // v0.37 (answer 74): foes.js lightBars
+    const free=(c,r)=>passable(L,c,r)&&!'v^uWFRG'.includes(tileAt(L,c,r))&&siteAt(L,c,r)===undefined&&fragAt(L,c,r)<0&&chestAt(L,c,r)<0&&beaconAt(L,c,r)<0&&!personAt(L,c,r)&&Math.abs(c-m.hc)+Math.abs(r-m.hr)<=(e.leash||6)&&!occ.has(L+(kAt(c,r)))&&!(L===S.L&&c===S.px&&r===S.pz)&&!(m.k==='nightmare'&&(lightBars(m,c,r)||!inCore(c,r))); // v0.37 (answer 74): foes.js lightBars
     const dist=Math.abs(m.c-S.px)+Math.abs(m.r-S.pz),hunting=L===S.L&&dist<=senseOf(e);
     if(hunting&&dist===1){moves.push({i,path:[],hunt:true});return;}
     let path=[];
     if(hunting){ // shortest way to any tile next to you
-      const d={},prev={},q=[[m.c,m.r]];d[m.r*W+m.c]=0;let goal=null;
-      while(q.length&&goal===null){const [c,r]=q.shift(),k=r*W+c;if(d[k]>12)break;
-        for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;
+      const d={},prev={},q=[[m.c,m.r]];d[kAt(m.c,m.r)]=0;let goal=null;
+      while(q.length&&goal===null){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>12)break;
+        for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;
           if(Math.abs(cc-S.px)+Math.abs(rr-S.pz)===1){goal=n;break;}q.push([cc,rr]);}}
-      if(goal!==null){let k=goal;while(k in prev){path.unshift([k%W,Math.floor(k/W)]);k=prev[k];}path=path.slice(0,mobSpd(m));}
+      if(goal!==null){let k=goal;while(k in prev){path.unshift([kC(k),kR(k)]);k=prev[k];}path=path.slice(0,mobSpd(m));}
     }else if(m.k==='nightmare'){ // not hunting you: march on Emberfall. v0.25: from Waking, some go to snuff an unguarded Emberlight instead
       if(m.tgt>=0&&!(S.lit[m.tgt]&&!posted(m.tgt)))m.tgt=-1;
       const TB=m.tgt>=0?BEACONS[m.tgt]:null,there=(c,r)=>TB?(c-TB[0])**2+(r-TB[1])**2<=SNUFFR:Math.abs(c-VILLAGE[0])+Math.abs(r-VILLAGE[1])<=3;
       if(!there(m.c,m.r)){
-        const d={},prev={},q=[[m.c,m.r]];d[m.r*W+m.c]=0;let goal=null;
-        while(q.length&&goal===null){const [c,r]=q.shift(),k=r*W+c;
-          for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=rr*W+cc;if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;
+        const d={},prev={},q=[[m.c,m.r]];d[kAt(m.c,m.r)]=0;let goal=null;
+        while(q.length&&goal===null){const [c,r]=q.shift(),k=kAt(c,r);
+          for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;
             if(there(cc,rr)){goal=n;break;}q.push([cc,rr]);}}
-        if(goal!==null){let k=goal;while(k in prev){path.unshift([k%W,Math.floor(k/W)]);k=prev[k];}path=path.slice(0,e.spd);}
+        if(goal!==null){let k=goal;while(k in prev){path.unshift([kC(k),kR(k)]);k=prev[k];}path=path.slice(0,e.spd);}
       }
     }else if(!e.champ&&Math.random()<.5){let c=m.c,r=m.r;for(let s=0;s<Math.min(2,e.spd);s++){const o=DIRS4.map(([a,b])=>[c+a,r+b]).filter(([a,b])=>free(a,b));if(!o.length)break;[c,r]=o[Math.floor(Math.random()*o.length)];path.push([c,r]);}}
-    if(path.length){occ.delete(L+(m.r*W+m.c));const e2=path[path.length-1];occ.add(L+(e2[1]*W+e2[0]));}
+    if(path.length){occ.delete(L+(kAt(m.c,m.r)));const e2=path[path.length-1];occ.add(L+(kAt(e2[0],e2[1])));}
     moves.push({i,path,hunt:hunting});
   });
   if(!wasNight&&night())out.push('Night falls. Things hunt further in the dark.');
@@ -1589,7 +1601,7 @@ function act(a,v){
   if(a==='zoom'){zoomed=!zoomed;sfx('ui');return;}
   if(a==='style'){if(STYLE[v]&&S.style===v&&S.c){const own=S.weapons.filter(k=>WPN[k].style===v);if(own.length>1){S.wield[v]=own[(own.indexOf(S.wield[v])+1)%own.length];sfx('w_'+v);render();}return;} // v0.18: tap your style again to swap weapons, free
     if(STYLE[v]&&S.wield[v]&&S.style!==v&&!(S.c&&S.c.pinned>0)){S.style=v;sfx('ui');render();}return;}
-  if(a==='cmove'){if(S.screen!=='combat')return;const [c,r]=String(v).split(',').map(Number),R=cReach(),k=r*W+c;if(!(k in R.d)||k===S.c.hz*W+S.c.hx)return;
+  if(a==='cmove'){if(S.screen!=='combat')return;const [c,r]=String(v).split(',').map(Number),R=cReach(),k=kAt(c,r);if(!(k in R.d)||k===kAt(S.c.hx,S.c.hz))return;
     const C=S.c,it=intent(),oppo=dist()===1&&!C.stun&&!C.opp&&it.style==='melee';
     C.ap-=R.d[k];C.hx=c;C.hz=r;sfx('st_'+groundOf(S.L,c,r));arrive();
     if(oppo){C.opp=true;const d=Math.max(1,Math.round(C.atk*.6*tri('melee',S.style))-S.def);S.hp-=d;C.log.push('You pull away and '+C.name+' strikes at your back for '+d+'.');sfx('hit');
@@ -1800,7 +1812,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.66.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.67.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1965,7 +1977,7 @@ const r=rarOf(k);
     c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
   const reachTxt=needsRange(it.t)&&!c.stun?(foeCanHit(it.style,c.fx,c.fz)||it.t==='toll'&&tollFar()&&dist()<=2?' <span class="bad">It can reach you.</span>':' <span class="dim">It must move to reach you.</span>'):'';
-  const sw=canHit('strike'),nb=brewCount(),ap=sw?approachTile('strike'):-1,apd=ap>=0?mdist(c.hx,c.hz,ap%W,(ap/W)|0):0;
+  const sw=canHit('strike'),nb=brewCount(),ap=sw?approachTile('strike'):-1,apd=ap>=0?mdist(c.hx,c.hz,kC(ap),kR(ap)):0;
   const acts=c.bag?Object.keys(BREW).filter(b=>BREW[b].fight&&S.brews[b]>0).map(b=>{const B=BREW[b],why=B.range?canHit(b):'';
       return `<button data-a="brew" data-v="${b}" class="w"${why?' disabled':''}><img class="ic" alt="" src="${url(B.icon)}"><span class="tx"><b>${B.name} ×${S.brews[b]}</b><small>${why?why+'. ':''}${b==='flask'?flaskDmg()+' fire damage, burns 2 turns':b==='net'?'Holds it still 2 turns, hits +3':b==='grit'?'Its next attack misses':''}</small></span></button>`;}).join('')
      +btn('potion','','Potion',S.potions+' left. Heals '+potHeal()+', puts out fire','',S.potions<1||S.hp>=S.maxHp&&!(c.pburn>0||c.webbed>0||c.pinned>0),'i_potion')+btn('bag','','Close satchel','','go',false,'i_back')
