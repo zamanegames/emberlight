@@ -330,7 +330,7 @@ function buildWorld(){
     m.userData={base:new THREE.Vector3(),lunge:0,flash:0,die:0,size,sh,white:0,sq:0,kb:new THREE.Vector3(),spr:name,wind:0,windR:5,tell:0};CARDS.push(m);return m;
   }
   const sites=NODES.map(n=>{
-    const m=card(n.id===0?'house':n.event?'wisp':EN[n.enemy].spr,!n.event&&n.id!==0&&spr(EN[n.enemy].spr).art===96?3:n.boss?2.7:n.id===0?1.7:n.event?1.1:1.55); // batch 08 demigods: 96 px frames, three tiles
+    const m=card(n.id===0?'house':n.event?'wisp':EN[n.enemy].spr,!n.event&&n.id!==0&&spr(EN[n.enemy].spr).art>=96?3:n.boss?2.7:n.id===0?1.7:n.event?1.1:1.55); // batch 08 demigods: 96 px frames, three tiles
     m.userData.base.copy(at(n.L,n.c,n.r));m.userData.home=m.userData.base.clone();m.userData.kind=n.event?'wisp':n.enemy||'house';m.userData.L=n.L;return m;});
   const chests=CHESTS.map(([L,c,r])=>{const m=card('chest',1);m.userData.base.copy(at(L,c,r));m.userData.kind='house';m.userData.L=L;return m;});
   const frags=FRAGS.map(([L,c,r])=>{const m=card('frag',1);m.userData.base.copy(at(L,c,r));m.userData.kind='wisp';m.userData.L=L;return m;});

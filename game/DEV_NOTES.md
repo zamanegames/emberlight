@@ -291,7 +291,7 @@ First delivery through the art list (`tools/dropart.py --apply`): `art-list.js`,
 px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the figures, the rest over them). One sheet, px/fx13.png, packed by `python3 fxatlas.py art/source/batch-13 px/fx13.png`; paste the printed table into FX13. A new effect: add the strip and its manifest line, pack again, and it plays for the event (or mark) of the same name. If the sheet fails to load, the older sparks and rings show.
 
 ## v0.59: Oruun's Bed in the main view
-- px.js drawGod(): god/oruun/stage1 to 4 by c.phase (frame time from the art list), one hurt frame per stage, glow on waking, sinks when he falls. can('oruun') needs the den, four stages and foe/oruun/idle; without them world.js falls back to V2.
+- (Gone since v0.71, see there.) px.js drawGod(): god/oruun/stage1 to 4 by c.phase (frame time from the art list), one hurt frame per stage, glow on waking, sinks when he falls. can('oruun') needs the den, four stages and foe/oruun/idle; without them world.js falls back to V2.
 - fitFight gives the last fight's picture the room Retreat leaves. frameDen steps back to 736 there.
 - art-load.js ICON_SHEET cuts icon-sheet into i_* icons (a single icon/<name> slot still wins).
 - dropart.py knows god/oruun, arena/oruun/den and icon-sheet, reads ChatGPT's preview pages (.html) too, and warns about pale leftover background. fxatlas.py SOURCE DELIVERY takes fx/ strips, packs them and rewrites FX13.
@@ -371,3 +371,10 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 
 - px.js, "batch 18": `weather()` (on the ground, under everything that stands) and `rain()` (over the night). Places and hours: `WXAT`. The sheet is `px/b18.png`, table `WX`. No rule reads any of it; none in fights.
 - `findCovers()` decides what fades (`FD`: thing to opacity), `shapeOf()` and `heroShape()` keep the drawn shapes, `drawFaint()` draws neighbours of equal faintness through one picture. A new tall thing in the back-to-front list needs type 0 to 4, or type 8 with an id and a foot point (`placeStand`).
+
+## v0.71: Oruun's Bed
+
+- px.js `drawBed()` (whirlpool `whirl()`, drifting stones, floor, sigil, flames) and `drawAura()` (shadow, light, ring). Stage colours: `BEDC`. From `arena/oruun/den` only the floor tiles are used. The whirlpool is worked out at half size, ten times a second.
+- `foe/oruun/*` are 144 px frames, enlarged from the 96 px drawings; those and the retired giant (`god/oruun/*`) are in `art/source/oruun-first/`.
+- He is tall: danger tiles behind him show faintly through him.
+- Next: art made for this (`docs/batch-19-order.md`).

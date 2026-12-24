@@ -222,21 +222,67 @@
        arena/<boss>/arch (optional) and arena/<boss>/<feature> (a strip of 32 px frames). Features without a drawing: lamps, pools and coals use the
        shared ones, upright things keep their older picture; flat ones (shaft, flag, rock) need a drawing or the arena stays 3D. */
     const SA={};if(!window.NOFX)for(const e of window.ART_LIST||[])if(e.slot.slice(0,6)==='arena/'||e.slot.slice(0,9)==='fx/dream-'){const i=new Image();i.onload=()=>{SA[e.slot.replace('arena/','')]=i;};i.src='px/slots/'+e.file;}
-    /* Oruun's Bed in this view (needs arena/oruun/den, god/oruun/stage1 to stage4 and foe/oruun/idle in the art list; until then the older V2 view in world.js
-       draws the last fight). The god rises behind the arena: each sheet is four 320x256 frames whose bottom edge is the waterline. */
-    const GOD={},GODY=2*32;if(!window.NOFX)for(const e of window.ART_LIST||[])if(e.slot.slice(0,10)==='god/oruun/'){const i=new Image();i.onload=()=>{GOD[e.slot.slice(10)]=i;};i.src='px/slots/'+e.file;}
+    /* Oruun's Bed (v0.71; the director, 24 Dec: one Oruun, not a small one with a giant behind him, and the best arena in the game). His stone bed floats over a
+       slowly turning whirlpool of dream; broken pieces of it drift round; a sigil in the floor wakes with him. BEDC: the colour of each stage. Needs arena/oruun/den
+       (only its floor is used) and foe/oruun/idle in the art list; without them the older V2 view in world.js draws the last fight. All looks: no rule reads this. */
     let godHurt=0,godDie=0,godPh=1,godMix=0;
-    const godReady=()=>[1,2,3,4].every(n=>GOD['stage'+n])&&!!(window.ART&&ART.anim.oruun&&ART.anim.oruun.idle);
-    function drawGod(x,y,t,dt){ // x,y: the plate's top left corner on screen; the plate's first two rows are open water
-      const w=ARENAS.oruun.rows[0].length*32,cx=x+w/2,by=y+GODY,ph=Math.max(1,Math.min(4,S.c&&S.c.phase||godPh));
-      if(ph!==godPh){godPh=ph;godMix=1;}godMix=Math.max(0,godMix-dt*1.4);godHurt=Math.max(0,godHurt-dt*3);if(godDie>0)godDie+=dt;
-      const sink=godDie>0?Math.min(256,godDie*godDie*230):0,bob=STILL?0:Math.round(Math.sin(t*.7)*2),im=godHurt>.35&&GOD.hurt?GOD.hurt:GOD['stage'+ph],f=im===GOD.hurt?ph-1:STILL?0:Math.floor(t*1000/((SLOT('god/oruun/stage'+ph)||{}).ms||300))%4;
-      for(let n=0;n<90;n++){const sx=hsh(n,1,3)*BW,sy=hsh(n,2,3)*(by+40),v=.35+.6*Math.abs(Math.sin(t*.8+n));g.fillStyle=`rgba(226,214,255,${v.toFixed(2)})`;g.fillRect(Math.round(sx),Math.round(sy),n%9?1:2,n%9?1:2);}
-      return ()=>{g.save();g.beginPath();g.rect(0,0,BW,by);g.clip();
-        g.globalCompositeOperation='lighter';glow(g,cx,by-90+sink*.6,170,godMix>0?'255,120,230':'150,70,220',.3+.05*Math.sin(t*1.6)+godMix*.35);g.globalCompositeOperation='source-over';
-        g.drawImage(im,f*320,0,320,256,Math.round(cx-160),Math.round(by-256+bob+sink),320,256);g.restore();
-        for(let n=0;n<16;n++){const u=(t*(5+n%5)+n*31)%200,o=cx-100+u;g.fillStyle=`rgba(${n%2?'240,170,255':'150,120,240'},${(.55*Math.sin(u/200*Math.PI)).toFixed(2)})`;g.fillRect(Math.round(o),Math.round(by-2+n%4*2),7+n%4*4,1);}
-        const F=fpos();if(!(godDie>0)){g.globalCompositeOperation='lighter';glow(g,F[0]-camX,F[1]-46-camY,74,'190,130,255',.42+.06*Math.sin(t*2));glow(g,H.x-camX,H.y-22-camY,60,'255,180,110',.3);g.globalCompositeOperation='source-over';}};} // his walking dream shape and the hero stand in their own light
+    const godReady=()=>!!(window.ART&&ART.anim.oruun&&ART.anim.oruun.idle);
+    const BEDC=[null,[168,104,255],[255,186,84],[84,206,236],[255,84,62]],bedC_=[168,104,255]; // sleeper, blade, storm, burning glass; bedC_ eases from one to the next
+    const col_=(a,k=1)=>`rgba(${bedC_.map(v=>Math.round(Math.min(255,v*k))).join(',')},${Math.max(0,Math.min(1,a)).toFixed(3)})`,rgb_=()=>bedC_.map(Math.round).join(',');
+    const BR=()=>ARENAS.oruun.rows,bedAt=(c,r)=>{const q=(BR()[r]||'')[c];return !!q&&q!=='~'&&q!==' ';};
+    let bedPlate=null,bedSig=null,VX=null;
+    function buildBed(){const w=BR()[0].length*32,h=BR().length*32+40,[c,x]=mk(w,h),src=SA['oruun/den'];
+      for(let r=0;r<BR().length;r++)for(let q=0;q<BR()[0].length;q++){if(!bedAt(q,r)||bedAt(q,r+1))continue; // the broken underside: stone columns of uneven length, darker the deeper
+        for(let i=0;i<32;i+=4){const n=14+Math.floor(hsh(q*8+i/4,r,110)*22);for(let j=0;j<n;j+=2){const v=1-j/n,e=hsh(q*8+i/4,r*20+j,111);x.fillStyle=e>.93?`rgba(190,120,255,${(.75*v).toFixed(2)})`:`rgba(${Math.round(20+42*v+8*e)},${Math.round(14+28*v+6*e)},${Math.round(34+58*v+8*e)},${j>n-6?.75:1})`;x.fillRect(q*32+i,(r+1)*32+j,4,2);}}}
+      for(let r=0;r<BR().length;r++)for(let q=0;q<BR()[0].length;q++)if(bedAt(q,r))x.drawImage(src,q*32,r*32,32,32,q*32,r*32,32,32);
+      bedPlate=c;
+      // the sigil: two rings, twelve marks (his children), a star; drawn white, coloured when used
+      const [s,y]=mk(224,224);y.fillStyle='#fff';const dot=(a,R,z)=>y.fillRect(Math.round(112+Math.cos(a)*R-z/2),Math.round(112+Math.sin(a)*R-z/2),z,z);
+      for(let a=0;a<6.284;a+=.005){dot(a,104,2);dot(a,88,1);dot(a,40,1);dot(a,36,1);}
+      for(let n=0;n<12;n++){const a=n*Math.PI/6-Math.PI/2;for(let R=88;R<104;R+=1)dot(a,R,1);const cx=112+Math.cos(a+Math.PI/12)*96,cy=112+Math.sin(a+Math.PI/12)*96;for(let k=-4;k<=4;k++)y.fillRect(Math.round(cx-(4-Math.abs(k))/1.4),Math.round(cy+k),Math.max(1,Math.round((4-Math.abs(k))*1.4)),1);
+        const b=(n+5)*Math.PI/6-Math.PI/2;for(let k=0;k<=1;k+=.004)y.fillRect(Math.round(112+(Math.cos(a)*(1-k)+Math.cos(b)*k)*87),Math.round(112+(Math.sin(a)*(1-k)+Math.sin(b)*k)*87),1,1);}
+      bedSig=[s,y];}
+    const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+    /* the whirlpool: worked out at half size, ten times a second, in eight steps of colour */
+    function whirl(x,y,t){const FW=400,FH=360;if(!VX){const A=new Float32Array(FW*FH),R=new Float32Array(FW*FH);for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){const dx=(i-FW/2)*2,dy=(j-FH/2)*2*1.35,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx),k=j*FW+i;
+          A[k]=3*a+7.5*Math.log(r+30);R[k]=r;}
+        const [c,q]=mk(FW,FH);VX={A,R,c,q,id:q.createImageData(FW,FH),at:-9,x0:0,y0:0};}
+      const w=BR()[0].length*32,X0=x+w/2-FW,Y0=y+176-FH,i0=Math.max(0,Math.floor(-X0/2)),i1=Math.min(FW,Math.ceil((BW-X0)/2)),j0=Math.max(0,Math.floor(-Y0/2)),j1=Math.min(FH,Math.ceil((BH-Y0)/2));
+      if(t-VX.at>=.1||t<VX.at||VX.x0!==i0||VX.y0!==j0){VX.at=t;VX.x0=i0;VX.y0=j0;const D=VX.id.data,{A,R}=VX,T_=STILL?0:t*(.55+.22*godPh),lift=1+godMix*.9-(godDie>0?Math.min(.8,godDie*.5):0),P=[];
+        for(let n=0;n<8;n++){const v=n/7,h=v*v*.62*lift;P.push([Math.min(255,8+26*v+bedC_[0]*h),Math.min(255,5+14*v+bedC_[1]*h),Math.min(255,20+60*v+bedC_[2]*h)]);}
+        for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){const k=j*FW+i,r=R[k],a=A[k],s=.5+.5*Math.sin(a+T_),s2=.5+.5*Math.sin(a*2.37+r*.05-T_*.6),f=r<150?r/150:Math.max(.12,1-(r-150)/420);
+          let n=(s*s*.75+s2*.25)*f*7.4+(BAYER[(j&3)*4+(i&3)]/16-.5);n=n<0?0:n>7?7:n|0;const p=P[n],o=k*4;D[o]=p[0];D[o+1]=p[1];D[o+2]=p[2];D[o+3]=255;}
+        VX.q.putImageData(VX.id,0,0,i0,j0,Math.max(0,i1-i0),Math.max(0,j1-j0));}
+      g.drawImage(VX.c,Math.round(X0),Math.round(Y0),FW*2,FH*2);}
+    const DRIFT=[[-228,-70,30],[226,-92,26],[-196,96,22],[204,88,30],[-120,-150,20],[132,-152,24],[-252,20,18],[252,8,20],[-60,166,20],[92,168,16]];
+    function drawBed(x,y,t,dt){const w=BR()[0].length*32,cx=x+w/2,cy=y+176,ph=Math.max(1,Math.min(4,S.c&&S.c.phase||godPh));if(!bedPlate)buildBed();
+      if(ph!==godPh){godPh=ph;godMix=1;}godMix=Math.max(0,godMix-dt*.9);godHurt=Math.max(0,godHurt-dt*3);if(godDie>0)godDie+=dt;
+      for(let i=0;i<3;i++)bedC_[i]+=(BEDC[ph][i]-bedC_[i])*(STILL?1:Math.min(1,dt*2.5));
+      whirl(x,y,t);
+      // sparks drawn in along the arms
+      for(let n=0;n<80;n++){const u=STILL?hsh(n,1,113):mod(t*(.03+.03*hsh(n,1,112))+hsh(n,1,113),1),r=400*(1-u)+40,a=hsh(n,2,112)*6.28+(STILL?0:t*.12)+2.5*Math.log(400/(r));g.fillStyle=n%4?`rgba(236,224,255,${(.25+.6*u).toFixed(2)})`:col_(.5+.5*u,1.2);const z=n%7?1:2;g.fillRect(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*.74),z,z);}
+      const bob=STILL?0:Math.sin(t*.8);
+      DRIFT.slice(0,4+ph*2-(ph===4?2:0)).forEach(([dx,dy,s],n)=>{const b=STILL?0:Math.sin(t*(.5+.1*(n%4))+n*1.9)*4-godMix*10,X=Math.round(cx+dx-s/2),Y=Math.round(cy+dy-s/2+b),q=4+n%7;
+        for(let i=0;i<s;i+=4){const l=5+Math.floor(hsh(n,i,114)*10);g.fillStyle='#2a1c40';g.fillRect(X+i,Y+s*.62|0,4,l);g.fillStyle='rgba(20,12,32,.8)';g.fillRect(X+i,(Y+s*.62|0)+l-3,4,3);}
+        g.drawImage(bedPlate,q*32+2,4*32+2,s,Math.round(s*.62),X,Y,s,Math.round(s*.62));g.fillStyle='rgba(190,150,255,.5)';g.fillRect(X,Y,s,1);});
+      // the bed, with a rim of light where it breaks off
+      g.globalCompositeOperation='lighter';glow(g,cx,cy+30,250,rgb_(),.3+.05*bob+godMix*.4);g.globalCompositeOperation='source-over';
+      g.drawImage(bedPlate,x,y);
+      g.fillStyle=col_(.55+.2*bob+godMix*.4,1.1);for(let r=0;r<BR().length;r++)for(let c=0;c<BR()[0].length;c++){if(!bedAt(c,r))continue;const X=x+c*32,Y=y+r*32;if(!bedAt(c,r-1))g.fillRect(X,Y,32,1);if(!bedAt(c,r+1))g.fillRect(X,Y+31,32,1);if(!bedAt(c-1,r))g.fillRect(X,Y,1,32);if(!bedAt(c+1,r))g.fillRect(X+31,Y,1,32);}
+      // the sigil, brighter with every stage
+      const [sc,sy]=bedSig;sy.globalCompositeOperation='source-in';sy.fillStyle=`rgb(${rgb_()})`;sy.fillRect(0,0,224,224);sy.globalCompositeOperation='source-over';
+      g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,Math.min(.95,(.16+.07*ph)*(1+.25*bob)+godMix*.6-(godDie>0?godDie*.5:0)));g.drawImage(sc,Math.round(cx-112),Math.round(cy-112));g.globalAlpha=1;
+      // a dream flame on each of the six pillars
+      for(let r=0;r<BR().length;r++)for(let c=0;c<BR()[0].length;c++)if(BR()[r][c]==='c'){const X=x+c*32+16,Y=y+r*32+5;glow(g,X,Y-6,46,rgb_(),.5+.1*Math.sin(t*7+c));if(godDie>1)continue;for(let i=0;i<7;i++){const h=STILL?8+(i%3)*3:Math.round((5+7*Math.abs(Math.sin(t*6+i*1.7+c)))*(1-Math.abs(i-3)/4.2)+3);g.fillStyle=col_(.75,1.1);g.fillRect(X-7+i*2,Y-h,2,h);if(i>1&&i<5){g.fillStyle='rgba(255,246,255,.8)';g.fillRect(X-7+i*2,Y-(h>>1),2,h>>1);}}}
+      g.globalCompositeOperation='source-over';}
+    /* light behind him and a slow ring of twelve marks round his head, one more lit with each blow he takes; under his figure, over the floor */
+    let ringA=1;function drawAura(t){const F=fpos(),X=Math.round(F[0]-camX),Y=Math.round(F[1]-camY),h=foeTall(),fade=godDie>0?Math.max(0,1-godDie*1.5):1;if(!fade)return;
+      g.fillStyle=`rgba(6,2,14,${(.55*fade).toFixed(2)})`;g.beginPath();g.ellipse(X,Y,h*.33,h*.09,0,0,7);g.fill();
+      g.globalCompositeOperation='lighter';glow(g,X,Y-h*.5,h*.85,rgb_(),(.4+.07*Math.sin(t*2)+godMix*.5+godHurt*.3)*fade);
+      const hx=foeMesh()&&foeMesh().scale.x<0?-7:7,R=h*.25,hy=Y-h*.715,lit=S.c?Math.ceil(12*(1-S.c.hp/S.c.maxHp)):0,turn=STILL?0:t*.25,am=foeMesh(),act_=am&&am.userData.act;if(!act_)ringA=Math.min(1,ringA+.06);else ringA=Math.max(0,ringA-.2);const rf=fade*ringA; // it goes out while he lunges or reels
+      for(let a=0;a<6.283;a+=.03){g.fillStyle=`rgba(214,150,84,${(.55*rf).toFixed(2)})`;g.fillRect(Math.round(X+hx+Math.cos(a)*R),Math.round(hy+Math.sin(a)*R),1,1);}
+      for(let n=0;n<12;n++){const a=n*Math.PI/6+turn,on=n<lit,x=Math.round(X+hx+Math.cos(a)*(R+3)),y=Math.round(hy+Math.sin(a)*(R+3));g.fillStyle=on?col_(rf,1.3):`rgba(150,104,70,${(.8*rf).toFixed(2)})`;g.fillRect(x-1,y-1,3,3);if(on)glow(g,x,y,8,rgb_(),.6*rf);}
+      glow(g,H.x-camX,H.y-22-camY,60,'255,180,110',.28);g.globalCompositeOperation='source-over';}
     const FLATK=['pool','coals','shaft','flag','rock'];
     const isDemi=k=>!!(B9ARENA[k]||SA[k+'/den']);
     function featOf(k,f){const i=SA[k+'/'+f],e=i&&SLOT('arena/'+k+'/'+f);if(i)return {i,ms:e&&e.ms||130};const a=B9FEAT[f];return a&&B9[a[0]]?{i:B9[a[0]],ms:a[1]}:null;}
@@ -310,7 +356,7 @@
       for(const f of F){const im=!f.used&&B7[FEATART[f.k]];if(!im)continue;strip(im,STILL?0:Math.floor(t/.14)%(im.width/32),f.c*TS-camX,f.r*TS-camY);}}
     /* the den: one painted plate 15x10 tiles at map cell 9,11, the arch over its north wall and two braziers */
     function drawDen(key,t,dt){const X=9*TS-camX,Y=11*TS-camY,fl=B7.flame;
-      if(SA[key+'/den']){const A=ARENAS[key],w=A.rows[0].length,x=(16-(w>>1))*TS-camX,y=(16-(A.rows.length>>1))*TS-camY,a=SA[key+'/arch']||B9[key+'-arch'];const god=key==='oruun'?drawGod(x,y,t,dt||0):null;g.drawImage(SA[key+'/den'],x,y);if(god)god();if(a)g.drawImage(a,Math.round(x+w*16-a.width/2),y-32);return;}
+      if(SA[key+'/den']){const A=ARENAS[key],w=A.rows[0].length,x=(16-(w>>1))*TS-camX,y=(16-(A.rows.length>>1))*TS-camY,a=SA[key+'/arch']||B9[key+'-arch'];if(key==='oruun'){drawBed(x,y,t,dt||0);return;}g.drawImage(SA[key+'/den'],x,y);if(a)g.drawImage(a,Math.round(x+w*16-a.width/2),y-32);return;}
       if(B9ARENA[key]){g.drawImage(B9[key+'-den'],X,Y);g.drawImage(B9[key+'-arch'],X+208,Y-32);return;}
       g.drawImage(B7[key+'-den'],X,Y);g.drawImage(B7[key+'-arch'],X+208,Y-32);
       for(const col of [4,10])strip(fl,STILL?0:Math.floor(t/.12)%(fl.width/32),X+col*TS,Y);}
@@ -587,7 +633,7 @@
       if(clock-insetT>.25||clock<insetT){insetT=clock;const v=$('view').getBoundingClientRect(),a=$('foebar').getBoundingClientRect(),b=$('fmove').getBoundingClientRect();
         inset=[a.height?Math.max(0,a.bottom-v.top):0,b.height?Math.max(0,v.bottom-b.top):0];}
       const im=F.material.map&&F.material.map.image,k=F.userData.size>=2.2?2:F.userData.size>=1.45?1.5:1,fh=(im&&im.art||32*k)*1.04,fy=(F.userData.base.z+.1)*TS,hy=(hu.base.z+.1)*TS;
-      const god=S.L==='A_oruun',top=Math.min(fy-fh,hy-54,god?(16-(ARENAS.oruun.rows.length>>1))*TS+GODY-196:1e9)-3,bot=Math.max(fy,hy)+7+(S.c&&(S.c.omen&&S.c.omen.k!=='pillar'||S.c.fires&&S.c.fires.length)?28:0),clear=Math.max(90,vh-inset[0]-inset[1]);
+      const top=Math.min(fy-fh,hy-54)-3,bot=Math.max(fy,hy)+7+(S.c&&(S.c.omen&&S.c.omen.k!=='pillar'||S.c.fires&&S.c.fires.length)?28:0),clear=Math.max(90,vh-inset[0]-inset[1]);
       const want=Math.max(416,Math.min(736,Math.ceil((bot-top)*vw/clear/32)*32));if(!denW||want>denW||denW-want>=64)denW=want;
       const s=denW/vw;return {nw:denW,y:(top+bot)/2-(inset[0]+clear/2)*s};}
     let lastHX=null,lastHY=null,clock=0,lastKey=null;
@@ -626,7 +672,7 @@
       // the dream
       if(surf&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
       // a fight: the ground outside the arena sinks into shadow (the 3D stage mesh), then move and danger tiles (the overlay mesh)
-      if(stage.visible&&stGeo.attributes.position){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;if(den&&S.c&&S.c.feat&&S.c.feat.some(f=>f.c===Math.floor(p[i])&&f.r===Math.floor(p[i+2])))continue;g.fillStyle=den?(dk?'rgba(4,2,10,.3)':'rgba(10,6,20,.12)'):dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
+      if(stage.visible&&stGeo.attributes.position&&S.L!=='A_oruun'){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;if(den&&S.c&&S.c.feat&&S.c.feat.some(f=>f.c===Math.floor(p[i])&&f.r===Math.floor(p[i+2])))continue;g.fillStyle=den?(dk?'rgba(4,2,10,.3)':'rgba(10,6,20,.12)'):dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
       if(!surf&&ov.visible&&ovGeo.attributes.position)drawMarks();
       else if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
         const k=i/3,rr=cl[k*3]*255|0,gg=cl[k*3+1]*255|0,bb=cl[k*3+2]*255|0;g.fillStyle=`rgba(${rr},${gg},${bb},.13)`;g.fillRect(x0+2,y0+2,x1-x0-4,y2-y0-4);g.fillStyle=`rgba(${rr},${gg},${bb},${(.8*pulse).toFixed(2)})`;const w_=x1-x0,h_=y2-y0;for(const[a,b,cw,ch]of[[2,2,6,1],[2,2,1,6],[w_-8,2,6,1],[w_-3,2,1,6],[2,h_-3,6,1],[2,h_-8,1,6],[w_-8,h_-3,6,1],[w_-3,h_-8,1,6]])g.fillRect(x0+a,y0+b,cw,ch);}}
@@ -637,6 +683,7 @@
       const goal=!fight&&S.screen==='map'?nextGoal():null;
       if(goal&&goal.L===S.L){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
       NK=Math.max(0,Math.min(1,(.95-light())/.5));
+      if(fight&&F&&S.L==='A_oruun')drawAura(t);
       // back to front
       const L=[];
       if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
@@ -653,6 +700,8 @@
       L.sort((a,b)=>a[0]-b[0]);
       if(surf)findCovers(L,t,dt,hu);else{FD.clear();ghostHero=true;}
       for(let i=0;i<L.length;i++){const e=L[i];if(e[1]===9)heroDraw(t,dt,hu);else if(FD.size&&(e[1]!==8||e[3])&&FD.has(itemKey(e)))i=drawFaint(L,i,t);else{const o=e[1]===1&&fight&&F&&e[2]!==F&&near(e[2],F);if(o)g.globalAlpha=.28;drawItem(e,t);if(o)g.globalAlpha=1;}}
+      if(fight&&F&&S.L==='A_oruun'&&S.c&&S.c.omen&&ov.visible&&ovGeo.attributes.position){ // he is tall: the danger behind him shows faintly through him
+        if(!fb||fb.width!==BW||fb.height!==BH)[fb,fbg]=mk(BW,BH);inBuffer(fbg,0,0,()=>drawMarks());const f=fpos(),h=foeTall();g.save();g.beginPath();g.rect(f[0]-camX-h*.45,f[1]-camY-h,h*.9,h-30);g.clip();g.globalAlpha=.5;g.drawImage(fb,0,0);g.restore();}
       if(fight&&S.L==='A_oruun')drawBolts(dt);
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;

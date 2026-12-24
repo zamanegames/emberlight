@@ -42,7 +42,6 @@ def slots(G):
         S['arena/'+s]=(f'arena {s}: a change during the fight (px.js LOOKS)',lambda w,k,h=h:(w,k)==(128,h),f'128x{h}, four 32 px wide frames')
     for s in ('quiet-star','bell-shadow','dream-thorns','dream-water','glass-crack','ground-fire'):S['arena/oruun/'+s]=(f'floor of the last fight: {s} (px.js drawWeave, drawFeats)',lambda w,h:(w,h)==(128,32),'128x32, four 32x32 frames, loop')
     for s,z,t in (('dream-bolt',(256,128),'four 64x128 frames, foot at the bottom middle'),('dream-bell',(256,64),'four 64x64 frames, foot at the bottom middle')):S['fx/'+s]=(f'last fight, played once: {s} (px.js drawOnce)',lambda w,h,z=z:(w,h)==z,f'{z[0]}x{z[1]}, {t}')
-    for i in ('stage1','stage2','stage3','stage4','hurt'):S[f'god/oruun/{i}']=(f'Oruun rising out of his lake: {i}',lambda w,h:(w,h)==(1280,256),'1280x256, four 320x256 frames, bottom edge = the waterline')
     S['icon-sheet']=('32 icons in one sheet (names: ICON_SHEET in art-load.js)',lambda w,h:(w,h)==(256,128),'256x128, 32x32 cells, 8 columns')
     return S
 # any other drawing already in the game: art/<name>, b5/<name> ... b9/<name> (same name, same size) and icon/<sprite>

@@ -236,4 +236,11 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** batch 18, weather at the quiet places and a hero who stays in sight (v0.70).
 - **Progress / outcome:** all in (`art/batch-18-integration.md`). ChatGPT used the number 18 for this, so Claude's order for small map demigods became `docs/small-demigods-order.md`.
 - **Questions / blockers:** a real phone check.
-- **Next:** Oruun's arena: the director does not like the giant shape behind it.
+- **Next:** Oruun's arena.
+
+## 2026-12-24, night (2)
+
+- **Focus / task:** Oruun's arena (v0.71). The director: the giant behind the arena must go, he is the toughest boss, his arena has to be the best.
+- **Progress / outcome:** one Oruun, larger, on a bed floating over a whirlpool that changes colour with his four stages.
+- **Questions / blockers:** a real phone check.
+- **Next:** batch 19, art made for this fight (`docs/batch-19-order.md`), then the small map demigods.

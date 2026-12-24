@@ -4,7 +4,7 @@
 
 You are the art department of the phone game Oruun Sleeps: Emberlight. This one file holds everything you need. If the director sends it to you, it is approved: please draw it.
 
-**Batch 17 is in the game (v0.69), all 12 pictures, every size right on the first try. Thank you.** What became of it: `art/batch-17-integration.md` in the public repository github.com/zamanegames/emberlight.
+**This is batch 20.** The public repository: github.com/zamanegames/emberlight.
 
 **Now: draw the 12 small demigods and the 3 single pieces below, and deliver one JSON file** as section 4 says.
 
@@ -51,7 +51,7 @@ Oruun himself stays as he is.
 
 ## 4. How to deliver
 
-**One JSON file, nothing else:** `{ "batch": 18, "message_to_claude": "...", "assets": [ { "name": "b18.png", "base64": "...", "sha256": "...", "sprites": [ ... ] } ], "preview": { "base64": "...", "reference_only": true } }`
+**One JSON file, nothing else:** `{ "batch": 20, "message_to_claude": "...", "assets": [ { "name": "b20.png", "base64": "...", "sha256": "...", "sprites": [ ... ] } ], "preview": { "base64": "...", "reference_only": true } }`
 
 - One PNG sheet, at most 1024 px wide. Each sprite: slot, x, y, width, height, frames, frame_ms, still_frame (the one to show when the player has reduced motion).
 - True pixel art, no upscaling, light from the top left, transparent background with clean edges, no baked glow or ground shadow (the game adds both), no text.

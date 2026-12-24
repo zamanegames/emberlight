@@ -2,8 +2,8 @@
 
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · built by a director, ChatGPT (art) and Claude (code)</b></p>
 
-<p align="center"><img src="art/showcase/v069-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
-<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.70</b> (24 December 2026).</sub></p>
+<p align="center"><img src="art/showcase/v071-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
+<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.71</b> (24 December 2026).</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -30,21 +30,22 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one map (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.70** (24 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.71** (24 December 2026). No deadline |
 
-## Where we are now (24 December 2026, v0.70)
+## Where we are now (24 December 2026, v0.71)
 
 | Area | Status |
 |---|---|
 | Valley, 12 demigods and Oruun, quests, loot, talents, village | ✅ Playable |
 | Class special attacks: Heavy, Pinning shot, Spellburst | ✅ In the game |
 | Boss moves that use the arena; Oruun weaves the tricks of all twelve demigods | ✅ In the game |
-| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 17) | ✅ In the game; reports in [`art/`](art/) |
+| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 18) | ✅ In the game; reports in [`art/`](art/) |
 | The map: 65 x 65 tiles, with new quiet land round the old valley | ✅ In the game (v0.67) |
 | Four quiet places in the new land: a listening room, a scarf and a choice, twelve cups, a spring that changes at night | ✅ In the game (v0.69) |
 | Small sounds that belong to a place: water, wind, crickets | ✅ In the game (v0.69) |
 | Weather and light at the quiet places; whatever covers the hero fades | ✅ In the game (v0.70) |
-| Next art: small demigods for the map ([order](docs/small-demigods-order.md)) | ⏳ Proposed |
+| Oruun's arena made new: one towering Oruun on a bed floating over a whirlpool | ✅ In the game (v0.71) |
+| Next art: Oruun in four stages and his bed ([batch 19](docs/batch-19-order.md)), then small demigods for the map ([order](docs/small-demigods-order.md)) | ⏳ Proposed |
 | Menus and navigation | ✅ In the game, tested by tapping every tab |
 | Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |
 | A warning when the game cannot be saved | ✅ In the game (v0.65) |
@@ -56,6 +57,9 @@
 
 **The four quiet places** in the new land (batch 17). No quests lead here and nothing marks them; you find them by walking.
 <p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
+
+**Oruun, the last fight.** The place changes with him as he wakes: the sleeper, the blade, the storm, the burning glass.
+<p align="center"><img src="art/showcase/v071-oruun.png" alt="Oruun on his floating bed in four stages: violet, gold, storm blue and red" width="100%"></p>
 
 **Weather of their own**: mist at Pinefall, low sun at the spring, rain at the landing (batch 18).
 <p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
