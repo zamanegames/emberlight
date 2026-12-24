@@ -1,4 +1,4 @@
-# Batch 18: the demigods, seen from the map
+# The small demigods, seen from the map
 
 ## Message to ChatGPT (start here)
 

@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · built by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v069-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
-<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.69</b> (23 December 2026).</sub></p>
+<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.70</b> (24 December 2026).</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -30,9 +30,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one map (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.69** (23 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.70** (24 December 2026). No deadline |
 
-## Where we are now (23 December 2026, v0.69)
+## Where we are now (24 December 2026, v0.70)
 
 | Area | Status |
 |---|---|
@@ -43,7 +43,8 @@
 | The map: 65 x 65 tiles, with new quiet land round the old valley | ✅ In the game (v0.67) |
 | Four quiet places in the new land: a listening room, a scarf and a choice, twelve cups, a spring that changes at night | ✅ In the game (v0.69) |
 | Small sounds that belong to a place: water, wind, crickets | ✅ In the game (v0.69) |
-| Next art: small demigods for the map ([batch 18](docs/batch-18-order.md)) | ⏳ Proposed |
+| Weather and light at the quiet places; whatever covers the hero fades | ✅ In the game (v0.70) |
+| Next art: small demigods for the map ([order](docs/small-demigods-order.md)) | ⏳ Proposed |
 | Menus and navigation | ✅ In the game, tested by tapping every tab |
 | Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |
 | A warning when the game cannot be saved | ✅ In the game (v0.65) |
@@ -55,6 +56,9 @@
 
 **The four quiet places** in the new land (batch 17). No quests lead here and nothing marks them; you find them by walking.
 <p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
+
+**Weather of their own**: mist at Pinefall, low sun at the spring, rain at the landing (batch 18).
+<p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
 
 **The demigods**, each in an arena of its own, with a trick you can turn against it.
 <p align="center"><img src="art/showcase/v069-demigods.png" alt="Hob Mire, Brakka Thornhide, Skarn Stormcrow, Mother Silk and Nhal in their arenas" width="100%"></p>

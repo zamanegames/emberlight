@@ -2,9 +2,9 @@
 
 The Game Master keeps this page up to date. The art department draws from it; the art assistant (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Next: batch 18, the demigods seen from the map
+## Next: small demigods, the demigods seen from the map
 
-Everything is in one file: [`batch-18-order.md`](batch-18-order.md). It is approved when the director sends it to the art department.
+Everything is in one file: [`small-demigods-order.md`](small-demigods-order.md). It is approved when the director sends it to the art department.
 
 Done before it: batch 16, the 65 x 65 map ([report](../art/batch-16-integration.md)), and batch 17, the four quiet places ([report](../art/batch-17-integration.md)).
 

@@ -229,4 +229,11 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** batch 17, the four quiet places (v0.69).
 - **Progress / outcome:** all 12 pictures and the four stories are in the game (`art/batch-17-integration.md`). README with fresh pictures. 49 small pictures packed into one sheet.
 - **Questions / blockers:** a real phone check, the new sounds included.
-- **Next:** batch 18, small demigods for the map (`docs/batch-18-order.md`), if the director agrees.
+- **Next:** batch 18, small demigods for the map (`docs/small-demigods-order.md`), if the director agrees.
+
+## 2026-12-24, night
+
+- **Focus / task:** batch 18, weather at the quiet places and a hero who stays in sight (v0.70).
+- **Progress / outcome:** all in (`art/batch-18-integration.md`). ChatGPT used the number 18 for this, so Claude's order for small map demigods became `docs/small-demigods-order.md`.
+- **Questions / blockers:** a real phone check.
+- **Next:** Oruun's arena: the director does not like the giant shape behind it.

@@ -366,3 +366,8 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - Place sounds: `placeSound` and `pl_*` in head.js (effects; the music is untouched).
 - `placecheck.py` is part of `check.sh`. `showcase.py OUTDIR` takes the README's pictures. `standin.py` lists stand-in art still seen on the map.
 - **File limit:** 49 small pictures of `px/b6/` now travel as one sheet, `px/b6-small.png` (`packb6.py`; table `B6AT` in px.js). The single files stay in the repository but are no longer in the live game. That is on purpose.
+
+## v0.70: weather and the hidden hero (batch 18)
+
+- px.js, "batch 18": `weather()` (on the ground, under everything that stands) and `rain()` (over the night). Places and hours: `WXAT`. The sheet is `px/b18.png`, table `WX`. No rule reads any of it; none in fights.
+- `findCovers()` decides what fades (`FD`: thing to opacity), `shapeOf()` and `heroShape()` keep the drawn shapes, `drawFaint()` draws neighbours of equal faintness through one picture. A new tall thing in the back-to-front list needs type 0 to 4, or type 8 with an id and a foot point (`placeStand`).

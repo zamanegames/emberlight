@@ -1,0 +1,218 @@
+{
+ "batch": 18,
+ "revision": 2,
+ "assets": [
+  {
+   "name": "b18.png",
+   "bytes": 47438,
+   "sha256": "ef682312ccad358c638d3d63b23d6cde68aba8610a0697675a9bc31fe6c98e67",
+   "width": 420,
+   "height": 256,
+   "sprites": [
+    {
+     "slot": "weather/mist-0",
+     "x": 0,
+     "y": 0,
+     "width": 420,
+     "height": 48,
+     "frames": 1,
+     "frame_ms": 0,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/mist-1",
+     "x": 0,
+     "y": 48,
+     "width": 420,
+     "height": 48,
+     "frames": 1,
+     "frame_ms": 0,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/mist-2",
+     "x": 0,
+     "y": 96,
+     "width": 420,
+     "height": 48,
+     "frames": 1,
+     "frame_ms": 0,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/mist-3",
+     "x": 0,
+     "y": 144,
+     "width": 420,
+     "height": 48,
+     "frames": 1,
+     "frame_ms": 0,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/rain",
+     "x": 0,
+     "y": 192,
+     "width": 8,
+     "height": 12,
+     "frames": 4,
+     "frame_ms": 0,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/ring",
+     "x": 32,
+     "y": 192,
+     "width": 16,
+     "height": 8,
+     "frames": 6,
+     "frame_ms": 90,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/leaf",
+     "x": 128,
+     "y": 192,
+     "width": 8,
+     "height": 8,
+     "frames": 6,
+     "frame_ms": 140,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/reflection",
+     "x": 176,
+     "y": 192,
+     "width": 24,
+     "height": 48,
+     "frames": 8,
+     "frame_ms": 155,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/spray",
+     "x": 0,
+     "y": 208,
+     "width": 32,
+     "height": 24,
+     "frames": 8,
+     "frame_ms": 105,
+     "anchor": "centre"
+    },
+    {
+     "slot": "weather/sun-fleck",
+     "x": 0,
+     "y": 240,
+     "width": 8,
+     "height": 8,
+     "frames": 6,
+     "frame_ms": 130,
+     "anchor": "centre"
+    }
+   ]
+  }
+ ],
+ "integration": {
+  "units": "Signed game tile [column,row], 32 px. Existing anchor wins if Batch 17 moved it. No atlas offsets.",
+  "regions": [
+   {
+    "id": "pinefall",
+    "tile": [
+     16,
+     -3
+    ],
+    "peak": "dawn",
+    "slots": [
+     "weather/mist-0",
+     "weather/mist-1",
+     "weather/mist-2",
+     "weather/spray"
+    ],
+    "guard": "Hide spray while waterfall parts. Keep the rock mark clear."
+   },
+   {
+    "id": "spring",
+    "tile": [
+     15,
+     36
+    ],
+    "peak": "late daylight",
+    "slots": [
+     "weather/leaf",
+     "weather/sun-fleck"
+    ],
+    "guard": "Remove sunlight and glints before the night story surface."
+   },
+   {
+    "id": "landing",
+    "tile": [
+     -15,
+     13
+    ],
+    "peak": "night",
+    "slots": [
+     "weather/rain",
+     "weather/ring",
+     "weather/reflection",
+     "weather/mist-3"
+    ],
+    "guard": "Only lit lamps reflect. Use visible water, exclude docks and clue art."
+   },
+   {
+    "id": "court",
+    "tile": [
+     45,
+     7
+    ],
+    "peak": "all",
+    "slots": [],
+    "guard": "No added FX. Preserve cup lights and face reveal."
+   }
+  ],
+  "cues": {
+   "precedence": [
+    "existing fog of war and discovery rules",
+    "Batch 17 active story visuals",
+    "character and target readability",
+    "local atmospheric treatment"
+   ],
+   "weight": "u=clamp((distanceInTiles-4)/5,0,1). Weight=1-u*u*(3-2*u). At 4, 6.5 and 9 tiles expect 1, 0.5 and 0 respectively before time scaling. Ease with elapsed seconds, snap on map load. Never carry old weather across a scene change.",
+   "timing": "Use existing visual clock. Index=floor((elapsed_ms+stable_offset_ms)/frame_ms)%frames for loops only. Ring ends after 540 ms and waits for next drop. Rain selects one of four shapes per drop. Mist variants are separate bands. No division by zero.",
+   "still": "Keep B immediate, static lighting, fixed mist, lit reflection frame 0. Suppress spray, falling rain, rings, drifting leaves, motes and glints.",
+   "layering": "Do not overwrite existing light(), grade or Stir. Do not add a new animation timer. Keep UI, story cards and the minimap outside the grade."
+  },
+  "acceptance_examples": [
+   [
+    "Tree behind hero in draw order with opaque overlap",
+    "Tree at 25%, hero drawn once, equipped weapon remains legible."
+   ],
+   [
+    "Hero in front or only transparent corners overlap",
+    "No new fade. Return to baseline."
+   ],
+   [
+    "Two intersecting crowns over hero",
+    "One grouped 25% composite for contiguous hits. No third tree or entire forest fade."
+   ],
+   [
+    "Landing at night, lamp off then lit",
+    "No amber reflection until lit. Footprints remain readable."
+   ],
+   [
+    "Spring switches to night",
+    "No golden glints over story water."
+   ],
+   [
+    "Pinefall cascade opens",
+    "No second waterfall and no spray across opening."
+   ]
+  ],
+  "fallback": {
+   "missing_image": "Skip atlas effects, preserve ordinary terrain, existing lamps and independent B.",
+   "mask_unavailable": "Retain old ghost path for affected case only. Never double paint.",
+   "performance": "Reduce particles, then bands. Preserve B and interactive cues.",
+   "conflict": "Disable only the conflicting new pass. Record file, function and observed issue. Do not rewrite story logic."
+  },
+  "report": "Version / commit | installed / deferred | static checks | single scene observed or unverified | defect + location | next art need"
+ }
+}

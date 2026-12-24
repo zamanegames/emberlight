@@ -93,7 +93,7 @@
     const AMB={smoke:[0,0,32,48,16,150],'fire-arrow':[512,0,32,32,8,55],cascade:[768,0,32,32,8,85],leaves:[0,48,64,64,16,120],fireflies:[0,112,64,32,16,155]},AMBMAX={leaves:4,fireflies:5};
     let amb=null;if(!window.NOFX){const i=new Image();i.onload=()=>{amb=i;window.__AMB=1;};i.src=SRC('amb15','px/amb15.png');}
     function ambDraw(n,x,y,t,seed){const A=AMB[n],i=STILL?3:(Math.floor(t*1000/A[5])+Math.floor(seed*A[4]))%A[4];g.drawImage(amb,A[0]+i*A[2],A[1],A[2],A[3],Math.round(x),Math.round(y),A[2],A[3]);}
-    function chimney(cx,by,flip,seed){if(!amb||seed>.6||cx<-60||cx>BW+60)return;g.globalAlpha=.9-.45*NK;for(const h of STILL?[0]:[0,0,.5,.5])ambDraw('smoke',cx+(flip?-22:22)-12,by-90-45,clock,seed+h);g.globalAlpha=1;} // the puffs are faint and fade out: two half a turn apart, laid double
+    function chimney(cx,by,flip,seed){if(!amb||noSmoke||seed>.6||cx<-60||cx>BW+60)return;g.globalAlpha=.9-.45*NK;for(const h of STILL?[0]:[0,0,.5,.5])ambDraw('smoke',cx+(flip?-22:22)-12,by-90-45,clock,seed+h);g.globalAlpha=1;} // the puffs are faint and fade out: two half a turn apart, laid double
     function drawLife(t){if(!amb||STILL||S.screen==='combat')return;let n=0;
       for(const p of props){if(n>=AMBMAX.leaves)break;if(p.f!=='tree'||!(/^(orange|red|yellow)/.test(p.k)||/^t[ab]/.test(p.k))||hsh(p.c,p.r,81)>.4||!onScreen(p.c,p.r))continue;n++;ambDraw('leaves',p.c*TS-16-camX,p.y-46-camY,t,hsh(p.c,p.r,82));}
       if(NK<=.15)return;n=0;g.globalAlpha=Math.min(1,NK*1.2);
@@ -118,11 +118,87 @@
     function placeLight(t){if(S.L!=='s'||!S.flags||S.screen==='combat')return;g.globalCompositeOperation='lighter';if(wetSteps()===1&&onScreen(-13,14)&&NK>0){const a=pa('place/landing/steps');if(a&&!wetC){let q;[wetC,q]=mk(a.w,a.h);q.drawImage(P17,a.x,a.y,a.w,a.h,0,0,a.w,a.h);q.globalCompositeOperation='source-in';q.fillStyle='#9cc4dc';q.fillRect(0,0,a.w,a.h);}if(wetC){g.globalAlpha=.6*NK;g.drawImage(wetC,Math.round(-14*TS-camX),Math.round(14*TS-camY));g.globalAlpha=1;}} // wet boards shine a little at night
       springNight(t,.55); // after the night has been laid over: they shine a little by themselves
       if(foundIt('court')&&onScreen(45,8)&&NK>0){const C=PLACEART.cups||CUPSPOT;cupsLit().forEach((on,i)=>{if(on)glow(g,44*TS+C[i][0]-camX,8*TS+C[i][1]-camY,9,'255,214,130',.45*NK);});}g.globalCompositeOperation='source-over';}
+    /* ---- batch 18 (ChatGPT): weather and light round the quiet places, one sheet px/b18.png. Looks only: no rule reads any of this. It lies on the ground, under
+       everything that stands. Near a place (4 tiles: full, 9: gone) by the hour of the day; none in a fight. The Broken Court has none on purpose.
+       name: [x, y, frame w, h, frames, ms]; ms 0: the frames are fixed variants, not an animation. ---- */
+    const WX={'mist-0':[0,0,420,48,1,0],'mist-1':[0,48,420,48,1,0],'mist-2':[0,96,420,48,1,0],'mist-3':[0,144,420,48,1,0],rain:[0,192,8,12,4,0],ring:[32,192,16,8,6,90],leaf:[128,192,8,8,6,140],reflection:[176,192,24,48,8,155],spray:[0,208,32,24,8,105],'sun-fleck':[0,240,8,8,6,130]};
+    let P18=null;if(!window.NOFX){const i=new Image();i.onload=()=>{P18=i;};i.src=SRC('b18','px/b18.png');}
+    const wx=(n,f,x,y)=>{const a=WX[n];g.drawImage(P18,a[0]+f*a[2],a[1],a[2],a[3],Math.round(x-a[2]/2),Math.round(y-a[3]/2),a[2],a[3]);}; // x, y: its middle
+    const wxF=(n,t,o)=>STILL?0:Math.floor((t*1000+(o||0))/WX[n][5])%WX[n][4];
+    const soft=d=>{const u=Math.max(0,Math.min(1,(d-4)/5));return 1-u*u*(3-2*u);},mod=(a,b)=>((a%b)+b)%b;
+    /* how strong a place's weather is at each hour */
+    const WXAT={pine:[16,-3,h=>h>=5&&h<=9?1:h>=10&&h<=16?.25:.1],spring:[15,36,h=>h>=15&&h<=18?1:h>=12&&h<=14?.6:h>=6&&h<=11?.25:0],landing:[-15,13,h=>h>=21||h<=4?1:h>=18?(h-17)/4:h===5?.4:0]};
+    const WXK={pine:[0,0],spring:[0,0],landing:[0,0]};let wxSnap=true,wxSlow=.016,wet=null; // [near, hour], eased
+    function wetTiles(){if(wet)return wet;const cover={};for(const [c,r,n] of RING.cross){const s=S16[n];if(s)for(let y=0;y<s[3]/32;y++)for(let x=0;x<s[2]/32;x++)cover[kAt(c+x,r+y)]=1;}
+      for(const k of CLEAR){const [c,r]=k.split(',').map(Number);if(c<0)cover[kAt(c,r)]=1;}
+      wet={};for(const w of waters)if(!w.br&&!w.ford&&!cover[kAt(w.c,w.r)])wet[kAt(w.c,w.r)]=(w.m&15)===15?2:1;return wet;} // open water a picture can lie on: 2 is water on all four sides
+    /* a thin colour over the land round a spot, stronger in the middle, tile by tile; water is left alone unless asked */
+    function wash(c,r,R,rgb,a,over){for(let y=Math.max(r-R,Math.floor(camY/TS));y<=Math.min(r+R,(camY+BH)/TS);y++)for(let x=Math.max(c-R,Math.floor(camX/TS));x<=Math.min(c+R,(camX+BW)/TS);x++){if(!inMap(x,y)||!over&&isW(x,y))continue;
+        const k=a*Math.max(0,1-(Math.hypot(x-c,y-r)/R)**2);if(k<.008)continue;g.fillStyle=`rgba(${rgb},${k.toFixed(3)})`;g.fillRect(x*TS-camX,y*TS-camY,TS,TS);}}
+    function weather(t,dt){if(!P18||S.L!=='s')return;const h=hour(),fight=S.screen==='combat',e=wxSnap||STILL?1:Math.min(1,dt/.2);wxSnap=false;wxSlow+=(dt-wxSlow)*.03;const few=wxSlow>.04?.5:1; // a slow phone: half the drops and leaves
+      for(const n in WXK){const [c,r,f]=WXAT[n],K=WXK[n],d=Math.hypot(H.x/TS-c-.5,H.y/TS-r-.5);K[0]+=((fight?0:soft(d))-K[0])*e;K[1]+=(f(h)-K[1])*e;}
+      const k=n=>{const v=WXK[n][0]*WXK[n][1];return v<.02?0:v;};
+      let a=k('pine');if(a){const X=16.5*TS-camX,open=partT>=0&&!STILL; // while the falls stand open nothing drifts in front of them
+        wash(16,0,8,'154,193,204',.12*a);wash(16,-7,6,'255,226,176',.08*a);
+        [[-6.4,-70,0],[-.6,40,2.1],[1.5,-30,4.2]].forEach(([r,o,p],i)=>{if(open&&i<2)return;g.globalAlpha=.3*a;wx('mist-'+i,0,X+o+(STILL?0:22*Math.sin(.34*t+p)),r*TS-camY+(STILL?0:3*Math.sin(.42*t+p)));});
+        if(!open&&!STILL){g.globalAlpha=.78*WXK.pine[0];wx('spray',wxF('spray',t),X,-2*TS-camY+2);}g.globalAlpha=1;}
+      a=k('spring');if(a){wash(15,36,9,'255,184,92',.14*a);
+        g.fillStyle=`rgba(255,214,140,${(.11*a).toFixed(3)})`; // low sun between the trees, in slanting bands on the land
+        for(const [c0,r0,n] of [[9,33,4],[17,32,4],[19,38,3],[8,39,4]])for(let i=0;i<n*TS;i+=4){const x=c0*TS+n*TS-i,y=r0*TS+i,c=Math.floor(x/TS),r=Math.floor((y+2)/TS);if(inMap(c,r)&&!isW(c,r)&&!isW(Math.floor((x+18)/TS),r))g.fillRect(Math.round(x-camX),Math.round(y-camY),18,4);}
+        if(!STILL){const W0=wetTiles();let n=0;
+          for(let r=31;r<=41&&n<8*few;r++)for(let c=9;c<=21&&n<8*few;c++)if(W0[kAt(c,r)]&&hsh(c,r,91)<.45){n++;g.globalAlpha=.9*a;wx('sun-fleck',wxF('sun-fleck',t,hsh(c,r,92)*780),(c+.25+.5*hsh(c,r,93))*TS-camX,(r+.25+.5*hsh(c,r,94))*TS-camY);}
+          for(let i=0;i<(amb?5:8)*few;i++){const u=mod(t/10.5+hsh(i,3,95),1),x=(10+hsh(i,1,95)*11)*TS,y=(31+hsh(i,2,95)*8)*TS;g.globalAlpha=a*Math.min(1,4*Math.sin(Math.PI*u));wx('leaf',wxF('leaf',t,i*170),x-62*u+6*Math.sin(t*1.7+i)-camX,y+58*u-camY);}
+          g.fillStyle='#ffe690';for(let i=0;i<16*few;i++){const u=mod(t/(6+4*hsh(i,4,96))+hsh(i,5,96),1),x=(10+hsh(i,6,96)*11)*TS+9*Math.sin(t*.6+i),y=(32+hsh(i,7,96)*8)*TS-26*u;g.globalAlpha=.8*a*Math.sin(Math.PI*u);g.fillRect(Math.round(x-camX),Math.round(y-camY),1,1);}}
+        g.globalAlpha=1;}
+      a=k('landing');if(a){const W0=wetTiles(),lift=1+1.5*NK; // the night is laid over it afterwards: drawn stronger so that it comes out as asked
+        wash(-13,14,9,'41,52,86',.1*a);
+        g.globalAlpha=Math.min(1,.12*lift*a);wx('mist-3',0,-11*TS-camX+(STILL?0:14*Math.sin(.3*t)),LANDMIST*TS-camY);
+        if(!STILL){const O=[];for(let r=Math.max(LO,Math.floor(camY/TS));r<Math.min(HI,(camY+BH)/TS);r++)for(let c=Math.max(LO,Math.floor(camX/TS));c<Math.min(HI,(camX+BW)/TS);c++)if(W0[kAt(c,r)]===2)O.push([c,r]);
+          if(O.length)for(let i=0;i<12*few;i++){const T_=1.1+1.3*hsh(i,1,97),q=t/T_+hsh(i,2,97),n=Math.floor(q),ms=(q-n)*T_*1000;if(ms>=540)continue;const [c,r]=O[Math.floor(hsh(i,n,98)*O.length)];g.globalAlpha=Math.min(1,.48*lift*a);wx('ring',Math.floor(ms/90),(c+.2+.6*hsh(i,n,99))*TS-camX,(r+.2+.6*hsh(i,n,100))*TS-camY);}}
+        g.globalAlpha=1;}
+      if(landingLit()&&NK>0&&!fight&&onScreen(-15,14)){const W0=wetTiles();g.save();g.beginPath();let any=false;for(let r=14;r<=17;r++)for(let c=-16;c<=-14;c++)if(W0[kAt(c,r)]){g.rect(c*TS-camX,r*TS-camY,TS,TS);any=true;}
+        if(any){g.clip();g.globalAlpha=Math.min(1,.37*2.2)*NK;wx('reflection',wxF('reflection',t),-14.5*TS-camX,LANDREF*TS-camY);}g.restore();}} // the lamp lies in the water below it, once you have lit it
+    const LANDMIST=17.5,LANDREF=17;
+    /* the rain falls over the night's darkness (under it, nobody saw it), and leaves the hero clear */
+    function rain(t){const a=WXK.landing[0]*WXK.landing[1];if(!P18||STILL||S.screen==='combat'||a<.02)return;
+      const N=Math.round(Math.min(90,Math.max(48,BW*BH/234000*75))*(wxSlow>.04?.5:1)*a),RW=BW+24,RH=BH+24,hx=H.x-camX,hy=H.y-camY;
+      for(let i=0;i<N;i++){const v=87+33*hsh(i,1,101),fell=t*v,x=mod(hsh(i,4,101)*RW-.28*fell-camX,RW)-12,y=mod(hsh(i,5,101)*RH+fell-camY,RH)-12;if(Math.abs(x-hx)<20&&y>hy-54&&y<hy+8)continue;g.globalAlpha=.18+.22*hsh(i,2,101);wx('rain',Math.floor(hsh(i,3,101)*4),x,y);}g.globalAlpha=1;}
+    /* ---- batch 18, "B" (the director's pick): whatever stands in front of the hero and covers them fades as a whole to a quarter, at once, and comes back in a
+       tenth of a second. Tested on the drawn pixels, so an empty corner of a tree does nothing. Tall scenery only; for people, foes and low bushes the older
+       faint hero over the picture stays. Shapes are read once per thing and kept. ---- */
+    const RD=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;return x;};
+    const MX=RD(288,240),HX=RD(96,96),SHAPE=new Map(),POSE=new Map(),FD=new Map();let fb=null,fbg=null,noSmoke=false,shapeN=0,ghostHero=false;
+    const itemAt=e=>e[1]===0?[e[2].c*TS+16,e[2].y]:e[1]===4?[e[2].c*TS+16,e[2].y]:e[1]===8?e[4]:[e[2].userData.base.x*TS,e[0]];
+    const isTall=e=>e[1]===0||e[1]===2||e[1]===3||e[1]===4&&e[2].n==='lantern'||e[1]===8&&!!e[3]||e[1]===1&&(e[2].userData.kind==='house'||!!(LANDMARK[e[2].userData.mk]&&B8[LANDMARK[e[2].userData.mk]]));
+    const itemKey=e=>e[1]===8?e[3]:e[2];
+    function inkOf(x,W_,H_,lim){const d=x.getImageData(0,0,W_,H_).data;let x0=W_,y0=H_,x1=-1,y1=-1;for(let y=0;y<H_;y++)for(let i=0;i<W_;i++)if(d[(y*W_+i)*4+3]>lim){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;y1=y;}
+      if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,b=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let i=0;i<w;i++)b[y*w+i]=d[((y+y0)*W_+i+x0)*4+3]>lim?1:0;return {x:x0,y:y0,w,h,b};}
+    function inBuffer(x,X0,Y0,f){const G=g;g=x;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,x.canvas.width,x.canvas.height);x.setTransform(1,0,0,1,-X0,-Y0);noSmoke=x!==fbg;try{f();}finally{x.setTransform(1,0,0,1,0,0);g=G;noSmoke=false;}}
+    function shapeOf(e,t){const k=itemKey(e);let s=SHAPE.get(k);if(s&&s.till>clock&&s.till-clock<60)return s;if(shapeN>=5)return s||null;shapeN++;
+      const [x,y]=itemAt(e),X0=Math.round(x-camX)-144,Y0=Math.round(y-camY)-216;inBuffer(MX,X0,Y0,()=>drawItem(e,t));const m=inkOf(MX,288,240,128);
+      s={till:clock+(clock<12?1:25+10*hsh(Math.round(x),Math.round(y),102)),m};if(m){m.x-=144;m.y-=216;}SHAPE.set(k,s);return s;} // read again now and then: gates open, homes are built up
+    function heroShape(t,hu){const w=weapon(S.style||'melee'),k=[S.cls,S.look&&S.look.sex,S.style,w&&w.id,H.dir,hu.die>0?Math.floor(hu.die*8):'',H.act>=0?Math.round(H.act*24):H.walkT>0?1+Math.floor(t*11)%8:0].join();let s=POSE.get(k);if(s)return s;
+      inBuffer(HX,Math.round(H.x-camX)-48,Math.round(H.y-camY)-76,()=>heroDraw(t,0,hu,true));s=inkOf(HX,96,96,64);if(!s)return null;s.x-=48;s.y-=76;if(POSE.size>90)POSE.clear();if(clock>12)POSE.set(k,s);return s;}
+    function covers(m,x,y,q,hx,hy){const X0=Math.max(m.x+x,q.x+hx),Y0=Math.max(m.y+y,q.y+hy),X1=Math.min(m.x+x+m.w,q.x+hx+q.w),Y1=Math.min(m.y+y+m.h,q.y+hy+q.h);if(X0>=X1||Y0>=Y1)return false;let n=0;
+      for(let b=Y0;b<Y1;b++)for(let a=X0;a<X1;a++)if(m.b[(b-m.y-y)*m.w+a-m.x-x]&&q.b[(b-q.y-hy)*q.w+a-q.x-hx]&&++n>=8)return true;return false;}
+    function findCovers(L,t,dt,hu){shapeN=0;ghostHero=false;const hi=L.findIndex(e=>e[1]===9),hit=new Set(),hx=Math.round(H.x-camX),hy=Math.round(H.y-camY);let q;
+      for(let i=hi+1;i<L.length;i++){const e=L[i],[x,y]=e[1]===8&&!e[4]?[1e9,0]:itemAt(e);if(y-H.y>216||Math.abs(x-H.x)>170)continue;
+        if(!isTall(e)){if(e[1]===1&&!ghostHero){const u=e[2].userData,im=e[2].material.map&&e[2].material.map.image,w=im&&im.art||32*(u.size>=2.2?2:u.size>=1.45?1.5:1);if(Math.abs(x-H.x)<w*.4+8&&y-w<H.y-8)ghostHero=true;}continue;}
+        if(q===undefined)q=heroShape(t,hu);if(!q){ghostHero=true;break;}
+        const s=shapeOf(e,t);if(!s){if(Math.abs(x-H.x)<40&&y-H.y<70)ghostHero=true;continue;}if(!s.m||!covers(s.m,Math.round(x-camX),Math.round(y-camY),q,hx,hy))continue;if(s.m.y>-38){ghostHero=true;continue;}hit.add(itemKey(e));}
+      const back=new Set();for(let i=hi+1;i<L.length;i++)if(L[i][1]!==8||L[i][3])back.add(itemKey(L[i]));
+      for(const [k,a] of FD)if(!hit.has(k)){const n=a+.75*dt/.1;if(STILL||n>=1||!back.has(k))FD.delete(k);else FD.set(k,n);}
+      for(const k of hit)FD.set(k,.25);if(hit.size)ghostHero=false;if(SHAPE.size>900)SHAPE.clear();}
+    const drawItem=(e,t)=>{const k=e[1];if(k===8)e[2](t);else if(k===0)drawProp(e[2],t);else if(k===1)cardDraw(e[2]);else if(k===2)beaconDraw(e[3],e[2],t);else if(k===3)houseCard(e[2]);else if(k===4)drawDress(e[2],t);else if(k===5)drawDeepProp(e[2],t);};
+    /* neighbours in the order that are equally faint go through one picture, so two crowns over each other do not add up */
+    function drawFaint(L,i,t){const a=FD.get(itemKey(L[i]));let j=i+1;while(j<L.length&&(L[j][1]!==8||L[j][3])&&L[j][1]!==9&&FD.get(itemKey(L[j]))===a)j++;
+      if(!fb||fb.width!==BW||fb.height!==BH)[fb,fbg]=mk(BW,BH);inBuffer(fbg,0,0,()=>{for(let n=i;n<j;n++)drawItem(L[n],t);});
+      g.save();g.globalAlpha=a;g.drawImage(fb,0,0);g.restore();return j-1;}
     /* things that stand, sorted with the people */
-    function placeStand(L){if(!S.flags)return;const add=(y,f)=>L.push([y,8,f]);
-      if(onScreen(13,-4))add(-4*TS+27,t=>{const [x,y]=foot('place/pinefall/mark',13,-4);pd('place/pinefall/mark',x,y-2,t,{f:0});});
+    function placeStand(L){if(!S.flags)return;const add=(y,f,id,at)=>L.push([y,8,f,id,at]);
+      if(onScreen(13,-4))add(-4*TS+27,t=>{const [x,y]=foot('place/pinefall/mark',13,-4);pd('place/pinefall/mark',x,y-2,t,{f:0});},'mark',[13*TS+16,-3*TS]);
       if(onScreen(-11,15))add(16*TS,t=>{const out=scarfOut(),[x,y]=foot('place/landing/post',-11,15);if(pa('place/landing/post')){const a=pa('place/landing/post'),n=(a.f||9)-1;pd('place/landing/post',x,y,t,{f:out?(STILL?a.still||0:Math.floor(t*1000/(a.ms||160))%n):n});return;}
-        g.fillStyle='#3a2618';g.fillRect(Math.round(x+12),Math.round(y),8,28);if(out){g.fillStyle='#b02a24';g.fillRect(Math.round(x+11),Math.round(y+6),10,4);g.fillRect(Math.round(x+20),Math.round(y+8+(STILL?0:Math.sin(t*3))),5,9);}});
+        g.fillStyle='#3a2618';g.fillRect(Math.round(x+12),Math.round(y),8,28);if(out){g.fillStyle='#b02a24';g.fillRect(Math.round(x+11),Math.round(y+6),10,4);g.fillRect(Math.round(x+20),Math.round(y+8+(STILL?0:Math.sin(t*3))),5,9);}},'post',[-11*TS+16,16*TS]);
       if(onScreen(13,36))add(37*TS+1,t=>{const a=pa('place/spring/cup');if(a)pd('place/spring/cup',13*TS+16-6+Math.sin(t*1.2+13*.7)*.6-camX,37*TS-23-camY,t,{f:0});});}
     /* over the lighting: fireflies on grassy banks at night, leaves dropping from trees by the water */
     function drawAir(t){const ph=STILL?0:Math.floor(t/.18);drawLife(t);
@@ -516,10 +592,10 @@
       const s=denW/vw;return {nw:denW,y:(top+bot)/2-(inset[0]+clear/2)*s};}
     let lastHX=null,lastHY=null,clock=0,lastKey=null;
     function draw(ms,dt,hu,F,fight){const t=ms/1000;clock=t;const vw=$('view').clientWidth,vh=$('view').clientHeight;if(!vw||!vh||!ready)return;
-      if(!ground){ground=buildGround();props=buildProps();buildWater();}
+      if(!ground){ground=buildGround();props=buildProps();buildWater();wet=null;}
       const den=S.L.slice(0,2)==='A_',deep=S.L==='d',surf=!den&&!deep,dkey=den&&(S.c&&S.c.key||lastKey);if(dkey)lastKey=dkey;
       if(den&&!(dkey&&can(dkey)))return;
-      if(S.L!==lastLayer){lastLayer=S.L;camOk=false;denY=null;denW=0;lastHX=null;ps=[];projs=[];arcs=[];rings=[];strips=[];charge=0;tapFx=null;godDie=0;godHurt=0;godPh=S.c&&S.c.phase||1;}
+      if(S.L!==lastLayer){lastLayer=S.L;camOk=false;denY=null;denW=0;lastHX=null;ps=[];projs=[];arcs=[];rings=[];strips=[];charge=0;tapFx=null;FD.clear();wxSnap=true;godDie=0;godHurt=0;godPh=S.c&&S.c.phase||1;}
       const fr_=den&&fight&&F?frameDen(vw,vh,F,hu):null;
       const nw=fr_?fr_.nw:den?Math.max(480,Math.ceil(352*vw/vh)):384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
@@ -545,7 +621,7 @@
         const god=tt==='~'&&((c-16)/5.5)**2+((r-3)/2)**2<1;
         for(let n=0;n<2;n++){if(Math.sin(t*2.6+c*1.3+r*2.1+n*2)>.55){g.fillStyle=god?'rgba(230,200,255,.8)':'rgba(200,235,240,.55)';g.fillRect(x0+4+Math.floor(hsh(c,r,n)*20),y0+6+n*12,4+n*2,1);}}
         if(god&&hsh(c,r,Math.floor(t*2))>.8){g.fillStyle='#fff';g.fillRect(x0+Math.floor(hsh(c,r,40)*30),y0+Math.floor(hsh(c,r,41)*30),1,1);}}
-      if(surf)placeGround(t);
+      if(surf){placeGround(t);weather(t,dt);}
       if(surf&&!fight)drawWisp(t);
       // the dream
       if(surf&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
@@ -575,13 +651,14 @@
       if(surf)placeStand(L);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
-      for(const e of L){if(e[1]===8)e[2](t);else if(e[1]===0)drawProp(e[2],t);else if(e[1]===1){const m=e[2];const o=fight&&F&&m!==F&&near(m,F);if(o)g.globalAlpha=.28;cardDraw(m);if(o)g.globalAlpha=1;}else if(e[1]===2)beaconDraw(e[3],e[2],t);else if(e[1]===3)houseCard(e[2]);else if(e[1]===4)drawDress(e[2],t);else if(e[1]===5)drawDeepProp(e[2],t);else heroDraw(t,dt,hu);}
+      if(surf)findCovers(L,t,dt,hu);else{FD.clear();ghostHero=true;}
+      for(let i=0;i<L.length;i++){const e=L[i];if(e[1]===9)heroDraw(t,dt,hu);else if(FD.size&&(e[1]!==8||e[3])&&FD.has(itemKey(e)))i=drawFaint(L,i,t);else{const o=e[1]===1&&fight&&F&&e[2]!==F&&near(e[2],F);if(o)g.globalAlpha=.28;drawItem(e,t);if(o)g.globalAlpha=1;}}
       if(fight&&S.L==='A_oruun')drawBolts(dt);
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
         const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;
         g.fillStyle='#1a0c08';g.fillRect(x-4,y-4,8,8);g.fillStyle='#ff7a2a';g.fillRect(x-3,y-3,6,6);g.fillStyle=p?'#ffe080':'#ffb040';g.fillRect(x-1,y-1,3,3);}
-      g.globalAlpha=.38;heroDraw(t,dt,hu,true);if(fight&&F&&F.visible)cardDraw(F,0,true);g.globalAlpha=1; // seen through roofs and trees
+      g.globalAlpha=.38;if(ghostHero)heroDraw(t,dt,hu,true);if(fight&&F&&F.visible)cardDraw(F,0,true);g.globalAlpha=1; // seen through roofs and trees
       // temper badges and "has news" marks over heads
       for(let i=0;i<badges.length;i++){const b=badges[i],m=mobs[i];if(!b.visible||!m||!b.material.map)continue;const im=b.material.map.image,x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-m.userData.size*32*1.1-12;g.drawImage(im,0,0,im.width,im.height,Math.round(x-8),Math.round(y),16,16);}
       for(const m of pCards){const a=m.userData.ask;if(!a||!a.visible||!m.visible)continue;const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY-(window.B4?66:50)+Math.sin(t*3)*2;g.fillStyle='#1a0d0a';g.fillRect(Math.round(x-3),Math.round(y-1),6,12);g.fillStyle='#ffd040';g.fillRect(Math.round(x-2),Math.round(y),4,7);g.fillRect(Math.round(x-2),Math.round(y+8),4,2);}
@@ -622,7 +699,7 @@
       if(nk>0){glow(lg,H.x-camX,H.y-20-camY,70*fl,'255,190,120',.75*Math.min(1,nk));
         if(H.tip)glow(lg,H.tip.x-camX,H.tip.y-camY,34*fl,H.tip.col,.7*Math.min(1,nk));
         BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(lg,c*TS+16-camX,r*TS+8-camY,110*fl,'255,150,70',.9*Math.min(1,nk));});
-        if(homesLit())for(const p of props)if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk));
+        if(homesLit())for(const p of props)if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk)*(FD.get(p)||1));
         if(landingLit()){const [c,r]=SECRETS.landing.at;glow(lg,c*TS+16-camX,r*TS-10-camY,105*fl,'255,180,90',.95*Math.min(1,nk));} // v0.68: the landing lamp, once you have lit it
         for(const s of shore)if(s.n==='lantern'&&B6.lantern)glow(lg,s.c*TS+16-camX,s.r*TS-4-camY,60*fl,'255,180,90',.7*Math.min(1,nk));
         for(const p of props)if(p.f==='kiln'||p.f==='img'&&p.glow)glow(lg,p.c*TS+16-camX,p.y-20-camY,p.f==='kiln'?90:40,p.f==='kiln'?'255,150,70':'200,160,255',.7*Math.min(1,nk));
@@ -640,7 +717,7 @@
       for(const p of ps){p.age+=dt;p.vx*=.95;p.vy=p.vy*.95+40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}ps=ps.filter(p=>p.age<p.life);
       for(const p of ps){g.globalAlpha=Math.max(0,1-p.age/p.life);g.fillStyle=p.c;g.fillRect(Math.round(p.x-camX),Math.round(p.y-camY),p.s,p.s);}g.globalAlpha=1;
       g.globalCompositeOperation='source-over';draw13(dt,false);
-      if(surf){placeLight(t);drawAir(t);}
+      if(surf){placeLight(t);drawAir(t);rain(t);}
       // fog of war: what you haven't seen is dark, with soft edges
       const seen=S.seen&&S.seen[S.L];if(seen){const id=fogx.createImageData(W,HH);for(let i=0;i<W*HH;i++){id.data[i*4+3]=seen[i]==='1'?0:255;}fogx.putImageData(id,0,0);
         g.save();g.imageSmoothingEnabled=true;const fx0=Math.floor(camX/TS)-LO-2,fy0=Math.floor(camY/TS)-LO-2,fw=Math.ceil(BW/TS)+5,fh=Math.ceil(BH/TS)+5;for(const o of [-TS/2,TS/2])g.drawImage(fogc,fx0,fy0,fw,fh,(fx0+LO)*TS-camX+o,(fy0+LO)*TS-camY+o,fw*TS,fh*TS);g.restore();g.imageSmoothingEnabled=false;}
