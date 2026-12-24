@@ -1,17 +1,16 @@
 <h1 align="center">Oruun Sleeps: Emberlight</h1>
 
-<p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · built by a director, ChatGPT (art) and Claude (code)</b></p>
+<p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
-<p align="center"><img src="art/showcase/v072-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
-<p align="center"><sub>The pictures on this page are from <b>v0.72</b>. The newest, <b>v0.73</b>: <a href="art/batch-19-integration.md">Oruun in four stages and the small demigods</a> (24 December 2026).</sub></p>
+<p align="center"><img src="art/showcase/v073-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun on his floating bed" width="100%"></p>
+<p align="center"><sub>Playable browser prototype <b>v0.73</b> · 24 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
 <a href="game/">Play / code</a> ·
 <a href="art/">Art</a> ·
 <a href="docs/game-bible.md">Game bible</a> ·
-<a href="notes/DAILY_LOG.md">Daily log</a> ·
-<a href="notes/WEEKLY_REVIEWS.md">Weekly reviews</a> ·
+<a href="game/CHANGELOG.md">What changed</a> ·
 <a href="notes/QUESTIONS_AND_DECISIONS.md">Decisions &amp; open questions</a>
 </p>
 
@@ -23,69 +22,76 @@
 
 | | |
 |---|---|
-| **Genre** | Turn-based fantasy RPG: explore a hand-made land, tactical fights on a grid, loot, a talent web, a village to rebuild |
-| **Platform** | Phones, portrait, one thumb. Currently a browser prototype |
+| **You** | Explore a hand-made land, fight on a grid, collect loot, grow a talent web, bring a village back to life |
+| **Classes** | Warrior (Heavy), Ranger (Pinning shot), Mage (Spellburst), mixing into Rogue, Battlemage and Sentinel on one talent web |
+| **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Every big move is warned one turn before. Read the enemy and choose |
 | **The one clock** | **The Stir** (0 to 100) rises every night and with every broken seal. At 100, Emberfall falls asleep |
-| **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Damage types against monster bodies; read the enemy and choose |
-| **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
+| **The land** | 65 x 65 tiles above ground, and the Deep below. Quiet places nothing points to |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
-| **Scope** | The free core game first: one map (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.73** (24 December 2026). No deadline |
-
-## Where we are now (24 December 2026, v0.73)
-
-| Area | Status |
-|---|---|
-| Valley, 12 demigods and Oruun, quests, loot, talents, village | ✅ Playable |
-| Class special attacks: Heavy, Pinning shot, Spellburst | ✅ In the game |
-| Boss moves that use the arena; Oruun weaves the tricks of all twelve demigods | ✅ In the game |
-| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 19B) | ✅ In the game; reports in [`art/`](art/) |
-| The map: 65 x 65 tiles, with new quiet land round the old valley | ✅ In the game (v0.67) |
-| Four quiet places in the new land: a listening room, a scarf and a choice, twelve cups, a spring that changes at night | ✅ In the game (v0.69) |
-| Small sounds that belong to a place: water, wind, crickets | ✅ In the game (v0.69) |
-| Weather and light at the quiet places; whatever covers the hero fades | ✅ In the game (v0.70) |
-| Oruun's arena made new: one towering Oruun on a bed floating over a whirlpool | ✅ In the game (v0.71) |
-| Emberfall's own houses: abandoned, under repair, restored as families come home | ✅ In the game (v0.72) |
-| Oruun drawn for his own fight in four stages, his bed, and the demigods at map size | ✅ In the game (v0.73) |
-| Next art: Oruun in four stages and his bed ([batch 19](docs/batch-19-order.md)), then small demigods for the map ([order](docs/small-demigods-order.md)) | ⏳ Proposed |
-| Menus and navigation | ✅ In the game, tested by tapping every tab |
-| Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |
-| A warning when the game cannot be saved | ✅ In the game (v0.65) |
-| Quests with a choice or someone to protect; rare loot moments; the Stir reaching Rising once | ⏳ Next |
-
-**Tested:** every version with bots and in a phone-sized browser. **Not tested:** nothing since v0.43 has been checked on a real phone.
+| **Size** | The free core game first: one map, 12 demigods, one last boss, about 3 to 4 hours. Three difficulties, no permadeath |
+| **Plays on** | Phones, portrait, one thumb. Today in the browser |
 
 ## See it
 
-**The four quiet places** in the new land (batch 17). No quests lead here and nothing marks them; you find them by walking.
-<p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
+**Oruun, the last fight.** He wakes in four stages, the sleeper, the blade, the storm and the burning glass, and the whole place changes with him. He weaves the tricks of all twelve demigods into his own.
+<p align="center"><img src="art/showcase/v073-oruun.png" alt="The card before the fight, Oruun in four stages, and his end" width="100%"></p>
 
-**Oruun, the last fight.** The place changes with him as he wakes: the sleeper, the blade, the storm, the burning glass.
-<p align="center"><img src="art/showcase/v071-oruun.png" alt="Oruun on his floating bed in four stages: violet, gold, storm blue and red" width="100%"></p>
-
-**Weather of their own**: mist at Pinefall, low sun at the spring, rain at the landing (batch 18).
-<p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
-
-**Emberfall comes back.** It starts half empty; every family you bring home restores a house (batch 19B).
+**Emberfall comes back.** It starts half empty. Every family you bring home restores a house; the next one waits in scaffolding.
 <p align="center"><img src="art/showcase/v072-village.png" alt="Emberfall at the start, half way, full, and full by night" width="100%"></p>
 
 **The demigods**, each in an arena of its own, with a trick you can turn against it.
-<p align="center"><img src="art/showcase/v069-demigods.png" alt="Hob Mire, Brakka Thornhide, Skarn Stormcrow, Mother Silk and Nhal in their arenas" width="100%"></p>
+<p align="center"><img src="art/showcase/v073-demigods.png" alt="Hob Mire, Brakka Thornhide, Skarn Stormcrow, Mother Silk and Nhal in their arenas" width="100%"></p>
 
-**The valley and the Deep.**
-<p align="center"><img src="art/showcase/v072-valley.png" alt="Emberfall, the Sunken Chapel, the crossing at night, the orchard and the Glass Cathedral" width="100%"></p>
+**The land and the Deep.** The demigods wait on the map at a size that fits between the houses.
+<p align="center"><img src="art/showcase/v073-valley.png" alt="Emberfall, the Sunken Chapel, the crossing at night, the orchard and the Glass Cathedral" width="100%"></p>
+
+**Four quiet places.** No quest leads here and nothing marks them; you find them by walking.
+<p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
+
+**Weather of their own:** mist at Pinefall, low sun at the spring, rain at the landing.
+<p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
 
 **The menus.**
 <p align="center"><img src="art/showcase/v069-menus.png" alt="The village, the smith, the talent web, the Stir and the twelve seals" width="100%"></p>
 
-Designed by ChatGPT, approved by the director, built in by Claude. Originals are in [`art/source/`](art/source/); the whole art record, batch by batch with older pictures, is in [`art/`](art/).
+## Where we are
+
+**In the game and playable from start to finish:** the land and the Deep, all twelve demigods and Oruun, quests, loot, talents, the village, three classes with their own special attack, a title screen, music and sound. All large art is our own (batches 1 to 19B, [`art/`](art/)).
+
+| Lately | Version |
+|---|---|
+| Oruun drawn for his own fight; the demigods at map size | v0.73 |
+| Emberfall's own houses: abandoned, under repair, restored | v0.72 |
+| Oruun's arena made new: one Oruun, on a bed floating over a whirlpool | v0.71 |
+| Weather at the quiet places; whatever covers the hero fades | v0.70 |
+| Stories, and small sounds, at the four quiet places | v0.69 |
+| The map grew to 65 x 65 | v0.67 |
+
+| Next | Who |
+|---|---|
+| **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
+| Two "kill" quests become a choice and a rescue; rare loot moments; the Stir reaches Rising once in a normal game | Development |
+| A check on a real phone | Director |
+
+**Tested:** every version with bots that play whole games and in a phone-sized browser. The last full test was v0.67; the versions since then changed looks and places, not fight rules, and passed the quick test. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+
+## Play it
+
+Download the repository, then:
+
+```
+cd game
+python3 -m http.server
+```
+
+Open `http://localhost:8000` in a phone-sized window (390 x 800). It needs internet for three.js.
 
 ## Who does what
 
 ```mermaid
 flowchart TB
     D["🎬 <b>Director</b><br/>decides · a handover sent is approved"]
-    GM["💻 <b>Game Master</b> · Claude, main chat<br/>builds what is asked · puts art in<br/><i>the only one who writes to this repo</i>"]
+    GM["💻 <b>Game Master</b> · Claude, main chat<br/>builds what is asked · puts art in<br/><i>keeps this repository</i>"]
     DR["🔧 <b>Daily run</b> · Claude, scheduled<br/>tests, fixes, builds one job"]
     WR["📋 <b>Weekly review</b> · Claude, scheduled<br/>tests on its own, reviews, plans"]
     G["🎨 <b>Art department</b> · ChatGPT<br/>designs and draws"]
@@ -95,7 +101,7 @@ flowchart TB
     D <--> GM
     D <--> G
     GA --> G
-    G -- "art, via the director" --> GM
+    G -- "one file, via the director" --> GM
     CR -- "findings, via the director" --> GM
     DR -- "new version of the live game" --> GM
     WR -- "plan and questions" --> GM
@@ -104,54 +110,22 @@ flowchart TB
     R -. "read by all" .-> GA
 ```
 
-Only the Game Master writes here; everyone else reads. The daily run changes the live game, and the Game Master copies that version over afterwards. How the agents work together: [`AI_WORKFLOW.md`](AI_WORKFLOW.md). Briefs for the ChatGPT agents: [`docs/code-review-guide.md`](docs/code-review-guide.md) and [`docs/next-art-order.md`](docs/next-art-order.md).
-
-## How new art gets into the game
-
-```mermaid
-flowchart LR
-    A["1 · ChatGPT draws<br/>one object per image<br/>large, on magenta"] --> B["2 · Director passes<br/>the files to Claude"]
-    B --> C1["3 · Claude commits<br/>originals to<br/>art/source/"]
-    C1 --> C2["4 · Claude cuts them<br/>to game size<br/>art/processed/"]
-    C2 --> C3["5 · Built into the game,<br/>build-checked"]
-    C3 --> C4["6 · Integration report;<br/>daily and weekly runs test<br/>art/"]
-    C4 --> A
-```
-
-The rules for game-ready art (sizes, views, backgrounds) are in [`docs/art-technical-spec.md`](docs/art-technical-spec.md).
+**How art gets in:** the art department draws a whole section and packs it into one file (pictures, sizes, message). The director passes it on, which is the approval. Claude checks it, saves the original unchanged in [`art/source/`](art/source/), builds it into the game, tests it, and writes a report in [`art/`](art/). The rules are in [`AI_WORKFLOW.md`](AI_WORKFLOW.md) and [`docs/art-technical-spec.md`](docs/art-technical-spec.md).
 
 ## What's where
 
-```
-emberlight/
-├── README.md               ← you are here
-├── PROJECT_CONTEXT.md      ← the game brief: pitch, pillars, constraints, current state
-├── AI_WORKFLOW.md          ← how both assistants work, the art handover
-├── CLAUDE.md, CHATGPT.md   ← each assistant's own instructions
-├── game/                   ← the game: build, sources, tools, in-game art      → game/README.md
-├── art/                    ← originals, game-size sprites, screenshots, reports → art/README.md
-├── docs/                   ← game bible, art brief, art spec, reviews          → docs/README.md
-└── notes/                  ← daily log, weekly reviews, questions & decisions
-```
-
 | I want to… | Go to |
 |---|---|
-| Understand the game | [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md), then [`docs/game-bible.md`](docs/game-bible.md) |
-| Play it | Download the repository, run `python3 -m http.server` inside `game/`, open `http://localhost:8000` in a phone-size window (needs internet for three.js) |
-| Make art for it | [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md) and [`docs/art-technical-spec.md`](docs/art-technical-spec.md), then the latest report in [`art/`](art/) |
-| See what changed recently | [`notes/DAILY_LOG.md`](notes/DAILY_LOG.md), [`game/CHANGELOG.md`](game/CHANGELOG.md) |
-| See the plan and how the game scores | [`notes/WEEKLY_REVIEWS.md`](notes/WEEKLY_REVIEWS.md) |
-| See what's decided and what's open | [`notes/QUESTIONS_AND_DECISIONS.md`](notes/QUESTIONS_AND_DECISIONS.md) |
-| Work on the code | [`game/README.md`](game/README.md) |
-
-## Notes and rules
-
-- Add a dated entry to `notes/DAILY_LOG.md` after meaningful work; a weekly summary goes to `notes/WEEKLY_REVIEWS.md`.
-- Questions stay **Open** until the director answers; only the director's answers count as decisions. New ideas are labelled **proposal**.
-- Keep durable facts and current priorities in `PROJECT_CONTEXT.md`.
+| Understand the game | [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md), then [`docs/game-bible.md`](docs/game-bible.md) (every rule, number and line of text) |
+| Work on the code | [`game/README.md`](game/README.md) and [`game/DEV_NOTES.md`](game/DEV_NOTES.md) |
+| Draw for it | [`docs/next-art-order.md`](docs/next-art-order.md), [`docs/art-technical-spec.md`](docs/art-technical-spec.md), and the latest report in [`art/`](art/) |
+| Review the code | [`docs/code-review-guide.md`](docs/code-review-guide.md); earlier findings in [`notes/CODE_REVIEWS.md`](notes/CODE_REVIEWS.md) |
+| See what changed | [`game/CHANGELOG.md`](game/CHANGELOG.md), [`notes/DAILY_LOG.md`](notes/DAILY_LOG.md) |
+| See the plan and the scores | [`notes/WEEKLY_REVIEWS.md`](notes/WEEKLY_REVIEWS.md) |
+| See what is decided and what is open | [`notes/QUESTIONS_AND_DECISIONS.md`](notes/QUESTIONS_AND_DECISIONS.md) |
 
 ## Licences
 
-Nearly everything you see is our own art, made for this game by ChatGPT. The game still ships some free third-party pixel art (LPC): soft ground under our own tiles, and older drawings that only show if one of ours fails to load. **On the map one such picture is still in plain view, the stone column in the Sunken Chapel; it is on the list for batch 18.** Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt), and the credits must stay with the game. The pieces that are CC-BY-SA / GPL only (the old graves, statues and campfire sheet, which also holds that column) must be gone before any app-store release.
+What you see is our own art, made for this game by ChatGPT. The game still ships some free third-party pixel art (LPC): soft ground under our own tiles, and older drawings that only show if one of ours fails to load. Every third-party piece is credited in [`game/px/CREDITS.txt`](game/px/CREDITS.txt), and the credits must stay with the game. The few that are CC-BY-SA / GPL only (the old graves, statues and campfire sheet) must be gone before any app-store release.
 
-**Visibility:** this repository is **public** (checked 2026-12-22): anyone can read it. Never put passwords, keys, other credentials or anything personal here.
+**This repository is public.** Never put passwords, keys, other credentials or anything personal here.

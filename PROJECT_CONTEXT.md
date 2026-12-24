@@ -7,7 +7,7 @@ Use `TBD` where the team has not decided yet.
 
 - **Working title:** Oruun Sleeps (first map: Emberlight)
 - **One-sentence pitch:** The gods sleep; beat the twelve demigods who keep the seals on the Gate under the lake, take what each fought with, and face Oruun, the Sleeper, before his dream swallows the village of Emberfall.
-- **Genre:** Turn-based fantasy RPG: exploration of a hand-made valley, tactical grid fights, loot, a talent web, a village to rebuild.
+- **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a talent web, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
 - **Current development stage:** Browser prototype v0.73 (24 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
@@ -17,17 +17,18 @@ Use `TBD` where the team has not decided yet.
 - **Player experience:** Pokémon-style boss moments and type advantages, Into the Breach-style readable tactics, a living world like Stardew Valley. The first map takes about 3 to 4 hours. Difficulty: Gentle, Standard or Nightmare. No permadeath.
 - **Core gameplay loop:** Explore the valley turn by turn, fight broods and demigods on the map grid, take a demigod's gift, rebuild Emberfall, and hold back the Stir (the one clock, 0 to 100: at 100 the village falls asleep).
 - **Design pillars:** depth over breadth; one clock (the Stir); the style triangle (melee beats ranged beats magic beats melee) with damage types against monster bodies, never telling the player which style is best; "take what they fought with"; each class plays in its own way.
-- **Visual direction:** **Lantern Gothic** (confirmed 2026-12-22): flat top-down 2D pixel art, 32 px tiles, dark slate and night blues, warm lamplight and lit windows, autumn trees, a violet dream. ChatGPT leads the art; Claude cuts and builds it in. All large pictures are our own (batches 1 to 15); a few small scenery pieces are free, credited pixel art (`game/px/CREDITS.txt`).
+- **Visual direction:** **Lantern Gothic** (confirmed 2026-12-22): flat top-down 2D pixel art, 32 px tiles, dark slate and night blues, warm lamplight and lit windows, autumn trees, a violet dream. ChatGPT leads the art; Claude cuts and builds it in. All large pictures are our own (batches 1 to 19B); a few small scenery pieces are free, credited pixel art (`game/px/CREDITS.txt`).
 - **Tone and themes:** Quiet folk tale, melancholy but warm, dry humour. Short, odd, warm writing.
 
 ## Current priorities
 
-1. The Stir reaches Rising once in a normal game.
-2. Two "kill" quests become a choice and a protect.
-3. Loot moments worth stopping for.
-4. A check on a real phone, then polish.
+1. Batch 20, Emberfall as a living settlement (20A to 20E): the art department is producing it; what the game expects is in `docs/next-art-order.md`.
+2. The Stir reaches Rising once in a normal game.
+3. Two "kill" quests become a choice and a protect.
+4. Loot moments worth stopping for.
+5. A check on a real phone, then polish.
 
-Done: class specials (v0.56), boss moves (v0.60), Oruun (v0.61), menus (v0.63), the causes of the class gap (v0.64). See `notes/WEEKLY_REVIEWS.md`.
+Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72). See `notes/WEEKLY_REVIEWS.md`.
 
 ## Constraints and conventions
 
@@ -53,7 +54,7 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun (v0.61), menus (v0.63), 
 - **v0.60:** four boss moves (the fifth, lake children for Oruun, was replaced in v0.61) that turn the arena on you, each warned a turn before, and batch 14 (nine repainted arenas, eight changing features). See `art/batch-14-integration.md`.
 - **Since v0.49:** the Ranger's Pinning shot (v0.50) and the Dark Walnut and Antique Brass interface (v0.51, `art/batch-11-integration.md`), the painted Warrior woman and Ranger woman (v0.52 to v0.55, `art/batch-12-integration.md`), and the Mage's Spellburst with the walnut character, path and talent screens (v0.56).
 - **Before v0.49:** the title screen, the art list, and our own art for the surface, the Deep, villagers, monsters and weapons. Batch by batch: `art/README.md`.
-- **Not verified:** nothing since v0.43 has been checked on a real phone.
+- **Not verified:** nothing since v0.43 has been checked on a real phone. The full test last ran on v0.67; since then only looks and places changed, and each version passed the quick test.
 - **Blocked:** none.
 
 ## Canon and uncertainty

@@ -2,14 +2,15 @@
 
 Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12-22). Rules for game-ready art: [`../docs/art-technical-spec.md`](../docs/art-technical-spec.md).
 
-<p align="center"><img src="showcase/batch-09-gallery.png" alt="Batch 09 assets" width="100%"></p>
+<p align="center"><img src="showcase/v073-oruun.png" alt="Oruun in his four stages" width="100%"></p>
+<p align="center"><img src="showcase/v072-village.png" alt="Emberfall coming back to life" width="100%"></p>
 <p align="center"><img src="showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, 2x" width="100%"></p>
 
 ## Folders
 
 | Folder | What's inside | Who adds it |
 |---|---|---|
-| [`source/`](source/) | ChatGPT's original drawings, large, on magenta, **unchanged**. One folder per area (e.g. `source/emberfall/`). | ChatGPT (committed by Claude) |
+| [`source/`](source/) | ChatGPT's original drawings, **unchanged**. One folder per batch or area. Since batch 16 a batch is one sheet with a list of its pictures (`manifest.json`). | ChatGPT (committed by Claude) |
 | [`processed/`](processed/) | The same assets cut to game size, plus variants made from them (day/night, colour shifts, animation frames). | Claude |
 | [`tools/`](tools/) | [`cut_sprites.py`](tools/cut_sprites.py): removes magenta, crops, shrinks on a pixel grid, limits colours, adds an outline. | Claude |
 | [`screenshots/`](screenshots/) | Gameplay screenshots at phone size (390 × 800, ×2), named `<what>-<date>.png`. | Claude |
@@ -35,8 +36,8 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 12 (complete) | 2026-12-23 | 87 pictures: six heroes, nine demigods, nine arenas, champions' attacks | **Approved**, in the game since v0.57 | [`source/batch-12/complete/`](source/batch-12/complete/) | [`batch-12-integration.md`](batch-12-integration.md) |
 | 13 | 2026-12-23 | 45 fight effects | **Approved**, in the game since v0.58 | [`source/batch-13/`](source/batch-13/) | [`batch-13-integration.md`](batch-13-integration.md) |
 | 13 (complete) | 2026-12-23 | Oruun and the last fight, 32 icons, two champion attacks, final effects | **Approved**, in the game since v0.59 | [`source/batch-13/complete/`](source/batch-13/complete/) | [`batch-13-integration.md`](batch-13-integration.md) |
-| 14 | 2026-12-23 | Nine repainted arenas, eight strips for features that change in a fight | **Approved**, in the game since v0.60 | [`source/batch-14/`](source/batch-14/) |
-| 15 | 2026-12-23 | Six floor strips, a lightning bolt and a ghostly bell for the last fight | **Approved**, in the game since v0.65; ambient strips since v0.66 | [`source/batch-15/`](source/batch-15/) |
+| 14 | 2026-12-23 | Nine repainted arenas, eight strips for features that change in a fight | **Approved**, in the game since v0.60 | [`source/batch-14/`](source/batch-14/) | [`batch-14-integration.md`](batch-14-integration.md) |
+| 15 | 2026-12-23 | Six floor strips, a lightning bolt and a ghostly bell for the last fight | **Approved**, in the game since v0.65; ambient strips since v0.66 | [`source/batch-15/`](source/batch-15/) | [`batch-15-integration.md`](batch-15-integration.md) |
 | 16 | 2026-12-23 | The 65 x 65 map, cliffs, crossings, buildings, water | **Approved**, in the game since v0.67 | [`source/batch-16/`](source/batch-16/) | [`batch-16-integration.md`](batch-16-integration.md) |
 | 17 | 2026-12-23 | The four quiet places: 12 pictures in one sheet | **Approved**, in the game since v0.69 | [`source/batch-17/`](source/batch-17/) | [`batch-17-integration.md`](batch-17-integration.md) |
 | 18 | 2026-12-24 | Weather and light at the quiet places; the hero stays in sight | **Approved**, in the game since v0.70 | [`source/batch-18/`](source/batch-18/) | [`batch-18-integration.md`](batch-18-integration.md) |
@@ -48,7 +49,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 
 | Asset | Original | Game size | Used for in the game |
 |---|---|---|---|
-| Cottage, day / night | [source](source/emberfall/cottage-source.png) | 94×94 · [day](processed/emberfall/cottage-day.png) · [night](processed/emberfall/cottage-night.png) | Every house in Emberfall and every home the village builds; lit windows fade in at dusk |
+| Cottage, day / night | [source](source/emberfall/cottage-source.png) | 94×94 · [day](processed/emberfall/cottage-day.png) · [night](processed/emberfall/cottage-night.png) | Every house until v0.72; now only if `b19b.png` fails to load |
 | Tree A + red variant | [source](source/emberfall/tree-a-source.png) | 94×99 · [A](processed/emberfall/tree-a.png) · [red](processed/emberfall/tree-a-red.png) | Trees on the map and along the walls, mirrored at random |
 | Tree B + gold variant | [source](source/emberfall/tree-b-source.png) | 94×106 · [B](processed/emberfall/tree-b.png) · [gold](processed/emberfall/tree-b-gold.png) | Trees and orchard trees |
 | Emberlight base | [source](source/emberfall/emberlight-base-source.png) | 40×46 · [base](processed/emberfall/emberlight-base.png) | All 8 Emberlights |
@@ -61,10 +62,12 @@ The game loads them from one packed sheet: [`../game/px/emberfall.png`](../game/
 | Batches | Game copies |
 |---|---|
 | 02, 03 | [`../game/px/art/`](../game/px/art/) (the title picture is saved as JPEG for phones) |
-| 04 to 09 | `../game/px/b4/`, `b5/`, `b6/`, `b7/`, `b8/`, `b9/` |
+| 04 to 09, 11 | `../game/px/b4/` to `b9/`, `b11/` |
+| 12 to 15 | `../game/px/slots/`, `fx13.png`, `amb15.png` |
+| 16 to 19B | `../game/px/b16.png`, `b17.png`, `b18.png`, `b19b.png`, `b19a.png`, `b19.png` |
 
 `batch-02-preview/` is the old preview loader, kept for history.
 
 ## Next
 
-The other nine demigods and their arenas, after the director has seen the first three.
+Batch 20, Emberfall as a living settlement: [`../docs/next-art-order.md`](../docs/next-art-order.md).

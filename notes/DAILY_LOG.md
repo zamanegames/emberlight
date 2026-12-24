@@ -25,7 +25,7 @@ assets, code, or other relevant files.
 - **Questions / blockers:** See Q1 to Q3 in `notes/QUESTIONS_AND_DECISIONS.md`.
 - **Next:** Build ChatGPT's first single assets into the game; people and monsters in the new art.
 - **Later the same day (Claude):**
-  - Reviewed ChatGPT's two art sheets ("Emberfall Asset Pack 01" and "Production Set A") for integration. Feedback and proposals: [`docs/art-integration-review-2026-12-22.md`](../docs/art-integration-review-2026-12-22.md). Neither sheet is in the repo yet, and neither is ready for the game.
+  - Reviewed ChatGPT's two art sheets ("Emberfall Asset Pack 01" and "Production Set A") for integration. Feedback and proposals: [`docs/archive/art-integration-review-2026-12-22.md`](../docs/archive/art-integration-review-2026-12-22.md). Neither sheet is in the repo yet, and neither is ready for the game.
   - The scheduled Claude development runs (daily and weekly) now read this repository at the start of each run and push a public copy of the game code, game bible and notes after each successful update. They never change `game/px/`, `art/` or anything ChatGPT adds.
 - **ChatGPT (visual design), recorded by Claude because ChatGPT's GitHub writes are rejected:**
   - Made five individual source drawings in the Lantern Gothic style: cottage, two autumn trees, Emberlight base and flame, plus a reference sheet. See [`art/emberfall-handover.md`](../art/emberfall-handover.md) and [`art/source/emberfall/`](../art/source/emberfall/).
@@ -229,12 +229,12 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** batch 17, the four quiet places (v0.69).
 - **Progress / outcome:** all 12 pictures and the four stories are in the game (`art/batch-17-integration.md`). README with fresh pictures. 49 small pictures packed into one sheet.
 - **Questions / blockers:** a real phone check, the new sounds included.
-- **Next:** batch 18, small demigods for the map (`docs/small-demigods-order.md`), if the director agrees.
+- **Next:** batch 18, small demigods for the map (`docs/archive/small-demigods-order.md`), if the director agrees.
 
 ## 2026-12-24, night
 
 - **Focus / task:** batch 18, weather at the quiet places and a hero who stays in sight (v0.70).
-- **Progress / outcome:** all in (`art/batch-18-integration.md`). ChatGPT used the number 18 for this, so Claude's order for small map demigods became `docs/small-demigods-order.md`.
+- **Progress / outcome:** all in (`art/batch-18-integration.md`). ChatGPT used the number 18 for this, so Claude's order for small map demigods became `docs/archive/small-demigods-order.md`.
 - **Questions / blockers:** a real phone check.
 - **Next:** Oruun's arena.
 
@@ -243,7 +243,7 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** Oruun's arena (v0.71). The director: the giant behind the arena must go, he is the toughest boss, his arena has to be the best.
 - **Progress / outcome:** one Oruun, larger, on a bed floating over a whirlpool that changes colour with his four stages.
 - **Questions / blockers:** a real phone check.
-- **Next:** batch 19, art made for this fight (`docs/batch-19-order.md`), then the small map demigods.
+- **Next:** batch 19, art made for this fight (`docs/archive/batch-19-order.md`), then the small map demigods.
 
 ## 2026-12-24, night (3)
 
@@ -258,3 +258,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** all 30 slots are in the game (`art/batch-19-integration.md`).
 - **Questions / blockers:** a real phone check; reduced motion in the last fight was not looked at.
 - **Next:** no art order is open. The watermill's place (the director).
+
+## 2026-12-24, night (5)
+
+- **Focus / task:** the whole repository brought up to date for v0.73.
+- **Progress / outcome:** README rewritten with pictures from v0.73; project context, art, docs and game pages corrected; finished orders moved to `docs/archive/`; leftover cache files removed; decisions of 23 and 24 December recorded; `docs/next-art-order.md` says what the game expects from batch 20. The quick test passes on v0.73. The small demigods, columns and Oruun's arena were looked at again in fresh pictures.
+- **Questions / blockers:** a real phone check; where the watermill goes (Q6).
+- **Next:** batch 20 when it arrives; the full test in the morning run.

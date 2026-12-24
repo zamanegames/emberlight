@@ -7,8 +7,10 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | `index.html`, `art-load.js`, `game.js` | The built game. `art-load.js` loads `px/art/`, then `game.js`. Serve the folder over a local web server (`python3 -m http.server`): opening the file directly can block the art. |
 | `px/art/` | ChatGPT's approved drawings, batches 02 and 03. |
 | `px/title/` | ChatGPT's title screen picture and logo. |
-| `px/slots/`, `art-list.js` | Drawings added by slot with `tools/dropart.py`: heroes, demigods, arenas, Oruun, icons (batches 12 to 15). |
-| `px/b19a.png`, `px/b19.png` | ChatGPT's batches 19A and 19 (demigods at map size; Oruun's last fight). |
+| `px/slots/`, `art-list.js` | Drawings added by slot with `tools/dropart.py`: heroes, demigods, arenas, Oruun, icons (batches 12 to 15, with later additions). |
+| `px/amb15.png`, `px/b16.png`, `px/b17.png`, `px/b18.png` | One sheet a batch since batch 15: ambient life, the 65 x 65 map, the four quiet places, weather. |
+| `px/b19b.png`, `px/b19a.png`, `px/b19.png` | Emberfall's houses; the demigods at map size; Oruun's last fight. |
+| `px/b6-small.png` | 49 small batch 06 pictures packed into one. |
 | `px/b11/`, `px/fx13.png` | The walnut and brass interface (batch 11) and the fight effects (batch 13). |
 | `px/b9/` | ChatGPT's batch 09 (flat arenas for Vessa, Hob and Cinder, their features, the redrawn hedge). |
 | `px/b8/` | ChatGPT's batch 08 (Vessa, Hob, Cinder, fight effects, monster attacks, scenery, landmarks). |
@@ -17,8 +19,8 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | `px/b5/` | ChatGPT's batch 05 (movement, deep scenery, mobile title). |
 | `px/b4/`, `art-ui.js` | ChatGPT's batch 04 and the code that puts it on screen. |
 | `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) the weapon drawings (`h_*`, `wi_*`) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
-| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, classes, journal, menus, ui11, world. `build.py` slots `px.js` into `world.js` and `menus.css` into the page. |
-| `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `menus.py` (taps through every menu), `check.sh` (all of them with one command), `pxshot.py` (screenshots of the pixel-art view). |
+| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, place-art, places, classes, journal, menus, ui11, world. `build.py` slots `px.js` into `world.js` and `menus.css` into the page. |
+| `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `menus.py` (taps through every menu), `placecheck.py` (the four quiet places), `showcase.py` (the pictures in the README), `check.sh` (all of them with one command), `pxshot.py` (screenshots of the pixel-art view). |
 | `DEV_NOTES.md`, `CHANGELOG.md` | The developer notes and the change history. |
 
 ## Build and test

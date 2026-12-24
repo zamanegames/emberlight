@@ -8,10 +8,12 @@ accepted.
 
 | ID | Question | Owner / source | Needed by | Status |
 | --- | --- | --- | --- | --- |
-| Q1 | Replace the CC-BY-SA/GPL-only stand-in art (mage robe and long hair, graves, statues, campfire) with OGA-BY ones or our own, and add an in-game credits screen? The axe has already been replaced by our own. Claude recommends yes, before any app-store release. | Claude, 2026-12-22 | Before an app-store release | **Open** |
+| Q1 | Replace the CC-BY-SA/GPL-only stand-in art (graves, statues, campfire; the heroes and the axe are our own by now, and none of it was seen in a scan of the map on 2026-12-24) with OGA-BY ones or our own, and add an in-game credits screen? Claude recommends yes, before any app-store release. | Claude, 2026-12-22 | Before an app-store release | **Open** |
 | Q2 | Which visual direction from ChatGPT's mockups? | Director | Before asset production | **Answered 2026-12-22: Lantern Gothic** (see decisions) |
 | Q4 | Emberlight base: redraw it front-facing to match the straight-on cottages? | ChatGPT / Claude, 2026-12-22 | - | **Closed 2026-12-22:** the batch 02 basin replaced the old base and was approved with that batch |
-| Q5 | Hero looks: which of ChatGPT's three concept looks per class (A, B or C) become the production heroes, and are they shown in character creation? | Director | Before hero sprite production | **Open** |
+| Q5 | Hero looks: which of the concept looks per class become the production heroes? | Director | - | **Closed 2026-12-23:** all six heroes are drawn and in the game (batch 12, v0.57); each has one look |
+| Q6 | Where does the watermill of batch 19B go? A: by a river in the new land, abandoned, as a place to find (Claude's suggestion). B: in Emberfall instead of the windmill. C: leave it out. | Director | After the prototypes of batch 20D | **Open** |
+| Q7 | The Mage almost never falls (about 0.2 times a game; Warrior 0.6, Ranger 1.5). Leave it, make Spellburst wait one turn longer, or limit potions? | Director, after playing a Mage | - | **Open**; left as it is |
 | Q3 | Ground tiles and walking characters: keep the free animated LPC art for these for now (Claude's proposal, because image generators struggle with exact tiles and matching frames), or have ChatGPT produce them too? | Claude, 2026-12-22 | First asset batch | **Answered 2026-12-22:** ChatGPT supplies them too (batches 06 and 07, in the game) |
 
 ## Answered questions and decisions
@@ -93,12 +95,6 @@ Link to related work where useful.
 - **Rationale:** The guessed placement made weapons look messy.
 - **Impact / follow-up:** `art/weapons-batch1-integration.md`, update section.
 
-### YYYY-MM-DD — Question or decision
-
-- **Answer / decision:**
-- **Rationale:**
-- **Impact / follow-up:**
-
 ### 2026-12-22: Keep pushing although the repository is public
 
 - **Answer / decision:** The director: "You can push to repository stop worrying about it." The repository was public at the time (checked 2026-12-22), which replaces the earlier note that it was private.
@@ -137,4 +133,28 @@ Link to related work where useful.
 
 **Decision, 23 December 2026:** each of the four quiet places in the new land gets one secret, with a short story and a small reward (the director). In the game since v0.68. A side quest through all four may follow; not decided.
 
-**Decision, 23 December 2026:** Batch 17 is approved (`docs/batch-17-proposal.md`). New canon: the ferryman was Old Bram's brother. The lamp-girl leaves one trace at each quiet place and is never explained.
+**Decision, 23 December 2026:** Batch 17 is approved (`docs/archive/batch-17-proposal.md`). New canon: the ferryman was Old Bram's brother. The lamp-girl leaves one trace at each quiet place and is never explained.
+
+### 2026-12-23: One file each way
+
+- **Answer / decision:** Whatever passes between the two assistants through the director is one single file with the message inside.
+- **Impact / follow-up:** `AI_WORKFLOW.md`.
+
+### 2026-12-24: One Oruun, and the best arena in the game
+
+- **Answer / decision:** The director did not like the giant shape behind Oruun's arena: it goes and does not come back. Oruun is the toughest boss, so his arena has to be the best.
+- **Impact / follow-up:** v0.71 (arena), v0.73 (his own art in four stages).
+
+### 2026-12-24: What stands in front of the hero fades
+
+- **Answer / decision:** Option B of batch 18: the whole tree, house or tower fades to a quarter while it covers the hero.
+- **Impact / follow-up:** v0.70.
+
+### 2026-12-24: Batch 20, Emberfall as a living settlement
+
+- **Answer / decision:** The art department produces it in five sections: 20A roofs and identity, 20B night light, 20C things that belong to each property, 20D the watermill's surroundings and prototypes of its place, 20E everyday animations.
+- **Impact / follow-up:** What the game expects: `docs/next-art-order.md`. The Game Master puts it in when it arrives; the scheduled runs leave Emberfall's look alone until then.
+
+## Template
+
+`### YYYY-MM-DD: Question or decision`, then **Answer / decision**, **Rationale** (if known), **Impact / follow-up**.

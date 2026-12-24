@@ -13,7 +13,7 @@ Transparent background, exact size, no upscaling, light from the top left, no ba
 
 SLOTS
 foe/<name>/idle, /attack, /hurt   one row of square frames (demigods 96x96, 4 frames = 384x96), feet at the bottom edge
-   all nine later demigods are in since v0.57   (Oruun: foe/oruun in 144 px frames, arena/oruun/den; the giant god/oruun is retired since v0.71; new order: batch-19-order.md)
+   all nine later demigods are in since v0.57   (Oruun: foe/oruun in 144 px frames, arena/oruun/den; the giant god/oruun is retired since v0.71; since v0.73 he is drawn from b19.png, see the end of this page)
    champions (attack and hurt in since v0.57): c_moth, c_bog, c_stone, c_thorn, c_ghoul, c_silk (64x64 frames = 256x64)
 arena/<boss>/den      480x320, the whole painted floor and walls, one plate, matching that boss's map in game/src/arenas.js
 arena/<boss>/arch     64x64, over the middle of the north wall (optional)

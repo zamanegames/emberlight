@@ -23,7 +23,7 @@ A 65 × 65 tile map (since v0.67): the old 33 × 33 valley in the middle and qui
 
 | Place | What it looks like |
 |---|---|
-| **Emberfall** (village, south centre) | Small stone and timber cottages around a square, a bell tower, the baker's, a forge, a granary, a palisade. The player rebuilds it over the game. Windows glow at night. |
+| **Emberfall** (village, south centre) | Houses of its own round a square: inn, chapel, herbalist, bakery, carpenter, smithy and cottages (batch 19B), with a granary, watchtower, lamp hall and palisade the player builds. Eight houses start abandoned and are restored as families come home. Windows glow at night. |
 | **Oruun's lake** (north centre) | A big still lake. At its centre the water holds *stars*, even by day: the god's dreaming face lies under it. |
 | **Emberlights** (8 across the map) | Old stone lamps or braziers the hero relights. Lit ones hold back the dream. A key visual: warm fire against violet dream. |
 | **Mill Road** (south east) | Barley fields, a windmill that turns with no wind, lamp posts covered in moths. |
@@ -93,7 +93,7 @@ Bigger "crowned champions" exist for each (Old Greywing the giant moth, the Bloa
   4. A bottom bar of buttons: End turn, Kit, Journal, Zoom, Sound.
 - **Fight screen:** the world view shrinks to the top half, showing the hero, the enemy and the grid. The enemy's name plate and health bar sit on top. Below are panels: what the enemy will do next, a log line, three style tabs (Melee, Ranged, Magic), and four big action buttons (Strike, Stand fast or Guard, Satchel, Retreat). Big damage numbers pop over heads, with tags like "weak spot!" and "opening!".
 - **Boss entrances:** a full-screen card with the boss's name, title and one spoken line, Pokémon-style.
-- **Current look (22 Dec 2026, v0.49):** **Lantern Gothic**, our own pixel art drawn by ChatGPT (32 px tiles). It replaced the free LPC stand-ins almost everywhere; see `../art/README.md` for what is in and `../art/showcase/` for screenshots.
+- **Current look (v0.73):** **Lantern Gothic**, our own pixel art drawn by ChatGPT (32 px tiles). It replaced the free LPC stand-ins; see `../art/README.md` for what is in and `../art/showcase/` for screenshots.
 
 ## 5. Hard rules for every image (so it can go into the game)
 
@@ -141,6 +141,6 @@ Built around Oruun: **deep violets, indigos and starfields**, with pink and teal
 
 In each direction, if you can spare one image: **Oruun rising from the lake**, a giant sleeping face made of the night sky, stars moving inside, eyes starting to open, violet and pink light, the tiny hero on the shore with a lantern. This is our poster and title screen.
 
-## 8. What happens next
+## 8. What happened next
 
-Lantern Gothic was chosen on 22 December 2026 and batches 1 to 9 are in the game. Read the latest report in `../art/` (now `batch-09-integration.md`) before drawing; the next batch number is 11 (the interface; 10, Corve the Huntsman, is on hold); give every asset that has one its "slot". The sections above that describe five directions are kept as background.
+Lantern Gothic was chosen on 22 December 2026 and batches 1 to 19B are in the game. What to draw now: [`next-art-order.md`](next-art-order.md). The sections above that describe five directions are kept as background.

@@ -1,6 +1,6 @@
 # Oruun Sleeps: technical spec for art (22 Dec 2026)
 
-> **Status (22 Dec 2026, v0.49):** the format rules below still apply. Lantern Gothic is chosen; monsters, champions, quest bosses, villagers, the male Warrior, ground and water, the deep, champion dens, the arenas of Vessa, Hob and Cinder, those three demigods, village buildings, weapons and interface art are our own ([`../art/`](../art/)). Still needed: the other nine demigods and Oruun, the other five hero variants, remaining scenery and more animation.
+> **Status (24 Dec 2026, v0.73):** the format rules below apply. Lantern Gothic is chosen and nearly everything in the list further down is drawn and in the game ([`../art/`](../art/)); the list stays as a record. What is wanted now: [`next-art-order.md`](next-art-order.md). **Since batch 16 the best delivery is one sheet per batch, transparent, inside one JSON file** with slot, x, y, width, height, frames, frame_ms and still_frame for every picture, a checksum and a message.
 
 The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. This page adds the **technical side**: what the game is now, how it draws things, and the exact format art needs to be in so Claude can build it in.
 
@@ -9,8 +9,8 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
 | Path | What |
 |---|---|
 | `game/index.html` + `game/game.js` | The current build. Open `game/index.html` in a browser (it needs internet for three.js). Phone-size window (390 × 844) is best. |
-| `art/screenshots/` | The game as it looks on 22 Dec 2026. |
-| `game/px/` | The pixel art the game uses now, so you can see sizes and sheet layouts. **`game/px/art/` and the weapon drawings are our own; most other sheets are free third-party art (LPC, see `game/px/CREDITS.txt`): use those only to see the format, don't copy them.** |
+| `art/showcase/` | The game as it looks now (the files with the highest version number). |
+| `game/px/` | The pixel art the game uses now, so you can see sizes and sheet layouts. **Nearly all of it is our own. The loose sheets terrain, trees, plants, rocks, mush, props and houses are free third-party art (LPC, see `game/px/CREDITS.txt`): don't copy them.** |
 | `game/src/` | The full source. The rendering code for the new look is `px.js` (also inside `world.js`). |
 | `docs/game-bible.md` | Every rule, monster, boss, place and number. |
 
@@ -44,7 +44,7 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
 7. **Objects** (trees, houses, lamps, rocks, graves): any size; the base sits on a 32 px tile. Trees about 96 px wide and 112 px tall. Cottages about 96 × 96 px (3 × 3 tiles), larger buildings up to 128 × 112 px.
 8. **Consistent everything:** one palette, one outline rule (e.g. dark coloured outline, not black), light always from the top left.
 
-## The full list of art the game needs (for later, once a style is picked)
+## The list made at the start (22 Dec; almost all done)
 
 - **Hero:** 3 paths (Warrior with axe, Ranger with bow, Mage with staff). Walk, attack, hurt. Later: Rogue and Sentinel.
 - **Villagers:** Old Bram, Hild, Pell the baker, Master Orrin, Benna the smith, 2 generic villagers, a guard of the watch (with lantern). Walk and idle.
@@ -66,7 +66,7 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
 - **Demigods should feel like Pokémon legendaries:** each one with a signature colour and a shape you could draw from memory.
 - **Readable tactics:** whatever the style, move tiles (blue), danger tiles (red) and loot (gold) must pop against the ground.
 
-## Order of work we'd suggest
+## Order of work suggested at the start (done)
 
 1. The 5 direction mockups from the brief (one image per message).
 2. The director picks one (done: Lantern Gothic).

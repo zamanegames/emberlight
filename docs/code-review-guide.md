@@ -11,9 +11,9 @@ You read this repository, look for faults in the game's code, and recommend fixe
 ## Where the code is
 
 - Edit points are in `game/src/`. **`game/game.js` is built from them** by `game/tools/build.py`: never report a fault only there; name the source file.
-- Order of loading: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, classes, journal, menus, ui11, world (with px.js inside it).
-- `logic.js` rules and screens, `foes.js` monster and boss moves, `oruun.js` the last fight, `classes.js` class specials, `menus.js` menus and navigation, `px.js` the pixel-art drawing, `world.js` input, effects and the older 3D fallback.
-- Tests: `game/tools/check.sh quick` (1 minute) and `full` (10 minutes). `sim.js` plays whole games with a bot.
+- Order of loading: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, place-art, places, classes, journal, menus, ui11, world (with px.js inside it).
+- `logic.js` rules and screens, `foes.js` monster and boss moves, `oruun.js` the last fight, `classes.js` class specials, `finds.js` and `places.js` secrets and the quiet places, `menus.js` menus and navigation, `px.js` the pixel-art drawing (weather, fading of what hides the hero, Emberfall's houses, Oruun's arena), `world.js` input, effects and the older 3D fallback.
+- Tests: `game/tools/check.sh quick` (1 minute) and `full` (12 minutes). `sim.js` plays whole games with a bot.
 
 ## What to look for, in this order
 
@@ -24,6 +24,10 @@ You read this repository, look for faults in the game's code, and recommend fixe
 5. Code that is never used, or the same thing written twice.
 
 If you can run the code, run the tests and say what you ran. If you only read it, say so.
+
+## Worth a look now (24 December 2026)
+
+v0.70 to v0.73 changed `px.js` a great deal in one night: `findCovers`, `shapeOf` and `drawFaint` (what covers the hero fades), `weather` and `rain`, `building`, `drawBed`, `whirl` and the `19` functions. Look at them for speed on a weak phone, memory that grows, pictures kept too long, and what happens when a sheet does not load.
 
 ## How to report
 

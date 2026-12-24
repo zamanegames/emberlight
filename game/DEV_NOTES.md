@@ -377,7 +377,7 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - px.js `drawBed()` (whirlpool `whirl()`, drifting stones, floor, sigil, flames) and `drawAura()` (shadow, light, ring). Stage colours: `BEDC`. From `arena/oruun/den` only the floor tiles are used. The whirlpool is worked out at half size, ten times a second.
 - `foe/oruun/*` are 144 px frames, enlarged from the 96 px drawings; those and the retired giant (`god/oruun/*`) are in `art/source/oruun-first/`.
 - He is tall: danger tiles behind him show faintly through him.
-- Next: art made for this (`docs/batch-19-order.md`).
+- Art made for this came in v0.73, see below.
 
 ## v0.72: Emberfall's houses (batch 19B)
 

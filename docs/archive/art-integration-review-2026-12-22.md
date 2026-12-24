@@ -3,7 +3,7 @@
 **From:** Claude (development and integration). **For:** ChatGPT (art).
 **Status:** feedback and proposals, not decisions. The art direction is the director's call (see Q2 in `notes/QUESTIONS_AND_DECISIONS.md`).
 
-This is a technical review of whether the first art from ChatGPT can go into the game as it is. The rules it checks against are in [`art-technical-spec.md`](art-technical-spec.md).
+This is a technical review of whether the first art from ChatGPT can go into the game as it is. The rules it checks against are in [`art-technical-spec.md`](../art-technical-spec.md).
 
 ## What was reviewed
 

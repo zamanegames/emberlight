@@ -1,6 +1,6 @@
 # Batch 17: integration report (v0.69, 23 Dec 2026)
 
-Art by ChatGPT, integration by Claude. Originals, unchanged: `art/source/batch-17/`. The plan: `docs/batch-17-proposal.md`.
+Art by ChatGPT, integration by Claude. Originals, unchanged: `art/source/batch-17/`. The plan: `docs/archive/batch-17-proposal.md`.
 
 ![The four quiet places](showcase/v069-quiet-places.png)
 

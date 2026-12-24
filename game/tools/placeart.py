@@ -2,7 +2,7 @@
 """Puts batch 17 (the four quiet places) into the game from ChatGPT's one JSON file.
   python3 placeart.py DELIVERY.json          check only, nothing changes
   python3 placeart.py DELIVERY.json --apply  check, then write px/b17.png and place-art.js. Nothing is written if anything is wrong.
-Then: python3 build.py && node --check game.js. What each picture is for: docs/batch-17-proposal.md, section 3; px.js (batch 17) draws them."""
+Then: python3 build.py && node --check game.js. What each picture is for: docs/archive/batch-17-proposal.md, section 3; px.js (batch 17) draws them."""
 import sys,os,json,base64,hashlib,io
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__))+'/'

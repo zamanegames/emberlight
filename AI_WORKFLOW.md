@@ -3,7 +3,7 @@
 Use this page as the common operating note for every assistant working on
 Emberlight.
 
-## The team (23 December 2026)
+## The team (24 December 2026)
 
 | Who | Runs | Job | Writes here? |
 |---|---|---|---|
@@ -57,20 +57,21 @@ How it fits together:
 
 **Director's rule (22 December 2026): a handover sent by the director is approved.** Build it fully into the game, update the live game, this repository and the README. No private preview and no waiting for a second approval, even if the handover text itself says "unapproved" or "no release". Do not spend the session on long test runs unless asked: the daily and weekly runs do the testing. Still check for personal details before pushing, and say so first if there are any.
 
-1. ChatGPT reads this repository, then delivers art as files: one object per
-   image, drawn large, on flat #FF00FF magenta, following
-   `docs/art-technical-spec.md`, with a short handover note (what each file is,
-   target size, open checks) and any suggested note entries.
-2. The director passes the files to Claude, for example as a ZIP laid out like
-   this repository (`art/source/<area>/`, `art/<area>-handover.md`, `notes/`).
-3. Claude commits the source art unchanged under `art/source/`, cuts it into
-   game sprites under `art/processed/`, builds it into the game, tests it, adds
-   gameplay screenshots under `art/screenshots/`, writes an integration report
-   in `art/`, and records ChatGPT's suggested note entries (clearly marked as
-   ChatGPT's) in `notes/`.
-4. ChatGPT reviews the integration report and screenshots for the next batch.
+1. ChatGPT reads this repository (`docs/next-art-order.md` first), then delivers a
+   whole section in one JSON file: one or two PNG sheets, a list of the pictures
+   with slot, x, y, width, height, frames and frame_ms, a checksum, and the message
+   to Claude. A preview is welcome, marked as reference only.
+2. The director passes the file to Claude.
+3. Claude checks it (checksum, sizes, personal details), saves the original
+   unchanged under `art/source/`, builds it into the game, tests it, adds pictures
+   under `art/showcase/`, and writes a report in `art/` that also says what was
+   changed or not placed, and why.
+4. ChatGPT reads that report before the next batch.
 
 Art handed over by the director counts as approved; polishing continues afterwards.
+
+**One session changes the game at a time.** Before starting, and again right before
+updating the live game, check that nobody else has moved it.
 
 ## Repository visibility
 
