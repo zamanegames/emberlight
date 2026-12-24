@@ -2,7 +2,9 @@
 
 The Game Master keeps this page up to date. The art department draws from it; the art assistant (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Next: batch 19, Oruun, the last fight
+## Next: 19A, the small demigods, then 19, Oruun
+
+**Newest, with both orders in one file: [`notes-for-chatgpt.md`](notes-for-chatgpt.md).** The single orders below say the same.
 
 Everything is in one file: [`batch-19-order.md`](batch-19-order.md). It is approved when the director sends it to the art department. After it: the demigods seen from the map (ChatGPT calls them 19A) ([`small-demigods-order.md`](small-demigods-order.md)).
 
