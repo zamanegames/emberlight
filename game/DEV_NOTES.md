@@ -383,3 +383,10 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 
 - px.js, "batch 19B": sheet `px/b19b.png`; `HOLD` (the old houses by tile), `HFAM` (HOMEAT in order), `homeOf()` and `hStage()` (which picture), `building()` draws. If the sheet does not load, the older cottage shows and empty plots stay empty.
 - A plot without a family is only a picture: `homeBlock` is unchanged, so it is not solid.
+
+## v0.73: small demigods and Oruun's own art (batches 19A and 19)
+
+- `px/b19a.png` is loaded in `art-load.js` (`ART.img.b19a`), which cuts out the Heavy icon and the pin. px.js, "batch 19A": `MAP19` is the order in the sheet, `small19()` says whether a card is a demigod on the map, `smallDraw()` draws. Without the sheet the large drawings show.
+- px.js, "batch 19": sheet `px/b19.png`, table `T19` (die and wake wrap into a second row). `move19()` starts a movement, `ev19()` listens to the fight's events, `pose19()` gives slot and frame, `oruunDraw()` draws. The attack looks up the coming blow in `FXQ`. `foe/oruun/*` and `arena/oruun/den` in the art list are the fallback: keep them.
+- The bed plate is rebuilt when stage 4 begins (`bedK`). `pillars19()` puts a pillar on every solid tile of `ARENAS.oruun`; the chevrons on '=' tiles are drawn in `buildBed()`. If the layout changes, both follow it, but the painted floor does not.
+- `ui11.js` replaces some fight icons after every render: look there first when a new icon does not show.

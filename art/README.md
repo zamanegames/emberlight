@@ -40,6 +40,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 16 | 2026-12-23 | The 65 x 65 map, cliffs, crossings, buildings, water | **Approved**, in the game since v0.67 | [`source/batch-16/`](source/batch-16/) | [`batch-16-integration.md`](batch-16-integration.md) |
 | 17 | 2026-12-23 | The four quiet places: 12 pictures in one sheet | **Approved**, in the game since v0.69 | [`source/batch-17/`](source/batch-17/) | [`batch-17-integration.md`](batch-17-integration.md) |
 | 18 | 2026-12-24 | Weather and light at the quiet places; the hero stays in sight | **Approved**, in the game since v0.70 | [`source/batch-18/`](source/batch-18/) | [`batch-18-integration.md`](batch-18-integration.md) |
+| 19A, 19 | 2026-12-24 | The twelve demigods at map size, columns, two small pieces; Oruun in four stages, his bed, card and end | **Approved**, in the game since v0.73 | [`source/batch-19/`](source/batch-19/) | [`batch-19-integration.md`](batch-19-integration.md) |
 | 19B | 2026-12-24 | Emberfall's buildings, ten in three states, day and night | **Approved**, in the game since v0.72 | [`source/batch-19b/`](source/batch-19b/) | [`batch-19b-integration.md`](batch-19b-integration.md) |
 | Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 

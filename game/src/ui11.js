@@ -12,5 +12,5 @@ function ui11(){
   const set=(b,n)=>{const i=b&&b.querySelector('img.ic');if(i)i.src=ui11ic(n);};
   if(strike&&S.wield[S.style]==='axe')set(strike,'axe');
   if(guardWay()!=='aim')set(guard,'guard');
-  set(q('heavy'),'heavy');set(q('potion'),'pot');set(grid&&grid.querySelector('[data-a="bag"]:not(.go)'),'pot');set(grid&&grid.querySelector('[data-a="bag"].go'),'back');set(q('retreat'),'back');
+  if(!(window.ART&&ART.map.i_heavy))set(q('heavy'),'heavy');/* batch 19A: the Heavy has its own icon */set(q('potion'),'pot');set(grid&&grid.querySelector('[data-a="bag"]:not(.go)'),'pot');set(grid&&grid.querySelector('[data-a="bag"].go'),'back');set(q('retreat'),'back');
 }

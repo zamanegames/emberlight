@@ -122,7 +122,7 @@ function fightIntro(c){
   const sub=e.boss?(S.woke?'He is awake':'The last fight'):e.champ?'Crowned champion':e.qb?'Your own story':'Seal '+(sealsDone()+1)+' of 12';
   const bg=introBg(t,Math.round(w*1.6),Math.round(h*1.6));bg.className='ibg '+t.pat;
   el.innerHTML=`<div class="bars">${bars}</div><div class="stage" style="--c0:${t.c[0]};--c1:${t.c[1]};--c2:${t.c[2]}">
-    <div class="band top"><img class="foe" alt="" src="${url(e.spr)}"></div>
+    <div class="band top">${c.key==='oruun'&&window.B19CARD&&B19CARD()?`<img class="foe" style="height:min(240px,94%)" alt="" src="${B19CARD()}">`:`<img class="foe" alt="" src="${url(e.spr)}">`}</div>
     <div class="band bot">${heroPic(S.style,S.cls,'class="me"')}</div>
     <div class="vs">VS</div>
     <div class="plate"><small>${sub}</small><b>${c.name}</b><span>${e.kind}</span></div>

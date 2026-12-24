@@ -2924,7 +2924,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.72.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.73.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3887,7 +3887,7 @@ function heavyAfter(){const c=S.c;if(!c||!c.hv)return;c.hv=0;
   if(!c.veilMiss&&c.hp>0&&!(c.slow>0)){c.slow=1;fxT+=200;fx('mark','foe','reels');c.log.push('It reels: 1 tile less next move.');}}
 function offbHit(d){const c=S.c;if(!c||!c.offb||d<=0)return d;c.offb=0;const n=Math.ceil(d*HEAVY.open);fx('mark','hero','offbal');fxT+=160;c.log.push('<span class="bad">Off balance:</span> +'+(n-d)+'.');return n;}
 function heavyBtn(){const c=S.c;if(!c||S.cls!==HEAVY.cls||!S.wield[S.style])return '';const cd=c.cd.heavy>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1; // out of reach, it steps in first, like Strike
-  return btn('heavy','',ap>=0?'Step in, Heavy':'Heavy',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.heavy:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+heavyEst()+', it reels. You: off balance','k hv',cd||(!!why&&ap<0)||c.webbed>0,'i_hammer');}
+  return btn('heavy','',ap>=0?'Step in, Heavy':'Heavy',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.heavy:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+heavyEst()+', it reels. You: off balance','k hv',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_heavy?'i_heavy':'i_hammer');}
 
 /* ---------- v0.50 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Ranger: PINNING SHOT ----------
    The Ranger's way is distance: Aim, Deadeye from 4 tiles, stepping back. Its special keeps that distance: a shot (or a hooked cut, or a
@@ -4105,7 +4105,7 @@ function ui11(){
   const set=(b,n)=>{const i=b&&b.querySelector('img.ic');if(i)i.src=ui11ic(n);};
   if(strike&&S.wield[S.style]==='axe')set(strike,'axe');
   if(guardWay()!=='aim')set(guard,'guard');
-  set(q('heavy'),'heavy');set(q('potion'),'pot');set(grid&&grid.querySelector('[data-a="bag"]:not(.go)'),'pot');set(grid&&grid.querySelector('[data-a="bag"].go'),'back');set(q('retreat'),'back');
+  if(!(window.ART&&ART.map.i_heavy))set(q('heavy'),'heavy');/* batch 19A: the Heavy has its own icon */set(q('potion'),'pot');set(grid&&grid.querySelector('[data-a="bag"]:not(.go)'),'pot');set(grid&&grid.querySelector('[data-a="bag"].go'),'back');set(q('retreat'),'back');
 }
 
 if(typeof window!=='undefined'&&window.ART&&ART.img.jerkin)ITEM.jerkin.icon='i_jerkin'; // ChatGPT art
@@ -4232,7 +4232,7 @@ function fightIntro(c){
   const sub=e.boss?(S.woke?'He is awake':'The last fight'):e.champ?'Crowned champion':e.qb?'Your own story':'Seal '+(sealsDone()+1)+' of 12';
   const bg=introBg(t,Math.round(w*1.6),Math.round(h*1.6));bg.className='ibg '+t.pat;
   el.innerHTML=`<div class="bars">${bars}</div><div class="stage" style="--c0:${t.c[0]};--c1:${t.c[1]};--c2:${t.c[2]}">
-    <div class="band top"><img class="foe" alt="" src="${url(e.spr)}"></div>
+    <div class="band top">${c.key==='oruun'&&window.B19CARD&&B19CARD()?`<img class="foe" style="height:min(240px,94%)" alt="" src="${B19CARD()}">`:`<img class="foe" alt="" src="${url(e.spr)}">`}</div>
     <div class="band bot">${heroPic(S.style,S.cls,'class="me"')}</div>
     <div class="vs">VS</div>
     <div class="plate"><small>${sub}</small><b>${c.name}</b><span>${e.kind}</span></div>
@@ -5343,7 +5343,7 @@ function buildWorld(){
       for(let b=Y0;b<Y1;b++)for(let a=X0;a<X1;a++)if(m.b[(b-m.y-y)*m.w+a-m.x-x]&&q.b[(b-q.y-hy)*q.w+a-q.x-hx]&&++n>=8)return true;return false;}
     function findCovers(L,t,dt,hu){shapeN=0;ghostHero=false;const hi=L.findIndex(e=>e[1]===9),hit=new Set(),hx=Math.round(H.x-camX),hy=Math.round(H.y-camY);let q;
       for(let i=hi+1;i<L.length;i++){const e=L[i],[x,y]=e[1]===8&&!e[4]?[1e9,0]:itemAt(e);if(y-H.y>216||Math.abs(x-H.x)>170)continue;
-        if(!isTall(e)){if(e[1]===1&&!ghostHero){const u=e[2].userData,im=e[2].material.map&&e[2].material.map.image,w=im&&im.art||32*(u.size>=2.2?2:u.size>=1.45?1.5:1);if(Math.abs(x-H.x)<w*.4+8&&y-w<H.y-8)ghostHero=true;}continue;}
+        if(!isTall(e)){if(e[1]===1&&!ghostHero){const u=e[2].userData,im=e[2].material.map&&e[2].material.map.image,w=small19(e[2])>=0?64:im&&im.art||32*(u.size>=2.2?2:u.size>=1.45?1.5:1);if(Math.abs(x-H.x)<w*.4+8&&y-w<H.y-8)ghostHero=true;}continue;}
         if(q===undefined)q=heroShape(t,hu);if(!q){ghostHero=true;break;}
         const s=shapeOf(e,t);if(!s){if(Math.abs(x-H.x)<40&&y-H.y<70)ghostHero=true;continue;}if(!s.m||!covers(s.m,Math.round(x-camX),Math.round(y-camY),q,hx,hy))continue;if(s.m.y>-38){ghostHero=true;continue;}hit.add(itemKey(e));}
       const back=new Set();for(let i=hi+1;i<L.length;i++)if(L[i][1]!==8||L[i][3])back.add(itemKey(L[i]));
@@ -5390,11 +5390,56 @@ function buildWorld(){
     const BEDC=[null,[168,104,255],[255,186,84],[84,206,236],[255,84,62]],bedC_=[168,104,255]; // sleeper, blade, storm, burning glass; bedC_ eases from one to the next
     const col_=(a,k=1)=>`rgba(${bedC_.map(v=>Math.round(Math.min(255,v*k))).join(',')},${Math.max(0,Math.min(1,a)).toFixed(3)})`,rgb_=()=>bedC_.map(Math.round).join(',');
     const BR=()=>ARENAS.oruun.rows,bedAt=(c,r)=>{const q=(BR()[r]||'')[c];return !!q&&q!=='~'&&q!==' ';};
-    let bedPlate=null,bedSig=null,VX=null;
-    function buildBed(){const w=BR()[0].length*32,h=BR().length*32+40,[c,x]=mk(w,h),src=SA['oruun/den'];
-      for(let r=0;r<BR().length;r++)for(let q=0;q<BR()[0].length;q++){if(!bedAt(q,r)||bedAt(q,r+1))continue; // the broken underside: stone columns of uneven length, darker the deeper
+    let bedPlate=null,bedSig=null,VX=null,bedK='';
+    /* ---- batch 19A (ChatGPT, 24 Dec): the twelve demigods at map size and the chapel's columns, from px/b19a.png (loaded in art-load.js). On the map only: in their arenas
+       they keep the large drawings. 64 px frames, the foot at (32,60). ---- */
+    const MAP19=['vessa','hob','cinder','brakka','aldous','skarn','rust','corve','twin','silk','gorm','nhal'],A19=()=>window.ART&&ART.img.b19a;
+    const small19=m=>(S.L==='s'||S.L==='d')&&m.userData.L&&A19()?MAP19.indexOf(m.userData.kind):-1;
+    function smallDraw(m,n){const u=m.userData,x=Math.round(u.base.x*TS-camX),y=Math.round((u.base.z+.1)*TS-camY),i=STILL?0:(Math.floor(clock*1000/180)+n)%4;
+      if(u.sh&&u.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(x,y,20,3.5,0,0,7);g.fill();}
+      g.drawImage(A19(),n%3*256+i*64,Math.floor(n/3)*64,64,64,x-32,y-60,64,64);}
+    /* ---- batch 19 (ChatGPT, 24 Dec): Oruun the Sleeper, drawn at his real size, px/b19.png. T19: slot -> [x, y, width, height, frames, ms a frame, columns]; die and wake wrap
+       into a second row. He stands with his foot at (80,156) of a 160 px frame. A slot that is missing or out of bounds keeps the older drawing. Looks only: no rule reads any of this. ---- */
+    let P19O=null;const T19={"edge":[640,0,32,48,6,0,6],"pillar":[640,48,32,64,2,0,2],"drift":[640,112,48,48,6,0,6],"wake":[0,1760,192,192,8,70,4],"card":[640,176,160,240,1,0,1],"idle-1":[0,0,160,160,4,180,4],"idle-2":[0,160,160,160,4,180,4],"idle-3":[0,320,160,160,4,180,4],"idle-4":[0,480,160,160,4,180,4],"attack":[0,640,160,160,6,90,6],"cast":[0,800,160,160,6,110,6],"hurt":[0,960,160,160,3,95,3],"die":[0,1120,160,160,10,120,5],"den":[0,1440,480,320,1,0,1],"den-4":[480,1440,480,320,1,0,1]};
+    if(!window.NOFX){const i=new Image();i.onload=()=>{for(const k in T19){const [x,y,w,h,n,,c]=T19[k];if(x+w*Math.min(n,c)>i.width||y+h*Math.ceil(n/c)>i.height)delete T19[k];}P19O=i;bedPlate=null;};i.src=SRC('b19','px/b19.png');}
+    const has19=(...k)=>!!P19O&&k.every(n=>T19[n]);
+    const at19=(k,i)=>{const a=T19[k];return [a[0]+i%a[6]*a[2],a[1]+Math.floor(i/a[6])*a[3],a[2],a[3]];};
+    const put19=(x,k,i,X,Y)=>{const [a,b,w,h]=at19(k,i);x.drawImage(P19O,a,b,w,h,Math.round(X),Math.round(Y),w,h);};
+    const body19=()=>S.L==='A_oruun'&&has19('idle-1','idle-2','idle-3','idle-4','attack','cast','hurt','die');
+    const HEAD19=[[80,40],[80,27],[84,38],[80,28]],CHEST19=[[81,56],[91,47],[84,58],[81,53]]; // the ring's middle; the void in his chest, by stage
+    let od=null,wake19=-1,roared=false; // od: the movement he is in (attack, cast, hurt, die); none: he idles
+    window.B19CARD=()=>{if(!has19('card'))return '';if(!B19CARD.u)try{const [c,x]=mk(160,240);put19(x,'card',0,0,0);B19CARD.u=c.toDataURL();}catch(e){return '';}return B19CARD.u;};
+    /* one movement at a time: death over everything, an attack or a great move over a flinch. lead: ms until his blow lands, so that frame 4 is the blow */
+    function move19(k,lead){if(!body19()||od&&od.k==='die'||STILL&&k!=='die'||k==='hurt'&&od&&od.k!=='hurt'||k==='cast'&&od&&od.k==='cast')return;od={k,t:clock,lead};}
+    function ev19(f){if(f.type==='roar')roared=true;
+      if(f.type==='die'&&f.who!=='hero')move19('die');
+      else if(f.type==='windup'&&f.who!=='hero'){const h=FXQ.find(q=>q.t>=f.t&&q.who==='hero'&&['hit','block','miss'].includes(q.type));move19('attack',Math.max(200,Math.min(900,h?h.t-f.t:300)));}
+      else if(f.type==='weave'||f.type==='weavefall')move19('cast');
+      else if(f.type==='hit'&&f.who!=='hero')move19('hurt');}
+    /* the slot and frame he shows now. His fall runs at 100 ms a frame, not 120: the ending comes 950 ms after the last blow and its timing is not changed */
+    function pose19(){if(od){const e=Math.max(0,(clock-od.t)*1000);
+        if(od.k==='die')return ['die',STILL?9:Math.min(9,Math.floor(e/100))];
+        const i=od.k==='attack'?(e<od.lead?Math.floor(e/od.lead*4):4+Math.floor((e-od.lead)/90)):Math.floor(e/T19[od.k][5]);if(i<T19[od.k][4])return [od.k,i];od=null;}
+      return ['idle-'+godPh,STILL?0:Math.floor(clock*1000/180)%4];}
+    function oruunDraw(m,ghost){const [k,i]=pose19(),x=Math.round(m.position.x*TS-camX)-80,y=Math.round((m.userData.base.z+.1)*TS-camY)-156,c=m.material.color,w=m.userData.white>0;
+      put19(g,k,i,x,y);if(ghost||k==='die'||!(c.g<.95||w))return;
+      const [a,b]=at19(k,i),ga=g.globalAlpha;tint(P19O,a,b,160,w?'#ffffff':'#ff3020');g.globalAlpha=w?.9:Math.min(.8,1-c.g);g.drawImage(tc,0,0,160,160,x,y,160,160);g.globalAlpha=ga;}
+    /* he wakes a little further: one ring of dream from his chest, coloured on a surface of its own */
+    let wk19=null;function drawWake(dt){if(wake19<0)return;wake19+=dt*1000;const n=Math.floor(wake19/70);if(n>7||godDie>0){wake19=-1;return;}if(!wk19)wk19=mk(192,192);
+      const [c,x]=wk19,F=fpos(),q=CHEST19[godPh-1];x.globalCompositeOperation='source-over';x.clearRect(0,0,192,192);put19(x,'wake',STILL?3:n,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(${BEDC[godPh].join(',')},.55)`;x.fillRect(0,0,192,192);
+      g.globalAlpha=STILL?.35:1;g.drawImage(c,Math.round(F[0]-camX)-80+q[0]-96,Math.round(F[1]-camY)-156+q[1]-96);g.globalAlpha=1;}
+    /* what blocks a tile on his bed must be seen: the new floor is bare, so a pillar stands on each of the eight solid tiles ('c' with a flame, 'i' without). Whole only where
+       nothing can be fought over behind it, and none is whole in the last stage */
+    function pillars19(L,t){if(!has19('pillar'))return;const R=BR(),c0=16-(R[0].length>>1),r0=16-(R.length>>1);
+      R.forEach((row,r)=>[...row].forEach((q,c)=>{if(q!=='c'&&q!=='i')return;const n=q==='c'&&!bedAt(c,r-1)&&godPh<4?0:1,x=(c0+c)*TS-camX,y=(r0+r+1)*TS-camY;
+        L.push([(r0+r)*TS+28,8,()=>{put19(g,'pillar',n,x,y-64);if(q==='c'){g.globalCompositeOperation='lighter';dreamFlame(x+16,y-64+(n?31:4),t,c);g.globalCompositeOperation='source-over';}}]);}));}
+    function dreamFlame(X,Y,t,c){glow(g,X,Y-6,46,rgb_(),.5+.1*Math.sin(t*7+c));if(godDie>1)return;for(let i=0;i<7;i++){const h=STILL?8+(i%3)*3:Math.round((5+7*Math.abs(Math.sin(t*6+i*1.7+c)))*(1-Math.abs(i-3)/4.2)+3);g.fillStyle=col_(.75,1.1);g.fillRect(X-7+i*2,Y-h,2,h);if(i>1&&i<5){g.fillStyle='rgba(255,246,255,.8)';g.fillRect(X-7+i*2,Y-(h>>1),2,h>>1);}}}
+    function buildBed(){const w=BR()[0].length*32,h=BR().length*32+48,[c,x]=mk(w,h),src=SA['oruun/den'],own=bedK!=='old';
+      for(let r=0;r<BR().length;r++)for(let q=0;q<BR()[0].length;q++){if(!bedAt(q,r)||bedAt(q,r+1))continue;if(own&&has19('edge')){put19(x,'edge',Math.floor(hsh(q,r,115)*6),q*32,(r+1)*32);continue;} // the broken underside: stone columns of uneven length, darker the deeper
         for(let i=0;i<32;i+=4){const n=14+Math.floor(hsh(q*8+i/4,r,110)*22);for(let j=0;j<n;j+=2){const v=1-j/n,e=hsh(q*8+i/4,r*20+j,111);x.fillStyle=e>.93?`rgba(190,120,255,${(.75*v).toFixed(2)})`:`rgba(${Math.round(20+42*v+8*e)},${Math.round(14+28*v+6*e)},${Math.round(34+58*v+8*e)},${j>n-6?.75:1})`;x.fillRect(q*32+i,(r+1)*32+j,4,2);}}}
-      for(let r=0;r<BR().length;r++)for(let q=0;q<BR()[0].length;q++)if(bedAt(q,r))x.drawImage(src,q*32,r*32,32,32,q*32,r*32,32,32);
+      if(own){put19(x,bedK,0,0,0); // batch 19: the painted bed. It has no mark for the raised tiles (high ground), so they get a quiet double chevron
+        BR().forEach((row,r)=>[...row].forEach((q,k)=>{if(q!=='=')return;const X=k*32,Y=r*32;x.fillStyle='rgba(176,160,226,.16)';x.fillRect(X+3,Y+3,26,26);x.fillStyle='rgba(196,182,240,.6)';x.fillRect(X+3,Y+3,26,1);for(const d of [0,6])for(let i=0;i<7;i++){x.fillRect(X+9+i,Y+18+d-i,1,2);x.fillRect(X+22-i,Y+18+d-i,1,2);}}));}
+      else for(let r=0;r<BR().length;r++)for(let q=0;q<BR()[0].length;q++)if(bedAt(q,r))x.drawImage(src,q*32,r*32,32,32,q*32,r*32,32,32);
       bedPlate=c;
       // the sigil: two rings, twelve marks (his children), a star; drawn white, coloured when used
       const [s,y]=mk(224,224);y.fillStyle='#fff';const dot=(a,R,z)=>y.fillRect(Math.round(112+Math.cos(a)*R-z/2),Math.round(112+Math.sin(a)*R-z/2),z,z);
@@ -5415,14 +5460,15 @@ function buildWorld(){
         VX.q.putImageData(VX.id,0,0,i0,j0,Math.max(0,i1-i0),Math.max(0,j1-j0));}
       g.drawImage(VX.c,Math.round(X0),Math.round(Y0),FW*2,FH*2);}
     const DRIFT=[[-228,-70,30],[226,-92,26],[-196,96,22],[204,88,30],[-120,-150,20],[132,-152,24],[-252,20,18],[252,8,20],[-60,166,20],[92,168,16]];
-    function drawBed(x,y,t,dt){const w=BR()[0].length*32,cx=x+w/2,cy=y+176,ph=Math.max(1,Math.min(4,S.c&&S.c.phase||godPh));if(!bedPlate)buildBed();
-      if(ph!==godPh){godPh=ph;godMix=1;}godMix=Math.max(0,godMix-dt*.9);godHurt=Math.max(0,godHurt-dt*3);if(godDie>0)godDie+=dt;
+    function drawBed(x,y,t,dt){const w=BR()[0].length*32,cx=x+w/2,cy=y+176,hold=busy&&!roared&&S.c&&S.c.phase>godPh&&body19(),ph=hold?godPh:Math.max(1,Math.min(4,S.c&&S.c.phase||godPh)); // batch 19: he changes when he roars, not when you tap
+      if(ph!==godPh){if(ph>godPh&&has19('wake'))wake19=0;godPh=ph;godMix=1;}if(!busy||ph===(S.c&&S.c.phase))roared=false;
+      const bk=has19('den','den-4')?ph===4?'den-4':'den':'old';if(!bedPlate||bk!==bedK){bedK=bk;buildBed();}godMix=Math.max(0,godMix-dt*.9);godHurt=Math.max(0,godHurt-dt*3);if(godDie>0)godDie+=dt;
       for(let i=0;i<3;i++)bedC_[i]+=(BEDC[ph][i]-bedC_[i])*(STILL?1:Math.min(1,dt*2.5));
       whirl(x,y,t);
       // sparks drawn in along the arms
       for(let n=0;n<80;n++){const u=STILL?hsh(n,1,113):mod(t*(.03+.03*hsh(n,1,112))+hsh(n,1,113),1),r=400*(1-u)+40,a=hsh(n,2,112)*6.28+(STILL?0:t*.12)+2.5*Math.log(400/(r));g.fillStyle=n%4?`rgba(236,224,255,${(.25+.6*u).toFixed(2)})`:col_(.5+.5*u,1.2);const z=n%7?1:2;g.fillRect(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*.74),z,z);}
       const bob=STILL?0:Math.sin(t*.8);
-      DRIFT.slice(0,4+ph*2-(ph===4?2:0)).forEach(([dx,dy,s],n)=>{const b=STILL?0:Math.sin(t*(.5+.1*(n%4))+n*1.9)*4-godMix*10,X=Math.round(cx+dx-s/2),Y=Math.round(cy+dy-s/2+b),q=4+n%7;
+      DRIFT.slice(0,4+ph*2-(ph===4?2:0)).forEach(([dx,dy,s],n)=>{const b=STILL?0:Math.sin(t*(.5+.1*(n%4))+n*1.9)*4-godMix*10,X=Math.round(cx+dx-s/2),Y=Math.round(cy+dy-s/2+b),q=4+n%7;if(has19('drift')){put19(g,'drift',Math.floor(hsh(n,3,116)*6),cx+dx+(n===8?-58:n===9?20:0)-24,cy+dy-24+b);return;} // batch 19: over the water only, under the bed
         for(let i=0;i<s;i+=4){const l=5+Math.floor(hsh(n,i,114)*10);g.fillStyle='#2a1c40';g.fillRect(X+i,Y+s*.62|0,4,l);g.fillStyle='rgba(20,12,32,.8)';g.fillRect(X+i,(Y+s*.62|0)+l-3,4,3);}
         g.drawImage(bedPlate,q*32+2,4*32+2,s,Math.round(s*.62),X,Y,s,Math.round(s*.62));g.fillStyle='rgba(190,150,255,.5)';g.fillRect(X,Y,s,1);});
       // the bed, with a rim of light where it breaks off
@@ -5433,13 +5479,13 @@ function buildWorld(){
       const [sc,sy]=bedSig;sy.globalCompositeOperation='source-in';sy.fillStyle=`rgb(${rgb_()})`;sy.fillRect(0,0,224,224);sy.globalCompositeOperation='source-over';
       g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,Math.min(.95,(.16+.07*ph)*(1+.25*bob)+godMix*.6-(godDie>0?godDie*.5:0)));g.drawImage(sc,Math.round(cx-112),Math.round(cy-112));g.globalAlpha=1;
       // a dream flame on each of the six pillars
-      for(let r=0;r<BR().length;r++)for(let c=0;c<BR()[0].length;c++)if(BR()[r][c]==='c'){const X=x+c*32+16,Y=y+r*32+5;glow(g,X,Y-6,46,rgb_(),.5+.1*Math.sin(t*7+c));if(godDie>1)continue;for(let i=0;i<7;i++){const h=STILL?8+(i%3)*3:Math.round((5+7*Math.abs(Math.sin(t*6+i*1.7+c)))*(1-Math.abs(i-3)/4.2)+3);g.fillStyle=col_(.75,1.1);g.fillRect(X-7+i*2,Y-h,2,h);if(i>1&&i<5){g.fillStyle='rgba(255,246,255,.8)';g.fillRect(X-7+i*2,Y-(h>>1),2,h>>1);}}}
+      if(!has19('pillar'))for(let r=0;r<BR().length;r++)for(let c=0;c<BR()[0].length;c++)if(BR()[r][c]==='c')dreamFlame(x+c*32+16,y+r*32+5,t,c);
       g.globalCompositeOperation='source-over';}
     /* light behind him and a slow ring of twelve marks round his head, one more lit with each blow he takes; under his figure, over the floor */
-    let ringA=1;function drawAura(t){const F=fpos(),X=Math.round(F[0]-camX),Y=Math.round(F[1]-camY),h=foeTall(),fade=godDie>0?Math.max(0,1-godDie*1.5):1;if(!fade)return;
+    let ringA=1;function drawAura(t){const F=fpos(),X=Math.round(F[0]-camX),Y=Math.round(F[1]-camY),h=foeTall(),own=body19(),fade=godDie>0?own&&STILL?0:Math.max(0,1-godDie*1.5):1;if(!fade)return;
       g.fillStyle=`rgba(6,2,14,${(.55*fade).toFixed(2)})`;g.beginPath();g.ellipse(X,Y,h*.33,h*.09,0,0,7);g.fill();
       g.globalCompositeOperation='lighter';glow(g,X,Y-h*.5,h*.85,rgb_(),(.4+.07*Math.sin(t*2)+godMix*.5+godHurt*.3)*fade);
-      const hx=foeMesh()&&foeMesh().scale.x<0?-7:7,R=h*.25,hy=Y-h*.715,lit=S.c?Math.ceil(12*(1-S.c.hp/S.c.maxHp)):0,turn=STILL?0:t*.25,am=foeMesh(),act_=am&&am.userData.act;if(!act_)ringA=Math.min(1,ringA+.06);else ringA=Math.max(0,ringA-.2);const rf=fade*ringA; // it goes out while he lunges or reels
+      const hd=HEAD19[godPh-1],hx=own?hd[0]-80:foeMesh()&&foeMesh().scale.x<0?-7:7,R=own?36:h*.25,hy=own?Y-156+hd[1]:Y-h*.715,lit=S.c?Math.ceil(12*(1-S.c.hp/S.c.maxHp)):0,turn=STILL?0:t*.25,am=foeMesh(),act_=own?od:am&&am.userData.act;if(!act_)ringA=Math.min(1,ringA+.06);else ringA=Math.max(0,ringA-.2);const rf=fade*ringA; // it goes out while he lunges or reels
       for(let a=0;a<6.283;a+=.03){g.fillStyle=`rgba(214,150,84,${(.55*rf).toFixed(2)})`;g.fillRect(Math.round(X+hx+Math.cos(a)*R),Math.round(hy+Math.sin(a)*R),1,1);}
       for(let n=0;n<12;n++){const a=n*Math.PI/6+turn,on=n<lit,x=Math.round(X+hx+Math.cos(a)*(R+3)),y=Math.round(hy+Math.sin(a)*(R+3));g.fillStyle=on?col_(rf,1.3):`rgba(150,104,70,${(.8*rf).toFixed(2)})`;g.fillRect(x-1,y-1,3,3);if(on)glow(g,x,y,8,rgb_(),.6*rf);}
       glow(g,H.x-camX,H.y-22-camY,60,'255,180,110',.28);g.globalCompositeOperation='source-over';}
@@ -5452,6 +5498,7 @@ function buildWorld(){
     function scenery(p,sx,sy,t){
       if(p.f==='tree'&&(p.k==='pine'||p.k==='pine2'))return stand(p.k==='pine'?'pine-1':'pine-2',sx+16+Math.sin(t*1.2+p.c*.7)*.6,sy+4);
       if(p.f==='img'){const s=p.s,x=sx+16;
+        if(p.t==='c'&&A19()){g.drawImage(A19(),hsh(p.c,p.r,191)<.5?32:0,256,32,64,Math.round(x-16),Math.round(sy+4-64),32,64);return true;} // batch 19A: the Sunken Chapel's columns, one of the four broken
         if((p.t==='o'||p.t==='#')&&p.im==='rocks')return stand('rock-'+s[2]+'x'+s[3],x,sy+4);
         if(p.t==='g')return stand('grave-'+(1+Math.floor(hsh(p.c,p.r,7)*5)),x,sy+4);
         if(p.st&&pa('place/court/statue')){pd('place/court/statue',...foot('place/court/statue',p.c,p.r),t,{f:faceShows(t)?1:0});return true;}if(p.t==='i'||p.st)return stand('statue',x,sy+4);
@@ -5698,6 +5745,7 @@ function buildWorld(){
     function near(m,F){const a=m.userData.base,b=F.userData.base;return Math.abs(a.x-b.x)<1.6&&a.z-b.z>-.5&&a.z-b.z<2.6;}
     function cardDraw(m,yRef,ghost){const u=m.userData,im=m.material.map&&m.material.map.image;if(!im)return;const ga=g.globalAlpha;
       if(u.mk&&LANDMARK[u.mk]&&stand(LANDMARK[u.mk],u.base.x*TS-camX,(u.base.z+.1)*TS-camY))return;
+      if(u.kind==='oruun'&&body19()){oruunDraw(m,ghost);return;}const n19=small19(m);if(n19>=0){smallDraw(m,n19);return;} // batches 19 and 19A
       const sz=u.size,k=sz>=2.2?2:sz>=1.45?1.5:1,w=im.art||32*k,h=w*Math.max(.04,m.scale.y),flip=m.scale.x<0; // im.art: ChatGPT art
       const x=m.position.x*TS-camX,y=(u.base.z+.1)*TS-camY,lift=Math.max(0,(m.position.y-u.base.y))*TS;
       if(!ghost&&m.userData.sh&&m.userData.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(u.base.x*TS-camX,y,w*.32,3.5,0,0,7);g.fill();}
@@ -5730,7 +5778,7 @@ function buildWorld(){
     let fx13=null,strips=[];if(!window.NOFX){const i=new Image();i.onload=()=>{fx13=i;};i.src=SRC('fx13','px/fx13.png');}
     const FLANK=['guard','block','guardbreak','heal','web','thorns','plant','stand','shield','aim','opening','mirror','sigil','forge','bare','held','cut','colours'],OVER=['reels','foresee','stun','sleep'],FEET=['heavyup','pinup','burstup','pinned','offbal','storm'];
     function strip13(id,x,y,o){if(fx13&&FX13[id])strips.push(Object.assign({id,x,y,t:0},o||{}));}
-    function foeTall(){const F=foeMesh(),im=F&&F.material.map&&F.material.map.image,z=F?F.userData.size:1;return im&&im.art||32*(z>=2.2?2:z>=1.45?1.5:1);}
+    function foeTall(){if(body19())return 160;const F=foeMesh(),im=F&&F.material.map&&F.material.map.image,z=F?F.userData.size:1;return im&&im.art||32*(z>=2.2?2:z>=1.45?1.5:1);}
     function ev13(f){const id=f.type==='mark'?f.val:f.type;if(!fx13||!FX13[id]||id==='pin'||id==='heal'&&f.val===0)return;
       const F=fpos(),me=f.who!=='foe',tall=me?52:foeTall(),x=me?H.x:F[0],y=me?H.y:F[1],side=(F[0]>=H.x?1:-1)*(me?1:-1);
       if(id==='burst'){strip13(id,F[0],F[1]-4);for(const [c,r] of f.at||[])strip13('burst-splash',(c+.5)*TS,(r+.6)*TS,{t:-.12});return;}
@@ -5792,7 +5840,7 @@ function buildWorld(){
         else if(f.val==='offbal'){burst(x,y-28,14,['#ff6a5a','#ffd0b0'],60);if(!fx13)rings.push({x,y,t:0,d:.35,r:16,col:'255,90,80'});}
         else if(f.val==='reels'){if(!fx13)for(let i=0;i<3;i++)ps.push({x:x-8+i*8,y:y-F[2]*32-6,vx:(i-1)*16,vy:-18,c:'#ffe070',life:.7,age:0,s:2});}}
       if(f.type==='hit'&&f.tag==='heavy'&&f.who!=='hero'){shake=Math.max(shake,12);flash=Math.max(flash,.25);rings.push({x:F[0],y:F[1],t:0,d:.5,r:46,col:'255,200,90'});rings.push({x:F[0],y:F[1],t:-.12,d:.5,r:30,col:'255,240,200'});burst(F[0],F[1]-4,30,['#a89878','#7a6a52','#d8c8a0'],120);}
-      if(S.L==='A_oruun'){if(f.type==='hit'&&f.who!=='hero')godHurt=1;if(f.type==='roar'){shake=Math.max(shake,9);flash=Math.max(flash,.35);}if(f.type==='die'&&f.who!=='hero')godDie=.001;}
+      if(S.L==='A_oruun'){ev19(f);if(f.type==='hit'&&f.who!=='hero')godHurt=1;if(f.type==='roar'){shake=Math.max(shake,9);flash=Math.max(flash,.35);}if(f.type==='die'&&f.who!=='hero')godDie=.001;}
       if(f.type==='die'&&f.who!=='hero'){flash=.5;if(!FX8.has('death-burst'))burst(F[0],F[1]-20,60,['#ffffff','#fff0c0','#c8c0b0'],140);}}
     /* ---- taps ---- */
     function tile(e){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*BW+camX,y=(e.clientY-b.top)/b.height*BH+camY;return [Math.floor(x/TS),Math.floor(y/TS)];}
@@ -5809,7 +5857,7 @@ function buildWorld(){
     function frameDen(vw,vh,F,hu){
       if(clock-insetT>.25||clock<insetT){insetT=clock;const v=$('view').getBoundingClientRect(),a=$('foebar').getBoundingClientRect(),b=$('fmove').getBoundingClientRect();
         inset=[a.height?Math.max(0,a.bottom-v.top):0,b.height?Math.max(0,v.bottom-b.top):0];}
-      const im=F.material.map&&F.material.map.image,k=F.userData.size>=2.2?2:F.userData.size>=1.45?1.5:1,fh=(im&&im.art||32*k)*1.04,fy=(F.userData.base.z+.1)*TS,hy=(hu.base.z+.1)*TS;
+      const im=F.material.map&&F.material.map.image,k=F.userData.size>=2.2?2:F.userData.size>=1.45?1.5:1,fh=body19()?158:(im&&im.art||32*k)*1.04,fy=(F.userData.base.z+.1)*TS,hy=(hu.base.z+.1)*TS;
       const top=Math.min(fy-fh,hy-54)-3,bot=Math.max(fy,hy)+7+(S.c&&(S.c.omen&&S.c.omen.k!=='pillar'||S.c.fires&&S.c.fires.length)?28:0),clear=Math.max(90,vh-inset[0]-inset[1]);
       const want=Math.max(416,Math.min(736,Math.ceil((bot-top)*vw/clear/32)*32));if(!denW||want>denW||denW-want>=64)denW=want;
       const s=denW/vw;return {nw:denW,y:(top+bot)/2-(inset[0]+clear/2)*s};}
@@ -5818,7 +5866,7 @@ function buildWorld(){
       if(!ground){ground=buildGround();props=buildProps();buildWater();wet=null;}
       const den=S.L.slice(0,2)==='A_',deep=S.L==='d',surf=!den&&!deep,dkey=den&&(S.c&&S.c.key||lastKey);if(dkey)lastKey=dkey;
       if(den&&!(dkey&&can(dkey)))return;
-      if(S.L!==lastLayer){lastLayer=S.L;camOk=false;denY=null;denW=0;lastHX=null;ps=[];projs=[];arcs=[];rings=[];strips=[];charge=0;tapFx=null;FD.clear();wxSnap=true;godDie=0;godHurt=0;godPh=S.c&&S.c.phase||1;}
+      if(S.L!==lastLayer){lastLayer=S.L;camOk=false;denY=null;denW=0;lastHX=null;ps=[];projs=[];arcs=[];rings=[];strips=[];charge=0;tapFx=null;FD.clear();wxSnap=true;godDie=0;godHurt=0;godPh=S.c&&S.c.phase||1;od=null;wake19=-1;roared=false;}
       const fr_=den&&fight&&F?frameDen(vw,vh,F,hu):null;
       const nw=fr_?fr_.nw:den?Math.max(480,Math.ceil(352*vw/vh)):384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
@@ -5872,14 +5920,14 @@ function buildWorld(){
         L.push([y,1,m]);}
       if(deep)L.push(...deepProps(c0,c1,r0,r1+2));
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
-      if(surf)placeStand(L);
+      if(surf)placeStand(L);if(S.L==='A_oruun')pillars19(L,t);
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
       if(surf)findCovers(L,t,dt,hu);else{FD.clear();ghostHero=true;}
       for(let i=0;i<L.length;i++){const e=L[i];if(e[1]===9)heroDraw(t,dt,hu);else if(FD.size&&(e[1]!==8||e[3])&&FD.has(itemKey(e)))i=drawFaint(L,i,t);else{const o=e[1]===1&&fight&&F&&e[2]!==F&&near(e[2],F);if(o)g.globalAlpha=.28;drawItem(e,t);if(o)g.globalAlpha=1;}}
       if(fight&&F&&S.L==='A_oruun'&&S.c&&S.c.omen&&ov.visible&&ovGeo.attributes.position){ // he is tall: the danger behind him shows faintly through him
         if(!fb||fb.width!==BW||fb.height!==BH)[fb,fbg]=mk(BW,BH);inBuffer(fbg,0,0,()=>drawMarks());const f=fpos(),h=foeTall();g.save();g.beginPath();g.rect(f[0]-camX-h*.45,f[1]-camY-h,h*.9,h-30);g.clip();g.globalAlpha=.5;g.drawImage(fb,0,0);g.restore();}
-      if(fight&&S.L==='A_oruun')drawBolts(dt);
+      if(fight&&S.L==='A_oruun'){if(F)drawWake(dt);drawBolts(dt);}
       // batch 09: a live coal hidden behind Cinder shows as a small ember on top of her
       if(S.L==='A_cinder'&&F&&S.c&&S.c.feat)for(const f of S.c.feat){const dr=Math.floor(F.userData.base.z)-f.r;if(f.k!=='coals'||f.used||f.c!==Math.floor(F.userData.base.x)||dr<0||dr>2)continue;
         const x=Math.round(f.c*TS+16-camX),y=Math.round(f.r*TS+10-camY),p=STILL?0:Math.floor(t/.2)%2;

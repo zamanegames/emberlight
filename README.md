@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · built by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v072-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
-<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.72</b> (24 December 2026).</sub></p>
+<p align="center"><sub>The pictures on this page are from <b>v0.72</b>. The newest, <b>v0.73</b>: <a href="art/batch-19-integration.md">Oruun in four stages and the small demigods</a> (24 December 2026).</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -30,9 +30,9 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one map (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.72** (24 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.73** (24 December 2026). No deadline |
 
-## Where we are now (24 December 2026, v0.72)
+## Where we are now (24 December 2026, v0.73)
 
 | Area | Status |
 |---|---|
@@ -46,6 +46,7 @@
 | Weather and light at the quiet places; whatever covers the hero fades | ✅ In the game (v0.70) |
 | Oruun's arena made new: one towering Oruun on a bed floating over a whirlpool | ✅ In the game (v0.71) |
 | Emberfall's own houses: abandoned, under repair, restored as families come home | ✅ In the game (v0.72) |
+| Oruun drawn for his own fight in four stages, his bed, and the demigods at map size | ✅ In the game (v0.73) |
 | Next art: Oruun in four stages and his bed ([batch 19](docs/batch-19-order.md)), then small demigods for the map ([order](docs/small-demigods-order.md)) | ⏳ Proposed |
 | Menus and navigation | ✅ In the game, tested by tapping every tab |
 | Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |

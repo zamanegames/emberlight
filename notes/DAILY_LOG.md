@@ -251,3 +251,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** nine of ten buildings placed (`art/batch-19b-integration.md`).
 - **Questions / blockers:** where the watermill goes (the director).
 - **Next:** batch 19, Oruun in four stages; small map demigods (ChatGPT calls them 19A).
+
+## 2026-12-24, night (4)
+
+- **Focus / task:** batches 19A and 19 from one file (v0.73).
+- **Progress / outcome:** all 30 slots are in the game (`art/batch-19-integration.md`).
+- **Questions / blockers:** a real phone check; reduced motion in the last fight was not looked at.
+- **Next:** no art order is open. The watermill's place (the director).

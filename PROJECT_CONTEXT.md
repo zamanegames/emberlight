@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made valley, tactical grid fights, loot, a talent web, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.72 (24 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.73 (24 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -36,8 +36,9 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun (v0.61), menus (v0.63), 
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Brief: [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (24 December 2026, v0.72)
+## Current state (24 December 2026, v0.73)
 
+- **v0.73:** batches 19A and 19: small demigods on the map; Oruun, his bed and his end in their own art.
 - **v0.72:** batch 19B, Emberfall's own houses; they are restored as families come home.
 - **v0.71:** Oruun's arena made new: one Oruun, no giant behind him (the director, 24 Dec).
 - **v0.70:** batch 18, weather at the quiet places; whatever covers the hero fades.

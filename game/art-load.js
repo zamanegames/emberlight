@@ -27,6 +27,7 @@
   const DEMI=['vessa','hob','cinder'],FOES={bogspawn:'bog-spawn',stonekin:'stone-kin',thornling:'thornling',ghoul:'crypt-ghoul',silkling:'silkling',stray:'nightmare'};
   const b8=[...DEMI.flatMap(n=>[n+'-idle',n+'-attack',n+'-hurt']),...Object.values(FOES).flatMap(n=>[n+'-attack',n+'-hurt'])];
   Promise.all([...files.map(f=>get(f,ART_SRC('art/'+f,'px/art/'+f+'.png'))),...b5.map(f=>get('b5:'+f,ART_SRC('b5/'+f,'px/b5/'+f+'-v05.png'))),...b8.map(f=>get('b8:'+f,'px/b8/'+f+'-v08.png')),
+    get('b19a','px/b19a.png'),
     ...(window.ART_LIST||[]).filter(e=>/^((foe|icon|fx)\/|icon-sheet$)/.test(e.slot)).map(e=>get('slot:'+e.slot,'px/slots/'+e.file))]).then(()=>{
     const sh8=(key,act,file,cell,ms)=>{const i=A.img['b8:'+file];if(i)(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms};};
     for(const k in FOES){sh8(k,'attack',FOES[k]+'-attack',64,110);sh8(k,'hurt',FOES[k]+'-hurt',64,85);}
@@ -45,6 +46,8 @@
       if(kind!=='foe')continue;
       const cell=e.cell||i.height;(A.anim[key]=A.anim[key]||{})[act]={img:i,cell,ms:e.ms||{idle:270,attack:110,hurt:85}[act],n:Math.floor(i.width/cell)};
       if(act==='idle'){const c=document.createElement('canvas');c.width=c.height=cell;c.getContext('2d').drawImage(i,0,0,cell,cell,0,0,cell,cell);A.img['slotstill:'+key]=c;map[key]='slotstill:'+key;size[key]=e.show||cell;if(key==='mothling')delete A.img['mothling-flutter'];}}
+    // batch 19A (24 Dec 2026), one sheet px/b19a.png: the Heavy's own icon and the Ranger's arrow are cut out here; the small demigods and the chapel's columns are drawn from the sheet in px.js
+    {const i=A.img.b19a;if(i&&(i.width!==768||i.height!==320))delete A.img.b19a;else if(i)for(const [n,x] of [['sheet:i_heavy',64],['slot:fx/pin',96]]){const c=document.createElement('canvas');c.width=c.height=32;c.getContext('2d').drawImage(i,x,256,32,32,0,0,32,32);A.img[n]=c;if(n==='sheet:i_heavy')map.i_heavy=n;}}
     window.ART=A;
     start();});
 })();

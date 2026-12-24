@@ -2,7 +2,9 @@
 
 The Game Master keeps this page up to date. The art department draws from it; the art assistant (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Next: 19A, the small demigods, then 19, Oruun
+## Next: no order is open
+
+Batches 19A and 19 are in the game since v0.73 ([report](../art/batch-19-integration.md)). What follows is kept for reference.
 
 **Newest, with both orders in one file: [`notes-for-chatgpt.md`](notes-for-chatgpt.md).** The single orders below say the same.
 

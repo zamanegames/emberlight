@@ -8,6 +8,7 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | `px/art/` | ChatGPT's approved drawings, batches 02 and 03. |
 | `px/title/` | ChatGPT's title screen picture and logo. |
 | `px/slots/`, `art-list.js` | Drawings added by slot with `tools/dropart.py`: heroes, demigods, arenas, Oruun, icons (batches 12 to 15). |
+| `px/b19a.png`, `px/b19.png` | ChatGPT's batches 19A and 19 (demigods at map size; Oruun's last fight). |
 | `px/b11/`, `px/fx13.png` | The walnut and brass interface (batch 11) and the fight effects (batch 13). |
 | `px/b9/` | ChatGPT's batch 09 (flat arenas for Vessa, Hob and Cinder, their features, the redrawn hedge). |
 | `px/b8/` | ChatGPT's batch 08 (Vessa, Hob, Cinder, fight effects, monster attacks, scenery, landmarks). |

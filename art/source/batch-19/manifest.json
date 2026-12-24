@@ -1,0 +1,805 @@
+{
+ "batch": "19A + 19",
+ "message_to_claude": "This single file contains both orders. Integrate 19A first, then 19 using assets[0] and assets[1] respectively. Both previews are reference only. Batch 19B is already live and excluded. Preserve both PNG names. Apply one shared verification budget, static checks first and at most one brief scene check total. No full playthrough. Report both orders together.\n\nImplement all 15 assets from docs/batch-18-order.md. The director calls this 19A because Batch 18 R2 is already reserved for weather and character visibility. Use game/px/b19a.png, never overwrite b18.png. This order is independent of the weather update. No village changes from this handover. The embedded preview is a scale study only.\nVerify bytes, SHA-256 and 768x320 decode. Register the single sheet with your existing loader, cache revision and documentation. Rectangles are zero-based, native logical pixels, nearest neighbour. Source x = x + index * width. On the exploration map only, substitute foe/<id>/map for each of the 12 existing demigod bodies at their current location when already visible. Draw at existing projected foot minus (32,60) with no extra boss enlargement. Use frame floor(clock_ms / 180 + stable instance phase) mod 4 or frame 0 under reduced motion. Update draw bounds for the new silhouette, preserve depth, marker position relative to head, original targeting, collision, saves and interactions. Keep arena and battle forms, attacks, portraits, defeated-state logic and Oruun untouched. Fall back to prior rendering if a slot is unavailable.\nframe_ms 0 indicates explicit state, never cycle. prop/column replaces Sunken Chapel column at existing locations. Index 0 whole, 1 broken, foot (16,64), retain collision. icon/i_heavy replaces the borrowed hammer only on Warrior Heavy, use existing UI slot size. fx/pin replaces the drawn arrow only while a pin is active, anchor (16,32) at ground contact. Avoid drawing the old arrow underneath. Keep ability logic and durations intact.\nUse static imports and bounds checks first. At most one short targeted render check if needed. No full playthroughs or gameplay retry loops. Record first defect, preserve fallback, continue independent work. Update live game, GitHub, README and change log through normal workflow, exclude private information. Report commit/version, slots wired, deviations and anything not verified.\n\n\nThis is 19, Oruun the Sleeper, for the single figure on the floating bed from v0.71. 19A is above. Replace the enlarged substitute, never restore the giant background god. Keep the existing whirlpool, code halo, aura, sigil, flames, tactical overlays, stage colours and gameplay timing. No extra characters. Add only game/px/b19.png after checking checksum, bounds and decode. Use normal loader and cache revision. The preview is reference only.\n\nAtlas coordinates are zero-based. Read rects[i] as [sourceX,sourceY,width,height]. All slots run left to right except two that must wrap to stay within the maximum width. die would require 1600 px, wake 1536. Die uses 5 columns by 2 rows, wake 4 by 2. Generic equivalent sx=x+(i%columns)*width, sy=y+floor(i/columns)*height. Do not silently clamp to first row. frame_ms 0 means explicit state or variant. Frame indices zero-based. Draw logical pixels with smoothing disabled. Do not apply old enlargement.\nOn entering the final fight show card/oruun only on the pre-fight story card, behind no text. For the arena resolve the existing stage 1\u20134 into foe/oruun/idle-N. Place bottom pivot (80,156) at existing logical feet and keep hit and movement cells unchanged. Use head_xy[stage-1] as a starting point for the code ring centre relative to sprite origin. Never duplicate the ring. Idle loops. Shared attack and cast one-shots return to the CURRENT idle. Sync attack index 4 to existing damage cue, retime anticipation if required, never delay damage. Cast expands the void, hurt is a brief interruption. On stage increase use fx/oruun-wake once for 560 ms centred on chest, colour via source-atop on an isolated surface, never apply tint to the scene. Die wins over all overrides. Play once, let the ring disappear with him, and hold invisible. Index 9 intentionally fully transparent. Do not filter empty frames or loop. Keep ending and skip timings. Reduced motion uses idle frame 0, static feedback for strikes, a single faint wake if needed, then instant removal on death.\nIn buildBed use den stages 1\u20133, den-4 on stage 4, invalidate cached plate on change. Both match the attached 15x10 rows exactly. They already include holes, do not draw the old floor or a fill rectangle underneath. Keep whirlpool visible. Draw drift below plate, select six deterministic variants on water only. At exposed south edges place edge pieces top centre on the boundary, vary by stable tile hash. Reserve 48 px extra bed buffer below if needed. No collision beyond existing cells. Pillar is whole 0 / broken 1, foot (16,64), cap y=4 or 31, flame centre 5 above active cap only when allowed by current rules. Keep threats, stars and moves legible over floor. Art must not influence logic or saves.\nUse static validation then at most one brief targeted scene check if helpful. No full playthrough or retry loops. Record first defect, preserve working fallback and continue independent work. Update game, GitHub, README and change log through normal workflow. Exclude private information. Report commit, active slots, deviations and anything not verified.\n",
+ "assets": [
+  {
+   "name": "b19a.png",
+   "width": 768,
+   "height": 320,
+   "bytes": 27927,
+   "sha256": "bdf151d0d75f9af851dbbe1dade5591d57a839b13868facf7305f504c207d531",
+   "sprites": [
+    {
+     "slot": "foe/vessa/map",
+     "x": 0,
+     "y": 0,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/hob/map",
+     "x": 256,
+     "y": 0,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/cinder/map",
+     "x": 512,
+     "y": 0,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/brakka/map",
+     "x": 0,
+     "y": 64,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/aldous/map",
+     "x": 256,
+     "y": 64,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/skarn/map",
+     "x": 512,
+     "y": 64,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/rust/map",
+     "x": 0,
+     "y": 128,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/corve/map",
+     "x": 256,
+     "y": 128,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/twin/map",
+     "x": 512,
+     "y": 128,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/silk/map",
+     "x": 0,
+     "y": 192,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/gorm/map",
+     "x": 256,
+     "y": 192,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "foe/nhal/map",
+     "x": 512,
+     "y": 192,
+     "width": 64,
+     "height": 64,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0
+    },
+    {
+     "slot": "prop/column",
+     "x": 0,
+     "y": 256,
+     "width": 32,
+     "height": 64,
+     "frames": 2,
+     "frame_ms": 0,
+     "still_frame": 0
+    },
+    {
+     "slot": "icon/i_heavy",
+     "x": 64,
+     "y": 256,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0
+    },
+    {
+     "slot": "fx/pin",
+     "x": 96,
+     "y": 256,
+     "width": 32,
+     "height": 32,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0
+    }
+   ]
+  },
+  {
+   "name": "b19.png",
+   "width": 960,
+   "height": 2144,
+   "bytes": 656323,
+   "sha256": "4ee47b6b9c6c8772b276ec17a971d3b768803fae9e44369bc64b0084eb77ca2e",
+   "sprites": [
+    {
+     "slot": "arena/oruun/edge",
+     "x": 640,
+     "y": 0,
+     "width": 32,
+     "height": 48,
+     "frames": 6,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "columns": 6,
+     "rects": [
+      [
+       640,
+       0,
+       32,
+       48
+      ],
+      [
+       672,
+       0,
+       32,
+       48
+      ],
+      [
+       704,
+       0,
+       32,
+       48
+      ],
+      [
+       736,
+       0,
+       32,
+       48
+      ],
+      [
+       768,
+       0,
+       32,
+       48
+      ],
+      [
+       800,
+       0,
+       32,
+       48
+      ]
+     ]
+    },
+    {
+     "slot": "arena/oruun/pillar",
+     "x": 640,
+     "y": 48,
+     "width": 32,
+     "height": 64,
+     "frames": 2,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "columns": 2,
+     "rects": [
+      [
+       640,
+       48,
+       32,
+       64
+      ],
+      [
+       672,
+       48,
+       32,
+       64
+      ]
+     ]
+    },
+    {
+     "slot": "arena/oruun/drift",
+     "x": 640,
+     "y": 112,
+     "width": 48,
+     "height": 48,
+     "frames": 6,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "columns": 6,
+     "rects": [
+      [
+       640,
+       112,
+       48,
+       48
+      ],
+      [
+       688,
+       112,
+       48,
+       48
+      ],
+      [
+       736,
+       112,
+       48,
+       48
+      ],
+      [
+       784,
+       112,
+       48,
+       48
+      ],
+      [
+       832,
+       112,
+       48,
+       48
+      ],
+      [
+       880,
+       112,
+       48,
+       48
+      ]
+     ]
+    },
+    {
+     "slot": "fx/oruun-wake",
+     "x": 0,
+     "y": 1760,
+     "width": 192,
+     "height": 192,
+     "frames": 8,
+     "frame_ms": 70,
+     "still_frame": 3,
+     "columns": 4,
+     "rects": [
+      [
+       0,
+       1760,
+       192,
+       192
+      ],
+      [
+       192,
+       1760,
+       192,
+       192
+      ],
+      [
+       384,
+       1760,
+       192,
+       192
+      ],
+      [
+       576,
+       1760,
+       192,
+       192
+      ],
+      [
+       0,
+       1952,
+       192,
+       192
+      ],
+      [
+       192,
+       1952,
+       192,
+       192
+      ],
+      [
+       384,
+       1952,
+       192,
+       192
+      ],
+      [
+       576,
+       1952,
+       192,
+       192
+      ]
+     ]
+    },
+    {
+     "slot": "card/oruun",
+     "x": 640,
+     "y": 176,
+     "width": 160,
+     "height": 240,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "columns": 1,
+     "rects": [
+      [
+       640,
+       176,
+       160,
+       240
+      ]
+     ]
+    },
+    {
+     "slot": "foe/oruun/idle-1",
+     "x": 0,
+     "y": 0,
+     "width": 160,
+     "height": 160,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0,
+     "columns": 4,
+     "rects": [
+      [
+       0,
+       0,
+       160,
+       160
+      ],
+      [
+       160,
+       0,
+       160,
+       160
+      ],
+      [
+       320,
+       0,
+       160,
+       160
+      ],
+      [
+       480,
+       0,
+       160,
+       160
+      ]
+     ]
+    },
+    {
+     "slot": "foe/oruun/idle-2",
+     "x": 0,
+     "y": 160,
+     "width": 160,
+     "height": 160,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0,
+     "columns": 4,
+     "rects": [
+      [
+       0,
+       160,
+       160,
+       160
+      ],
+      [
+       160,
+       160,
+       160,
+       160
+      ],
+      [
+       320,
+       160,
+       160,
+       160
+      ],
+      [
+       480,
+       160,
+       160,
+       160
+      ]
+     ]
+    },
+    {
+     "slot": "foe/oruun/idle-3",
+     "x": 0,
+     "y": 320,
+     "width": 160,
+     "height": 160,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0,
+     "columns": 4,
+     "rects": [
+      [
+       0,
+       320,
+       160,
+       160
+      ],
+      [
+       160,
+       320,
+       160,
+       160
+      ],
+      [
+       320,
+       320,
+       160,
+       160
+      ],
+      [
+       480,
+       320,
+       160,
+       160
+      ]
+     ]
+    },
+    {
+     "slot": "foe/oruun/idle-4",
+     "x": 0,
+     "y": 480,
+     "width": 160,
+     "height": 160,
+     "frames": 4,
+     "frame_ms": 180,
+     "still_frame": 0,
+     "columns": 4,
+     "rects": [
+      [
+       0,
+       480,
+       160,
+       160
+      ],
+      [
+       160,
+       480,
+       160,
+       160
+      ],
+      [
+       320,
+       480,
+       160,
+       160
+      ],
+      [
+       480,
+       480,
+       160,
+       160
+      ]
+     ]
+    },
+    {
+     "slot": "foe/oruun/attack",
+     "x": 0,
+     "y": 640,
+     "width": 160,
+     "height": 160,
+     "frames": 6,
+     "frame_ms": 90,
+     "still_frame": 0,
+     "columns": 6,
+     "rects": [
+      [
+       0,
+       640,
+       160,
+       160
+      ],
+      [
+       160,
+       640,
+       160,
+       160
+      ],
+      [
+       320,
+       640,
+       160,
+       160
+      ],
+      [
+       480,
+       640,
+       160,
+       160
+      ],
+      [
+       640,
+       640,
+       160,
+       160
+      ],
+      [
+       800,
+       640,
+       160,
+       160
+      ]
+     ],
+     "hit_frame": 4
+    },
+    {
+     "slot": "foe/oruun/cast",
+     "x": 0,
+     "y": 800,
+     "width": 160,
+     "height": 160,
+     "frames": 6,
+     "frame_ms": 110,
+     "still_frame": 0,
+     "columns": 6,
+     "rects": [
+      [
+       0,
+       800,
+       160,
+       160
+      ],
+      [
+       160,
+       800,
+       160,
+       160
+      ],
+      [
+       320,
+       800,
+       160,
+       160
+      ],
+      [
+       480,
+       800,
+       160,
+       160
+      ],
+      [
+       640,
+       800,
+       160,
+       160
+      ],
+      [
+       800,
+       800,
+       160,
+       160
+      ]
+     ]
+    },
+    {
+     "slot": "foe/oruun/hurt",
+     "x": 0,
+     "y": 960,
+     "width": 160,
+     "height": 160,
+     "frames": 3,
+     "frame_ms": 95,
+     "still_frame": 0,
+     "columns": 3,
+     "rects": [
+      [
+       0,
+       960,
+       160,
+       160
+      ],
+      [
+       160,
+       960,
+       160,
+       160
+      ],
+      [
+       320,
+       960,
+       160,
+       160
+      ]
+     ]
+    },
+    {
+     "slot": "foe/oruun/die",
+     "x": 0,
+     "y": 1120,
+     "width": 160,
+     "height": 160,
+     "frames": 10,
+     "frame_ms": 120,
+     "still_frame": 8,
+     "columns": 5,
+     "rects": [
+      [
+       0,
+       1120,
+       160,
+       160
+      ],
+      [
+       160,
+       1120,
+       160,
+       160
+      ],
+      [
+       320,
+       1120,
+       160,
+       160
+      ],
+      [
+       480,
+       1120,
+       160,
+       160
+      ],
+      [
+       640,
+       1120,
+       160,
+       160
+      ],
+      [
+       0,
+       1280,
+       160,
+       160
+      ],
+      [
+       160,
+       1280,
+       160,
+       160
+      ],
+      [
+       320,
+       1280,
+       160,
+       160
+      ],
+      [
+       480,
+       1280,
+       160,
+       160
+      ],
+      [
+       640,
+       1280,
+       160,
+       160
+      ]
+     ],
+     "play_once": true
+    },
+    {
+     "slot": "arena/oruun/den",
+     "x": 0,
+     "y": 1440,
+     "width": 480,
+     "height": 320,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "columns": 1,
+     "rects": [
+      [
+       0,
+       1440,
+       480,
+       320
+      ]
+     ]
+    },
+    {
+     "slot": "arena/oruun/den-4",
+     "x": 480,
+     "y": 1440,
+     "width": 480,
+     "height": 320,
+     "frames": 1,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "columns": 1,
+     "rects": [
+      [
+       480,
+       1440,
+       480,
+       320
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "floor": [
+  "...............",
+  "...............",
+  "...#########...",
+  "..###########..",
+  ".#############.",
+  ".#############.",
+  "..###########..",
+  "...#########...",
+  ".....#####.....",
+  "..............."
+ ],
+ "head_xy": [
+  [
+   80,
+   40
+  ],
+  [
+   80,
+   27
+  ],
+  [
+   84,
+   38
+  ],
+  [
+   80,
+   28
+  ]
+ ],
+ "previews": {
+  "19": {
+   "reference_only": true
+  },
+  "19A": {
+   "reference_only": true
+  }
+ }
+}
