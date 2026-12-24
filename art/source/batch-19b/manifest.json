@@ -1,0 +1,713 @@
+{
+ "batch": "19B",
+ "assets": [
+  {
+   "name": "b19b.png",
+   "bytes": 177708,
+   "sha256": "59e3a8c2e9bbd9dffbb41804fdd8832e6fd2a1de8670d8b699c417d874d2bb97",
+   "width": 576,
+   "height": 960,
+   "sprites": [
+    {
+     "slot": "building/blacksmith/day",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/blacksmith/night",
+     "x": 288,
+     "y": 0,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/inn/day",
+     "x": 0,
+     "y": 96,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/inn/night",
+     "x": 288,
+     "y": 96,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/herbalist/day",
+     "x": 0,
+     "y": 192,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/herbalist/night",
+     "x": 288,
+     "y": 192,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/carpenter/day",
+     "x": 0,
+     "y": 288,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/carpenter/night",
+     "x": 288,
+     "y": 288,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/bakery/day",
+     "x": 0,
+     "y": 384,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/bakery/night",
+     "x": 288,
+     "y": 384,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/chapel/day",
+     "x": 0,
+     "y": 480,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/chapel/night",
+     "x": 288,
+     "y": 480,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/watermill/day",
+     "x": 0,
+     "y": 576,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/watermill/night",
+     "x": 288,
+     "y": 576,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/rose-cottage/day",
+     "x": 0,
+     "y": 672,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/rose-cottage/night",
+     "x": 288,
+     "y": 672,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/thatch-cottage/day",
+     "x": 0,
+     "y": 768,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/thatch-cottage/night",
+     "x": 288,
+     "y": 768,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/blue-cottage/day",
+     "x": 0,
+     "y": 864,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    },
+    {
+     "slot": "building/blue-cottage/night",
+     "x": 288,
+     "y": 864,
+     "width": 96,
+     "height": 96,
+     "frames": 3,
+     "frame_ms": 0,
+     "still_frame": 0,
+     "anchor": [
+      48,
+      96
+     ]
+    }
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "blacksmith",
+   "door_x": 41,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     32,
+     34,
+     8,
+     10
+    ],
+    [
+     18,
+     70,
+     12,
+     12
+    ],
+    [
+     59,
+     65,
+     6,
+     6
+    ],
+    [
+     70,
+     76,
+     15,
+     12
+    ]
+   ],
+   "smoke_xy": [
+    73,
+    6
+   ],
+   "work_light_xy": [
+    51,
+    70
+   ]
+  },
+  {
+   "id": "inn",
+   "door_x": 43,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     27,
+     40,
+     9,
+     10
+    ],
+    [
+     60,
+     40,
+     9,
+     10
+    ],
+    [
+     20,
+     70,
+     17,
+     12
+    ],
+    [
+     66,
+     70,
+     17,
+     12
+    ]
+   ],
+   "smoke_xy": [
+    24,
+    9
+   ],
+   "work_light_xy": [
+    53,
+    70
+   ]
+  },
+  {
+   "id": "herbalist",
+   "door_x": 48,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     29,
+     34,
+     9,
+     9
+    ],
+    [
+     66,
+     34,
+     9,
+     9
+    ],
+    [
+     22,
+     68,
+     14,
+     15
+    ],
+    [
+     73,
+     68,
+     14,
+     15
+    ]
+   ],
+   "smoke_xy": null,
+   "work_light_xy": [
+    58,
+    70
+   ]
+  },
+  {
+   "id": "carpenter",
+   "door_x": 47,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     47,
+     42,
+     11,
+     11
+    ]
+   ],
+   "smoke_xy": [
+    23,
+    13
+   ],
+   "work_light_xy": [
+    57,
+    70
+   ]
+  },
+  {
+   "id": "bakery",
+   "door_x": 49,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     47,
+     42,
+     10,
+     12
+    ],
+    [
+     75,
+     78,
+     13,
+     7
+    ]
+   ],
+   "smoke_xy": [
+    74,
+    11
+   ],
+   "work_light_xy": [
+    59,
+    70
+   ]
+  },
+  {
+   "id": "chapel",
+   "door_x": 47,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     47,
+     52,
+     10,
+     10
+    ],
+    [
+     30,
+     70,
+     7,
+     17
+    ],
+    [
+     65,
+     70,
+     7,
+     17
+    ]
+   ],
+   "smoke_xy": null,
+   "work_light_xy": [
+    57,
+    70
+   ]
+  },
+  {
+   "id": "watermill",
+   "door_x": 37,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     18,
+     48,
+     7,
+     7
+    ],
+    [
+     37,
+     47,
+     10,
+     9
+    ],
+    [
+     54,
+     48,
+     7,
+     7
+    ],
+    [
+     18,
+     72,
+     8,
+     10
+    ],
+    [
+     54,
+     72,
+     8,
+     10
+    ]
+   ],
+   "smoke_xy": [
+    66,
+    15
+   ],
+   "work_light_xy": [
+    47,
+    70
+   ]
+  },
+  {
+   "id": "rose-cottage",
+   "door_x": 48,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     49,
+     36,
+     10,
+     14
+    ],
+    [
+     24,
+     68,
+     11,
+     11
+    ],
+    [
+     73,
+     68,
+     11,
+     11
+    ]
+   ],
+   "smoke_xy": [
+    77,
+    3
+   ],
+   "work_light_xy": [
+    58,
+    70
+   ]
+  },
+  {
+   "id": "thatch-cottage",
+   "door_x": 48,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     49,
+     41,
+     10,
+     11
+    ],
+    [
+     24,
+     70,
+     12,
+     12
+    ],
+    [
+     73,
+     70,
+     12,
+     12
+    ]
+   ],
+   "smoke_xy": [
+    76,
+    12
+   ],
+   "work_light_xy": [
+    58,
+    70
+   ]
+  },
+  {
+   "id": "blue-cottage",
+   "door_x": 47,
+   "baseline": 96,
+   "foot": [
+    48,
+    96
+   ],
+   "window_regions_cx_cy_w_h": [
+    [
+     23,
+     43,
+     9,
+     9
+    ],
+    [
+     48,
+     40,
+     10,
+     11
+    ],
+    [
+     72,
+     43,
+     9,
+     9
+    ],
+    [
+     23,
+     72,
+     11,
+     10
+    ],
+    [
+     73,
+     74,
+     10,
+     7
+    ]
+   ],
+   "smoke_xy": [
+    21,
+    12
+   ],
+   "work_light_xy": [
+    57,
+    70
+   ]
+  }
+ ],
+ "placement": {
+  "units": "signed game tile c,r. Verify against current map. Candidate use only, retain existing roles.",
+  "static_house_candidates": [
+   [
+    14,
+    22
+   ],
+   [
+    13,
+    24
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    13,
+    27
+   ],
+   [
+    19,
+    27
+   ]
+  ],
+  "residential": "Assign rose, thatch and blue to ordinary dwellings first. Prefer different neighbours. Keep existing service identities.",
+  "services": "Match smith, inn, herbalist, carpenter and bakery only to appropriate locations. Do not assign arbitrary occupations.",
+  "chapel": "Village worship building only. Do not replace Sunken Chapel ruins or bell tower reward.",
+  "watermill": "Legal existing waterside mill site only. Preserve Mill Road windmill and moving sails. If absent hold for placement."
+ }
+}

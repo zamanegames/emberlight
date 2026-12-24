@@ -4,7 +4,7 @@ The Game Master keeps this page up to date. The art department draws from it; th
 
 ## Next: batch 19, Oruun, the last fight
 
-Everything is in one file: [`batch-19-order.md`](batch-19-order.md). It is approved when the director sends it to the art department. After it: batch 20, the demigods seen from the map ([`small-demigods-order.md`](small-demigods-order.md)).
+Everything is in one file: [`batch-19-order.md`](batch-19-order.md). It is approved when the director sends it to the art department. After it: the demigods seen from the map (ChatGPT calls them 19A) ([`small-demigods-order.md`](small-demigods-order.md)).
 
 Done before it: batch 16, the 65 x 65 map ([report](../art/batch-16-integration.md)), and batch 17, the four quiet places ([report](../art/batch-17-integration.md)), and batch 18, weather and the hero in sight ([report](../art/batch-18-integration.md)).
 

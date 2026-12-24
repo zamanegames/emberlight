@@ -378,3 +378,8 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - `foe/oruun/*` are 144 px frames, enlarged from the 96 px drawings; those and the retired giant (`god/oruun/*`) are in `art/source/oruun-first/`.
 - He is tall: danger tiles behind him show faintly through him.
 - Next: art made for this (`docs/batch-19-order.md`).
+
+## v0.72: Emberfall's houses (batch 19B)
+
+- px.js, "batch 19B": sheet `px/b19b.png`; `HOLD` (the old houses by tile), `HFAM` (HOMEAT in order), `homeOf()` and `hStage()` (which picture), `building()` draws. If the sheet does not load, the older cottage shows and empty plots stay empty.
+- A plot without a family is only a picture: `homeBlock` is unchanged, so it is not solid.

@@ -244,3 +244,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** one Oruun, larger, on a bed floating over a whirlpool that changes colour with his four stages.
 - **Questions / blockers:** a real phone check.
 - **Next:** batch 19, art made for this fight (`docs/batch-19-order.md`), then the small map demigods.
+
+## 2026-12-24, night (3)
+
+- **Focus / task:** batch 19B, Emberfall's buildings (v0.72).
+- **Progress / outcome:** nine of ten buildings placed (`art/batch-19b-integration.md`).
+- **Questions / blockers:** where the watermill goes (the director).
+- **Next:** batch 19, Oruun in four stages; small map demigods (ChatGPT calls them 19A).

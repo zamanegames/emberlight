@@ -440,7 +440,7 @@ function buildWorld(){
   const featM=[];
   // v0.23: the village you can see: a house for every family come home (windows glow at night, dark when the Stir is Rising),
   // villagers who walk the square by day, and the cart by the gate for a day after a seal breaks
-  const homeTex=[mkTex(spr('house',0)),mkTex(spr('housedark',0))],hCards=HOMEAT.map(([c,r])=>{const m=card('house',1.55);m.material.map=homeTex[0];m.userData.base.copy(at('s',c,r));m.userData.kind='house';m.userData.L='s';m.userData.cr=[c,r];m.visible=false;
+  const homeTex=[mkTex(spr('house',0)),mkTex(spr('housedark',0))],hCards=HOMEAT.map(([c,r],hi)=>{const m=card('house',1.55);m.material.map=homeTex[0];m.userData.base.copy(at('s',c,r));m.userData.kind='house';m.userData.L='s';m.userData.cr=[c,r];m.userData.hi=hi;m.visible=false;
     const gl=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.9),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));gl.rotation.x=-Math.PI/2;gl.renderOrder=3;gl.visible=false;scene.add(gl);m.userData.glow=gl;return m;});
   const vTex=[[mkTex(spr('villager',0)),mkTex(spr('villager',1))],[mkTex(spr('villager2',0)),mkTex(spr('villager2',1))]],vCards=[],vPos=[];let vTurn=-1;
   const sqTiles=(()=>{const o=[];for(let r=VILLAGE[1]-2;r<=VILLAGE[1]+2;r++)for(let c=VILLAGE[0]-2;c<=VILLAGE[0]+2;c++)if(!(c===VILLAGE[0]&&r===VILLAGE[1])&&!SOLID.includes(tileAt('s',c,r))&&!'vG^h'.includes(tileAt('s',c,r)))o.push([c,r]);return o;})();
@@ -681,9 +681,9 @@ function buildWorld(){
       frags.forEach((m,i)=>m.visible=m.userData.L===L&&!S.frags[i]&&S.seen[L][kAt(FRAGS[i][1],FRAGS[i][2])]==='1');
       ensureMobs();
       mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&S.seen[L][kAt(o.c,o.r)]==='1'&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
-      bldCards.forEach(m=>{const l=bld(m.userData.bk),[c,r]=m.userData.cr;m.visible=L==='s'&&l>0&&S.seen.s[kAt(c,r)]==='1';if(m.userData.bk==='wall')m.material.map=wallTex[l>=2?1:0];});
+      bldCards.forEach(m=>{const l=bld(m.userData.bk),[c,r]=m.userData.cr;m.visible=L==='s'&&(l>0||m.userData.bk==='forge'&&PX.houses)&&S.seen.s[kAt(c,r)]==='1';if(m.userData.bk==='wall')m.material.map=wallTex[l>=2?1:0];});
       {const gs=S.guards||[],on=manned();gs.forEach((g,i)=>{gCard(i).visible=L==='s'&&g.up&&on&&S.seen.s[kAt(g.c,g.r)]==='1';});for(let i=gs.length;i<gCards.length;i++)gCards[i].visible=false;}
-      hCards.forEach((m,i)=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&i<homes()&&S.seen.s[kAt(c,r)]==='1';m.material.map=homeTex[homesLit()?0:1];}); // v0.23
+      hCards.forEach((m,i)=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&(i<homes()||PX.houses)&&S.seen.s[kAt(c,r)]==='1';m.material.map=homeTex[homesLit()?0:1];}); // v0.23
       {const nt=S.turn!==vTurn;if(nt){vTurn=S.turn;walkVillagers();}vCards.forEach((m,i)=>{if(i>=vPos.length)m.visible=false;});vPos.forEach((p,i)=>{vCard(i).visible=L==='s'&&S.seen.s[kAt(p[0],p[1])]==='1';});if(nt)sayBark();}
       mCards.forEach(m=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&hasMark(m.userData.mk)&&S.seen.s[kAt(c,r)]==='1';}); // v0.24
       pCards.forEach(m=>{const [c,r]=PEOPLE[m.userData.pk].at;m.visible=L==='s'&&!arena&&S.seen.s[kAt(c,r)]==='1'&&!(S.px===c&&S.pz===r);if(m.userData.kc)m.userData.kc.visible=L==='s'&&!arena&&S.seen.s[kAt(c,r)]==='1';}); // v0.27; v0.37 Orrin's kiln
@@ -1085,7 +1085,7 @@ function buildWorld(){
       if(map&&!still&&light()<.9&&Math.random()<.07){const p=u.base.clone();p.x-=.3*u.face;p.y+=.45;emit(p,{n:1,colors:['#ffd860','#fff4c0'],speed:.08,up:.3,life:.7,size:.06,spread:.1});}}); // v0.22: the watch walks, lanterns lit at night
     hCards.forEach(m=>{const gl=m.userData.glow;if(!m.visible){m.userData.sh.visible=false;gl.visible=false;return;}upd(m,null,ms,dt);m.scale.y=1;
       const lit=homesLit()&&light()<.9;gl.visible=lit;if(lit){gl.position.set(m.userData.base.x,m.userData.base.y+.05,m.userData.base.z+.2);gl.material.opacity=(.9-light())*.7+.05*Math.sin(ms/300+m.userData.cr[0]);}
-      if(map&&!still&&homesLit()&&Math.random()<.012){const p=m.userData.base.clone();p.x+=.35;p.y+=1.45;emit(p,{n:1,colors:['#c8c0b8','#a8a098'],speed:.1,up:.5,life:2,size:.16,grow:1.5,alpha:.5,spread:.05});}});
+      if(map&&!still&&!PX.houses&&homesLit()&&Math.random()<.012){const p=m.userData.base.clone();p.x+=.35;p.y+=1.45;emit(p,{n:1,colors:['#c8c0b8','#a8a098'],speed:.1,up:.5,life:2,size:.16,grow:1.5,alpha:.5,spread:.05});}});
     placeBark();placeCall(ms);
     vCards.forEach((m,i)=>{const p=vPos[i],u=m.userData;if(!m.visible||!p){u.sh.visible=false;return;}const t=at('s',p[0],p[1]);
       if(u.base.distanceTo(t)>4)u.base.copy(t);else{const dx=t.x-u.base.x;if(Math.abs(dx)>.05)u.face=dx<0?-1:1;u.base.lerp(t,.06);}

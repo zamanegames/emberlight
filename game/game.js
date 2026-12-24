@@ -2924,7 +2924,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.71.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.72.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4550,7 +4550,7 @@ function buildWorld(){
   const featM=[];
   // v0.23: the village you can see: a house for every family come home (windows glow at night, dark when the Stir is Rising),
   // villagers who walk the square by day, and the cart by the gate for a day after a seal breaks
-  const homeTex=[mkTex(spr('house',0)),mkTex(spr('housedark',0))],hCards=HOMEAT.map(([c,r])=>{const m=card('house',1.55);m.material.map=homeTex[0];m.userData.base.copy(at('s',c,r));m.userData.kind='house';m.userData.L='s';m.userData.cr=[c,r];m.visible=false;
+  const homeTex=[mkTex(spr('house',0)),mkTex(spr('housedark',0))],hCards=HOMEAT.map(([c,r],hi)=>{const m=card('house',1.55);m.material.map=homeTex[0];m.userData.base.copy(at('s',c,r));m.userData.kind='house';m.userData.L='s';m.userData.cr=[c,r];m.userData.hi=hi;m.visible=false;
     const gl=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.9),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));gl.rotation.x=-Math.PI/2;gl.renderOrder=3;gl.visible=false;scene.add(gl);m.userData.glow=gl;return m;});
   const vTex=[[mkTex(spr('villager',0)),mkTex(spr('villager',1))],[mkTex(spr('villager2',0)),mkTex(spr('villager2',1))]],vCards=[],vPos=[];let vTurn=-1;
   const sqTiles=(()=>{const o=[];for(let r=VILLAGE[1]-2;r<=VILLAGE[1]+2;r++)for(let c=VILLAGE[0]-2;c<=VILLAGE[0]+2;c++)if(!(c===VILLAGE[0]&&r===VILLAGE[1])&&!SOLID.includes(tileAt('s',c,r))&&!'vG^h'.includes(tileAt('s',c,r)))o.push([c,r]);return o;})();
@@ -4791,9 +4791,9 @@ function buildWorld(){
       frags.forEach((m,i)=>m.visible=m.userData.L===L&&!S.frags[i]&&S.seen[L][kAt(FRAGS[i][1],FRAGS[i][2])]==='1');
       ensureMobs();
       mobs.forEach((m,i)=>{const o=S.mobs[i];m.visible=!!o&&o.alive&&o.L===L&&S.seen[L][kAt(o.c,o.r)]==='1'&&(L!=='d'||Math.abs(o.c-S.px)+Math.abs(o.r-S.pz)<=7);m.userData.die=0;});
-      bldCards.forEach(m=>{const l=bld(m.userData.bk),[c,r]=m.userData.cr;m.visible=L==='s'&&l>0&&S.seen.s[kAt(c,r)]==='1';if(m.userData.bk==='wall')m.material.map=wallTex[l>=2?1:0];});
+      bldCards.forEach(m=>{const l=bld(m.userData.bk),[c,r]=m.userData.cr;m.visible=L==='s'&&(l>0||m.userData.bk==='forge'&&PX.houses)&&S.seen.s[kAt(c,r)]==='1';if(m.userData.bk==='wall')m.material.map=wallTex[l>=2?1:0];});
       {const gs=S.guards||[],on=manned();gs.forEach((g,i)=>{gCard(i).visible=L==='s'&&g.up&&on&&S.seen.s[kAt(g.c,g.r)]==='1';});for(let i=gs.length;i<gCards.length;i++)gCards[i].visible=false;}
-      hCards.forEach((m,i)=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&i<homes()&&S.seen.s[kAt(c,r)]==='1';m.material.map=homeTex[homesLit()?0:1];}); // v0.23
+      hCards.forEach((m,i)=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&(i<homes()||PX.houses)&&S.seen.s[kAt(c,r)]==='1';m.material.map=homeTex[homesLit()?0:1];}); // v0.23
       {const nt=S.turn!==vTurn;if(nt){vTurn=S.turn;walkVillagers();}vCards.forEach((m,i)=>{if(i>=vPos.length)m.visible=false;});vPos.forEach((p,i)=>{vCard(i).visible=L==='s'&&S.seen.s[kAt(p[0],p[1])]==='1';});if(nt)sayBark();}
       mCards.forEach(m=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&hasMark(m.userData.mk)&&S.seen.s[kAt(c,r)]==='1';}); // v0.24
       pCards.forEach(m=>{const [c,r]=PEOPLE[m.userData.pk].at;m.visible=L==='s'&&!arena&&S.seen.s[kAt(c,r)]==='1'&&!(S.px===c&&S.pz===r);if(m.userData.kc)m.userData.kc.visible=L==='s'&&!arena&&S.seen.s[kAt(c,r)]==='1';}); // v0.27; v0.37 Orrin's kiln
@@ -5334,9 +5334,9 @@ function buildWorld(){
     function inkOf(x,W_,H_,lim){const d=x.getImageData(0,0,W_,H_).data;let x0=W_,y0=H_,x1=-1,y1=-1;for(let y=0;y<H_;y++)for(let i=0;i<W_;i++)if(d[(y*W_+i)*4+3]>lim){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;y1=y;}
       if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,b=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let i=0;i<w;i++)b[y*w+i]=d[((y+y0)*W_+i+x0)*4+3]>lim?1:0;return {x:x0,y:y0,w,h,b};}
     function inBuffer(x,X0,Y0,f){const G=g;g=x;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,x.canvas.width,x.canvas.height);x.setTransform(1,0,0,1,-X0,-Y0);noSmoke=x!==fbg;try{f();}finally{x.setTransform(1,0,0,1,0,0);g=G;noSmoke=false;}}
-    function shapeOf(e,t){const k=itemKey(e);let s=SHAPE.get(k);if(s&&s.till>clock&&s.till-clock<60)return s;if(shapeN>=5)return s||null;shapeN++;
+    function shapeOf(e,t){const k=itemKey(e),v_=e[1]===3&&P19?homeOf(e[2])[1]:0;let s=SHAPE.get(k);if(s&&s.v===v_&&s.till>clock&&s.till-clock<60)return s;if(shapeN>=5)return s||null;shapeN++;
       const [x,y]=itemAt(e),X0=Math.round(x-camX)-144,Y0=Math.round(y-camY)-216;inBuffer(MX,X0,Y0,()=>drawItem(e,t));const m=inkOf(MX,288,240,128);
-      s={till:clock+(clock<12?1:25+10*hsh(Math.round(x),Math.round(y),102)),m};if(m){m.x-=144;m.y-=216;}SHAPE.set(k,s);return s;} // read again now and then: gates open, homes are built up
+      s={till:clock+(clock<12?1:25+10*hsh(Math.round(x),Math.round(y),102)),m,v:v_};if(m){m.x-=144;m.y-=216;}SHAPE.set(k,s);return s;} // read again now and then: gates open, homes are built up
     function heroShape(t,hu){const w=weapon(S.style||'melee'),k=[S.cls,S.look&&S.look.sex,S.style,w&&w.id,H.dir,hu.die>0?Math.floor(hu.die*8):'',H.act>=0?Math.round(H.act*24):H.walkT>0?1+Math.floor(t*11)%8:0].join();let s=POSE.get(k);if(s)return s;
       inBuffer(HX,Math.round(H.x-camX)-48,Math.round(H.y-camY)-76,()=>heroDraw(t,0,hu,true));s=inkOf(HX,96,96,64);if(!s)return null;s.x-=48;s.y-=76;if(POSE.size>90)POSE.clear();if(clock>12)POSE.set(k,s);return s;}
     function covers(m,x,y,q,hx,hy){const X0=Math.max(m.x+x,q.x+hx),Y0=Math.max(m.y+y,q.y+hy),X1=Math.min(m.x+x+m.w,q.x+hx+q.w),Y1=Math.min(m.y+y+m.h,q.y+hy+q.h);if(X0>=X1||Y0>=Y1)return false;let n=0;
@@ -5601,7 +5601,7 @@ function buildWorld(){
         case 'bush':{if(p.gate&&gateGone(p.c,p.r))break;for(let n=0;n<p.n;n++){const b=p.wall?BUSH[Math.floor(hsh(p.c,p.r,20+n)*10)]:p.b;g.drawImage(IMG.plants,b[0],b[1],32,32,Math.round(sx-6+n*(p.n>2?10:14)+hsh(p.c,p.r,n)*4),Math.round(sy-30+(n%2)*3),32,32);}break;}
         case 'r16':{const s=S16[p.n];if(p.n==='lamp'&&p.c===-15&&p.r===13&&pa('place/landing/lamp')){pd('place/landing/lamp',...foot('place/landing/lamp',-15,13),t,{f:landingLit()&&NK>0?1:0});break;}if(R16)r16(g,p.n,sx+16-s[2]/2,sy-s[3]);break;}
         case 'fence':{g.fillStyle='#4a2e18';g.fillRect(sx,sy-12,32,3);g.fillRect(sx,sy-5,32,3);for(let i=2;i<32;i+=10){g.fillStyle='#3a2212';g.fillRect(sx+i,sy-16,4,16);g.fillStyle='#8a5a32';g.fillRect(sx+i,sy-16,3,14);}g.fillStyle='#a87240';g.fillRect(sx,sy-12,32,1);break;}
-        case 'house':{cottage(sx+16,sy+2,p.v);chimney(sx+16,sy+2,p.v,hsh(p.c,p.r,80));break;}
+        case 'house':{if(P19){building(HOLD[p.c+','+p.r]||'blue',2,sx+16,sy+2,hsh(p.c,p.r,80));break;}cottage(sx+16,sy+2,p.v);chimney(sx+16,sy+2,p.v,hsh(p.c,p.r,80));break;}
         case 'mill':{g.drawImage(IMG.houses,176,0,128,112,Math.round(sx+16-64),Math.round(sy-110),128,112);const cx=sx+16+38,cy=sy-92,a=t*.8;g.strokeStyle='#3a2414';g.lineWidth=3;for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(b)*30,cy+Math.sin(b)*30);g.stroke();}g.fillStyle='#d8c8a8';for(let k=0;k<4;k++){const b=a+k*Math.PI/2;g.save();g.translate(cx,cy);g.rotate(b);g.fillRect(8,-5,22,6);g.restore();}g.fillStyle='#2a1a10';g.fillRect(cx-2,cy-2,4,4);break;}
         case 'kiln':{g.drawImage(IMG.rocks,64,64,64,32,Math.round(sx-16),Math.round(sy-26),64,32);fire(sx+16,sy-6,t);break;}
         case 'gate':{if(gateGone(p.c,p.r))break;g.drawImage(IMG.props,64,226,32,62,Math.round(sx-14),Math.round(sy-60),32,62);g.drawImage(IMG.props,64,226,32,62,Math.round(sx+14),Math.round(sy-60),32,62);g.fillStyle='#2a2a30';for(let i=4;i<30;i+=5)g.fillRect(sx+i,sy-44,2,40);g.fillStyle='#5a5a66';g.fillRect(sx+2,sy-46,28,3);g.fillRect(sx+2,sy-24,28,2);break;}
@@ -5609,6 +5609,22 @@ function buildWorld(){
     function efDraw(e,cx,by,flip){const x=Math.round(cx-e[2]/2),y=Math.round(by-e[3]);if(flip){g.save();g.translate(x+e[2],y);g.scale(-1,1);g.drawImage(IMG.emberfall,e[0],e[1],e[2],e[3],0,0,e[2],e[3]);g.restore();}else g.drawImage(IMG.emberfall,e[0],e[1],e[2],e[3],x,y,e[2],e[3]);}
     function cottage(cx,by,flip){efDraw(EF.cd,cx,by,flip);const lit=homesLit()?NK:0;if(lit>0){const a=g.globalAlpha;g.globalAlpha=a*Math.min(1,lit*1.4);efDraw(EF.cn,cx,by,flip);g.globalAlpha=a;}}
     function fire(x,y,t){const f=Math.floor(t*10+x)%5;g.drawImage(IMG.props,f*32,296,32,60,Math.round(x-16),Math.round(y-52),32,60);}
+    /* ---- batch 19B (ChatGPT): Emberfall's houses, one sheet px/b19b.png, a row for each building: abandoned, under repair, restored by day, then the same three by night.
+       Who lives where (no rule reads this): the five old houses belong to people the village already has; the eight plots of HOMEAT are empty houses until their family
+       comes home, and the next one stands in scaffolding as soon as Emberfall has room for it (homeCap). Benna's smithy is cold until the Forge is built.
+       CHIM: where the smoke leaves (null: none), LAMP: the work lantern. The watermill is in the sheet and waits for a place by the water (the director). ---- */
+    let P19=null;if(!window.NOFX){const i=new Image();i.onload=()=>{P19=i;};i.src=SRC('b19b','px/b19b.png');}
+    const HROW={blacksmith:0,inn:1,herbalist:2,carpenter:3,bakery:4,chapel:5,watermill:6,rose:7,thatch:8,blue:9};
+    const CHIM={blacksmith:[73,6],inn:[24,9],carpenter:[23,13],bakery:[74,11],watermill:[66,15],rose:[77,3],thatch:[76,12],blue:[21,12]};
+    const LAMP={blacksmith:51,inn:53,herbalist:58,carpenter:57,bakery:59,chapel:57,watermill:47,rose:58,thatch:58,blue:57};
+    const HOLD={'14,22':'chapel','13,24':'herbalist','19,24':'bakery','13,27':'blue','19,27':'carpenter'},HFAM=['rose','thatch','thatch','rose','blue','rose','rose','thatch']; // the village chapel, Wenna, Pell, a dwelling, Old Bram; then the families in the order they come home. The house on the square itself, where you rest, is the inn
+    const hStage=i=>i<homes()?2:i<homeCap()?1:0;
+    const homeOf=m=>m.userData.bk==='forge'?['blacksmith',bld('forge')?2:0]:m.userData.hi===undefined?['inn',2]:[HFAM[m.userData.hi]||'blue',hStage(m.userData.hi)];
+    function building(id,st,cx,by,seed){const x=Math.round(cx-48),y=Math.round(by-96),sy=HROW[id]*96,put=k=>g.drawImage(P19,(st+k)*96,sy,96,96,x,y,96,96);put(0);
+      const n=st===2&&!homesLit()?0:Math.min(1,1.4*NK);if(n>0){const a=g.globalAlpha;g.globalAlpha=a*n;put(3);g.globalAlpha=a;}
+      const c=CHIM[id];if(st===2&&c&&homesLit()&&amb&&!noSmoke&&seed<=.6&&cx>-60&&cx<BW+60){const a=g.globalAlpha;g.globalAlpha=a*(.9-.45*NK);for(const h of STILL?[0]:[0,0,.5,.5])ambDraw('smoke',x+c[0]-16,y+c[1]-44,clock,seed+h);g.globalAlpha=a;}}
+    /* its light on the ground at night: windows when lived in, one lantern while they build, nothing in a ruin */
+    function houseGlow(id,st,cx,by,k,nk){if(st===2){if(homesLit())glow(lg,cx,by-26,66,'255,180,90',.55*Math.min(1,nk)*k);}else if(st===1)glow(lg,cx-48+LAMP[id],by-24,34,'255,180,90',.6*Math.min(1,nk)*k);}
     /* ---- the hero: LPC sheets, 64 px frames, rows up/left/down/right ---- */
     const H={x:0,y:0,dir:2,walkT:0,act:-1,hurt:0,tip:null,dust:0};window.__PXH=H; // window hook: screenshot scripts turn the hero
     const ACT={ranged:{anim:'shoot',n:13,d:.62},melee:{anim:'slash',n:6,d:.36},magic:{anim:'spellcast',n:7,d:.5}};
@@ -5702,7 +5718,8 @@ function buildWorld(){
     function beaconDraw(i,m,t){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY,lit=!!(S.lit&&S.lit[i]);
       const basin=window.ART&&ART.img.basin;if(basin)g.drawImage(basin,Math.round(x-20),Math.round(y+2-46));else efDraw(EF.eb,x,y+2,false);
       if(lit){const f=Math.floor(t*9+i)%4,e=EF.ef;g.drawImage(IMG.emberfall,e[0]+f*24,e[1],24,36,Math.round(x-12),Math.round(y-36-26-(basin?12:0)),24,36);}} // ChatGPT art: foot 38 px above the base, in the bowl
-    function houseCard(m){const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;const fl=hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5;cottage(x,y+4,fl);chimney(x,y+4,fl,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),80));}
+    function houseCard(m){if(P19){const [id,st]=homeOf(m);building(id,st,m.position.x*TS-camX,(m.userData.base.z+.1)*TS-camY+4,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),80));return;}
+      const x=m.position.x*TS-camX,y=(m.userData.base.z+.1)*TS-camY;const fl=hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),5)<.5;cottage(x,y+4,fl);chimney(x,y+4,fl,hsh(Math.round(m.userData.base.x),Math.round(m.userData.base.z),80));}
     /* ---- fight effects (same events as the 3D view: run(f)) ---- */
     let ps=[],projs=[],arcs=[],shake=0,flash=0,rings=[],charge=0,pinT=0; // v0.40: rings = shock rings on the ground (the Warrior's Heavy), charge = its wind-up glow
     const COL={arrow:['#e8e0d0','#8a5a2a'],stone:['#8a8680','#c8c4bc'],fire:['#fff0a0','#ffb040','#ff6a20','#c02a10'],water:['#7fc8d8','#cfe4f0','#5a96cc'],air:['#ffffff','#c8e8ff','#fff6c0'],earth:['#a89878','#7a6a52'],silk:['#f0f0e8','#d8d8d0'],dream:['#dc84e6','#ff8af0','#ffffff'],prism:['#8ad0f0','#dc84e6','#ffffff'],magic:['#fff0a0','#ffb040','#ff6a20']};
@@ -5851,7 +5868,7 @@ function buildWorld(){
         if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?LOOKS[m.userData.k]||featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
         const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;
         const bi=beacons.indexOf(m);if(bi>=0){L.push([y,2,m,bi]);continue;}
-        if(m.userData.spr==='house'&&m.userData.kind==='house'){L.push([y,3,m]);continue;}
+        if(m.userData.spr==='house'&&m.userData.kind==='house'||P19&&m.userData.bk==='forge'){L.push([y,3,m]);continue;}
         L.push([y,1,m]);}
       if(deep)L.push(...deepProps(c0,c1,r0,r1+2));
       if(surf)for(const s of shore)if(s.c>=c0-1&&s.c<=c1+1&&s.r>=r0-1&&s.r<=r1)L.push([s.y,4,s]);
@@ -5908,7 +5925,8 @@ function buildWorld(){
       if(nk>0){glow(lg,H.x-camX,H.y-20-camY,70*fl,'255,190,120',.75*Math.min(1,nk));
         if(H.tip)glow(lg,H.tip.x-camX,H.tip.y-camY,34*fl,H.tip.col,.7*Math.min(1,nk));
         BEACONS.forEach(([c,r],i)=>{if(S.lit&&S.lit[i])glow(lg,c*TS+16-camX,r*TS+8-camY,110*fl,'255,150,70',.9*Math.min(1,nk));});
-        if(homesLit())for(const p of props)if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk)*(FD.get(p)||1));
+        if(homesLit())for(const p of props)if(p.f==='house'&&P19)houseGlow(HOLD[p.c+','+p.r]||'blue',2,p.c*TS+16-camX,p.y+2-camY,FD.get(p)||1,nk);else if(p.f==='house'||p.f==='mill')glow(lg,p.c*TS+16-camX,p.y-30-camY,70,'255,180,90',.6*Math.min(1,nk)*(FD.get(p)||1));
+        if(P19)for(const m of CARDS)if(m.visible&&(m.userData.spr==='house'&&m.userData.kind==='house'||m.userData.bk==='forge')){const [id,st]=homeOf(m);houseGlow(id,st,m.position.x*TS-camX,(m.userData.base.z+.1)*TS+4-camY,FD.get(m)||1,nk);}
         if(landingLit()){const [c,r]=SECRETS.landing.at;glow(lg,c*TS+16-camX,r*TS-10-camY,105*fl,'255,180,90',.95*Math.min(1,nk));} // v0.68: the landing lamp, once you have lit it
         for(const s of shore)if(s.n==='lantern'&&B6.lantern)glow(lg,s.c*TS+16-camX,s.r*TS-4-camY,60*fl,'255,180,90',.7*Math.min(1,nk));
         for(const p of props)if(p.f==='kiln'||p.f==='img'&&p.glow)glow(lg,p.c*TS+16-camX,p.y-20-camY,p.f==='kiln'?90:40,p.f==='kiln'?'255,150,70':'200,160,255',.7*Math.min(1,nk));
@@ -5941,7 +5959,7 @@ function buildWorld(){
       cam.projectionMatrix.set(ax,0,0,-2*camX/BW-1, 0,ay,-ay,1+2*camY/BH-ay*.1-ay*yRef, 0,0,0,0, 0,0,0,1);
     }
     function glow(x,cx,cy,r,col,a){if(a<=0||r<=0)return;const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(cx-r,cy-r,r*2,r*2);}
-    return {draw,ev,can,set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
+    return {draw,ev,can,get houses(){return on&&!!P19;},set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
   })();
   function frame(ms){
     requestAnimationFrame(frame);
@@ -5979,7 +5997,7 @@ function buildWorld(){
       if(map&&!still&&light()<.9&&Math.random()<.07){const p=u.base.clone();p.x-=.3*u.face;p.y+=.45;emit(p,{n:1,colors:['#ffd860','#fff4c0'],speed:.08,up:.3,life:.7,size:.06,spread:.1});}}); // v0.22: the watch walks, lanterns lit at night
     hCards.forEach(m=>{const gl=m.userData.glow;if(!m.visible){m.userData.sh.visible=false;gl.visible=false;return;}upd(m,null,ms,dt);m.scale.y=1;
       const lit=homesLit()&&light()<.9;gl.visible=lit;if(lit){gl.position.set(m.userData.base.x,m.userData.base.y+.05,m.userData.base.z+.2);gl.material.opacity=(.9-light())*.7+.05*Math.sin(ms/300+m.userData.cr[0]);}
-      if(map&&!still&&homesLit()&&Math.random()<.012){const p=m.userData.base.clone();p.x+=.35;p.y+=1.45;emit(p,{n:1,colors:['#c8c0b8','#a8a098'],speed:.1,up:.5,life:2,size:.16,grow:1.5,alpha:.5,spread:.05});}});
+      if(map&&!still&&!PX.houses&&homesLit()&&Math.random()<.012){const p=m.userData.base.clone();p.x+=.35;p.y+=1.45;emit(p,{n:1,colors:['#c8c0b8','#a8a098'],speed:.1,up:.5,life:2,size:.16,grow:1.5,alpha:.5,spread:.05});}});
     placeBark();placeCall(ms);
     vCards.forEach((m,i)=>{const p=vPos[i],u=m.userData;if(!m.visible||!p){u.sh.visible=false;return;}const t=at('s',p[0],p[1]);
       if(u.base.distanceTo(t)>4)u.base.copy(t);else{const dx=t.x-u.base.x;if(Math.abs(dx)>.05)u.face=dx<0?-1:1;u.base.lerp(t,.06);}

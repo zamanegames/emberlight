@@ -2,8 +2,8 @@
 
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · built by a director, ChatGPT (art) and Claude (code)</b></p>
 
-<p align="center"><img src="art/showcase/v071-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
-<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.71</b> (24 December 2026).</sub></p>
+<p align="center"><img src="art/showcase/v072-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun waking" width="100%"></p>
+<p align="center"><sub>Every picture on this page is taken from the current version, <b>v0.72</b> (24 December 2026).</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -30,21 +30,22 @@
 | **Classes** | Warrior (axe), Ranger (bow), Mage (staff), blending into Rogue, Battlemage and Sentinel on one talent web |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Scope** | The free core game first: one map (Emberlight), 12 demigods, one main boss. About 3 to 4 hours, three difficulties, no permadeath |
-| **Stage** | Playable browser prototype, **v0.71** (24 December 2026). No deadline |
+| **Stage** | Playable browser prototype, **v0.72** (24 December 2026). No deadline |
 
-## Where we are now (24 December 2026, v0.71)
+## Where we are now (24 December 2026, v0.72)
 
 | Area | Status |
 |---|---|
 | Valley, 12 demigods and Oruun, quests, loot, talents, village | ✅ Playable |
 | Class special attacks: Heavy, Pinning shot, Spellburst | ✅ In the game |
 | Boss moves that use the arena; Oruun weaves the tricks of all twelve demigods | ✅ In the game |
-| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 18) | ✅ In the game; reports in [`art/`](art/) |
+| Our own art: six heroes, monsters, champions, 12 demigods, Oruun, all arenas, the Deep, village, weapons, icons, effects, title, interface (batches 1 to 19B) | ✅ In the game; reports in [`art/`](art/) |
 | The map: 65 x 65 tiles, with new quiet land round the old valley | ✅ In the game (v0.67) |
 | Four quiet places in the new land: a listening room, a scarf and a choice, twelve cups, a spring that changes at night | ✅ In the game (v0.69) |
 | Small sounds that belong to a place: water, wind, crickets | ✅ In the game (v0.69) |
 | Weather and light at the quiet places; whatever covers the hero fades | ✅ In the game (v0.70) |
 | Oruun's arena made new: one towering Oruun on a bed floating over a whirlpool | ✅ In the game (v0.71) |
+| Emberfall's own houses: abandoned, under repair, restored as families come home | ✅ In the game (v0.72) |
 | Next art: Oruun in four stages and his bed ([batch 19](docs/batch-19-order.md)), then small demigods for the map ([order](docs/small-demigods-order.md)) | ⏳ Proposed |
 | Menus and navigation | ✅ In the game, tested by tapping every tab |
 | Chimney smoke, drifting leaves, fireflies, Corve's fire arrow | ✅ In the game (v0.66) |
@@ -64,11 +65,14 @@
 **Weather of their own**: mist at Pinefall, low sun at the spring, rain at the landing (batch 18).
 <p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
 
+**Emberfall comes back.** It starts half empty; every family you bring home restores a house (batch 19B).
+<p align="center"><img src="art/showcase/v072-village.png" alt="Emberfall at the start, half way, full, and full by night" width="100%"></p>
+
 **The demigods**, each in an arena of its own, with a trick you can turn against it.
 <p align="center"><img src="art/showcase/v069-demigods.png" alt="Hob Mire, Brakka Thornhide, Skarn Stormcrow, Mother Silk and Nhal in their arenas" width="100%"></p>
 
 **The valley and the Deep.**
-<p align="center"><img src="art/showcase/v069-valley.png" alt="Emberfall, the Sunken Chapel, the crossing at night, the orchard and the Glass Cathedral" width="100%"></p>
+<p align="center"><img src="art/showcase/v072-valley.png" alt="Emberfall, the Sunken Chapel, the crossing at night, the orchard and the Glass Cathedral" width="100%"></p>
 
 **The menus.**
 <p align="center"><img src="art/showcase/v069-menus.png" alt="The village, the smith, the talent web, the Stir and the twelve seals" width="100%"></p>
