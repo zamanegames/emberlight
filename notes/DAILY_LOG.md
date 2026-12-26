@@ -265,3 +265,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** README rewritten with pictures from v0.73; project context, art, docs and game pages corrected; finished orders moved to `docs/archive/`; leftover cache files removed; decisions of 23 and 24 December recorded; `docs/next-art-order.md` says what the game expects from batch 20. The quick test passes on v0.73. The small demigods, columns and Oruun's arena were looked at again in fresh pictures.
 - **Questions / blockers:** a real phone check; where the watermill goes (Q6).
 - **Next:** batch 20 when it arrives; the full test in the morning run.
+
+## 2026-12-24 to 2026-12-26, daily runs
+
+- **Focus / task:** v0.74 the last seals hold the Stir; v0.75 a protect and a choice; v0.76 keepsakes.
+- **Progress / outcome:** each version passed the full test. Copied here by the Game Master on 27 December.
+- **Questions / blockers:** how hard the end should be (the last seals), the Mage, the watermill: the director.
+- **Next:** a called brood-mate that really arrives.

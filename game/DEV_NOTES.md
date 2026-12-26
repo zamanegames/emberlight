@@ -239,6 +239,7 @@ The director works on the look of the game live with a separate visuals agent; t
 29. (v0.50) The bot's falls swing mostly with the Twin: a lost Twin fight repeats, so one game can add 4 or 5 falls. Judge a class change on two or more 24-game runs against a control copy with the new rule switched off in sim.js.
 30. (v0.50) In smoke and capture steps, read a button's state after the turn's animation (wait about 2 s): act() renders the panel only when the effects have played.
 31. (v0.64) Before tuning a class, read how its falls begin AND in which fight of the game: `node sim.js 24 ranger deaths` showed 20 falls a run at level 1 with no kills, the bot's route (an Emberlight by the quarry before its first kill), not the class. A forced test (one fight, one class, 40 times; tools in the run's notes) tells a lost fight from a bad route in a minute.
+32. (v0.74) Before tuning a number that the bot also spends against (the shrine against the Stir), read the bot's own rule for it in sim.js: a floor of 6 per seal changed almost nothing because the bot paid at the shrine every time the Stir passed 45.
 
 ## Visuals live, 22 Dec 2026: the pixel-art view (PX in world.js)
 The director chose the "new look" prototype. The surface map and fights on the surface are now drawn by PX, a flat 2D pixel-art renderer, instead of the 3D view. The deep and the boss arenas still use the 3D view (Oruun's Bed keeps V2). Art files are in px/ (credits in px/CREDITS.txt: they must ship with the game and be shown on a credits screen).
@@ -377,7 +378,7 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - px.js `drawBed()` (whirlpool `whirl()`, drifting stones, floor, sigil, flames) and `drawAura()` (shadow, light, ring). Stage colours: `BEDC`. From `arena/oruun/den` only the floor tiles are used. The whirlpool is worked out at half size, ten times a second.
 - `foe/oruun/*` are 144 px frames, enlarged from the 96 px drawings; those and the retired giant (`god/oruun/*`) are in `art/source/oruun-first/`.
 - He is tall: danger tiles behind him show faintly through him.
-- Art made for this came in v0.73, see below.
+- Next: art made for this (`docs/batch-19-order.md`).
 
 ## v0.72: Emberfall's houses (batch 19B)
 
@@ -390,3 +391,21 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - px.js, "batch 19": sheet `px/b19.png`, table `T19` (die and wake wrap into a second row). `move19()` starts a movement, `ev19()` listens to the fight's events, `pose19()` gives slot and frame, `oruunDraw()` draws. The attack looks up the coming blow in `FXQ`. `foe/oruun/*` and `arena/oruun/den` in the art list are the fallback: keep them.
 - The bed plate is rebuilt when stage 4 begins (`bedK`). `pillars19()` puts a pillar on every solid tile of `ARENAS.oruun`; the chevrons on '=' tiles are drawn in `buildBed()`. If the layout changes, both follow it, but the painted floor does not.
 - `ui11.js` replaces some fight icons after every render: look there first when a new icon does not show.
+
+## v0.74: the last seals (review 4 plan item 3)
+- oruun.js, end: `HELD` ({from:9, per:5}), `stirHeld()` (the Stir the dawn cannot go below; 0 before the ninth seal or before a game exists), `sealRise(n)` (what seal n adds), `heldBar(i)` (the hatched part of Stir bar segment i). logic.js only calls them: the dawn in stirTurn, the seal in win(), the Stir card and head(). CSS `.stirbar i u` in shell.html. Sound `held` in head.js.
+- Only the dawn is held. The shrine, the candle, the villagers' choices and the quiet place at Pinefall still lower the Stir below it: that is the player's way out, and the bot uses it (it buys offerings from 45).
+- To measure the Stir through a game, run `node sim.js 6 trace` (the Stir at each seal break and the seal of the peak); the summary's maxStir hides when the peak happens.
+## v0.75: a protect and a choice (review 4 plan item 6)
+- people.js, end. PROTECT: `MILL` ({at:18, near:[9,12], sp:2, sacks:3}), `millQ()`, `raiders()`, `raidSpot()` (a field tile 9 to 12 steps by land from the village, 6+ from you), `raidPath(m,free)`, `millTurn(out)` (called from worldTurn after stirTurn: spoils a sack for each raider within 3 of the village, then at 18:00 on the surface sends a flight of 3 minus those stopped), `raidWin(m,lines)` (called from win()), `millDone(out)`. A raider is a Mothling with `raid:1`, `once:true`; it has no leash (free() in worldTurn skips the leash for it) and hunts you like any monster once you are in sight. QUESTS.moths has `protect`, `mob:'raid'` (so ordinary Mothlings do not count), `icon`, `line(q)`. q.n stopped, q.lost sacks lost, q.paid the Journal's done line.
+- CHOICE: `QUESTS.ghoul.choice='widow'`: questKill sets st 2 and shows `EVENTS.widow.hint`; `questEv()` (first thing in standTriggers) opens the event after the fight; each option sets st 9. Any later quest can use `choice:'<event>'` the same way.
+- journal.js: a quest with `line(q)` shows that line (jNext, jFull); `Q.icon` names an EN key for its icon.
+- px.js, after placeLight/drawAir/rain (so the dusk light does not dim it): the raiders' dashed ember line to Emberfall and a red chevron; drawn from S.mobs (not the meshes), so a raider off screen still shows its line. Still under reduced motion.
+- sim.js: the bot meets raiders within 18 steps when above 40% health (`opts.mill`); the summary prints the mill and widow numbers. smoke.py has a v0.75 step. cap75.py and clip75.py take the pictures.
+## v0.76: keepsakes, the loot moments (review 4 plan item 7)
+- classes.js, end: `KEEP` (six keepsakes: cls, src 'g' grizzled or 'c' champion, fx), `hasKeep(k)`, `ksOn(fx)`, `ksFor(src)`, `ksAge(old)` (called at the end of ageBroods' news: gives the first grizzled one on the map your 'g' keepsake as m.ks), `ksFight(m)` (the "Something glints on it" log line), `ksWin(c,e,m)` (called at the top of win(): returns the card that goes first in the notice), `ksRows()` (Kit Gear tab, menus.js). Effects: heavyUp/heavyAfter, pinUp/pinAfter/pinBtn, burstHits/burstAfter read ksOn.
+- Keepsakes live in S.keeps (a new optional field; old saves without it load: every read is `S.keeps||[]`), NOT in S.items or ITEM, because they have no gear slot. Do not add them to ITEM: the Kit, the smith and gainItem all expect a slot.
+- px.js after the raiders' lines: the gold spark over a mob with `ks`, drawn from S.mobs, only when its mesh is visible. CSS `.keep`, `.kshine` in shell.html (no shine under reduced motion). Sound `keep` in head.js; world.js plays it through S.flags.lootfx='keep'.
+- sim.js: `opts.keep` (the walk to a glinting one), NOKEEP=1 (control: ksFor returns nothing), the summary line "keepsakes found a game". smoke.py has a v0.76 step; cap76.py and clip76.py take the pictures (`python3 cap76.py <folder> <out> [still] [ranger|mage]`).
+- Lesson: loot that takes a gear slot competes with the best pieces (the Gravedigger's lamp saves a life a fight); test new gear with the bot's own dressing order, and count the class's falls against a control.
+

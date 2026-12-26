@@ -833,6 +833,19 @@
       for(const p of ps){g.globalAlpha=Math.max(0,1-p.age/p.life);g.fillStyle=p.c;g.fillRect(Math.round(p.x-camX),Math.round(p.y-camY),p.s,p.s);}g.globalAlpha=1;
       g.globalCompositeOperation='source-over';draw13(dt,false);
       if(surf){placeLight(t);drawAir(t);rain(t);}
+      // v0.75 (readable play): the miller's moths fly for the mill. A dashed ember line runs from each to Emberfall, crawling toward the village, and a small red chevron over its head
+      if(!fight&&S.L==='s'&&S.mobs)for(let i=0;i<S.mobs.length;i++){const o=S.mobs[i],m=mobs[i];if(!o||!o.raid||!o.alive||o.L!=='s')continue;const on=m&&m.visible;
+        const x=on?m.position.x*TS-camX:(o.c+.5)*TS-camX,y=(on?(m.userData.base.z+.1)*TS:(o.r+.6)*TS)-camY-8,vx=(VILLAGE[0]+.5)*TS-camX,vy=(VILLAGE[1]+.5)*TS-camY,pl=.55+.35*Math.sin(t*4);
+        g.save();g.setLineDash([7,5]);g.lineDashOffset=STILL?0:-t*24;g.lineWidth=5;g.strokeStyle='rgba(20,8,4,.7)';g.beginPath();g.moveTo(x,y);g.lineTo(vx,vy);g.stroke();
+        g.lineWidth=3;g.strokeStyle=`rgba(255,${STILL?170:Math.round(150+50*pl)},80,${(.8+.2*pl).toFixed(2)})`;g.stroke();g.restore();if(!on)continue;
+        const hy=Math.round(y-m.userData.size*32*1.1-10+(STILL?0:Math.sin(t*5)*2)),hx=Math.round(x);g.save();g.translate(hx,hy);g.scale(1.5,1.5);g.translate(-hx,-hy);g.fillStyle='#1a0806';g.beginPath();g.moveTo(hx-7,hy-2);g.lineTo(hx,hy+6);g.lineTo(hx+7,hy-2);g.lineTo(hx+7,hy-6);g.lineTo(hx,hy+2);g.lineTo(hx-7,hy-6);g.closePath();g.fill();
+        g.fillStyle='#ff6a3a';g.beginPath();g.moveTo(hx-5,hy-3);g.lineTo(hx,hy+3);g.lineTo(hx+5,hy-3);g.lineTo(hx+5,hy-5);g.lineTo(hx,hy);g.lineTo(hx-5,hy-5);g.closePath();g.fill();g.restore();}
+      // v0.76 (readable play): a grizzled monster that carries your keepsake glints: a gold four-point spark over its head, after the lighting so it reads at night
+      if(!fight&&S.mobs)for(let i=0;i<S.mobs.length;i++){const o=S.mobs[i],m=mobs[i];if(!o||!o.ks||!o.alive||o.L!==S.L||!m||!m.visible)continue;
+        const x=Math.round(m.position.x*TS-camX),y=Math.round((m.userData.base.z+.1)*TS-camY-8-m.userData.size*32*1.1-14+(STILL?0:Math.sin(t*3+i)*2)),k=STILL?1:.75+.35*Math.sin(t*5+i),R=12*k,r=3;
+        g.save();g.translate(x,y);{const gl=g.createRadialGradient(0,0,0,0,0,22);gl.addColorStop(0,'rgba(255,220,120,.55)');gl.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=gl;g.fillRect(-22,-22,44,44);}if(!STILL)g.rotate(Math.sin(t*1.5+i)*.25);g.fillStyle='rgba(20,10,4,.75)';g.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4,d=(j%2?r:R)+2;g.lineTo(Math.cos(a)*d,Math.sin(a)*d);}g.closePath();g.fill();
+        g.fillStyle='#ffe28a';g.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4,d=j%2?r:R;g.lineTo(Math.cos(a)*d,Math.sin(a)*d);}g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(-1,-1,2,2);g.restore();
+        if(!STILL&&Math.random()<dt*3)ps.push({x:x+camX+(Math.random()-.5)*16,y:y+camY+(Math.random()-.5)*10,vx:(Math.random()-.5)*10,vy:-18,age:0,life:.8,c:'#ffd76a',s:2});}
       // fog of war: what you haven't seen is dark, with soft edges
       const seen=S.seen&&S.seen[S.L];if(seen){const id=fogx.createImageData(W,HH);for(let i=0;i<W*HH;i++){id.data[i*4+3]=seen[i]==='1'?0:255;}fogx.putImageData(id,0,0);
         g.save();g.imageSmoothingEnabled=true;const fx0=Math.floor(camX/TS)-LO-2,fy0=Math.floor(camY/TS)-LO-2,fw=Math.ceil(BW/TS)+5,fh=Math.ceil(BH/TS)+5;for(const o of [-TS/2,TS/2])g.drawImage(fogc,fx0,fy0,fw,fh,(fx0+LO)*TS-camX+o,(fy0+LO)*TS-camY+o,fw*TS,fh*TS);g.restore();g.imageSmoothingEnabled=false;}

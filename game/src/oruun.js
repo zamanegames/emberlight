@@ -64,3 +64,12 @@ function godTurn(){ // the end of each of his turns
   weaveSet(ks);}
 const weaveChip=()=>{const c=S.c,o=c&&c.omen;if(!o||o.k!=='god')return null;const in_=weaveHits(o,c.hx,c.hz);
   return [o.ks.map((k,i)=>i?{bell:'bell',flood:'storm'}[k]:WEAVE[k].chip).join(' + ')+': '+(o.ks[0]==='lull'?(in_?'reach a quiet star':'stay on the star'):in_?'leave the red':'keep off the red'),'b'];};
+
+/* ---------- v0.74 (review 4 plan item 3, answer 96): the last seals. A building game kept the Stir near Waking all game and the last seals were the
+   calmest part (it peaked at seals 3 to 6, then the Hearth won). From the ninth broken seal he is close to the surface: the dawn cannot push the
+   Stir below 5 a seal (45, 50, 55, 60; on Gentle and Nightmare by the tide), and each seal shakes him a little harder (+6, rising to +12 at the
+   last). Only the dawn is held: the shrine, a candle and the villagers' choices still lower it. Shown as hatched ground on the Stir bar. */
+const HELD={from:9,per:5};
+const stirHeld=()=>S&&S.cleared&&sealsDone()>=HELD.from?Math.round(sealsDone()*HELD.per*dif().tide):0;
+const sealRise=n=>Math.max(1,Math.round((STIRR.seal+Math.floor(n/2))*dif().tide));
+const heldBar=i=>{const h=stirHeld();return h>i*20?'<u style="width:'+Math.min(100,(h-i*20)*5)+'%'+(h<=(i+1)*20?';border-right:2px solid #fff6dc':'')+'"></u>':'';}; // the bright mark only where the held ground ends

@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v073-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun on his floating bed" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.73</b> · 24 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.76</b> · 26 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -60,6 +60,9 @@
 
 | Lately | Version |
 |---|---|
+| Keepsakes: two rare finds for each class that make its special better | v0.76 |
+| Protect the mill from the moths at dusk; a quest with a choice | v0.75 |
+| The last seals hold the Stir: the end is the tensest part | v0.74 |
 | Oruun drawn for his own fight; the demigods at map size | v0.73 |
 | Emberfall's own houses: abandoned, under repair, restored | v0.72 |
 | Oruun's arena made new: one Oruun, on a bed floating over a whirlpool | v0.71 |
@@ -70,10 +73,10 @@
 | Next | Who |
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
-| Two "kill" quests become a choice and a rescue; rare loot moments; the Stir reaches Rising once in a normal game | Development |
+| A monster's brood-mate that really arrives when it is called; smaller second passes | Development |
 | A check on a real phone | Director |
 
-**Tested:** every version with bots that play whole games and in a phone-sized browser. The last full test was v0.67; the versions since then changed looks and places, not fight rules, and passed the quick test. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.76 passed the full test on 26 December. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 

@@ -167,6 +167,11 @@ const tamAt=(L,c,r)=>{const q=homeQ();if(!q||q.st!==1||L!=='s')return false;cons
 const tamHome=(L,c,r)=>{const q=homeQ();return !!q&&q.st===2&&L==='s'&&mdist(c,r,NODES[0].c,NODES[0].r)<=2;};
 function tamFound(){const q=homeQ();if(!q||q.st!==1)return;q.st=2;sfx('talk_pell');setTimeout(()=>sfx('goal'),500);gainXp(6);
   notice('Tam',herName('A boy with a hatchet and a handcart full of kindling, behind a wall of his own sticks. He has been shouting at the hedge-things for three days, and they have been shouting back. "Are you #? Dad said you would come. Dad says a lot of things."<br><br>He gets behind you and stays there.')+'<br><br><span class="gold">'+QUESTS.thorn.name+':</span> walk him home to Emberfall. <span class="dim">If you fall, he runs back.</span>','map');}
+EVENTS.tam={title:'Tam is home',text:'The woodcutter does not say anything for a long time. Then he cuffs Tam round the ear and holds on to him with the other arm. "Take what you want, #. The boots were always going to be yours. But take what you want."',
+  opts:[
+   {label:'His old boots',sub:'You walk 1 tile further every turn',cls:'w',run(){S.move++;return 'Oiled and soft, and a size too big. They stop being too big after the first mile.';}},
+   {label:'The kindling, for Emberfall',sub:'+15 Salvage for the village',cls:'w',run(){haul(0,15);return 'Tam pulls the handcart round to the Hearth himself. He has decided he likes walking out of the wood with people watching.';}},
+   {label:'His purse',sub:'+30 gold, and a potion',cls:'k',run(){S.gold+=30;S.potions++;return '"Thirty and a bottle. Do not tell his mother about the bottle."';}}]}; // v0.29: Tam is home. The woodcutter's reward is a choice (review cleanup 6: the boots are no longer a plain upgrade) (moved here from logic.js in v0.75)
 function tamArrive(){const q=homeQ();if(!q||q.st!==2)return;q.st=9;deed('tam','Tam');sfx('chest');S.ev={key:'tam'};S.screen='event';}
 
 /* ---------- v0.30 (weekly review 2, plan item 5; answer 17): bounties, second pass. Hild keeps Aske's old bounty book. She names a grown monster
@@ -226,3 +231,52 @@ function barkLine(last){
   const f=o.filter(t=>t!==last),pick=f.length?f[Math.floor(Math.random()*f.length)]:o[0];
   return pick?herName(pick):'';
 }
+
+/* ---------- v0.75 (weekly review 4, plan item 6): two "kill three" quests become a PROTECT and a CHOICE. No new quest.
+   PROTECT, the miller's moths: once you take the job, at dusk (18:00) a flight of moths lifts out of the fields 9 to 12 tiles from Emberfall
+   and flies for the mill (m.raid). A dashed line on the map runs from each to the village. Meet them (they turn on you once you are within
+   their sight) and every one you put down counts. One that reaches the village edge gets into the flour: a sack is gone. Stop three and the
+   miller pays 10 gold + 5 a sack and 4 Provisions a sack for Emberfall; lose all three sacks and he pays 10 gold for the trying. A flight
+   only lifts while you are on the surface (in the deep you never see dusk); otherwise it comes the next dusk. q.n stopped, q.lost sacks lost. */
+const MILL={at:18,near:[9,12],sp:2,sacks:3};
+const millQ=()=>{const q=S.quests&&S.quests.moths;return q&&QUESTS.moths.protect&&q.st===1?q:null;};
+const raiders=()=>S.mobs.filter(m=>m.alive&&m.raid);
+function raidSpot(){ // a field tile 9 to 12 steps from the village by land, not near you
+  const [vc,vr]=VILLAGE,d={},q=[[vc,vr]],ok=[];d[kAt(vc,vr)]=0;
+  while(q.length){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>=MILL.near[1])continue;
+    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!inCore(cc,rr)||!passable('s',cc,rr)||'v^uWFRG'.includes(tileAt('s',cc,rr)))continue;d[n]=d[k]+1;q.push([cc,rr]);
+      if(d[n]>=MILL.near[0]&&siteAt('s',cc,rr)===undefined&&mobAt('s',cc,rr)<0&&!personAt('s',cc,rr)&&mdist(cc,rr,S.px,S.pz)>=6)ok.push([cc,rr]);}}
+  return ok.length?ok[Math.floor(Math.random()*ok.length)]:null;}
+function raidPath(m,free){const [vc,vr]=VILLAGE,there=(c,r)=>mdist(c,r,vc,vr)<=3;if(there(m.c,m.r))return [];
+  const d={},prev={},q=[[m.c,m.r]];d[kAt(m.c,m.r)]=0;let goal=null;
+  while(q.length&&goal===null){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>30)break;
+    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;if(there(cc,rr)){goal=n;break;}q.push([cc,rr]);}}
+  const path=[];if(goal!==null){let k=goal;while(k in prev){path.unshift([kC(k),kR(k)]);k=prev[k];}}return path.slice(0,MILL.sp);}
+function millDone(out){const q=S.quests.moths,left=MILL.sacks-(q.lost||0);q.st=9;raiders().forEach(m=>{m.alive=false;m.dead=S.turn;});
+  if(left<=0){S.gold+=10;q.paid='The flour is gone. He paid 10 gold for the trying';out.push('<span class="stir">The last sack of flour is gone.</span> The miller pays you 10 gold anyway. "For the trying."');sfx('spoil');return;}
+  const g=10+5*left,p=4*left;S.gold+=g;haul(p,0);gainXp(6);deed('mill','the miller');q.paid=left+' of 3 sacks saved: '+g+' gold and '+p+' Provisions';
+  out.push('<span class="gold">Quest done: '+QUESTS.moths.name+'.</span> '+['','One sack saved.','Two sacks saved.','Every sack saved.'][left]+' The miller sends <span class="gold">'+g+' gold</span>, and <span class="good">'+p+' Provisions</span> go to Emberfall\'s stores.');sfx('chest');setTimeout(()=>sfx('goal'),500);}
+function millTurn(out){const q=millQ();if(!q)return;
+  for(const m of raiders())if(m.L==='s'&&mdist(m.c,m.r,VILLAGE[0],VILLAGE[1])<=3){m.alive=false;m.dead=S.turn;q.lost=(q.lost||0)+1;sfx('spoil');
+    if(q.lost>=MILL.sacks){millDone(out);return;}out.push('<span class="stir">A moth gets into the mill: a sack of flour is gone</span> ('+(MILL.sacks-q.lost)+' of 3 left).');}
+  if(hour()!==MILL.at||raiders().length||S.L!=='s')return;
+  const n=Math.min(3,QUESTS.moths.need-(q.n||0)),fl=[];
+  for(let i=0;i<n;i++){const p=raidSpot();if(!p)break;const m={k:'mothling',L:'s',c:p[0],r:p[1],hc:p[0],hr:p[1],alive:true,dead:0,once:true,born:S.turn,tr:'',raid:1};S.mobs.push(m);fl.push(p);}
+  if(!fl.length)return;S.flags.raids=(S.flags.raids||0)+1;sfx('raid');
+  const dirs=[...new Set(fl.map(([c,r])=>dirFrom(c,r)).filter(Boolean))];
+  out.push('<span class="stir">Dusk: '+['','a moth lifts','two moths lift','three moths lift'][fl.length]+' out of the '+(dirs.length?dirs.join(' and ')+' ':'')+'fields and fl'+(fl.length>1?'y':'ies')+' for the mill.</span> Stop '+(fl.length>1?'them':'it')+' before '+(fl.length>1?'they reach':'it reaches')+' Emberfall.');}
+function raidWin(m,lines){const q=millQ();if(!q)return;q.n=(q.n||0)+1;S.flags.raidKills=(S.flags.raidKills||0)+1;
+  if(q.n<QUESTS.moths.need){lines.push('<span class="calm">'+QUESTS.moths.name+': '+q.n+' of '+QUESTS.moths.need+' stopped.</span>');return;}
+  millDone(lines);}
+/* CHOICE, the sexton's widow: the third crypt ghoul you put down is her husband. Your answer decides what you get: his ring (mend 5 after every
+   fight), or you bring her down to sit with him (the Stir falls by 8, a potion, no ring). The choice waits on the map after the fight (questEv). */
+EVENTS.widow={title:'The third one',face:'ghoul',hint:'the third one stops fighting and sits down against the wall. It says a name. Hers.',
+ text:'This one does not knock. It sits against the crypt wall, turning a ring round and round on a finger that is mostly bone. When you stand over it, it says a name. Hers.<br><br>The sexton\'s widow is waiting at the chapel door, #. She heard it too.',
+ opts:[
+  {label:'Put him down, and take her the ring',sub:'Her husband\'s ring is yours: after every fight you win, mend 5',cls:'w',run(){const q=S.quests.ghoul;q.st=9;q.paid='You put him down. She gave you his ring';deed('widow','the sexton\'s widow');const x=gainItem('r_bone');sfx('chest');
+   return 'He goes down quietly, like a tired man sitting on a low step. She takes the ring, looks at it for a long time, and puts it back in your hand. "He would rather it walked about than lay in a drawer."'+(x?'<br><br>'+x:'');}},
+  {label:'Bring her down to sit with him',sub:'The Stir falls by 8. +1 potion. No ring',cls:'k',run(){const q=S.quests.ghoul;q.st=9;q.paid='She sat with him until he lay down himself. No ring; the dream went quiet';deed('widow','the sexton\'s widow');addStir(-8,null,'folk');S.potions++;gainXp(6);audio.hush(1.6);
+   return 'She sits on the bottom step and tells him the price of candles and who has married whom, until the lamp burns low. Before dawn he lies down by himself and stays down, with the ring on.<br><br>On the way up she presses one of Wenna\'s bottles into your hand. "For the walk." The crypt is quiet. So, for a while, is the dream.';}}]};
+function questEv(){for(const id in QUESTS){const Q=QUESTS[id],q=S.quests&&S.quests[id];if(Q.choice&&q&&q.st===2&&questOn(id)){S.ev={key:Q.choice};S.screen='event';sfx('tell');return true;}}return false;}
+DEEDTXT.mill=[n=>`There is new bread in the square. Pell says it tastes of moth-dust. Pell says that about everything.`,n=>`The miller has chalked a moth on his door and crossed it out. "So they know," he says.`];
+DEEDTXT.widow=[n=>`The sexton's widow has stopped listening at the chapel floor. She sweeps the steps now instead.`,n=>`Somebody has put fresh candles in the crypt. Nobody will say who.`];

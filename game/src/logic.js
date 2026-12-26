@@ -432,7 +432,7 @@ const LOOT=[
  {text:'Among the roots: a sliver of root-iron that takes an edge. +2 attack.',run(){S.atk+=2;}}
 ];
 const QUESTS={
- moths:{name:'Moths at the mill',giver:'The miller',text:'"They get in the flour. They get in my dreams. Three fewer would be a start."',mob:'mothling',need:3,pay:'25 gold',reward(){S.gold+=25;}},
+ moths:{name:'Moths at the mill',giver:'The miller',text:'"They come at dusk, straight for the flour, a few at a time. Be near Emberfall when it gets dark and stop three before they reach the mill. Every sack you save, I pay for."',mob:'raid',icon:'mothling',need:3,protect:1,pay:'up to 25 gold and flour for Emberfall',line:q=>q.st===1?'At dusk (18:00) stop 3 moths before they reach Emberfall: '+(q.n||0)+' stopped, '+(3-(q.lost||0))+' of 3 sacks left':'Protect the mill from the moths at dusk'}, // v0.75 (review 4 plan item 6): no longer "kill three": a protect (people.js millTurn)
  // v0.30 (review 2, plan item 3): no longer "kill three". Find: three glints in the reeds by the marsh road; search them, and the ring is in the second.
  bog:{name:'The washerwoman\'s ring',giver:'Greta the washerwoman',text:'"Something spat on my sheets on the marsh road and they blew into the reeds. My mother\'s ring was pinned in the corner of one. I cannot go in there, # . You can."',
   find:{spots:[[4,12],[7,17],[3,20]],where:'in the reeds by the marsh road, west of Emberfall',step:'Search the reeds where her sheets blew'},need:2,pay:'2 potions and 15 gold',reward(){S.potions+=2;S.gold+=15;}},
@@ -440,7 +440,7 @@ const QUESTS={
  // The old boots (+1 move) are now one of three things the woodcutter offers, and you choose. If you fall on the way, Tam runs back to his hiding place.
  thorn:{name:'The woodcutter\'s boy',giver:'The woodcutter',text:'"My boy Tam took the handcart into the Thornwood for kindling the night the hedge-things woke. He is alive: he shouts at them. He will not come out for me. He might for you."',
   home:{at:[30,18],who:'Tam',where:'deep in the Thornwood, east',steps:['Find Tam in the Thornwood','Walk him home to Emberfall']},need:1,pay:'your choice: his old boots, the kindling, or his purse'},
- ghoul:{name:'The crypt will not stay shut',giver:'The sexton\'s widow',text:'"Something in the crypt under the chapel keeps knocking. Put three of them back down."',mob:'ghoul',need:3,pay:'her husband\'s ring',reward(){return gainItem('r_bone');}},
+ ghoul:{name:'The crypt will not stay shut',giver:'The sexton\'s widow',text:'"Something in the crypt under the chapel keeps knocking. Put three of them back down."',mob:'ghoul',need:3,choice:'widow',pay:'her husband\'s ring, or something else',line:q=>q.st===2?'The third one is waiting for your answer':'Put 3 Crypt ghouls back down'+(q.st===1?': '+q.n+' of 3':'')}, // v0.75 (review 4 plan item 6): the third one asks you to choose (people.js EVENTS.widow)
  silk:{name:'Webs in the wells',giver:'The innkeeper',text:'"Our well comes up full of thread. Something under it is breeding. Three, and I\'ll pay well."',mob:'silkling',need:3,pay:'45 gold',reward(){S.gold+=45;}},
  champ:{name:'The crowned ones',giver:'Old Teodor the trapper',text:'"Every brood has a crowned one: older, bigger, meaner. They hold the far corners and they never come back once they fall. Put down three and I\'ll give you my best."',mob:'champ',need:3,pay:'60 gold and 2 potions',reward(){S.gold+=60;S.potions+=2;}},
  // v0.14: one quest per class, taken from the start. Each tells a little of who you were before the dream came.
@@ -462,12 +462,6 @@ const EVENTS={
   opts:[
    {label:'Turn them around and walk them home',sub:'The Stir falls by 8. You lose 6 health.',cls:'w',run(){addStir(-8);S.hp=Math.max(1,S.hp-6);gainXp(6);return 'It takes half the night. The last of them wakes at her own door and asks why you look so tired.';}},
    {label:'Follow them and see what they are after',sub:'Find 25 gold. The Stir rises by 8.',cls:'k',run(){addStir(8);S.gold+=25;gainXp(6);return 'They stop at a dry well and start digging. There are old offerings down there. You take them before the dream notices.';}}]},
- // v0.29: Tam is home. The woodcutter's reward is a choice (review cleanup 6: the boots are no longer a plain upgrade)
- tam:{title:'Tam is home',text:'The woodcutter does not say anything for a long time. Then he cuffs Tam round the ear and holds on to him with the other arm. "Take what you want, #. The boots were always going to be yours. But take what you want."',
-  opts:[
-   {label:'His old boots',sub:'You walk 1 tile further every turn',cls:'w',run(){S.move++;return 'Oiled and soft, and a size too big. They stop being too big after the first mile.';}},
-   {label:'The kindling, for Emberfall',sub:'+15 Salvage for the village',cls:'w',run(){haul(0,15);return 'Tam pulls the handcart round to the Hearth himself. He has decided he likes walking out of the wood with people watching.';}},
-   {label:'His purse',sub:'+30 gold, and a potion',cls:'k',run(){S.gold+=30;S.potions++;return '"Thirty and a bottle. Do not tell his mother about the bottle."';}}]},
  whisper:{title:'The pilgrim on the stair',text:'A man kneels on the stair below the Gate, whispering one word over and over at the lake. Each time he says it, the water shivers.',
   opts:[
    {label:'Put a hand over his mouth',sub:'The Stir falls by 6.',cls:'w',run(){addStir(-6);gainXp(6);return 'He stops. He does not seem to know how long he has been there. The lake goes flat again. "There are twelve locks on that gate," he says. "One for each of his children."';}},
@@ -571,8 +565,8 @@ function stirTurn(out){ // one hour of the Nightmare pressing on the valley
   if(h===21){const n=nightRise();addStir(n,out,'night');out.push('<span class="stir">Night falls: the Stir rises '+n+'.</span>'+(hasMark('skarn')?' <span class="dim">The vane turned first (−1).</span>':''));sfx('night');}
   if(h===7){const l=Object.keys(S.lit||{}).length,gr=2*bld('granary')+(hasMark('hob')?3:0);if(l||gr)S.prov=(S.prov||0)+2*l+gr; /* v0.24: the Drowned well */
     guardDawn(out);postDawn(out);homeDawn(out); /* v0.25: the lamplighters eat */ // v0.23: then a family may come home. v0.22: the fields send food, the hurt are patched up, the watch eats, then the Hearth (with every guard back on the watch) pushes
-    const n=hearth();addStir(-n,out,'dawn');
-    out.push('<span class="calm">Dawn: Emberfall holds back '+n+' Stir.</span>'+(l||gr?' <span class="gold">'+(l?'The fields by your '+l+' Emberlight'+(l>1?'s':'')+' send':'Emberfall\'s stores take in')+' +'+(2*l+gr)+' Provisions.</span>':''));sfx('dawn');}
+    const fl=stirHeld(),hh=hearth(),n=Math.max(0,Math.min(hh,S.stir-fl));addStir(-n,out,'dawn');
+    out.push('<span class="calm">Dawn: Emberfall holds back '+n+' Stir.</span>'+(n<hh?' <span class="stir">The broken seals hold it at '+fl+'.</span>':'')+(l||gr?' <span class="gold">'+(l?'The fields by your '+l+' Emberlight'+(l>1?'s':'')+' send':'Emberfall\'s stores take in')+' +'+(2*l+gr)+' Provisions.</span>':''));sfx(n<hh?'held':'dawn');}
 }
 function lightBeacon(i){
   if(S.lit[i])return false;const again=!!(S.flags.everlit||{})[i];(S.flags.everlit=S.flags.everlit||{})[i]=1;S.lit[i]=true;refreshDream();const [c,r]=BEACONS[i];deed('light',regionName('s',c,r));
@@ -725,13 +719,7 @@ function guardDawn(out){const t=bld('tower');if(!t)return;postGuards();
   const n=onWatch().length,was=!!S.flags.unfed;
   if(!n)return;if((S.prov||0)>=n){S.prov-=n;S.flags.unfed=false;if(was)out.push('<span class="gold">The watch is fed and back in the fields.</span>');}
   else{S.flags.unfed=true;out.push('<span class="bad">No Provisions for the watch: the guards stay home today.</span>');}}
-/* v0.24 (emberfall-hearth.md step 5): seal relics and landmarks. Every demigod leaves its seal relic. Carried home, Emberfall raises it in
-   the square as a landmark (Salvage and Provisions, in the Hearth panel). Every two landmarks add 1 to the Hearth; each tells a little of who that
-   demigod was before the god lay down (# is the hero's name). Four also do a job you can see: the Moth lantern, the Drowned well, the Thorn
-   hedge and the Bell tower. S.relics: relics carried home; S.marks: landmarks raised.
-   v0.31 (answer 47): the other eight have a job too: the hearthstone (+1 Hearth), the vane (night rise −1), the knight's post (guards +1 wound),
-   the huntsman's stone (+1 Provisions a brood kill), the echo stone (a light gutters 1 hour longer), the spindle (all wounds close at dawn),
-   the root throne (fence Stir −1) and the glass font (potions +5). */
+/* v0.24 (emberfall-hearth.md step 5): seal relics and landmarks; the full rules are in emberfall-hearth.md and the game bible. */
 const MARK={
  vessa:{relic:"Vessa's last lamp",name:'Moth lantern',spr:'lamp',at:[15,24],job:'Its light finds Nightmares at the fences: the watch brings one down in 2 blows, not 3.',lore:'Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance.'},
  hob:{relic:"Hob's well-stone",name:'Drowned well',spr:'well',at:[19,23],job:'Clean water for the fields: +3 Provisions every dawn.',lore:'Hob dug the first well in Emberfall, the story goes, then fell in and decided he liked it down there. The water tastes faintly of apology.'},
@@ -805,7 +793,7 @@ function startFight(key,node,mob,charge){
   if(bonus)S.c.log.push('<span style="color:'+STEPS[stepOf()].col+'">The Stir is '+STEPS[stepOf()].name+'.</span> His children are tougher and hit harder.');
   if(fed)S.c.log.push('It stands in the dream, and the dream feeds it: +2 attack.');
   if(e.champ)S.c.log.push('A crowned champion. '+e.tell.split('. ')[0].replace(/\.?$/,'.')+(over?' <span class="bad">It has grown while it waited for you.</span>':''));
-  if(T)S.c.log.push('<span class="gold">'+T.short+'</span>'); // v0.22: one short line (the full one is on the map)
+  if(T)S.c.log.push('<span class="gold">'+T.short+'</span>'+ksFight(m)); // v0.22: one short line (the full one is on the map)
   if(worn('dustcloak')){S.c.pveil=true;S.c.log.push('Your cloak sheds a haze of moth-dust around you.');}
   if(worn('wakeeye')){addStir(1,null,'skill');}
   if(grow&&e.champ)S.c.log.push('Every broken seal has spilled power into the broods. It is stronger for all '+grow+'.');
@@ -1284,6 +1272,7 @@ function questKill(kind,lines){
     q.n++;
     if(q.n<Q.need){lines.push('<span class="calm">'+Q.name+': '+q.n+' of '+Q.need+'.</span>'+(Q.mid&&q.n===Q.mid.at?'<br>'+Q.mid.run():''));continue;}
     if(Q.road){q.st=2;lines.push('<span class="gold">'+Q.name+':</span> the last Stone-kin falls apart around a quarryman\'s chisel. Someone carried this up here. Take it to the sealed slab at the top of the quarry.');}
+    else if(Q.choice){q.st=2;lines.push('<span class="gold">'+Q.name+':</span> '+EVENTS[Q.choice].hint);} // v0.75: a choice waits on the map (people.js questEv)
     else{const ch=typeof CHAIN!=='undefined'&&CHAIN[id];q.st=ch?2:9;const extra=Q.reward()||''; // v0.28: a class quest goes on to steps 2 and 3
       lines.push('<span class="gold">'+(ch?Q.name+', step 1 of 3 done.':'Quest done: '+Q.name+'.')+'</span> '+Q.giver+' sends '+Q.pay+'.'+(extra?'<br>'+extra:'')+(ch?'<br><span class="calm">'+herName(ch.next)+'</span>':''));}
   }
@@ -1292,6 +1281,7 @@ function win(){
   const c=S.c,e=EN[c.key];c.hp=0;fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
   if(e.boss){S.powers.push('dream');S.end='win';S.screen='ending';return;}
   const T=TEMPER[c.tr]||null,rew=T?T.rew:1,xpG=Math.round(e.xp*rew);
+  const ksC=ksWin(c,e,e.mob?S.mobs[c.mob]:null); // v0.76: a keepsake gets its own beat at the top (classes.js)
   const gold=Math.round(e.gold*[1,1.5,2][band()]*rew);
   const lines=[],chips=[];fxT+=380;fx('coins','foe',gold);Object.assign(FXQ[FXQ.length-1],{fhp:0,fmax:c.maxHp});
   if(e.fall)lines.push('<i>'+e.fall+'</i><br>');
@@ -1316,8 +1306,8 @@ function win(){
   chips[1][2]=S.xp+' of '+need()+' to level '+(S.lvl+1);
   const up=S.lvl>lvl?'<div class="lvlup"><b>Level '+S.lvl+'!</b><small>+'+4*(S.lvl-lvl)+' max health'+(Math.ceil(S.lvl/2)-Math.ceil(lvl/2)>0?', +'+(Math.ceil((S.lvl)/2)-Math.ceil(lvl/2))+' attack':'')+', fully healed. <span class="gold">+'+(S.lvl-lvl)+' talent point'+(S.lvl-lvl>1?'s':'')+': open your Kit.</span></small></div>':'';
   if(up){fxT+=420;fx('lvlup','hero',S.lvl);Object.assign(FXQ[FXQ.length-1],{fhp:0,fmax:c.maxHp});}
-  if(e.mob){const m=S.mobs[c.mob];m.alive=false;m.dead=S.turn;S.kills++;(S.flags.kk=S.flags.kk||{})[c.key]=S.turn;if(m.nest)nestBreak(m,c.key,lines);questKill(e.champ?'champ':c.key,lines);if(e.qb)chainWin(c.key,lines);helpWin(c,lines);shieldWin(c,lines);const lh=lendHint();if(lh)lines.push(lh);wornKill(S.wield[S.style],lines);}
-  else{S.cleared[c.node]=true;const n=sealsDone(),sr=Math.max(1,Math.round(STIRR.seal*dif().tide)),so=[];addStir(sr,so,'seal');
+  if(e.mob){const m=S.mobs[c.mob];m.alive=false;m.dead=S.turn;S.kills++;(S.flags.kk=S.flags.kk||{})[c.key]=S.turn;if(m.nest)nestBreak(m,c.key,lines);if(m.raid)raidWin(m,lines);questKill(e.champ?'champ':c.key,lines);if(e.qb)chainWin(c.key,lines);helpWin(c,lines);shieldWin(c,lines);const lh=lendHint();if(lh)lines.push(lh);wornKill(S.wield[S.style],lines);}
+  else{S.cleared[c.node]=true;const n=sealsDone(),sr=sealRise(n),so=[];addStir(sr,so,'seal');if(n===HELD.from)so.push('<b>He is close now.</b> Dawn can push the Stir no lower than '+stirHeld()+'.');
     S.flags.cart=S.turn; // v0.23: the cart stands by the gate for a day
     lines.push('<span class="stir">The seal breaks: the Stir rises '+sr+'.</span> '+so.join(' ')+' <span class="gold">Emberfall\'s carts come back full.</span>'); /* v0.38: shorter, so the folded win screen reaches Continue sooner */sfx('cart');
     lines.unshift('<div class="sealbar"><b>Seal '+n+' of 12 broken</b><span>'+Array.from({length:12},(_,i)=>'<i class="'+(i<n?'on':'')+(i===n-1?' new':'')+'"></i>').join('')+'</span></div>');
@@ -1328,7 +1318,7 @@ function win(){
     lines.splice(1,0,cards.join(''));}
   else if(cards.length)lines.push(cards.join(''));
   const chipH='<div class="spoils">'+chips.map(([ic,t,sub,v])=>'<span class="chip'+(v?' v':'')+'"><img alt="" src="'+url(ic)+'"><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></span>').join('')+'</div>';
-  notice(c.name+' falls',e.mob?up+chipH+lines.join(' '):lines.slice(0,2).join('')+up+chipH+lines.slice(2).join(' '),'map');
+  notice(c.name+' falls',e.mob?ksC+up+chipH+lines.join(' '):lines.slice(0,2).join('')+up+chipH+lines.slice(2).join(' '),'map');
 }
 function defeat(){
   if(S.c&&worn('gravelamp')&&!S.c.lamp){S.c.lamp=true;S.hp=1;addStir(3);S.c.log.push('The Gravedigger\'s lamp flares. You stay on your feet with 1 health. The Stir rises by 3.');fx('heal','hero',0);return;}
@@ -1455,7 +1445,7 @@ function openSlab(){
   S.flags.quarry=true;q.st=3;sfx('boom');S.pendingWorld=true;notice('The sealed slab','You set the chisel in the seam the roots have started and lean on it. The slab splits along a line someone scored long ago, from the inside. Behind it, steps go down, and your footsteps come back to you a moment late.','map');render();return true;
 }
 function standTriggers(){ // a fight can end with you standing on a shard, chest or Emberlight, or beside the slab: those still count
-  const L=S.L,c=S.px,r=S.pz;
+  if(questEv())return true;const L=S.L,c=S.px,r=S.pz;
   const fi=fragAt(L,c,r);
   if(fi>=0&&!S.frags[fi]){S.frags[fi]=true;sfx('chest');S.pendingWorld=true;
     const n=fragsFound();notice(FRAGTXT[fi][0],FRAGTXT[fi][1]+'<br><br><span class="stir">Dream shards: '+n+' of 6.</span>'+(n===6?' <span class="gold">You know his true name now. In the last fight, you can speak it.</span>':''),'map');return true;}
@@ -1505,7 +1495,7 @@ function ageBroods(){
   const old=S.mobs.filter(m=>m.alive&&!EN[m.k].champ&&m.k!=='nightmare'&&m.tr!=='grizzled'&&S.turn-(m.born||1)>=48&&Math.random()<.3);
   if(!old.length)return '';
   old.forEach(m=>{m.tr='grizzled';});const m=old[0];S.flags.grizzled=(S.flags.grizzled||0)+old.length;
-  return '<span class="gold">Word from Emberfall:</span> the '+EN[m.k].name+' '+(m.L==='d'?'down in ':'out by ')+regionName(m.L,m.c,m.r)+' has grown old and grizzled'+(old.length>1?', and '+(old.length-1)+' more like it':'')+'. Grizzled ones hit harder and carry more.';
+  return '<span class="gold">Word from Emberfall:</span> the '+EN[m.k].name+' '+(m.L==='d'?'down in ':'out by ')+regionName(m.L,m.c,m.r)+' has grown old and grizzled'+(old.length>1?', and '+(old.length-1)+' more like it':'')+'. Grizzled ones hit harder and carry more.'+ksAge(old);
 }
 /* v0.19: broods spread. At dawn, a brood with three or more alive that nobody has hunted for two days may send out a nest: a new monster
    a few tiles further toward Emberfall, marked on the map by a ring of twigs. Break the nest (kill it) and it never comes back. At most five at a time. */
@@ -1525,7 +1515,7 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   S.pendingWorld=false;S.turn++;
   const out=pre?[pre]:[];{const h=honeyAt()||springAt();if(h)out.push(h);} // v0.38: the old skeps (finds.js)
   if(worn('bogwrap')&&S.hp<S.maxHp)S.hp++;
-  stirTurn(out);
+  stirTurn(out);millTurn(out);
   if(S.end==='fallen'){S.screen='ending';render();return;}
   const wasNight=night();
   S.mobs.forEach(m=>{if(!m.alive&&!m.once&&S.turn-m.dead>=40&&(m.L!==S.L||Math.abs(m.hc-S.px)+Math.abs(m.hr-S.pz)>7)){m.alive=true;m.hurt=0;m.c=m.hc;m.r=m.hr;rollTemper(m);}});
@@ -1534,7 +1524,7 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   const moves=[];
   S.mobs.forEach((m,i)=>{
     if(!m.alive)return;const e=EN[m.k],L=m.L;
-    const free=(c,r)=>passable(L,c,r)&&!'v^uWFRG'.includes(tileAt(L,c,r))&&siteAt(L,c,r)===undefined&&fragAt(L,c,r)<0&&chestAt(L,c,r)<0&&beaconAt(L,c,r)<0&&!personAt(L,c,r)&&Math.abs(c-m.hc)+Math.abs(r-m.hr)<=(e.leash||6)&&!occ.has(L+(kAt(c,r)))&&!(L===S.L&&c===S.px&&r===S.pz)&&!(m.k==='nightmare'&&(lightBars(m,c,r)||!inCore(c,r))); // v0.37 (answer 74): foes.js lightBars
+    const free=(c,r)=>passable(L,c,r)&&!'v^uWFRG'.includes(tileAt(L,c,r))&&siteAt(L,c,r)===undefined&&fragAt(L,c,r)<0&&chestAt(L,c,r)<0&&beaconAt(L,c,r)<0&&!personAt(L,c,r)&&(m.raid||Math.abs(c-m.hc)+Math.abs(r-m.hr)<=(e.leash||6))&&!occ.has(L+(kAt(c,r)))&&!(L===S.L&&c===S.px&&r===S.pz)&&!(m.k==='nightmare'&&(lightBars(m,c,r)||!inCore(c,r))); // v0.37 (answer 74): foes.js lightBars
     const dist=Math.abs(m.c-S.px)+Math.abs(m.r-S.pz),hunting=L===S.L&&dist<=senseOf(e);
     if(hunting&&dist===1){moves.push({i,path:[],hunt:true});return;}
     let path=[];
@@ -1544,6 +1534,7 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
         for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!free(cc,rr))continue;d[n]=d[k]+1;prev[n]=k;
           if(Math.abs(cc-S.px)+Math.abs(rr-S.pz)===1){goal=n;break;}q.push([cc,rr]);}}
       if(goal!==null){let k=goal;while(k in prev){path.unshift([kC(k),kR(k)]);k=prev[k];}path=path.slice(0,mobSpd(m));}
+    }else if(m.raid){path=raidPath(m,free); // v0.75: the miller's moths fly for the mill (people.js)
     }else if(m.k==='nightmare'){ // not hunting you: march on Emberfall. v0.25: from Waking, some go to snuff an unguarded Emberlight instead
       if(m.tgt>=0&&!(S.lit[m.tgt]&&!posted(m.tgt)))m.tgt=-1;
       const TB=m.tgt>=0?BEACONS[m.tgt]:null,there=(c,r)=>TB?(c-TB[0])**2+(r-TB[1])**2<=SNUFFR:Math.abs(c-VILLAGE[0])+Math.abs(r-VILLAGE[1])<=3;
@@ -1701,11 +1692,11 @@ function stirCard(){const k=stepOf(),P=STEPS[k],lit=Object.keys(S.lit).length;
   return `<div class="panel stirc" id="stirp"><h3>The Stir: <span style="color:${P.col}">${P.name}</span> <small class="dim">${S.stir} of 100</small></h3>
   <div class="ssteps">${STEPS.map((q,i)=>`<span class="${i===k?'now':i<k?'past':''}" style="--c:${q.col}"><b>${q.name}</b><small>${i*20}</small></span>`).join('')}<span class="end"><b>Asleep</b><small>100</small></span></div>
   <p class="dim">${P.say}</p>
-  <div class="schips"><span class="up"><img class="ic" alt="" src="${url('i_moon')}">Each night <b>+${nightRise()}</b></span><span class="dn"><img class="ic" alt="" src="${url('i_flame')}">Each dawn <b>−${hearth()}</b></span><span><img class="ic" alt="" src="${url('i_seal')}">A seal <b>+${Math.max(1,Math.round(STIRR.seal*dif().tide))}</b></span><span><img class="ic" alt="" src="${url('b4:lantern:i_flame')}">Emberlights <b>${lit}/${BEACONS.length}</b></span><span class="sk"><img class="ic" alt="" src="${url(POW.storm.icon)}">Your skills <b>×${pot().toFixed(2)}</b></span></div><p class="dim sm">The higher the Stir, the harder your demigod skills land.</p></div>`;} /* v0.34 (review 3 cut 1): skills ×N lives here, not on the Stir bar */
+  <div class="schips"><span class="up"><img class="ic" alt="" src="${url('i_moon')}">Each night <b>+${nightRise()}</b></span><span class="dn"><img class="ic" alt="" src="${url('i_flame')}">${stirHeld()?`Dawn <b>−${hearth()} to ${stirHeld()}</b>`:`Each dawn <b>−${hearth()}</b>`}</span><span><img class="ic" alt="" src="${url('i_seal')}">A seal <b>+${sealRise(sealsDone()+1)}</b></span><span><img class="ic" alt="" src="${url('b4:lantern:i_flame')}">Emberlights <b>${lit}/${BEACONS.length}</b></span><span class="sk"><img class="ic" alt="" src="${url(POW.storm.icon)}">Your skills <b>×${pot().toFixed(2)}</b></span></div><p class="dim sm">The higher the Stir, the harder your demigod skills land.</p></div>`;} /* v0.34 (review 3 cut 1): skills ×N lives here, not on the Stir bar */
 function head(){ // v0.20: one clock. The Stir in five named steps, the step you are in lit, and what it does to your skills
   const st=S.stir??STIRR.start,k=stepOf(st),P=STEPS[k];
   {const g=$('god'),tap=S.screen==='map';if(g.dataset&&g.classList){if(tap)g.dataset.a='stir';else delete g.dataset.a;g.classList.toggle('tap',tap);}} // v0.28 (review 2 cleanup 5): the one place the Stir shows on the map; tap it for the Journal's Stir card
-  $('god').innerHTML=eye()+`<div class="meta"><div class="row"><span>Stir <b class="stirstep" style="color:${P.col}">${P.name}</b></span><span class="val num" style="color:${P.col}">${st}<small class="dim">/100</small>${S.screen==='map'?'<i class="gtap">›</i>':''}</span></div><div class="stirbar" aria-label="The Stir: ${st} of 100, ${P.name}">${STEPS.map((q,i)=>`<i class="${i===k?'now':''}"><b style="width:${Math.max(0,Math.min(100,(st-i*20)*5))}%;background:${q.col}"></b></i>`).join('')}</div></div>`;
+  $('god').innerHTML=eye()+`<div class="meta"><div class="row"><span>Stir <b class="stirstep" style="color:${P.col}">${P.name}</b></span><span class="val num" style="color:${P.col}">${st}<small class="dim">/100</small>${S.screen==='map'?'<i class="gtap">›</i>':''}</span></div><div class="stirbar" aria-label="The Stir: ${st} of 100, ${P.name}">${STEPS.map((q,i)=>`<i class="${i===k?'now':''}"><b style="width:${Math.max(0,Math.min(100,(st-i*20)*5))}%;background:${q.col}"></b>${heldBar(i)}</i>`).join('')}</div></div>`;
   const show=!['title','ending','create','path'].includes(S.screen);
   $('stats').style.display=show?'flex':'none';
   if(show){const ic=n=>'<img alt="" src="px/b11/icon-'+n+'.png">'; // v0.63: one slim line; attack, defense and level live in the Kit
@@ -1814,7 +1805,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. Prototype version 0.73.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.76.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

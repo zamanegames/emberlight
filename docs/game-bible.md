@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.73 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.76 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -16,8 +16,8 @@ Every rule, number and text the game uses, exported from the source data of prot
 ## The Stir: the one clock (v0.20, answer 40)
 - One bar, 0 to 100, in five steps: Quiet 0-19 (Oruun sleeps deep. The Nightmares are few.); Restless 20-39 (He turns in his sleep. More Nightmares climb out of the dream.); Waking 40-59 (His children grow bolder: tougher broods, Nightmares more often.); Rising 60-79 (The dream runs fast. Broods and demigods hit hard; Nightmares come every few hours.); Oruun stirs 80-99 (He is nearly awake. At 100 Emberfall falls asleep for good.). At 100 Emberfall falls asleep (the game is lost). The old dream tide and the village ward are gone.
 - Settings: snuff 2, start 10, seal 6, night 5, nightUnlit 3, nightStep 2, fence 1, hearth 1, perLight 0.25, wardstone 2, firstNm 20, every 16/12/9/7/5, cap 1/2/3/4/5.
-- Raises it: each broken seal +6 (× difficulty); every night at 21:00 +(5 + 1 per 3 unlit Emberlights + 1 per 2 steps) × difficulty (Aldous's lullaby bell: 1 less); each hour a Nightmare stands within 3 tiles of Emberfall, +1. Player choices: the waking word at the shrine +10, some events +8 to +12, the Gravedigger's lamp +3, the Waking eye +1 a fight.
-- Holds it back: every dawn (7:00) Emberfall's Hearth pushes it back: Emberfall 1, +1 per 4 lit Emberlights, each Palisade and Granary level +1, each guard on the watch +1 (v0.22), Hearth wardstone +2. Shrine offering (20 gold, +10 gold each time after) -10, Ash candle -6, calmer event choices -6 to -10.
+- Raises it: each broken seal +6 plus 1 per two seals broken, so +6 at the first and +12 at the last (× difficulty; v0.74); every night at 21:00 +(5 + 1 per 3 unlit Emberlights + 1 per 2 steps) × difficulty (Aldous's lullaby bell: 1 less); each hour a Nightmare stands within 3 tiles of Emberfall, +1. Player choices: the waking word at the shrine +10, some events +8 to +12, the Gravedigger's lamp +3, the Waking eye +1 a fight.
+- Holds it back: every dawn (7:00) Emberfall's Hearth pushes it back: Emberfall 1, +1 per 4 lit Emberlights, each Palisade and Granary level +1, each guard on the watch +1 (v0.22), Hearth wardstone +2. Shrine offering (20 gold, +10 gold each time after) -10, Ash candle -6, calmer event choices -6 to -10. The last seals (v0.74): from the ninth broken seal the dawn cannot push the Stir below 5 per broken seal (45, 50, 55, 60; × difficulty); the shrine, the candle and event choices still lower it. The Stir bar shows that held ground hatched.
 - Steps: Nightmares climb out of the edge of the dream every 16/12/9/7/5 hours, at most 1/2/3/4/5 alive (Quiet to Oruun stirs), from turn 20. From Waking and Rising: broods +1 attack and ×1.15 health, demigods +2 attack; at Oruun stirs: broods +2 and ×1.3, demigods +3; brood gold ×1.5 / ×2. Oruun: +30 health and +1 attack per step.
 - The dream on the map is where the Stir has reached: open ground within (Stir/100 × the walk from the lake to Emberfall's fences) steps of the lake, except near lit Emberlights and Emberfall. Dream ground costs 2 moves and gnaws 3 health a turn; monsters standing in it get +2 attack.
 - Village stores (v0.20): Provisions and Salvage. A demigod pays 20 Provisions and 40 Salvage, a crowned champion 10 and 16, a brood monster 1 to 3 Salvage (a nest 3 more); each lit Emberlight sends 2 Provisions every dawn. New games start with 10 Provisions.
@@ -290,6 +290,12 @@ Emberfall shows one line reacting to your last deed (within 2 days) or a mood li
 - guardfell: They buried <name> under the big oak with the spear. "Tell our hero we held," Wenna says. "Tell them <name> held."
 - recruit: <name> has taken up the spear. It is too long for them, and they will not hear a word about it.
 - recruit: <name> walks the fence for the first time tonight, very straight, very slowly. "Our hero can sleep," <name> says, to nobody.
+- mill: There is new bread in the square. Pell says it tastes of moth-dust. Pell says that about everything.
+- mill: The miller has chalked a moth on his door and crossed it out. "So they know," he says.
+- widow: The sexton's widow has stopped listening at the chapel floor. She sweeps the steps now instead.
+- widow: Somebody has put fresh candles in the crypt. Nobody will say who.
+- keep: Benna turned your <name> over twice and handed it back. "That was somebody's. Wear it like it still is."
+- keep: Old Teodor says he knew whoever owned that <name>. He names a different person every time he tells it.
 
 | Feature | Rule |
 |---|---|
@@ -328,6 +334,18 @@ Smith weapons (v0.18): Quarry hammer, Fowler's sling, Rain-glass wand. You hold 
 | Echo | any |  | 2 | The Twin | Works in any style. Use the last skill you used again, straight away, whatever its cooldown. | Doubles up any other skill. |
 | Silk Snare | ranged |  | 2 | Mother Silk | The foe is snared for three turns (every hit +3) and loses any veil or bracing. | A Toll on a snared foe stuns it. |
 | Quake | magic | earth | 3 | Gorm | Earth. Heavy damage that tears down bracing and thorns, doubled against a braced foe. Out in the world, it breaks rubble. | Doubled against a braced foe. |
+
+## Keepsakes (v0.76, loot moments)
+Two Epic keepsakes per class, each making that class's own special better. They ride in the pack (no gear slot). One is carried by the first brood monster that grows grizzled (it glints on the map), one by the first crowned champion you beat; once each a game, only for your class. Their own card at the top of the win screen and their own chime.
+| Keepsake | Class | Carried by | Effect |
+|---|---|---|---|
+| Drover's iron grip | Warrior | a grizzled monster | Worn smooth by somebody else's hand. Your Heavy is ready a turn sooner. |
+| Ox-hide pauldron | Warrior | the first champion | Still smells of the yard. After your Heavy it reels for two moves, not one. |
+| Owl-feather fletching | Ranger | a grizzled monster | Grey, soft, silent. Your pin is ready a turn sooner. |
+| Trapper's barbed line | Ranger | the first champion | A coil of wire with a knot nobody taught you. Your pin holds it two moves, not one. |
+| Cracked star-lens | Mage | a grizzled monster | It sees further broken. Your Spellburst reaches 3 tiles round the target, not 2. |
+| Kiln-glass phial | Mage | the first champion | Warm, though nothing is in it. What your Spellburst catches takes the whole blow, not most of it. |
+
 
 ## Item sets (v0.18)
 | Set | Pieces | Bonus with all pieces worn |
@@ -532,10 +550,10 @@ Quests marked with a class are that class's own: taken from the start, shown fir
 
 | Quest | Class | Giver | Ask | Need | Pay |
 |---|---|---|---|---|---|
-| Moths at the mill |  | The miller | "They get in the flour. They get in my dreams. Three fewer would be a start." | 3 Mothling | 25 gold |
+| Moths at the mill |  | The miller | "They come at dusk, straight for the flour, a few at a time. Be near Emberfall when it gets dark and stop three before they reach the mill. Every sack you save, I pay for." | protect: stop 3 Mothlings flying for the mill at dusk (3 sacks) | up to 25 gold and flour for Emberfall |
 | The washerwoman's ring |  | Greta the washerwoman | "Something spat on my sheets on the marsh road and they blew into the reeds. My mother's ring was pinned in the corner of one. I cannot go in there, # . You can." | Search the reeds where her sheets blew (3 places, the ring is in the second searched) | 2 potions and 15 gold |
 | The woodcutter's boy |  | The woodcutter | "My boy Tam took the handcart into the Thornwood for kindling the night the hedge-things woke. He is alive: he shouts at them. He will not come out for me. He might for you." | Find Tam in the Thornwood / Walk him home to Emberfall | your choice: his old boots, the kindling, or his purse |
-| The crypt will not stay shut |  | The sexton's widow | "Something in the crypt under the chapel keeps knocking. Put three of them back down." | 3 Crypt Ghoul | her husband's ring |
+| The crypt will not stay shut |  | The sexton's widow | "Something in the crypt under the chapel keeps knocking. Put three of them back down." | 3 Crypt Ghoul, then a choice (The third one) | her husband's ring, or something else |
 | Webs in the wells |  | The innkeeper | "Our well comes up full of thread. Something under it is breeding. Three, and I'll pay well." | 3 Silkling | 45 gold |
 | The crowned ones |  | Old Teodor the trapper | "Every brood has a crowned one: older, bigger, meaner. They hold the far corners and they never come back once they fall. Put down three and I'll give you my best." | 3 champions | 60 gold and 2 potions |
 | Thirty winters | Warrior | Old Bram, who taught you the axe | "The hedge-things walked out of the Thornwood and took my felling axe with them. I am too old to go after it. Put down three of them, north-east of here, and the axe is yours. It always liked you better." | 3 Thornling | Bram's felling axe (+2 melee) |
@@ -545,13 +563,15 @@ Quests marked with a class are that class's own: taken from the start, shown fir
 | The quarrymen stopped coming home |  | A quarryman's daughter | "Six of them went up to the old quarry. We hear them some nights, all saying the same thing a moment apart." | 4 Stone-kin | (story) |
 
 Find (v0.30): the washerwoman's quest: three glints in the reeds at 4,12 / 7,17 / 3,20; walk onto one to search it; the ring is always in the second searched; pays 2 potions and 15 gold. Bounties (v0.30, answer 17): Hild keeps Aske's bounty book, names a grown monster (a temper or grizzled), and pays in Emberfall when it is down: its gold, 6 + 2 per broken seal Salvage, 2 of its material, and every second bounty a ring for your style (flint, feather, coal) or a potion. Mother Silk's well-bottom (v0.30): four shafts of daylight; her web on a hero in a shaft lands at 60% and binds nothing, then that shaft is spun shut. First-time fight tips show for two turns; a boss arena's own key line shows all fight.
+Protect (v0.75): the miller's moths. Once the job is taken, at 18:00 on the surface a flight of up to 3 Mothlings (3 minus those already stopped) appears 9 to 12 steps by land from Emberfall and flies 2 tiles a turn for the village (no leash), a dashed ember line from each to Emberfall on the map. They turn on you like any monster once you are in sight. One within 3 tiles of Emberfall spoils a sack (3 sacks). Stop 3: 10 gold + 5 a sack and 4 Provisions a sack; lose all 3 sacks: 10 gold. Choice (v0.75): the third Crypt ghoul of the widow's quest is her husband; after the fight you choose: his ring (Sexton's ring) or she sits with him (the Stir -8, +1 potion, no ring).
 Bring someone home (v0.29): the woodcutter's quest is taken at the board; Tam waits in the Thornwood at 30,18 under a gold mark; walk beside him and he follows one step behind; within 2 tiles of the square he is home and the woodcutter offers a choice (event below). A fall on the way sends him back. Storm cairns (Skarn's perch, v0.29): solid; a cairn between two tiles blocks sight unless either stands on a ledge; Skarn flies to a ledge he can hit from.
 
 ## Events
 - **Sleepwalkers in the orchard**: A dozen villagers shuffle between the apple trees, eyes shut, all walking toward the lake. Whatever Oruun is dreaming, they are in it. Choices: Turn them around and walk them home (The Stir falls by 8. You lose 6 health.); Follow them and see what they are after (Find 25 gold. The Stir rises by 8.).
-- **Tam is home**: The woodcutter does not say anything for a long time. Then he cuffs Tam round the ear and holds on to him with the other arm. "Take what you want, #. The boots were always going to be yours. But take what you want." Choices: His old boots (You walk 1 tile further every turn); The kindling, for Emberfall (+15 Salvage for the village); His purse (+30 gold, and a potion).
 - **The pilgrim on the stair**: A man kneels on the stair below the Gate, whispering one word over and over at the lake. Each time he says it, the water shivers. Choices: Put a hand over his mouth (The Stir falls by 6.); Kneel beside him and learn the word (+2 attack for good. The Stir rises by 12.).
 - **The dream spring**: Water runs uphill here, out of the stream and into a stone basin. It glows faintly. This is the god leaking. Choices: Drink from the basin (Full heal and +5 max health. The Stir rises by 10.); Pile stones over the spring (The Stir falls by 10.).
+- **Tam is home**: The woodcutter does not say anything for a long time. Then he cuffs Tam round the ear and holds on to him with the other arm. "Take what you want, #. The boots were always going to be yours. But take what you want." Choices: His old boots (You walk 1 tile further every turn); The kindling, for Emberfall (+15 Salvage for the village); His purse (+30 gold, and a potion).
+- **The third one**: This one does not knock. It sits against the crypt wall, turning a ring round and round on a finger that is mostly bone. When you stand over it, it says a name. Hers.The sexton's widow is waiting at the chapel door, #. She heard it too. Choices: Put him down, and take her the ring (Her husband's ring is yours: after every fight you win, mend 5); Bring her down to sit with him (The Stir falls by 8. +1 potion. No ring).
 - **Behind the water**: The water comes down in front of you like a door. There is room on the ledge to sit.Do you want to stay here until it gets light, #? Choices: Put the lamp down and wait (); Not now ().
 - **A red scarf**: There is a red scarf on the mooring post. It was not here when you lit the lamp.It is wet through, though it has not rained, and it is tied on with care: a double knot, the way you tie one on somebody else. Choices: Take it with you (); Leave it where it is ().
 - **Old Bram**: "The thing about oak, #, is that you never want to cut it in the—" He stops. He is looking at the scarf.It is a while before he says anything. "My mother made two. Same wool. He was always cold on the water.""Forty years he ran that ferry. Last night he ran it, he took a girl over, with a lamp, and the boat came back. Just the boat." He puts out a hand and does not touch it. "I can keep it. Or you can tie it back where he left it. I cannot choose, #. You do it." Choices: "Keep it, Bram." (); "I will tie it back." ().

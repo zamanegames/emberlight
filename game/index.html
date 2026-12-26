@@ -225,6 +225,13 @@ main.wait .grid{opacity:.55}
 .chip small{color:var(--dim);font-size:12px}
 @keyframes chipin{from{transform:translateY(8px) scale(.85);opacity:0}}
 .lvlup{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 10px;padding:10px;border:2px solid var(--gold);background:radial-gradient(ellipse at 50% 0,rgba(240,208,96,.35),rgba(240,208,96,0) 70%),#2a2418;animation:lvl .7s cubic-bezier(.2,1.6,.4,1) backwards}
+/* v0.76: a keepsake's own beat on the win screen (classes.js ksWin): the class colour, a slow shine, the biggest card on the page */
+.keep{position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:12px;border:2px solid var(--sc,#b070e0);background:radial-gradient(ellipse at 20% 50%,color-mix(in srgb,var(--sc,#b070e0) 38%,transparent),transparent 70%),linear-gradient(#3a2c40,#241c28);box-shadow:0 0 18px color-mix(in srgb,var(--sc,#b070e0) 60%,transparent),inset 0 0 10px rgba(184,104,220,.35);animation:lvl .8s cubic-bezier(.2,1.6,.4,1) backwards}
+.keep img{width:64px;height:64px;flex:none;image-rendering:pixelated;background:#1a1420;border:2px solid var(--r-epic);box-shadow:0 0 10px rgba(184,104,220,.7)}
+.keep div{display:flex;flex-direction:column;line-height:1.25;position:relative}.keep small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#e0d0f0}.keep b{font-size:21px;color:#fff;text-shadow:0 0 10px var(--sc,#b070e0),0 2px 0 #000}.keep span{font-size:14px;color:#efe6d8}.keep em{font-style:normal;font-size:13px;color:#9fd8a8;margin-top:3px}
+.keep .kshine{position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:kshine 2.6s ease-in-out .6s infinite;pointer-events:none}
+@keyframes kshine{0%{left:-40%}45%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.keep{animation:none}.keep .kshine{display:none}}
 .lvlup b{font-size:30px;color:var(--gold);text-shadow:0 0 12px rgba(240,208,96,.7),0 2px 0 #000;letter-spacing:1px}
 .lvlup small{color:var(--mist);font-size:14px}
 @keyframes lvl{from{transform:scale(.4);opacity:0}}
@@ -301,6 +308,7 @@ h3.sm{font-size:15px;color:var(--calm);margin-top:4px}
 .stirbar{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;height:12px}
 .stirbar i{display:block;background:#1a1520;border:1px solid #3a2f44;position:relative;overflow:hidden}
 .stirbar i b{position:absolute;left:0;top:0;bottom:0;display:block}
+.stirbar i u{position:absolute;left:0;top:0;bottom:0;display:block;background:repeating-linear-gradient(135deg,rgba(20,8,24,.55) 0 2px,transparent 2px 4px)}
 .stirbar i.now{border-color:#fff6dc;box-shadow:0 0 6px rgba(255,138,240,.6)}
 .stirstep{font-weight:600}
 .stores{display:flex;gap:8px;flex-wrap:wrap}.store{display:flex;align-items:center;gap:6px;border:1px solid #5c4d33;border-radius:8px;padding:4px 10px;background:#1f1b16;font-size:15px}

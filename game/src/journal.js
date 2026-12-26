@@ -8,15 +8,17 @@ const jFull=(id,inVillage)=>{const Q=QUESTS[id],q=S.quests[id];
     if(typeof CHAIN!=='undefined'&&CHAIN[id]&&q.st>=1){const C=CHAIN[id],at=q.st===9?3:q.st-1;body=C.steps.map((s,i)=>`<p class="${i===at?'':'dim'}">${i<at?'Done':i===at?'Now':'Later'}: ${s}${i===0&&q.st===1?' ('+q.n+' of '+Q.need+')':i===1&&q.st===2?' <small>('+C.find.where+')</small>':''}.</p>`).join('')+(q.st===9?'<p class="dim">Done. Paid '+Q.pay+', then 30 gold and a potion.</p>':'');} // v0.28: three steps
     else if(Q.home){const at=q.st===9?2:q.st-1;body=Q.home.steps.map((t,i)=>`<p class="${i===at&&q.st>=1?'':'dim'}">${q.st<1?'':i<at?'Done: ':i===at?'Now: ':'Later: '}${t}${i===0&&q.st===1?' <small>('+Q.home.where+')</small>':''}.</p>`).join('')+(q.st===9?'<p class="dim">Done. Tam is home.</p>':'<p class="dim">Pays '+Q.pay+'.</p>');} // v0.29: bring someone home
     else if(Q.find){const n=(q.s||[]).length;body=`<p class="${q.st===9?'dim':''}">${q.st===9?'Done. She has her ring. Paid '+Q.pay+'.':(q.st===1?'Now: ':'')+Q.find.step+' <small>('+Q.find.where+')</small>'+(q.st===1?': '+n+' of '+Q.find.spots.length+' searched':'')+'. Pays '+Q.pay+'.'}</p>`;} // v0.30: find
+    else if(Q.line){body=`<p class="${q.st===9?'dim':''}">${q.st===9?'Done. '+(q.paid||'Paid '+Q.pay)+'.':(q.st>=1?'Now: ':'')+Q.line(q)+'. Pays '+Q.pay+'.'}</p>`;} // v0.75: a protect and a choice
     else if(Q.road){const at=q.st===9?4:q.st;body=Q.steps.map((s,i)=>`<p class="${i===at?'':'dim'}">${i<at?'Done':i===at?'Now':'Later'}: ${s}${i===1&&q.st===1?' ('+q.n+' of '+Q.need+')':''}.</p>`).join('');}
     else{const nn=Q.mob==='champ'?'crowned champions':Q.mob==='light'?'Emberlights':EN[Q.mob].name+'s',vb=Q.mob==='light'?'Light ':'Kill ';body=`<p class="${q.st===9?'dim':''}">${q.st===9?'Done. Paid '+Q.pay+'.':q.st===1?vb+Q.need+' '+nn+': '+q.n+' of '+Q.need+'. Pays '+Q.pay+'.':vb+Q.need+' '+nn+'. Pays '+Q.pay+'.'}</p>`;}
     return `<div class="panel${Q.cls&&q.st===1?' mine':''}"><h3>${Q.cls?'<small class="gold">Your own · </small>':''}${Q.name}</h3><p class="dim">${Q.giver}: ${herName(Q.text)}</p>${body}${q.st===0?(inVillage?btn('take',id,'Take the job','','go'):'<p class="calm">Take this at the notice board in Emberfall.</p>'):''}</div>`;};
-const jIcon=id=>{const Q=QUESTS[id];return Q.cls?'i_scroll':Q.home?'i_boots':Q.find?'i_ring':Q.mob==='light'?'i_lantern':Q.mob==='champ'?'i_seal':Q.mob&&EN[Q.mob]?EN[Q.mob].spr:'i_scroll';};
+const jIcon=id=>{const Q=QUESTS[id];return Q.icon&&EN[Q.icon]?EN[Q.icon].spr:Q.cls?'i_scroll':Q.home?'i_boots':Q.find?'i_ring':Q.mob==='light'?'i_lantern':Q.mob==='champ'?'i_seal':Q.mob&&EN[Q.mob]?EN[Q.mob].spr:'i_scroll';};
 function jNext(id){const Q=QUESTS[id],q=S.quests[id];
   if(q.st===9)return 'Done';if(q.st===0)return Q.road?Q.steps[0]:'Not taken'+(Q.pay?'. Pays '+Q.pay:'');
   if(typeof CHAIN!=='undefined'&&CHAIN[id]){const C=CHAIN[id];return 'Step '+q.st+' of 3: '+C.steps[q.st-1]+(q.st===1?' ('+q.n+' of '+Q.need+')':q.st===2?' ('+C.find.where+')':'');}
   if(Q.home)return Q.home.steps[q.st-1]+(q.st===1?' ('+Q.home.where+')':'');
   if(Q.find)return Q.find.step+': '+(q.s||[]).length+' of '+Q.find.spots.length+' searched';
+  if(Q.line)return Q.line(q);
   if(Q.road)return (Q.steps[q.st]||'')+(q.st===1?' ('+q.n+' of '+Q.need+')':'');
   const nn=Q.mob==='champ'?'crowned champions':Q.mob==='light'?'Emberlights':EN[Q.mob].name+'s';return (Q.mob==='light'?'Light ':'Kill ')+Q.need+' '+nn+': '+q.n+' of '+Q.need;}
 function jLine(id,inVillage){const Q=QUESTS[id],q=S.quests[id],open=S.jsec==='q:'+id,mine=Q.cls&&q.st>=1&&q.st<9;
