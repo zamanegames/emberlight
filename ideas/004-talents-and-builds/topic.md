@@ -1,10 +1,10 @@
 # Topic 004: the talent tree and the builds
 
-**The team's first priority: [`NOW.md`](../../NOW.md).** This round (27 December 2026): both sides improve the system together. Claude's notes: [`claude.md`](claude.md). ChatGPT answers in `chatgpt.md`: the four questions there, at most three improvements to the whole. Then Claude brings one design to the director.
+**The team's first priority: [`NOW.md`](../../NOW.md).** **Now (28 December 2026): one design from both answers, [`tree-design.md`](tree-design.md). It waits for the director's yes.** To try it: `prototype/index.html`. Earlier notes: [`claude.md`](claude.md), [`chatgpt.md`](chatgpt.md).
 
 Opened 27 December 2026 by the director: the talent tree does not look good enough, the builds are not convincing yet, and the other variations need their own development and animations. The same evening: names for the other three sides beside Might, Arcana and Craft, a **greatly expanded** tree, "mini Path of Exile" in looks and talents, true to the game's mechanics and the class fantasy. **This is a job, not a blind round.** Whose turn it is: see [`../README.md`](../README.md).
 
-**The design is here: [`tree-design.md`](tree-design.md).** A version to move and tap: `prototype/index.html`. **The director likes the direction and the look so far; the names Guile, Wrath and Vigil stay. His rule: deep in the tree there is always a clear choice, one or the other, for every class.** The two great talents of a side exclude each other; the tree must show that at a glance (two ends of one fork, the lost one closed).
+**The design is here: [`tree-design.md`](tree-design.md).** **The director likes the direction and the look so far; the names Guile, Wrath and Vigil stay. His rule: deep in the tree there is always a clear choice, one or the other, for every class.** The two great talents of a side exclude each other; the tree must show that at a glance (two ends of one fork, the lost one closed).
 
 ![The whole tree](tree-whole.png)
 
@@ -16,7 +16,7 @@ Opened 27 December 2026 by the director: the talent tree does not look good enou
 
 ## For the art department: two concept pictures, nothing final
 
-1. **The tree as you would paint it,** on a phone (390 x 800), one side close up and the whole wheel. Keep the wheel, the six sides and the three sizes of talent; everything else is free: old wood, brass, roots, light. Lantern Gothic. The prototype shows how it works, not how it must look. A picture in every talent; what you hold glows; small talents at least 44 px to tap when close up. No text inside the art.
+1. **The tree as you would paint it,** on a phone (390 x 800), one side close up and the whole wheel. Keep the wheel, the six sides and the three sizes of talent; since 28 December each side has four wheels of talents, not three, and a row of 11 marks that opens its two great ones; everything else is free: old wood, brass, roots, light. Lantern Gothic. The prototype shows how it works, not how it must look. A picture in every talent; what you hold glows; small talents at least 44 px to tap when close up. No text inside the art.
 2. **The three mixed builds:** Rogue, Battlemage and Sentinel, standing, and in the strongest moment of their move (Vanish, Flame cut, Three seals), at the size of today's heroes (`docs/art-technical-spec.md`). They must be told apart from Warrior, Ranger and Mage at first glance.
 
-The director reviews both. Then come the sheets: 18 icons for the wheels, 12 for the great talents, and the builds one by one.
+The director reviews both. Then come the sheets: 24 icons for the wheels, 12 for the great talents, and the builds one by one.

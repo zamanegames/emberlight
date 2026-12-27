@@ -1,48 +1,66 @@
-/* Topic 004: the design of the great talent tree (proposal). One source for the picture and the page. */
+/* Topic 004: the design of the great talent tree, second version: Claude's and ChatGPT's answers joined (proposal). One source for the picture and the page. */
+const NEED=11; /* talents on a side before its great talents open */
+/* c = four wheels: name, icon, plain small talent, small talent with a condition, strong talent, what it does. Wheels 1 and 2 are the first fork; wheel 3 leads to the first great talent, wheel 4 to the second. */
 const SIDES=[
-{k:'might',n:'Might',cls:'Warrior',col:'#e0604a',say:'stands and breaks things',move:'Earthbreaker: a blow into the ground that hits everything around the foe',c:[
- ['Bulwark','i_shield','+5 health','Stand and answer','Your Guard answers every blow that lands, not only the ones up close.'],
- ['Heavy hand','i_maul','Melee +1','Follow through','After your special, your next melee strike is an Opening.'],
- ['Blood up','i_flame','+4% melee under half health','No step back','Under half health you hit 30% harder and cannot be staggered.']],
- s:[['Unbroken','i_seal','Once a fight a killing blow leaves you at 1 health, and your next strike hits twice as hard.','Potions heal you half.'],['Juggernaut','i_mail','Nothing moves, stuns or slows you, and you take 20% less.','You move 1 tile less.']]},
-{k:'wrath',n:'Wrath',cls:'Battlemage',col:'#f0823c',say:'sets the blade on fire',move:'Flame cut: a burning cut that flies on in a line',c:[
- ['Burning blade','i_mkeen','Melee and magic +1','Ember edge','Your blade also counts as fire: the better of the two finds the weak spot.'],
- ['Fed by fire','i_mbank','Skills +3%','Overflow','Every skill makes your next melee strike 30% harder.'],
- ['Ash skin','i_lcoat','Spells on you -4%','Do not touch','Whoever hits you up close catches fire.']],
- s:[['Living forge','i_forge','Each skill heats your blade, up to three times: +25% each.','Guarding cools it down.'],['Blood magic','i_potion','Your skills need no waiting.','Each one costs 8% of your health.']]},
-{k:'arcana',n:'Arcana',cls:'Mage',col:'#b070e8',say:'bends fire, water and storm',move:'Standing storm: it stays over a place for two turns',c:[
- ['Fire','i_wand','Burning +1 a turn','Kindling','Your next spell on a burning foe is an Opening.'],
- ['Deep water','i_wave','Skills +4%','Soaked through','A soaked foe moves 1 tile less and takes 15% more from every element.'],
- ['Open mind','i_moon','Magic +1','Quick thought','Your skills come back a turn sooner.']],
- s:[['Wildfire','i_flame','What you set on fire burns until the fight is over.','Your spells hit 20% less on a foe that is not burning.'],['Glass mind','i_tali','Your magic hits 40% harder.','You have 25% less health.']]},
-{k:'vigil',n:'Vigil',cls:'Sentinel',col:'#4fa8ee',say:'waits, marks and strikes from afar',move:'Three seals: three arrows, each with another element',c:[
- ['Elements','i_rwand','Ranged and magic +1','Spell arrow','Your arrows carry the element of your magic weapon.'],
- ['Sigils','i_scroll','+4% on marked foes','First seal','Your first arrow marks the foe: magic on it lands 30% harder.'],
- ['The watch','i_tower','+4 health','Stand watch','If you did not move, your next shot is an Opening.']],
- s:[['Overwatch','i_eye','A foe that comes closer is shot at once, on its own turn.','You cannot move and shoot in the same turn.'],['Storm of seals','i_bolt','Every third shot strikes with every element at once.','Plain arrows hit 15% less.']]},
-{k:'craft',n:'Craft',cls:'Ranger',col:'#74c456',say:'keeps away and never misses',move:'Hail of arrows: rains on a small area',c:[
- ['Long shot','i_longbow','Ranged +1','Clear line','From 4 tiles away your arrows go through bracing.'],
- ['Trapper','i_snare','+4% on held foes','No way out','What you pin or snare stays held a turn longer.'],
- ['Fleet foot','i_boots','+4 health','Hit and gone','After a shot you may step back 1 tile.']],
- s:[['Deadeye','i_echo','Shots from 4 or more tiles away hit 50% harder.','Within 2 tiles they hit 30% less.'],['The quarry','i_bow','Mark one foe in a fight: all you do to it is 25% stronger.','15% less on everything else.']]},
-{k:'guile',n:'Guile',cls:'Rogue',col:'#e6b43a',say:'is never where you strike',move:'Vanish: step behind the foe and stab',c:[
- ['Backstab','i_sword','+4% on held foes','Between the ribs','Strikes on a staggered, snared or pinned foe hit 50% harder.'],
- ['Venom','i_thorn','Poison +1 a turn','Slow death','Your blows poison. It adds up, five times over.'],
- ['Smoke','i_veil','Monsters notice you later','First miss','The first blow against you in every fight misses.']],
- s:[['Shadowstep','i_cloak','Every fourth turn a blow misses you, and you stand behind the foe.','You have 15% less health.'],['Cutthroat','i_riposte','Your first strike in a fight hits three times as hard.','Guarding does nothing for you.']]}];
+{k:'might',n:'Might',cls:'Warrior',col:'#e0604a',say:'stands and breaks things',move:['Heavy blow','a long wind-up, then a blow that goes through any guard and makes the foe reel'],own:1,c:[
+ ['Bulwark','i_shield','+5 health','Your Guard blocks 4% more','Stand and answer','Your Guard answers every blow that lands, not only the ones up close.'],
+ ['Heavy hand','i_maul','Melee +1','+5% on a reeling foe','Follow through','After a Heavy blow, your next melee strike is an Opening.'],
+ ['Blood up','i_flame','+5 health','+5% melee under half health','No step back','Under half health you hit 30% harder and cannot be staggered.'],
+ ['Iron stride','i_boots','+1 defense','+5% if you moved before you struck','Shoulder first','A foe you step up to reels.']],
+ s:[['Unbroken','i_seal','Once a fight a killing blow leaves you at 1 health. Your Heavy blow is ready at once and hits twice as hard.','Potions heal you half.'],['Juggernaut','i_mail','Your Heavy blow breaks the ground: it hits everything around the foe. Nothing can move or stun you.','You move 1 tile less.']]},
+{k:'wrath',n:'Wrath',cls:'Battlemage',col:'#f0823c',say:'sets the blade on fire',move:['Flame cut','a burning cut that flies on in a line'],c:[
+ ['Burning blade','i_mkeen','Melee +1','+5% on a burning foe','Ember edge','Your blade also counts as fire: the better of the two finds the weak spot.'],
+ ['Fed by fire','i_mbank','Magic +1','+5% on the strike after a skill','Overflow','Every skill makes your next melee strike 30% harder.'],
+ ['Hot iron','i_hammer','Skills +3%','Burning +1 a turn','Kindled steel','Strike a burning foe and your skills come back a turn sooner.'],
+ ['Ash skin','i_lcoat','+5 health','Spells hurt you 4% less','Do not touch','Whoever hits you up close catches fire.']],
+ s:[['Living forge','i_forge','Each skill heats your blade, up to three times. Flame cut spends the heat: +40% for each.','Guarding cools it down.'],['Blood magic','i_potion','Flame cut and all your skills need no waiting.','Each one costs 8% of your health.']]},
+{k:'arcana',n:'Arcana',cls:'Mage',col:'#b070e8',say:'bends fire, water and storm',move:['Spellburst','a spell that hits the foe and everything beside it'],own:1,c:[
+ ['Fire','i_wand','Magic +1','Burning +1 a turn','Kindling','Your next spell on a burning foe is an Opening.'],
+ ['Deep water','i_wave','Skills +3%','+5% on a soaked foe','Soaked through','A soaked foe moves 1 tile less and takes 15% more from every element.'],
+ ['Ember rain','i_candle','Magic +1','+5% on a burning foe','Catching','Fire jumps from a burning foe to everything beside it.'],
+ ['Open mind','i_moon','Skills +3%','+5% if you did not move','Quick thought','Your skills come back a turn sooner.']],
+ s:[['Wildfire','i_flame','Spellburst sets all it hits on fire, and fire burns until the fight is over.','You hit 20% less on a foe that is not burning.'],['Standing storm','i_bolt','Spellburst stays: a storm stands over that place for two more turns.','Its first hit is a third weaker.']]},
+{k:'vigil',n:'Vigil',cls:'Sentinel',col:'#4fa8ee',say:'holds the line and lets them come',move:['Three seals','three arrows at once, each with another element'],c:[
+ ['Elements','i_rwand','Ranged +1','+5% when you change the element','Spell arrow','Your arrows carry the element of your magic weapon.'],
+ ['Sigils','i_scroll','Magic +1','+5% on a marked foe','First seal','Your first arrow marks the foe: magic on it lands 30% harder.'],
+ ['The line','i_tower','+4 health','+5% on a foe that just came closer','One more step','A foe that comes toward you is marked, and your next shot at it is an Opening.'],
+ ['Planted','i_eye','Ranged +1','+5% if you did not move','Steady hands','If you did not move, Three seals comes back a turn sooner.']],
+ s:[['Overwatch','i_tali','A foe that comes closer is shot at once, on its own turn.','You cannot move and shoot in the same turn.'],['Storm of seals','i_combo','Every third shot lets the three seals go by itself.','Plain arrows hit 15% less.']]},
+{k:'craft',n:'Craft',cls:'Ranger',col:'#74c456',say:'keeps away and never misses',move:['Pinning shot','pins the foe and carries you 3 tiles back; the next shot hits twice as hard'],own:1,c:[
+ ['Long shot','i_longbow','Ranged +1','+5% from 4 or more tiles','Clear line','From 4 tiles away your arrows go through bracing.'],
+ ['Trapper','i_snare','+4 health','+5% on a held foe','No way out','What you pin or snare stays held a turn longer.'],
+ ['Fleet foot','i_boots','+4 health','+5% if you stepped away first','Hit and gone','After a shot you may step back 1 tile.'],
+ ['The hunt','i_xp','Ranged +1','+5% on a foe you have pinned','Finish it','Your first shot at a foe under half health is an Opening.']],
+ s:[['Deadeye','i_echo','Shots from 4 or more tiles hit 50% harder, and your leap carries you 5 tiles.','Within 2 tiles they hit 30% less.'],['The quarry','i_bow','The foe you pin is yours for the whole fight: all you do to it is 25% stronger.','You no longer leap back.']]},
+{k:'guile',n:'Guile',cls:'Rogue',col:'#e6b43a',say:'is never where you strike',move:['Vanish','step behind the foe and stab'],c:[
+ ['Backstab','i_sword','Melee +1','+5% on a held foe','Between the ribs','Strikes on a staggered, snared or pinned foe hit 50% harder.'],
+ ['Venom','i_thorn','Poison +1 a turn','+5% on a poisoned foe','Slow death','Your blows poison. It adds up, five times over.'],
+ ['Smoke','i_veil','Monsters notice you later','+5% after a blow missed you','First miss','The first blow against you in every fight misses.'],
+ ['First blood','i_mkeen','Melee +1','+5% on an unhurt foe','From the dark','A monster that has not noticed you loses its first turn.']],
+ s:[['Shadowstep','i_cloak','Vanish is ready every second turn, and the next blow against you misses.','You have 15% less health.'],['Cutthroat','i_riposte','Vanish as your first blow of a fight hits three times as hard.','Guarding does nothing for you.']]}];
 const N={},E=[];const link=(a,b)=>{E.push([a,b]);N[a].l.push(b);N[b].l.push(a);};const add=(id,o)=>{N[id]=Object.assign({id,l:[]},o);};
 const P=(a,r)=>[1000+Math.cos(a)*r,1000+Math.sin(a)*r],D=Math.PI/180;
 SIDES.forEach((s,i)=>{const A=(-90+60*i)*D,k=s.k;
- {const [x,y]=P(A,205);add(k+'0',{x,y,t:'start',side:i,icon:s.c[0][1],n:s.cls,d:'The '+s.cls+' starts here.'});}
- const cl=[[A-15*D,430],[A+15*D,430],[A,655]];
- cl.forEach(([a,r],j)=>{const c=s.c[j],[cx,cy]=P(a,r),q=k+(j+1);add(q+'n',{x:cx,y:cy,t:'notable',side:i,icon:c[1],n:c[3],d:c[4],c:c[0]});
-  const base=Math.atan2(1000-cy,1000-cx);[0,90,180,270].forEach((g,m)=>{const b=base+g*D;add(q+m,{x:cx+Math.cos(b)*68,y:cy+Math.sin(b)*68,t:'small',side:i,icon:c[1],n:c[0],d:c[2]});});
+ {const [x,y]=P(A,200);add(k+'0',{x,y,t:'start',side:i,icon:s.c[0][1],n:s.cls,d:'The '+s.cls+' starts here.'});}
+ [[A-14.5*D,395],[A+14.5*D,395],[A-15.5*D,625],[A+15.5*D,625]].forEach(([a,r],j)=>{const c=s.c[j],[cx,cy]=P(a,r),q=k+(j+1);add(q+'n',{x:cx,y:cy,t:'notable',side:i,wheel:j,icon:c[1],n:c[4],d:c[5],c:c[0]});
+  [180,270,0,90].forEach((g,m)=>{const b=a+g*D;add(q+m,{x:cx+Math.cos(b)*66,y:cy+Math.sin(b)*66,t:'small',side:i,wheel:j,icon:c[1],n:c[0],d:c[m%2?3:2],cond:m%2});}); /* 0 inward, 1 counterclockwise, 2 outward, 3 clockwise */
   link(q+0,q+1);link(q+1,q+2);link(q+2,q+3);link(q+3,q+0);link(q+2,q+'n');});
- link(k+'0',k+'10');link(k+'0',k+'20');link(k+'11',k+'30');link(k+'23',k+'30');
- s.s.forEach((z,j)=>{const [x,y]=P(A+(j?13:-13)*D,825);add(k+'k'+j,{x,y,t:'key',side:i,icon:z[1],n:z[0],d:z[2],p:z[3]});link(k+(j?'31':'33'),k+'k'+j);});});
-SIDES.forEach((s,i)=>{const nx=SIDES[(i+1)%6].k,A=(-90+60*i)*D;const [x1,y1]=P(A+20*D,235),[x2,y2]=P(A+40*D,235);add('x'+i,{x:x1,y:y1,t:'small',side:i,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});add('y'+i,{x:x2,y:y2,t:'small',side:(i+1)%6,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});link(s.k+'0','x'+i);link('x'+i,'y'+i);link('y'+i,nx+'0');});
-SIDES.forEach((s,i)=>{const nx=SIDES[(i+1)%6].k;link(s.k+'21',nx+'13');});
+ link(k+'0',k+'10');link(k+'0',k+'20');link(k+'13',k+'21');link(k+'12',k+'30');link(k+'22',k+'40');link(k+'33',k+'41');
+ s.s.forEach((z,j)=>{const [x,y]=P(A+(j?8.5:-8.5)*D,828);add(k+'k'+j,{x,y,t:'key',side:i,icon:z[1],n:z[0],d:z[2],p:z[3]});link(k+(j?'42':'32'),k+'k'+j);});});
+SIDES.forEach((s,i)=>{const nx=SIDES[(i+1)%6].k,A=(-90+60*i)*D;const [x1,y1]=P(A+20*D,222),[x2,y2]=P(A+40*D,222);add('x'+i,{x:x1,y:y1,t:'small',side:i,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});add('y'+i,{x:x2,y:y2,t:'small',side:(i+1)%6,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});link(s.k+'0','x'+i);link('x'+i,'y'+i);link('y'+i,nx+'0');});
+SIDES.forEach((s,i)=>link(s.k+'23',SIDES[(i+1)%6].k+'11'));
 /* the two great talents of a side exclude each other: one or the other (the director, 27 Dec) */
 const rival=k=>N[k].t==='key'?k.slice(0,-1)+(k.slice(-1)==='0'?'1':'0'):null;
-function build(start,goals,pts){const H=new Set([start]);for(const g of goals){const prev={},q=[...H],seen=new Set(H);let f=H.has(g);while(q.length&&!f){const a=q.shift();for(const b of N[a].l)if(!seen.has(b)){seen.add(b);prev[b]=a;if(b===g){f=true;break;}q.push(b);}}const path=[];for(let x=g;x&&!H.has(x);x=prev[x])path.push(x);if(H.size-1+path.length<=pts)path.forEach(x=>H.add(x));}return H;}
-if(typeof module!=='undefined')module.exports={SIDES,N,E,build,rival};
+/* a side's own talents: starts and crossroads do not count */
+const count=(H,side)=>{let n=0;H.forEach(k=>{const q=N[k];if(q.side===side&&!q.cross&&(q.t==='small'||q.t==='notable'))n++;});return n;};
+const can=(H,k)=>{const n=N[k],r=rival(k);return !H.has(k)&&n.l.some(b=>H.has(b))&&(n.t!=='key'||(!H.has(r)&&count(H,n.side)>=NEED));};
+/* the shortest way to a talent, in the order you learn it; for a great talent the talents its side still asks for as well, its own wheels first. null: closed */
+function route(H,goal){if(H.has(goal))return [];const n=N[goal],r=rival(goal);if(r&&H.has(r))return null;const prev={},q=[...H],seen=new Set(H);
+ while(q.length){const a=q.shift();if(a===goal)break;for(const b of N[a].l)if(!seen.has(b)&&(N[b].t!=='key'||b===goal)){seen.add(b);prev[b]=a;q.push(b);}}
+ const p=[];for(let x=goal;x&&!H.has(x);x=prev[x])p.unshift(x);if(n.t!=='key')return p;p.pop();const T=new Set([...H,...p]),pref=goal.slice(-1)==='0'?[2,0,3,1]:[3,1,2,0];
+ while(count(T,n.side)<NEED){const c=Object.keys(N).filter(k=>N[k].side===n.side&&!N[k].cross&&(N[k].t==='small'||N[k].t==='notable')&&can(T,k));if(!c.length)return null;c.sort((a,b)=>pref.indexOf(N[a].wheel)-pref.indexOf(N[b].wheel)||(N[b].t==='notable')-(N[a].t==='notable'));T.add(c[0]);p.push(c[0]);}
+ return p.concat([goal]);}
+function build(start,goals,pts){const H=new Set([start]);for(const g of goals){const p=route(H,g);if(p&&H.size-1+p.length<=pts)p.forEach(x=>H.add(x));}return H;}
+/* the moves a hero knows: the class's own from the start, another side's with the first strong talent there */
+const moves=(H,start)=>SIDES.filter((s,i)=>s.own&&start===s.k+'0'||[...H].some(k=>N[k].side===i&&(N[k].t==='notable'||N[k].t==='key')));
+if(typeof module!=='undefined')module.exports={SIDES,N,E,NEED,build,rival,route,count,can,moves};

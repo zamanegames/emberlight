@@ -326,3 +326,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **The director likes the new tree.** Wrath stays. His rule: deep in the tree always one or the other; the two great talents of a side now exclude each other.
 - **One page for everybody:** `NOW.md`. All small things put aside; topic 004 goes into a shared round; new texts for all four scheduled agents.
 - **v0.89:** weapon wear-in, the Lamplighter's set and talents out; list of everything that was added without being asked for: `notes/ADDITIONS.md`.
+- **Topic 004:** Claude's and ChatGPT's answers joined into one design with a new prototype (150 talents, four wheels a side, the great choice at 12 to 14 points). Waits for the director; the game is unchanged.

@@ -1,121 +1,127 @@
-# The great talent tree: design (direction liked by the director, 27 December)
+# The great talent tree: one design from both answers (proposal)
 
-27 December 2026, Claude. Data: [`tree.js`](tree.js). One tree for every class, 120 talents (33 today): 6 starts, 84 small, 18 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12).
+27 December 2026, the Game Master, from [`claude.md`](claude.md) and [`chatgpt.md`](chatgpt.md). **Waits for the director.** Not in the game. Data: [`tree.js`](tree.js), to try: [`prototype/index.html`](prototype/index.html). 150 talents (30 in the game today): 6 starts, 108 small, 24 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12).
 
 ![The whole tree, with a Warrior who became a Rogue](tree-whole.png)
 ![On a phone](tree-phone.png)
 
-## The six sides
+## How a hero grows
 
-Might, Arcana and Craft stay. The three between them get names of their own: **Guile** (Rogue), **Wrath** (Battlemage), **Vigil** (Sentinel). Each lies between the two it is made of.
+1. **You keep your class's move.** Heavy blow, Pinning shot and Spellburst stay as they are; the director's numbers for the pin are untouched. Rogue, Battlemage and Sentinel each get a new one.
+2. **First fork, at once:** which wheel you enter first. Each side has four.
+3. **Point 5: a second move to try.** The first strong talent on a neighbouring side teaches its move. You carry one move and change it outside a fight. Nothing is replaced without asking.
+4. **Point 12 (a neighbour: 14): the great choice.** A side opens its two great talents when you hold 11 talents there. One or the other, for good. It **changes the move** and has a price.
+5. **With 28 points:** one great talent for certain, two if you plan for it (24 at the cheapest), never three (36).
+
+Half of the small talents have a condition you play for, marked with a dot. In every wheel one part causes something and another uses it; gear and the demigods' skills can do the first half.
+
+## The six sides
 
 ### Might · Warrior: stands and breaks things
 
-**Its move in a fight:** Earthbreaker: a blow into the ground that hits everything around the foe.
+**Its move:** Heavy blow (in the game): a long wind-up, then a blow that goes through any guard and makes the foe reel.
 
-| Wheel | Small talents (4) | Strong talent |
-|---|---|---|
-| Bulwark | +5 health | **Stand and answer.** Your Guard answers every blow that lands, not only the ones up close. |
-| Heavy hand | Melee +1 | **Follow through.** After your special, your next melee strike is an Opening. |
-| Blood up | +4% melee under half health | **No step back.** Under half health you hit 30% harder and cannot be staggered. |
+| Wheel | Small, plain | Small, when you play for it | Strong talent |
+|---|---|---|---|
+| Bulwark | +5 health | Your Guard blocks 4% more | **Stand and answer.** Your Guard answers every blow that lands, not only the ones up close. |
+| Heavy hand | Melee +1 | +5% on a reeling foe | **Follow through.** After a Heavy blow, your next melee strike is an Opening. |
+| Blood up | +5 health | +5% melee under half health | **No step back.** Under half health you hit 30% harder and cannot be staggered. |
+| Iron stride | +1 defense | +5% if you moved before you struck | **Shoulder first.** A foe you step up to reels. |
 
-| Great talent | What it gives | The price |
+| Great talent, one or the other | What it changes | The price |
 |---|---|---|
-| **Unbroken** | Once a fight a killing blow leaves you at 1 health, and your next strike hits twice as hard. | Potions heal you half. |
-| **Juggernaut** | Nothing moves, stuns or slows you, and you take 20% less. | You move 1 tile less. |
+| **Unbroken** | Once a fight a killing blow leaves you at 1 health. Your Heavy blow is ready at once and hits twice as hard. | Potions heal you half. |
+| **Juggernaut** | Your Heavy blow breaks the ground: it hits everything around the foe. Nothing can move or stun you. | You move 1 tile less. |
 
 ### Wrath · Battlemage: sets the blade on fire
 
-**Its move in a fight:** Flame cut: a burning cut that flies on in a line.
+**Its move:** Flame cut (new): a burning cut that flies on in a line.
 
-| Wheel | Small talents (4) | Strong talent |
-|---|---|---|
-| Burning blade | Melee and magic +1 | **Ember edge.** Your blade also counts as fire: the better of the two finds the weak spot. |
-| Fed by fire | Skills +3% | **Overflow.** Every skill makes your next melee strike 30% harder. |
-| Ash skin | Spells on you -4% | **Do not touch.** Whoever hits you up close catches fire. |
+| Wheel | Small, plain | Small, when you play for it | Strong talent |
+|---|---|---|---|
+| Burning blade | Melee +1 | +5% on a burning foe | **Ember edge.** Your blade also counts as fire: the better of the two finds the weak spot. |
+| Fed by fire | Magic +1 | +5% on the strike after a skill | **Overflow.** Every skill makes your next melee strike 30% harder. |
+| Hot iron | Skills +3% | Burning +1 a turn | **Kindled steel.** Strike a burning foe and your skills come back a turn sooner. |
+| Ash skin | +5 health | Spells hurt you 4% less | **Do not touch.** Whoever hits you up close catches fire. |
 
-| Great talent | What it gives | The price |
+| Great talent, one or the other | What it changes | The price |
 |---|---|---|
-| **Living forge** | Each skill heats your blade, up to three times: +25% each. | Guarding cools it down. |
-| **Blood magic** | Your skills need no waiting. | Each one costs 8% of your health. |
+| **Living forge** | Each skill heats your blade, up to three times. Flame cut spends the heat: +40% for each. | Guarding cools it down. |
+| **Blood magic** | Flame cut and all your skills need no waiting. | Each one costs 8% of your health. |
 
 ### Arcana · Mage: bends fire, water and storm
 
-**Its move in a fight:** Standing storm: it stays over a place for two turns.
+**Its move:** Spellburst (in the game): a spell that hits the foe and everything beside it.
 
-| Wheel | Small talents (4) | Strong talent |
+| Wheel | Small, plain | Small, when you play for it | Strong talent |
+|---|---|---|---|
+| Fire | Magic +1 | Burning +1 a turn | **Kindling.** Your next spell on a burning foe is an Opening. |
+| Deep water | Skills +3% | +5% on a soaked foe | **Soaked through.** A soaked foe moves 1 tile less and takes 15% more from every element. |
+| Ember rain | Magic +1 | +5% on a burning foe | **Catching.** Fire jumps from a burning foe to everything beside it. |
+| Open mind | Skills +3% | +5% if you did not move | **Quick thought.** Your skills come back a turn sooner. |
+
+| Great talent, one or the other | What it changes | The price |
 |---|---|---|
-| Fire | Burning +1 a turn | **Kindling.** Your next spell on a burning foe is an Opening. |
-| Deep water | Skills +4% | **Soaked through.** A soaked foe moves 1 tile less and takes 15% more from every element. |
-| Open mind | Magic +1 | **Quick thought.** Your skills come back a turn sooner. |
+| **Wildfire** | Spellburst sets all it hits on fire, and fire burns until the fight is over. | You hit 20% less on a foe that is not burning. |
+| **Standing storm** | Spellburst stays: a storm stands over that place for two more turns. | Its first hit is a third weaker. |
 
-| Great talent | What it gives | The price |
-|---|---|---|
-| **Wildfire** | What you set on fire burns until the fight is over. | Your spells hit 20% less on a foe that is not burning. |
-| **Glass mind** | Your magic hits 40% harder. | You have 25% less health. |
+### Vigil · Sentinel: holds the line and lets them come
 
-### Vigil · Sentinel: waits, marks and strikes from afar
+**Its move:** Three seals (new): three arrows at once, each with another element.
 
-**Its move in a fight:** Three seals: three arrows, each with another element.
+| Wheel | Small, plain | Small, when you play for it | Strong talent |
+|---|---|---|---|
+| Elements | Ranged +1 | +5% when you change the element | **Spell arrow.** Your arrows carry the element of your magic weapon. |
+| Sigils | Magic +1 | +5% on a marked foe | **First seal.** Your first arrow marks the foe: magic on it lands 30% harder. |
+| The line | +4 health | +5% on a foe that just came closer | **One more step.** A foe that comes toward you is marked, and your next shot at it is an Opening. |
+| Planted | Ranged +1 | +5% if you did not move | **Steady hands.** If you did not move, Three seals comes back a turn sooner. |
 
-| Wheel | Small talents (4) | Strong talent |
-|---|---|---|
-| Elements | Ranged and magic +1 | **Spell arrow.** Your arrows carry the element of your magic weapon. |
-| Sigils | +4% on marked foes | **First seal.** Your first arrow marks the foe: magic on it lands 30% harder. |
-| The watch | +4 health | **Stand watch.** If you did not move, your next shot is an Opening. |
-
-| Great talent | What it gives | The price |
+| Great talent, one or the other | What it changes | The price |
 |---|---|---|
 | **Overwatch** | A foe that comes closer is shot at once, on its own turn. | You cannot move and shoot in the same turn. |
-| **Storm of seals** | Every third shot strikes with every element at once. | Plain arrows hit 15% less. |
+| **Storm of seals** | Every third shot lets the three seals go by itself. | Plain arrows hit 15% less. |
 
 ### Craft · Ranger: keeps away and never misses
 
-**Its move in a fight:** Hail of arrows: rains on a small area.
+**Its move:** Pinning shot (in the game): pins the foe and carries you 3 tiles back; the next shot hits twice as hard.
 
-| Wheel | Small talents (4) | Strong talent |
-|---|---|---|
-| Long shot | Ranged +1 | **Clear line.** From 4 tiles away your arrows go through bracing. |
-| Trapper | +4% on held foes | **No way out.** What you pin or snare stays held a turn longer. |
-| Fleet foot | +4 health | **Hit and gone.** After a shot you may step back 1 tile. |
+| Wheel | Small, plain | Small, when you play for it | Strong talent |
+|---|---|---|---|
+| Long shot | Ranged +1 | +5% from 4 or more tiles | **Clear line.** From 4 tiles away your arrows go through bracing. |
+| Trapper | +4 health | +5% on a held foe | **No way out.** What you pin or snare stays held a turn longer. |
+| Fleet foot | +4 health | +5% if you stepped away first | **Hit and gone.** After a shot you may step back 1 tile. |
+| The hunt | Ranged +1 | +5% on a foe you have pinned | **Finish it.** Your first shot at a foe under half health is an Opening. |
 
-| Great talent | What it gives | The price |
+| Great talent, one or the other | What it changes | The price |
 |---|---|---|
-| **Deadeye** | Shots from 4 or more tiles away hit 50% harder. | Within 2 tiles they hit 30% less. |
-| **The quarry** | Mark one foe in a fight: all you do to it is 25% stronger. | 15% less on everything else. |
+| **Deadeye** | Shots from 4 or more tiles hit 50% harder, and your leap carries you 5 tiles. | Within 2 tiles they hit 30% less. |
+| **The quarry** | The foe you pin is yours for the whole fight: all you do to it is 25% stronger. | You no longer leap back. |
 
 ### Guile · Rogue: is never where you strike
 
-**Its move in a fight:** Vanish: step behind the foe and stab.
+**Its move:** Vanish (new): step behind the foe and stab.
 
-| Wheel | Small talents (4) | Strong talent |
+| Wheel | Small, plain | Small, when you play for it | Strong talent |
+|---|---|---|---|
+| Backstab | Melee +1 | +5% on a held foe | **Between the ribs.** Strikes on a staggered, snared or pinned foe hit 50% harder. |
+| Venom | Poison +1 a turn | +5% on a poisoned foe | **Slow death.** Your blows poison. It adds up, five times over. |
+| Smoke | Monsters notice you later | +5% after a blow missed you | **First miss.** The first blow against you in every fight misses. |
+| First blood | Melee +1 | +5% on an unhurt foe | **From the dark.** A monster that has not noticed you loses its first turn. |
+
+| Great talent, one or the other | What it changes | The price |
 |---|---|---|
-| Backstab | +4% on held foes | **Between the ribs.** Strikes on a staggered, snared or pinned foe hit 50% harder. |
-| Venom | Poison +1 a turn | **Slow death.** Your blows poison. It adds up, five times over. |
-| Smoke | Monsters notice you later | **First miss.** The first blow against you in every fight misses. |
+| **Shadowstep** | Vanish is ready every second turn, and the next blow against you misses. | You have 15% less health. |
+| **Cutthroat** | Vanish as your first blow of a fight hits three times as hard. | Guarding does nothing for you. |
 
-| Great talent | What it gives | The price |
-|---|---|---|
-| **Shadowstep** | Every fourth turn a blow misses you, and you stand behind the foe. | You have 15% less health. |
-| **Cutthroat** | Your first strike in a fight hits three times as hard. | Guarding does nothing for you. |
+## Whose idea is what
 
-## Rules
+- From ChatGPT: try the move early, choose which one you carry, a stretch that shortcuts cannot skip, close the rival only after buying, cause and use inside a wheel, Vigil lets the foe come instead of walking away.
+- From Claude: the late great choice, great talents that change the move, small talents with conditions.
+- Changed since the first design: Glass mind became Standing storm and The quarry lost its number, because both only changed how hard you hit.
 
-- You start at your class and walk outward; you may go anywhere. Neighbouring sides also touch further out.
-- The first great talent you take on a side gives you that side's move: the special button in a fight turns into it. No new button.
-- **One or the other** (decided by the director): each side ends in two great talents. Taking one closes the other for good. Every class meets such a choice wherever it goes.
-- Every great talent has a price. That is what makes two Rogues different.
-- All numbers are first guesses. They are measured class by class before they go live.
-- New in fights: poison (Guile). Everything else uses what the game has: burning, soaked, pinned, snared, staggered, Openings, Guard, skills.
+## Still to settle
 
-## Afterwards: the village's buildings become quests
-
-The director: buildings stay; a quest to restore one could involve a lesser boss that is near or fits. The six crowned champions are in the game already:
-
-| Building | Who stands in the way (first idea) | Why |
-|---|---|---|
-| Watchtower | Old Greywing | It roosts high up, past the mill |
-| Granary | The Bloated One | It wallows in the marsh on the seed grain |
-| Palisade | Bramblejack | The good timber stands in its Thornwood |
-| Forge | Old Cairn | It guards the iron in the deep quarry |
-| Lamp hall | The Gravedigger | He carries the lamp |
+- All numbers are first guesses, measured class by class before they go live.
+- New in fights: poison (Guile). Everything else uses what the game has.
+- Setting foes on fire: today only Ysolde's lantern. Wrath and Arcana get their own ways here; the director wants one for each class.
+- How the build shows on the hero: ChatGPT's three steps, after his concept pictures.

@@ -19,7 +19,7 @@
 
 ## Open, in topic 004
 
-How early the first great choice comes; what the small talents do; the six moves; how a build shows on the hero; how loot serves a build. Claude's notes: [`claude.md`](ideas/004-talents-and-builds/claude.md).
+**One design from both answers waits for the director: [`tree-design.md`](ideas/004-talents-and-builds/tree-design.md).** Nobody builds it into the game before his yes. Still open after it: how a build shows on the hero; how loot serves a build.
 
 ## Who does what now
 
