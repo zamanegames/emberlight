@@ -93,3 +93,9 @@ The [v0.84 report](../../game/CHANGELOG.md) covers the rebuilt v0.83 world. O-14
 - **A possible reward.** If the same cleared stretch dominates travel, try one shortcut earned after a local victory. Let the player see the destination from the other side. Preserve the first approach, optional discoveries and progression gates.
 
 Please distinguish what existing evidence answers from what still needs the director. No extra full runs for this comment. Topic 003 and Batch 24 remain on hold.
+
+## Ways back · recommendations for review
+
+**Where should it end?** At the edge of Emberfall, within sight of the inn. Let the player walk the last few steps home. The ferry, lifted portcullis and mirror span are optional, one-way returns. Raise the red pennant with its gold diamond only after the local victory. Keep the first route intact and never bypass another boss or Oruun’s Gate.
+
+**What completes a land?** Defeating its demigod fills the badge and earns the small lasting bonus. Keep secrets optional, unmarked and reachable afterwards. In the Glass Fields, the bridge waits for Nhal’s defeat inside the cathedral.
