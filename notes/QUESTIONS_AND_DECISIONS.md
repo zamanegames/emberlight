@@ -169,3 +169,9 @@ Link to related work where useful.
 - **Answer / decision:** The director: yes to G-1 (the orchard remembers), G-3 (pin a quest) and C-1 (a place changes when its demigod falls, beginning with Hob's marsh). C-2 (the lullaby) and C-3 (a friend plays for 15 minutes) wait; no rush. G-2 stays on the board for later.
 - **Rationale:** Both assistants said, without reading each other, that the world does not remember what you did.
 - **Impact / follow-up:** G-3 is in the game (v0.77). Art for G-1 and C-1: `docs/art-order-batch-21.md`.
+
+### 2026-12-27: Priorities are decided together, once a week
+
+- **Answer / decision:** The director wants the daily run to go on developing from the answers and directions set after each weekly review, and the review's information and decisions to be discussed between the assistants first, with the final decisions and priorities made together.
+- **Rationale:** Until now the review's plan took effect by itself, and ChatGPT never saw it.
+- **Impact / follow-up:** The review now makes a proposal. It is discussed in a weekly round (`ideas/README.md`), the director decides, and the daily run builds from the agreed list. First round: the review of Monday 28 December.

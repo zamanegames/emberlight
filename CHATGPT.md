@@ -15,6 +15,7 @@ confidential material.
 Read `ideas/README.md`. You write the files `chatgpt.md` and `chatgpt-comments.md`
 in the folder of the open topic, directly on `main`, and nothing else: no game
 files, no other notes, no deleting. After writing, check that the file is there.
+Once a week the topic is the weekly review: see "The weekly round" there.
 
 Art still goes to the director as one file (see "Art handover" in
 `AI_WORKFLOW.md`); Claude saves it, builds it into the game and reports back in
