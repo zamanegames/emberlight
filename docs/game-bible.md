@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.81 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.82 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -498,7 +498,7 @@ Demigods grow with every broken seal: +22% health and +1.35 attack per seal, plu
 | The Lamp-eater | The moth that ate Aske's lamp | magic | wing | 42 | 6 | 0 | hit / veil / heavy / hit | 3 | 3 | 20 | 20 |
 | The Drain-mouth | What pushes the marsh up the kiln drain | melee | fluid | 50 | 6 | 1 | hit / undertow / heavy / hit | 2 | 3 | 20 | 20 |
 
-Spawns: 6 mothling, 6 bogspawn, 8 stonekin, 2 stonekin (deep), 6 thornling, 2 thornling (deep), 6 ghoul, 3 ghoul (deep), 4 silkling (deep), 3 silkling. A killed brood monster comes back after 40 turns (or when you sleep), with a new temper.
+Spawns: 6 mothling, 6 bogspawn, 11 stonekin, 2 stonekin (deep), 6 thornling, 2 thornling (deep), 9 ghoul, 3 ghoul (deep), 4 silkling (deep), 8 silkling. A killed brood monster comes back after 40 turns (or when you sleep), with a new temper.
 
 ## Tempers (v0.13)
 Brood monsters are not all alike. On spawn and respawn, 55% get a temper (the first Mothling never does; the second is Swift, the third Hulking). A brood monster left alone for two days or more may grow Grizzled at dawn (30% a dawn), and Emberfall tells you.
@@ -537,7 +537,7 @@ Brood monsters are not all alike. On spawn and respawn, 55% get a temper (the fi
 | The Webwood | surface | -10,-7 | Mother Silk |
 | The Rustfield | surface | 25,5 | The Rust Knight |
 | The Rootwood | surface | 42,28 | Gorm the Root-King |
-| The Glass Fields | surface | 23,-11 | Nhal, the Glass Saint |
+| The Glass Fields | surface | 16,5 | Nhal, the Glass Saint |
 | Oruun's Shore | surface | 40,-8 | Oruun, the Sleeper |
 | Old Orchard | surface | 6,24 | event: Sleepwalkers in the orchard |
 | Pilgrim's Stair | surface | 16,11 | event: The pilgrim on the stair |

@@ -1,12 +1,13 @@
 # Daily note
 
-**27 December 2026, 03:50 · game v0.81** · written by the Game Master, before the morning run · commit: the one that carries this note
+**27 December 2026, 03:50 · game v0.82** · written by the Game Master, before the morning run · commit: the one that carries this note
 
 ## Done since the last run (26 December, v0.76)
 
 - v0.77: pin a quest; the line on the map leads to its next step.
 - v0.78: the world remembers (batch 21). Pictures: `art/showcase/v078-the-world-remembers.png`.
 - v0.79: a monster that calls for help really gets it. Picture: `art/showcase/v079-help-comes.png`.
+- v0.82: lands you enter. The Glass Fields and the Glass Cathedral are maps of their own. Picture: `art/showcase/v082-the-glass-fields.png`.
 - v0.81: the new world. Every demigod has a land of its own; Emberfall and Oruun stand at opposite ends. Picture: `art/showcase/v081-the-new-lands.png`.
 - v0.80: the magnifying glass works again; it shows 18 tiles across instead of 12.
 
@@ -14,6 +15,7 @@
 
 - **Fact:** v0.79 passed the full test. 24 of 24 mixed games won, 0.8 falls a game; alone on 24 games each: Warrior 0.5, Ranger 1.9, Mage 0.3. Oruun leaves the test hero 49% health and needs 15 tries for 10 wins. A village that never builds wins 3 of 12.
 - **Fact:** help reaches the hero 1.3 times a game (Warrior 0.7, Ranger 1.0, Mage 1.9), before 0.2.
+- **Fact:** v0.82 passed the quick test.
 - **Fact:** v0.81 passed the quick test. The full test has not been run on the new world.
 - **Fact:** v0.80 passed the quick test; only the picture changed.
 
@@ -29,7 +31,7 @@ No confirmed fault in the game. One in the test bot: O-2.
 
 ## Art wanted
 
-- Batch 22, the new lands: `docs/next-art-order.md`. Batch 20 is ordered: `docs/next-art-order.md`. Small and not urgent: O-6, O-7.
+- Batch 24, lands you enter (batch 22 is drawn, batch 23 needs no pictures): `docs/next-art-order.md`. Batch 20 is ordered: `docs/next-art-order.md`. Small and not urgent: O-6, O-7.
 
 ## Settled since the last note
 

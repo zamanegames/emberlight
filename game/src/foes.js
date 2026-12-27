@@ -215,7 +215,7 @@ function nestSpot(m){ // a free tile beside the nest for a young one
   return null;}
 function nestDawn(out){ // at dawn, from worldTurn: every unbroken nest lays; a full one hatches
   S.mobs.forEach(m=>{if(!m.nest||!m.alive||(S.c&&S.mobs[S.c.mob]===m))return;m.eggs=(m.eggs||0)+1;S.flags.eggs=(S.flags.eggs||0)+1;
-    const where=(m.L==='d'?'down in ':'by ')+regionName(m.L,m.hc,m.hr),nm=EN[m.k].name;
+    const where=(m.L==='d'?'down in ':isLand(m.L)?'in ':'by ')+regionName(m.L,m.hc,m.hr),nm=EN[m.k].name;
     if(m.eggs>=NESTEGGS&&(m.hatched||0)<NESTHATCH){const p=nestSpot(m);if(!p){m.eggs=NESTEGGS;return;}
       const y={k:m.k,L:m.L,c:p[0],r:p[1],hc:p[0],hr:p[1],alive:true,dead:0,once:true,born:S.turn,tr:'',young:1};rollTemper(y);S.mobs.push(y);m.eggs=0;m.hatched=(m.hatched||0)+1;S.flags.hatched=(S.flags.hatched||0)+1;
       out.push('<span class="bad">The '+nm+' nest '+where+' has hatched.</span> A young one crawls out beside it. Break the nest and it stops.');}

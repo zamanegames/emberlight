@@ -3,13 +3,13 @@
 const ZLOOK={vessa:[18,27,8,'214,168,40',.5,.45],hob:[4,15,7,'30,120,104',.62,.5],cinder:[-12,32,6,'74,40,40',.8,.55],brakka:[27,18,7,'70,104,22',.62,.45],aldous:[5,4,7,'70,110,124',.7,.5],skarn:[5,-11,7,'104,112,140',.8,.5],
  rust:[26,5,7,'176,70,30',.62,.45],corve:[-12,20,7,'30,96,72',.66,.5],twin:[43,12,7,'206,192,156',.75,.4],silk:[-10,-8,7,'168,158,178',.82,.55],gorm:[42,28,8,'104,66,28',.72,.5],nhal:[23,-11,7,'130,206,220',.75,.4],oruun:[40,-9,10,'92,54,168',.82,.6]};
 const BOSSNEAR=7;
-function bossNear(){if(!S||S.L!=='s'||S.screen!=='map')return null;let b=null;for(const n of NODES){if(!n.enemy||n.L!=='s'||S.cleared[n.id])continue;const d=Math.hypot(n.c-S.px,n.r-S.pz);if(d<=BOSSNEAR&&(!b||d<b.d))b={n,d,k:1-Math.max(0,d-2)/(BOSSNEAR-2)};}return b;}
+function bossNear(){if(!S||S.L!=='s'&&!isLand(S.L)||S.screen!=='map')return null;let b=null;for(const n of NODES){if(!n.enemy||n.L!==S.L||S.cleared[n.id])continue;const d=Math.hypot(n.c-S.px,n.r-S.pz);if(d<=BOSSNEAR&&(!b||d<b.d))b={n,d,k:1-Math.max(0,d-2)/(BOSSNEAR-2)};}return b;}
 let bzone='',bboss=0,bT=0;
 function bossBanner(big,small,cls){if(typeof document==='undefined')return;let e=document.getElementById('zban');const v=document.getElementById('view');if(!v)return;if(!e){e=document.createElement('div');e.id='zban';v.appendChild(e);}
   e.innerHTML='<b></b><span></span>';e.firstChild.textContent=big;e.lastChild.textContent=small||'';e.className='';void e.offsetWidth;e.className='on '+(cls||'');clearTimeout(bT);bT=setTimeout(()=>{e.className='';},cls?5200:2600);}
-function bossTick(){if(S.screen!=='map'||S.L!=='s'){if(bzone&&typeof document!=='undefined'){const e=document.getElementById('zban');if(e)e.className='';}return;}
+function bossTick(){if(S.screen!=='map'||S.L!=='s'&&!isLand(S.L)){if(bzone&&typeof document!=='undefined'){const e=document.getElementById('zban');if(e)e.className='';}return;}
   const b=bossNear();if(b&&bboss!==b.n.id){bboss=b.n.id;bzone=regionName('s',S.px,S.pz);const e=EN[b.n.enemy],q=(e.say||[]).find(x=>x[0]==='"')||'';bossBanner(e.name,q,'boss');sfx('gong');return;}
-  if(!b)bboss=0;const z=regionName('s',S.px,S.pz);if(z!==bzone){bzone=z;const n=NODES.find(n=>n.enemy&&n.L==='s'&&regionName('s',n.c,n.r)===z);if(n&&!b)bossBanner(z,S.cleared[n.id]?'It is quiet here now.':'Something lives here.');}}
+  if(!b)bboss=0;if(isLand(S.L)){bzone=S.L;return;}const z=regionName('s',S.px,S.pz);if(z!==bzone){bzone=z;const D=doorNear(S.px,S.pz,8);if(D){bossBanner(z,'A way in stands open.');return;}const n=NODES.find(n=>n.enemy&&n.L==='s'&&regionName('s',n.c,n.r)===z);if(n&&!b)bossBanner(z,S.cleared[n.id]?'It is quiet here now.':'Something lives here.');}}
 
 const zoneOf=(c,r)=>{let b='',bd=1;for(const k in ZLOOK){const z=ZLOOK[k],d=Math.hypot(c-z[0],r-z[1])/(z[2]+.5);if(d<bd){bd=d;b=k;}}return b;};
 /* what grows or lies in each land: [name, how often on open ground], and the colour its trees take [colour, strength] */

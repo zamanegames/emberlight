@@ -25,17 +25,18 @@ const NODES=[
  {id:16,name:'Dream Spring',event:'spring'}
 ];
 NODES.forEach(n=>{const p=PLACE[n.id];n.L=p[0];n.c=p[1];n.r=p[2];});
-const SITE={s:{},d:{}};NODES.forEach(n=>SITE[n.L][kAt(n.c,n.r)]=n.id);
+const SITE={s:{},d:{}};for(const L in LANDS)SITE[L]={};NODES.forEach(n=>SITE[n.L][kAt(n.c,n.r)]=n.id);
 const START=[1,43],GATE=[40,-3],DOOR=[30,11],SEALS=[1,2,3,4,5,6,7,8,9,10,11,12],VILLAGE=[1,41];
 const BEACONS=[[16,19],[39,0],[7,11],[6,5],[24,7],[26,16],[8,22],[25,23]];
 const BEACON_SAFE=3,VILLAGE_SAFE=2;
-const SOLID='#~tpoahcgxfwMiKCm ';
-buildArenas();
+const SOLID='#~tpoahcgxfwMiKCm kX';
+buildArenas();buildLands();
 const tileAt=(L,c,r)=>{const t=mapAt(L,c,r);return t===undefined||t===' '&&L==='d'?'#':t;};
 const RINGPLACE=[[14,-4,'Pinefall'],[-13,14,'The Empty Landing'],[46,8,'The Broken Court'],[14,37,'Orchard Spring']]; // v0.67: four quiet, beautiful places in the new land
 const ZONE=[[1, 41, 8, "Emberfall"], [18, 27, 7, "Mill Road"], [43, 12, 6, "Echo Quarry"], [40, -9, 9, "Oruun's Shore"], [5, -11, 6, "Stormcrow's Perch"], [23, -11, 6, "The Glass Fields"], [-10, -8, 6, "The Webwood"], [-12, 20, 5, "The Huntsman's Mere"], [-12, 32, 4, "The Ashlands"], [42, 28, 7, "The Rootwood"]];
 function regionName(L,c,r){
   if(isArenaL(L))return arenaOfL(L).name; // v0.19
+  if(isLand(L))return LANDS[L].name; // v0.82
   if(L==='d'){
     if(c<=9&&r<=10)return 'The Crypt';if(c<=9&&r<=20)return 'Silk Hollows';if(c>=23&&r<=9)return 'Echo Quarry';
     if(c>=12&&c<=20&&r>=12&&r<=19)return 'Glass Cathedral';if(c>=23&&r>=22)return 'Root Halls';if(c<=13&&r>=22)return 'Under the Well';return 'The Deep Ways';}
@@ -384,7 +385,7 @@ const SPAWN=[
  ['ghoul','s',2,2],['ghoul','s',8,8],['ghoul','d',5,5],['ghoul','d',3,8],['ghoul','d',16,10],
  ['silkling','d',3,13],['silkling','d',7,13],['silkling','d',5,15],['silkling','d',8,15],
  ['stonekin','s',2,-8],['stonekin','s',8,-8],['silkling','s',-7,-10],['silkling','s',-12,-6],['silkling','s',-5,-5],['ghoul','s',20,-8],['ghoul','s',26,-9],['stonekin','s',40,14],['stonekin','s',45,15],['thornling','s',39,29],['thornling','s',45,26],['thornling','s',40,24],['mothling','s',-10,32],['mothling','s',-14,27],['bogspawn','s',-6,22],['bogspawn','s',-5,18],['ghoul','s',36,0],['ghoul','s',44,-2], // the new lands (v0.81)
- ['greywing','s',30,30],['bloated','s',1,13],['bramblejack','s',31,16],['gravedigger','s',9,1],['cairn','d',31,8],['weaver','d',1,17]
+ ['greywing','s',30,30],['bloated','s',1,13],['bramblejack','s',31,16],['gravedigger','s',9,1],['cairn','d',31,8],['weaver','d',1,17],...LANDMOBS
 ];
 /* v0.13: tempers. Brood monsters are not all alike: a Swift one closes fast and strikes first, a Hulking one braces and hits like a cart,
    a Frenzied one turns savage when hurt, a Shelled one sheds armour with every hit, an Ember-touched one sets you alight, and one left alone
@@ -479,7 +480,7 @@ let S={screen:'title'};
 function fresh(){
   const s={screen:'map',hp:40,maxHp:40,atk:6,def:1,lvl:1,xp:0,gold:0,potions:2,stir:STIRR.start,prov:10,salv:0,bld:{wall:0,tower:0,granary:0,hall:0,forge:0},posts:[],guards:[],wmark:{},amark:'',homes:0,relics:{},marks:{},woke:false,move:5,turn:1,
   cls:null,diff:'standard',name:'',look:{sex:'f',skin:1,hair:1},aret:null,tal:[],tp:0,powers:[],equip:[],items:[],mats:{},brews:{},gear:{armour:null,talisman:null,back:null,ring1:null,ring2:null},weapons:['axe','bow','wand'],wield:{melee:'axe',ranged:'bow',magic:'wand'},style:'melee',
-  loot:{},frags:{},flags:{nw:1},quests:{},kills:0,seen:{s:'0'.repeat(W*HH),d:'0'.repeat(W*HH)},
+  loot:{},frags:{},flags:{nw:2},quests:{},kills:0,seen:{s:'0'.repeat(W*HH),d:'0'.repeat(W*HH)},
   mobs:SPAWN.map(([k,L,c,r],i)=>({k,L,c,r,hc:c,hr:r,alive:true,dead:0,once:!!EN[k].champ,born:1,tr:EN[k].champ?'':i===0?'':i===1?'swift':i===2?'hulking':['','shelled','frenzied','ember','','swift','hulking',''][(i*5+3)%8]})),
   L:'s',px:START[0],pz:START[1],prev:START.slice(),cleared:{0:true},lit:{},folk:{},dream:initDream(),c:null,notice:null,ev:null,scene:null,back:'map',end:null,wins:0,msg:''};
   Object.keys(QUESTS).forEach(k=>s.quests[k]={st:QUESTS[k].all?1:0,n:0});
@@ -491,7 +492,7 @@ function growSeen(d){if(!d||!d.seen)return;for(const L in d.seen){const a=d.seen
   if(d.dream&&d.dream.length!==W*HH)d.dream='0'.repeat(W*HH); // refreshDream draws it again
   if(!d.c&&d.L==='s'&&SOLID.includes(tileAt('s',d.px,d.pz))){d.px=START[0];d.pz=START[1];d.prev=START.slice();}}
 /* v0.81: a save from before the new world. What you did stays; you wake at the inn, monsters left standing in a wall or a lake are gone, and the new lands get theirs. */
-function moveSave(d){if(!d||d.hp===undefined||!d.flags||d.flags.nw)return;d.flags.nw=1;if(!d.c){d.L='s';d.px=START[0];d.pz=START[1];d.prev=START.slice();d.aret=null;}
+function moveSave(d){if(!d||d.hp===undefined||!d.flags||d.flags.nw>=2)return;const was=d.flags.nw;d.flags.nw=2;if(d.mobs)SPAWN.forEach(([k,L,c,r])=>{if(isLand(L)&&!d.mobs.some(m=>m.L===L&&m.hc===c&&m.hr===r))d.mobs.push({k,L,c,r,hc:c,hr:r,alive:true,dead:0,once:false,born:1,tr:''});});if(was)return;if(!d.c){d.L='s';d.px=START[0];d.pz=START[1];d.prev=START.slice();d.aret=null;}
   if(d.guards)d.guards.forEach(g=>{g.c=VILLAGE[0];g.r=VILLAGE[1];});
   if(d.mobs){d.mobs=d.mobs.filter(m=>m.L!=='s'||!SOLID.includes(tileAt('s',m.c,m.r))&&siteAt('s',m.c,m.r)===undefined);SPAWN.forEach(([k,L,c,r])=>{if(L==='s'&&!inCore(c,r)&&!d.mobs.some(m=>m.L===L&&m.hc===c&&m.hr===r))d.mobs.push({k,L,c,r,hc:c,hr:r,alive:true,dead:0,once:false,born:1,tr:''});});}}
 function fixSave(d){growSeen(d);moveSave(d);if(d&&d.hp!==undefined){if(!d.cls){d.cls='warrior';d.tal=['m1'];d.tp=Math.max(0,(d.lvl||1)-1);}if(!d.items)d.items=[];if(!d.gear)d.gear={armour:null,talisman:null,back:null,ring1:null,ring2:null};if(!d.mats)d.mats={};if(!d.brews)d.brews={};if(!d.diff)d.diff='standard';if(d.quests)Object.keys(QUESTS).forEach(k=>{if(!d.quests[k])d.quests[k]={st:QUESTS[k].all||QUESTS[k].cls&&QUESTS[k].cls===d.cls?1:0,n:QUESTS[k].all?Math.min(QUESTS[k].need-1,Object.keys(d.lit||{}).length):0};});if(d.quests&&d.quests.lamp&&d.quests.lamp.n>=1&&!d.items.includes('lantern'))d.items.push('lantern');(d.mobs||[]).forEach(m=>{if(m.tr===undefined){m.tr='';m.born=d.turn||1;}});
@@ -1348,14 +1349,14 @@ function nextGoal(){
   if(key===goalKey)return goalVal;goalKey=key;
   {const pg=pinGoal();if(pg)return goalVal=pg;} // v0.77: a pinned quest leads (pins.js)
   const far=bfs(999).d,cand=[];
-  NODES.forEach(n=>{if(!n.enemy||S.cleared[n.id]||n.L!==S.L)return;if(n.boss&&done<12)return;
-    let best=1e9;for(const [a,b] of DIRS4){const k=kAt(n.c+a,n.r+b);if(k in far)best=Math.min(best,far[k]+1);}
-    if(mdist(n.c,n.r,S.px,S.pz)===0)best=0;if(best<1e9)cand.push([n,best]);});
+  NODES.forEach(n=>{if(!n.enemy||S.cleared[n.id])return;if(n.boss&&done<12)return;const w=n.L===S.L?n:doorTo(S.L,n.L);if(!w)return;
+    let best=1e9;for(const [a,b] of DIRS4){const k=kAt(w.c+a,w.r+b);if(k in far)best=Math.min(best,far[k]+1);}
+    if(mdist(w.c,w.r,S.px,S.pz)===0)best=0;if(best<1e9)cand.push([n,best,w]);});
   cand.sort((x,y)=>(x[0].id===1?-1e6:0)+x[1]-((y[0].id===1?-1e6:0)+y[1]));
   if(!cand.length)return goalVal=null;
-  const [n,d]=cand[0],e=EN[n.enemy],dx=n.c-S.px,dz=n.r-S.pz;
+  const [n,d,w]=cand[0],e=EN[n.enemy],dx=w.c-S.px,dz=w.r-S.pz;
   const dir=(dz<-1?'N':dz>1?'S':'')+(dx>1?'E':dx<-1?'W':'');
-  return goalVal={id:n.id,c:n.c,r:n.r,L:n.L,name:e.name.split(',')[0].replace(/^The /,'the '),where:n.name,d,dir};
+  return goalVal={id:n.id,c:w.c,r:w.r,L:S.L,name:e.name.split(',')[0].replace(/^The /,'the '),where:n.name,d,dir};
 }
 /* ---------- walking the world, a few tiles at a time ---------- */
 const DIRS4=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -1488,6 +1489,7 @@ function step(c,r,last){
   {const x=secretNear(L,c,r);if(x){S.pendingWorld=true;findSecret(x);render();return true;}} // v0.34: secrets (finds.js)
   if(last){const x=placeStep(L,c,r);if(x){openPlace(x);render();return true;}} // v0.69: something new at one of the quiet places
   if(tamHome(L,c,r)){S.pendingWorld=true;tamArrive();render();return true;}
+  {const D=doorAt(L,c,r);if(D){enterDoor(D);return true;}} // v0.82: a land of its own (lands.js)
   if(t==='v'||t==='^'){S.L=t==='v'?'d':'s';sfx('gong');reveal();S.pendingWorld=true;
     notice(t==='v'?'Down into the deep':'Back to the surface',t==='v'?'The air goes cold and close. Your lantern makes a small room of light. Below the valley, everything runs into everything else.':'Daylight, or what passes for it. You climb out into '+regionName('s',c,r)+'.','map');render();return true;}
   if(L==='s'&&!S.flags.quarry&&Math.abs(c-DOOR[0])+Math.abs(r-DOOR[1])===1){
@@ -1504,7 +1506,7 @@ function ageBroods(){
   const old=S.mobs.filter(m=>m.alive&&!EN[m.k].champ&&m.k!=='nightmare'&&m.tr!=='grizzled'&&S.turn-(m.born||1)>=48&&Math.random()<.3);
   if(!old.length)return '';
   old.forEach(m=>{m.tr='grizzled';});const m=old[0];S.flags.grizzled=(S.flags.grizzled||0)+old.length;
-  return '<span class="gold">Word from Emberfall:</span> the '+EN[m.k].name+' '+(m.L==='d'?'down in ':'out by ')+regionName(m.L,m.c,m.r)+' has grown old and grizzled'+(old.length>1?', and '+(old.length-1)+' more like it':'')+'. Grizzled ones hit harder and carry more.'+ksAge(old);
+  return '<span class="gold">Word from Emberfall:</span> the '+EN[m.k].name+' '+(m.L==='d'?'down in ':isLand(m.L)?'out in ':'out by ')+regionName(m.L,m.c,m.r)+' has grown old and grizzled'+(old.length>1?', and '+(old.length-1)+' more like it':'')+'. Grizzled ones hit harder and carry more.'+ksAge(old);
 }
 /* v0.19: broods spread. At dawn, a brood with three or more alive that nobody has hunted for two days may send out a nest: a new monster
    a few tiles further toward Emberfall, marked on the map by a ring of twigs. Break the nest (kill it) and it never comes back. At most five at a time. */
@@ -1518,7 +1520,7 @@ function spreadBroods(){
     if(L==='s'&&(vd(c,r)<=VILLAGE_SAFE+3||BEACONS.some(([bc,br],i)=>S.lit[i]&&(c-bc)**2+(r-br)**2<=(BEACON_SAFE+1)**2)))continue;if(L===S.L&&Math.abs(c-S.px)+Math.abs(r-S.pz)<4)continue;cand.push([c,r,vd(c,r)]);}
   if(!cand.length)return '';cand.sort((a,b)=>a[2]-b[2]);const [c,r]=cand[Math.floor(Math.random()*Math.min(4,cand.length))];
   const m={k,L,c,r,hc:c,hr:r,alive:true,dead:0,once:true,born:S.turn,tr:'',nest:true};rollTemper(m);S.mobs.push(m);S.flags.nests=(S.flags.nests||0)+1;sfx('tell');
-  return '<span class="gold">Word from Emberfall:</span> nobody has thinned the '+EN[k].name+'s, and they have spread. A new nest '+(L==='d'?'down in ':'by ')+regionName(L,c,r)+', closer to the village.';
+  return '<span class="gold">Word from Emberfall:</span> nobody has thinned the '+EN[k].name+'s, and they have spread. A new nest '+(L==='d'?'down in ':isLand(L)?'in ':'by ')+regionName(L,c,r)+', closer to the village.';
 }
 function worldTurn(pre){ // the world takes its turn: time passes, the dream spreads, monsters move, things come back
   S.pendingWorld=false;S.turn++;
@@ -1815,7 +1817,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.81.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.82.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

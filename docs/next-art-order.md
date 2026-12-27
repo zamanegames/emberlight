@@ -2,34 +2,66 @@
 
 The Game Master keeps this page up to date. The art department draws from it; Art Development (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Batch 22, the new lands (first, before what is left of batch 20)
+## Batch 22 and batch 23, already on their way
 
-The director, 27 December 2026: every demigod has a land of its own, "all zones should have distinctive changes", and meeting a demigod must show that you are meeting a boss. It plays since v0.81 with coloured ground and stand-in pieces drawn in code: see [`v081-the-new-lands.png`](../art/showcase/v081-the-new-lands.png). **Batch 22 replaces the stand-ins with real art, all thirteen lands in one delivery.** If one land must come first as a sample: the Glass Fields.
+- **Batch 22, the thirteen lands on the main map** (ordered with v0.81): ChatGPT writes that its art exists. It goes in as it is when the director hands it over; nothing needs to be redrawn. The pieces of the Glass Fields then stand round the gate of glass on the main map, and those of the other lands where their boss stands today and later round their way in.
+- **Batch 23, the world awakens** (movement when a boss is near; ChatGPT's brief in [`002-room-to-breathe/chatgpt-comments.md`](../ideas/002-room-to-breathe/chatgpt-comments.md)): needs no pictures. The director asks for it himself.
 
-| Land | Boss | Middle (column,row) | Feeling | Ground | Small things | One landmark |
-|---|---|---|---|---|---|---|
-| Mill Road | Vessa | 18,27 | Lamp light over ripe barley, moths | golden stubble and trodden paths | lamp posts with moths, scarecrow, hay stacks | a great moth-eaten lamp tower |
-| The Reed Marsh | Hob Mire | 4,15 | Drowned and green | wet moss, black pools | drowned fences, reeds, half-sunk boats | a drowned well-house |
-| The Ashlands | Maudie Cinder | -12,32 | Burnt, with embers that still live | ash and cracked soot | burnt trunks with coals, ash heaps | the cold kiln, broken open |
-| The Huntsman's Mere | Corve | -12,20 | Still water and an island | dark meadow, muddy shore | reeds, antlers on posts, hides | a hunter's lodge on the island |
-| The Sunken Chapel | Saint Aldous | 5,4 | Cold stone and candles | broken flagstones in grass | candles, fallen pillars, bells | the sunken nave with its bell frame |
-| The Webwood | Mother Silk | -10,-8 | Pale, everything wrapped | grey leaf mould with threads | webs between stumps, cocoons | a huge web between dead trees |
-| Stormcrow's Perch | Skarn | 5,-11 | High, bare and windy | bare slate | feathered storm poles, nests, split trees | a lightning-struck crag |
-| The Glass Fields | Nhal | 23,-11 | Bright, sharp, mirrored | frosted glass turf | crystals in three sizes, glass flowers | a crystal cathedral arch |
-| The Rustfield | The Rust Knight | 26,5 | An old battlefield | red, rusty earth | swords in the ground, shields, banners, helms | a fallen siege engine |
-| The Thornwood | Brakka | 27,18 | Thick, dark and thorny | deep moss | bramble walls, thorn arches | a gate grown from thorns |
-| Echo Quarry | The Twin | 43,12 | Pale stone, everything in pairs | cut stone and gravel | paired standing stones, blocks, cranes | two carved faces in the quarry wall |
-| The Rootwood | Gorm | 42,28 | Roots push up everything | brown earth lifted by roots | root knots, giant mushrooms, stumps | a root arch as large as a house |
-| Oruun's Shore | Oruun | 40,-9 | The end of the world, dreaming | violet dream grass | stones with sleeping eyes, floating pieces | the shore of the sleeping lake |
+## Batch 24, lands you enter (next)
 
-For **each** land:
+The director, 27 December 2026: you enter something, and a completely new map loads. The first land plays since v0.82 with stand-ins drawn in code: [`v082-the-glass-fields.png`](../art/showcase/v082-the-glass-fields.png). They show size and place, **not** the look to copy: make them yours. Pieces of batch 22 that fit may be used again: say so in the JSON instead of drawing them twice.
 
-- **Ground:** 4 whole tiles of 32 x 32 that join each other on every side, and an outer edge to the ordinary grass in the same layout as `grass-outer` of batch 06.
-- **Trees:** 2, each 96 x 112, foot at the bottom middle.
-- **Small things:** 4, each 32 x 32 or 32 x 48, foot at the bottom middle. One of them may move (4 to 6 frames in a row).
-- **Landmark:** 1, at most 160 x 128, foot at the bottom middle. It stands behind or beside the boss, never in front: the boss is 128 x 128 on the map.
-- Transparent, true pixels, light from the top left, no baked glow, no shadow, no text. **One PNG and one JSON file for the whole batch** (slot, x, y, width, height, frames, frame_ms, checksum), sheet at most 2048 x 2048.
-- A picture alone on the grass looks like a disc: let stones, webs and roots reach the tile's edge.
+Two deliveries, each **one PNG sheet (at most 2048 x 2048) and one JSON file**: slot, x, y, width, height, foot_x, foot_y, frames, frame_ms, checksum, message.
+
+### 24A, the Glass Fields complete (the pattern for all lands)
+
+| Slot | Size | Foot | How many | What |
+|---|---|---|---|---|
+| `land/nhal/paint` | 432 x 720 | - | 1 | The loading painting: the fields at night, the cathedral far away, a tiny hero. The lowest quarter stays quiet: the name stands there |
+| `land/nhal2/paint` | 432 x 720 | - | 1 | The loading painting of the cathedral: inside, looking up the nave towards the light |
+| `land/nhal/gate` | 128 x 144 | 64,138 | 1, and 6 frames of the light between | The way in on the main map. The hero walks into its middle |
+| `land/nhal/cathedral` | 384 x 352 | 192,342 | 1 | The front of the cathedral. Door in the middle, about 48 wide and 90 high; the hero walks in at its foot |
+| `land/nhal/crystal-1` to `-4` | 80 x 136 | 40,128 | 4 | Tall crystals: one spire, a pair, a great cluster, a low one |
+| `land/nhal/tree-1`, `-2` | 96 x 112 | 48,108 | 2 | Trees turned to glass |
+| `land/nhal/small-1` to `-6` | 32 x 48 | 16,46 | 6 | Glass flowers, shards, a frozen bird, a cracked mirror; one moves (4 to 6 frames) |
+| `land/nhal/ground-1` to `-4` | 32 x 32 | - | 4 | Frosted turf; they join on every side |
+| `land/nhal/path-1` to `-4` | 32 x 32 | - | 4 | The road of worn glass; joins itself and the turf |
+| `land/nhal/bridge` | 32 x 32 | - | left, right, and both ends | A bridge two tiles wide, running north to south |
+| `land/nhal/drop-1` to `-4` | 32 x 64 | - | 4 | The broken face under the southern edge; they join side by side and fade out below |
+| `land/nhal/rim` | 32 x 32 | - | north, west, east, and the four corners | The lit rim of the land, clear inside |
+| `land/nhal/mirror` | 32 x 32 | - | 4 frames, and a bank for each side and corner | The mirror lake |
+| `land/nhal2/floor-1` to `-4` | 32 x 32 | - | 4 | The cathedral's floor, a little cracked |
+| `land/nhal2/carpet` | 32 x 32 | - | left, middle, right, and the end | The carpet up the nave, three tiles wide |
+| `land/nhal2/wall-1` to `-4` | 32 x 64 | - | 4 | The wall with coloured windows, seen from the front |
+| `land/nhal2/pillar` | 48 x 160 | 24,156 | 1 whole, 1 broken | The pillars of the nave |
+
+If one piece must come first as a sample: the cathedral's front.
+
+### 24B, a way in and a painting for every other land
+
+For each land below: **the way in**, 160 x 160, foot at 80,154, the opening in the middle and about 40 wide, readable from 18 tiles away by its outline alone; and **its loading painting**, 432 x 720, as above. The full art of each land is ordered when its map is built.
+
+| Land | Boss | The way in (a start, not a rule) |
+|---|---|---|
+| Mill Road | Vessa | the door of a windmill whose sails are moth wings |
+| The Reed Marsh | Hob Mire | a well-house sunk to its roof, steps going down into green water |
+| The Ashlands | Maudie Cinder | a kiln as large as a house, split open and glowing |
+| The Huntsman's Mere | Corve | a landing stage with a boat, two antler posts |
+| The Sunken Chapel | Saint Aldous | a chapel door half under the earth, a bell above it |
+| The Webwood | Mother Silk | a hollow tree wrapped in web, the opening like a tunnel |
+| Stormcrow's Perch | Skarn | a stair cut into a crag, feathers on ropes |
+| The Rustfield | The Rust Knight | a broken fortress gate, spears leaning on it |
+| The Thornwood | Brakka | an arch of living thorns, dark behind it |
+| Echo Quarry | The Twin | two stone faces, the way in between them |
+| The Rootwood | Gorm | a cave between the roots of a giant tree |
+| Oruun's Shore | Oruun | the edge of a lake that stands upright like a mirror |
+
+### For both
+
+- True pixels, transparent (not the paintings), light from the top left, no baked glow, no ground shadow, no text in any picture.
+- **The first glimpse (ChatGPT's G-6):** a tall piece must read by its outline at 12 and at 18 tiles across. Nothing busy directly behind a boss: he is 128 x 128 on the map.
+- Each land has its own colours; put the main ones into the JSON (`palette`), so that light and weather can follow.
+- No demigod and no Oruun in the paintings. A hint of them is fine.
 
 ## Batch 20, Emberfall, a living settlement
 

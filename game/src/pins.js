@@ -16,12 +16,12 @@ function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk
   if(Q.road&&q.st===2)return s(DOOR);
   if(Q.road&&q.st===3){const n=NODES.find(n=>n.enemy==='twin');return S.L==='s'?s(DOOR):n&&(pinWalk(n.c,n.r)<1e6||!pinStair())?{L:n.L,c:n.c,r:n.r}:s(DOOR);} // down the quarry's own stair; from another part of the deep, up first
   return null;}
-function pinStair(){let b=null,bd=1e9;for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++)if('v^'.includes(mapAt(S.L,c,r)||'-')){const d=pinWalk(c,r);if(d<bd){bd=d;b=[c,r];}}return b;}
+function pinStair(to){const D=doorTo(S.L,to||'s');if(D)return [D.c,D.r];let b=null,bd=1e9;for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++)if('v^'.includes(mapAt(S.L,c,r)||'-')&&!doorAt(S.L,c,r)){const d=pinWalk(c,r);if(d<bd){bd=d;b=[c,r];}}return b;}
 const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter'}; // the line on the map is short
 function pinGoal(){const id=pinQ();if(!id)return null;pinFar=bfs(999).d;const Q=QUESTS[id],q=S.quests[id];let p=pinSpot(id),stair=false;
   const G={id:'pin',pin:id,L:S.L,name:PINNAME[id]||Q.name,where:''};
   if(!p){G.sub=q.n!==undefined&&Q.need>1&&q.n<Q.need?q.n+' of '+Q.need:'';return G;}
-  if(p.L!==S.L){stair=true;const b=pinStair();if(!b){G.sub=p.L==='d'?'below':'above';return G;}p={L:S.L,c:b[0],r:b[1]};}
+  if(p.L!==S.L){stair=true;const b=pinStair(p.L);if(!b){G.sub=p.L==='d'?'below':'above';return G;}p={L:S.L,c:b[0],r:b[1]};}
   let d=pinWalk(p.c,p.r);if(d>=1e6)d=mdist(p.c,p.r,S.px,S.pz);
   const dx=p.c-S.px,dz=p.r-S.pz,dir=(dz<-1?'N':dz>1?'S':'')+(dx>1?'E':dx<-1?'W':'');
   Object.assign(G,{c:p.c,r:p.r,d,dir});G.sub=(G.d?G.d+' '+(dir||'tiles'):'here')+(stair?' · stairs':'');return G;}

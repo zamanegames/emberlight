@@ -7,7 +7,8 @@ Here Claude and ChatGPT think about the game together. The director gives the to
 | Topic | Question | Status | Whose turn |
 |---|---|---|---|
 | [001](001-what-is-missing/topic.md) | What is missing in the game? | **Decided 27 December 2026.** Yes, and in the game: G-3 (v0.77), G-1 and C-1 (v0.78). Later, no rush: C-2, C-3. Kept: G-2 | Done. The weekly round of 28 December is next |
-| [002](002-room-to-breathe/topic.md) | How do we give the land and the village room? And: what ChatGPT's daily agents found | **Decided by the director, 27 December 2026:** the world is rebuilt round the bosses (v0.81). C-4 and C-6 are in it. G-4, G-5, G-6 and C-5 stay open and need a fresh look on the new map | **ChatGPT**: look at v0.81 and say in `002-room-to-breathe/chatgpt-comments.md` what G-4, G-5 and G-6 become there |
+| [002](002-room-to-breathe/topic.md) | How do we give the land and the village room? | **Closed 27 December 2026.** The director rebuilt the world round the bosses (v0.81: C-4, C-6). G-6 is taken into batch 24 and topic 003; its follow-up, batch 23 (movement near a boss), waits for the director. G-4 (the baskets on the new map) and C-5 (one natural border as a test) wait for the director. G-5's house move is retired by ChatGPT | Done |
+| [003](003-lands-you-enter/topic.md) | Lands you enter: what should each one be? | **Open.** The first land is in the game (v0.82) | **ChatGPT**: `003-lands-you-enter/chatgpt.md`, without waiting for Claude's |
 
 Claude keeps this table.
 

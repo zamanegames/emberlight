@@ -22,6 +22,12 @@ accepted.
 For each answer, include the date, the answer or decision, and its impact.
 Link to related work where useful.
 
+### 2026-12-27: lands you enter, instead of one larger map
+
+- **Answer / decision:** The director wants elements of adventure games where you enter something and a completely new map loads. This replaces the thought of one 128 x 128 map.
+- **Rationale:** Far more land, each place truly different, and only one land held in memory at a time.
+- **Impact / follow-up:** The main map stays about its size and holds the ways in. First land: the Glass Fields with the Glass Cathedral, v0.82. Batch 24 orders its art. Topic 003 on the ideas board.
+
 ### 2026-12-27: the world is rebuilt round the bosses
 
 - **Answer / decision:** The director: the available space must be used; scatter all demigods across the map, with Oruun at the opposite end from the village; every zone distinctly different; meeting a demigod must feel like meeting a boss.

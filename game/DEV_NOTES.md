@@ -437,3 +437,12 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - moveSave(d): once for a save without flags.nw. Hero to the inn, monsters in walls or water removed, the new lands' monsters added.
 - The four old boss halls in the Deep are empty for now. Nests stay inside the old valley.
 - Quick test: simulation, fights, views and menus PASS. Places PASS after its two boot steps were moved to the new inn. No full test yet.
+
+## v0.82: lands you enter
+- lands.js (new, after arenas.js): LANDS (layers 'L_...': name, line, rows, off; `hall` = indoors), DOORS (L,c,r, to, at, look), LANDMOBS. A new land = one LANDS entry, its doors ('v' or '^' on the map) and its monsters. `doorTo(a,b)` gives the first door on the way; the goal line, the pin and the test bot use it.
+- New tiles: k tall crystal and X invisible wall (solid), y glass bridge (walkable), space = the drop.
+- px.js: PL is the land whose ground is painted; entering another paints it anew, so memory does not grow with the number of lands. RG() gives the valley's bridges and stairs only on the main map. `surf` is now true in a land too: anything meant only for the main map must ask S.L==='s'.
+- world.js builds no 3D ground for lands; they are flat view only.
+- Looks (landGround, landThing, landLight, landAir, landPaint, landCard) are drawn in code until batch 24 replaces them. game/tools/landgen_glass.py draws the two maps.
+- LANDLOAD (2300 ms): how long the painting stays. enterDoor counts as one turn. Saves: flags.nw 2.
+- Quick test PASS. The full test has not been run on v0.81 or v0.82.
