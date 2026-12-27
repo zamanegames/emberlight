@@ -118,8 +118,8 @@ function policy(){
   if(S.style==='melee'&&c.riposte&&!(c.key==='rust'&&!c.colourwise&&G.colourIn()))return 'guard';
   if(G.prismHits(S.style)&&!G.paneBy())return 'guard'; // v0.33: any caught style in Nhal's cathedral
   // v0.50: the Ranger's pinning shot: while it still has to walk to you and its blow is coming, pin its feet
-  // (monsters and champions only: against a demigod the bot's Ranger pins at the wrong moment, e.g. the Twin's echo; a player can still pin them)
-  if(G.pinOk()&&G.EN[c.key].mob&&!G.canHit('strike')&&!c.veil&&!c.stun&&!G.prismHits(S.style)&&!(c.rooted>0)&&G.needsRange(it.t)&&it.dmg>0&&c.hp>G.pinEst()&&!G.foeCanHit(it.style,c.fx,c.fz)&&G.dist()<=G.foeReach(it.style)+G.foeSpd()){PINN++;return 'pin';}
+  // v0.85: ×2, springs back 3 tiles, next blow double: worth using on anything as soon as it is ready
+  if(G.pinOk()&&!G.canHit('strike')&&!c.veil&&!(S.style==='melee'&&c.riposte)&&!G.prismHits(S.style)&&c.hp>G.strikeEst()){PINN++;return 'pin';}
   // v0.56: the Mage's Spellburst: as soon as it is ready, unless plain casting ends the fight anyway with nobody else near
   if(process.env.NOBURST!=='1'&&G.burstOk()&&!G.canHit('strike')&&!(S.style==='melee'&&c.riposte)&&!G.prismHits(S.style)&&(G.burstHits().length||c.hp>G.strikeEst())){BURSTN++;return 'burst';}
   // v0.40: the Warrior's Heavy: when its next move is small (or it is stunned, held or cannot reach), or it finishes the fight

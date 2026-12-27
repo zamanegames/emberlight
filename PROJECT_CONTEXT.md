@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a talent web, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.84 (27 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.85 (27 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -37,8 +37,9 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus 
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Brief: [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (27 December 2026, v0.84)
+## Current state (27 December 2026, v0.85)
 
+- **v0.85:** the Ranger's Pinning shot is strong now: double damage, a leap of 3 tiles, and the next blow lands double.
 - **v0.83:** Emberfall's square is clear again.
 - **v0.82:** lands you enter. The Glass Fields and the Glass Cathedral are maps of their own (`game/src/lands.js`); the other lands follow the same way.
 - **v0.81:** the new world. Every demigod has a land of its own, Emberfall is in the south-west, Oruun in the far north-east (`game/src/mapdata.js`, `game/src/bosses.js`).

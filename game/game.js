@@ -1576,9 +1576,9 @@ const potBonus=()=>{let n=0;if(S.gear)for(const k of Object.values(S.gear))if(k&
 /* v0.23 (weekly review 1, cleanup 5, step 1): four damage bonuses on screen, each with its own tag and sound: high ground, combo, charge and the Opening.
    An Opening (+50%) has three ways in: your first strike with a first-blow talent, a blow out of dust or a Shadowstep, or a Deadeye shot from 4+ tiles.
    For now two ways in on the same blow still multiply (the numbers are v0.22's); step 2 folds them once the pure Ranger is retuned. */
-const OPEN=1.5,DEADEYE=1.5,openMult=st=>{const c=S.c;if(!c||!opening(st))return 1;return OPEN;}; /* v0.24 (review 1, cleanup 5, step 2): ONE Opening, +50%. Its ways in (a first-blow talent, a blow out of dust or a Shadowstep) never stack. Deadeye is a keystone rule of its own, like Unbroken's rally: shots from 4+ tiles land +50% more */
-const opening=st=>{const c=S.c;if(!c)return '';if(c.ambush)return 'dust';if(st&&!c.struck&&(S.tal||[]).some(k=>TALENT[k].first===st))return 'first';if(st&&!c.struck&&wmarkOf(S.wield[st])==='banked')return 'banked';if(st==='ranged'&&c.aim>0)return 'aim';return '';} /* v0.27 (review 2 cleanup 1): a Banked mark is one more way into the one Opening */;
-const OPENWHY={dust:'out of the dust',first:'your first blow',banked:'the coal in the haft wakes',range:'from range',aim:'you took aim'}; // v0.32: the Ranger's Aim is one more way into the one Opening
+const OPEN=1.5,DEADEYE=1.5,openMult=st=>{const c=S.c;if(!c||!opening(st))return 1;return c.prey>0?PIN.prey:OPEN;}; /* v0.24 (review 1, cleanup 5, step 2): ONE Opening, +50%. Its ways in (a first-blow talent, a blow out of dust or a Shadowstep) never stack. Deadeye is a keystone rule of its own, like Unbroken's rally: shots from 4+ tiles land +50% more */
+const opening=st=>{const c=S.c;if(!c)return '';if(c.prey>0)return 'prey';if(c.ambush)return 'dust';if(st&&!c.struck&&(S.tal||[]).some(k=>TALENT[k].first===st))return 'first';if(st&&!c.struck&&wmarkOf(S.wield[st])==='banked')return 'banked';if(st==='ranged'&&c.aim>0)return 'aim';return '';} /* v0.27 (review 2 cleanup 1): a Banked mark is one more way into the one Opening */;
+const OPENWHY={dust:'out of the dust',first:'your first blow',banked:'the coal in the haft wakes',range:'from range',aim:'you took aim',prey:'it is pinned'}; // v0.32: the Ranger's Aim is one more way into the one Opening
 /* v0.32 (answer 64): each class uses its Guard in its own way. Warrior: Stand fast (guard up close with the axe: a melee blow that lands is answered).
    Ranger: Aim (guard with the bow out of arm's reach: the next shot is an Opening, instead of the +4). Mage: hears the dream (sees the move after next). */
 const guardWay=()=>{const c=S.c;if(!c)return '';if(S.cls==='warrior'&&S.style==='melee'&&S.wield.melee)return 'stand';if(S.cls==='ranger'&&S.style==='ranged'&&S.wield.ranged&&dist()>1)return 'aim';return '';}; // v0.34 (answer 76): Aim is the Ranger's alone; the Huntsman's set only makes it stronger
@@ -2345,7 +2345,7 @@ const strikeType=w=>{const b=fbody();let ty=wtype(w,b);const alt=w.style==='mele
 const comboEff=st=>{const k=comboKey(st);return k?TALENT[k].eff:null;};
 const webMult=st=>{const c=S.c;return (st==='melee'&&hasT('g3')&&(c.slow>0||c.snared>0||c.rooted>0)?1.5:1)*(c.sigil?(st==='magic'?1.3:st==='ranged'?1.2:1):1);};
 const strikeBase=()=>{const c=S.c,w=weapon(),pc=comboEff(w.style)==='pierce';return Math.max(1,S.atk+w.pow+wmAtk(w)+styleBonus(w.style)+nightRing(w.style)+(c.poise?4:0)+(c.shardB||0)+(c.forge&&w.style==='melee'?4:0)-((pc?0:c.def)+(w.pierce||w.breaker||pc||deadeye()?0:c.brace)));};
-const strikeEst=()=>{const c=S.c,w=weapon();return Math.max(1,Math.round((strikeBase()+1)*mult(w.style,strikeType(w))*(c.charge?1.5:1)*(opening(w.style)?openMult(w.style):1)*comboMult(w.style)*capMult(w.style)*webMult(w.style)))+(c.snared>0?3:0)+(c.burn>0&&setOn('lamp')?2:0);};
+const strikeEst=()=>{const c=S.c,w=weapon();return Math.max(1,Math.round((strikeBase()+1)*mult(w.style,strikeType(w))*crackM(w.style,strikeType(w))*(c.charge?1.5:1)*(opening(w.style)?openMult(w.style):1)*comboMult(w.style)*capMult(w.style)*webMult(w.style)))+(c.snared>0?3:0)+(c.burn>0&&setOn('lamp')?2:0);};
 const capMult=st=>(st==='melee'&&S.c&&S.c.rally?2:1)*(st==='ranged'&&deadeye()?DEADEYE:1); /* v0.24: the two keystone rules: Unbroken's rally, Deadeye's range */ // v0.17: Unbroken's rally (a keystone rule of the web). v0.23: Deadeye is an Opening now
 const bellDmg=()=>Math.max(1,Math.round((S.atk*2+8)*pot()*bodyMult('crush',fbody())));
 const tideDmg=()=>Math.max(1,Math.round(((S.atk+4)*pot()-(S.c.def+S.c.brace))*mult('magic','water')));
@@ -2374,7 +2374,7 @@ function strikeFoe(d,msg,o){
   {const hs=o.magic?'magic':o.touch?'melee':o.ranged&&!o.sure?'ranged':''; // v0.33: what style this blow is, for her prism
    if(prismHits(hs)){const pn=paneBy();
     if(pn){pn.k='pane0';o.tag=o.tag||'glass';c.log.push('<span class="gold">The pane beside you catches the light</span> and bursts. Your blow goes through.');fx('shatter','hero',[pn.c,pn.r]);fxT+=260;}
-    else{S.hp-=d;c.log.push('The glass throws it back at you for '+d+'.');if(prismReads())fx('mark','foe','mirror');fx('hit','hero',d);return;}}}
+    else{d=Math.max(1,Math.round(d/(c.xtra||1)));/* v0.85: a mirror gives back an ordinary shot, never the pin's or the prey's doubling */S.hp-=d;c.log.push('The glass throws it back at you for '+d+'.');if(prismReads())fx('mark','foe','mirror');fx('hit','hero',d);return;}}}
   if(c.veil&&!o.sure&&lampLit()){c.veil=false;c.log.push('<span class="gold">Lamplight burns her dust away. Your blow finds her.</span>');o.tag=o.tag||'lamplight';}
   c.veilMiss=false;
   if(c.veil&&!o.sure){c.veil=false;c.veilMiss=true;c.log.push('Your blow passes through a cloud of wing-dust.');fx('miss','foe');}
@@ -2383,7 +2383,7 @@ function strikeFoe(d,msg,o){
     if(c.ambush){c.ambush=false;if(!o.opened){d=Math.round(d*OPEN);c.log.push('<span class="gold">Opening: +50%</span>, out of the dust.');tag='opening';}} // v0.23: a skill can spend the Opening too
     if(c.snared>0)d+=3;
     if(c.burn>0&&setOn('lamp'))d+=2;
-    c.hp=Math.max(0,c.hp-d);c.lastBlow=(c.lastBlow||0)+d;c.log.push(msg.replace('#',d));fx(o.fx||'hit','foe',d);if(tag)FXQ[FXQ.length-1].tag=tag;
+    c.hp=Math.max(0,c.hp-d);c.lastBlow=(c.lastBlow||0)+d/(c.xtra||1);c.log.push(msg.replace('#',d));fx(o.fx||'hit','foe',d);if(tag)FXQ[FXQ.length-1].tag=tag;
     if(c.shell>0&&c.hp>0){c.shell--;c.def--;c.log.push(c.shell?'A plate cracks off its shell: '+c.shell+' left.':'The last plate falls. Its shell is gone.');fxT+=320;fx('crack','foe',c.shell);}
   }
   if(c.briar>0&&o.touch){S.hp-=c.thorn;c.log.push('The thorns tear you for '+c.thorn+'.');fx('hit','hero',c.thorn);}
@@ -2424,7 +2424,7 @@ function playerAct(a,v){
     strikeFoe(bellDmg(),'The bell falls for #.',{sure:true,ranged:true});
     if(c.snared>0&&c.hp>0){c.stun=true;c.log.push('Snared, it cannot get clear. It is stunned.');fx('stun','foe');}
     if(c.hp<=0)return win();fxT+=420;}
-  if(a==='strike'){const w=weapon(),ty=strikeType(w),m=mult(w.style,ty),braced=c.brace>0,ce=comboEff(w.style),wm=webMult(w.style),bs=w.style==='melee'&&wm>1,sg=w.style!=='melee'&&c.sigil,sb=w.style==='ranged'&&hasT('s4')&&ty!==wtype(w,fbody()),fg=w.style==='melee'&&c.forge;
+  if(a==='strike'){const w=weapon(),ty=strikeType(w),m=mult(w.style,ty)*crackM(w.style,ty),braced=c.brace>0,ce=comboEff(w.style),wm=webMult(w.style),bs=w.style==='melee'&&wm>1,sg=w.style!=='melee'&&c.sigil,sb=w.style==='ranged'&&hasT('s4')&&ty!==wtype(w,fbody()),fg=w.style==='melee'&&c.forge;
     if(c.hv)heavyUp();if(c.pn)pinUp();if(c.bt)burstUp();fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
     { // v0.26: a reed bed on Corve's isle hides you once, either way round: his shot loses you, or you shoot out of it and he never saw you coming
       const rb=c.key==='corve'?reedsIn():null;
@@ -2438,7 +2438,7 @@ function playerAct(a,v){
       learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));c.burstD=d;const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
       if(fg){c.forge=false;const h=Math.min(2,S.maxHp-S.hp);S.hp+=h;}
       const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(cm>1?' <span class="gold">'+(comboKey(w.style)?TALENT[comboKey(w.style)].name:'Lamplighter')+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
-      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.poise=false;heavyAfter();pinAfter();burstAfter();
+      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}if(op==='prey')c.prey=0;c.xtra=(c.pn?PIN.mult:1)*(op==='prey'?PIN.prey:1);strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.xtra=1;c.poise=false;heavyAfter();pinAfter();burstAfter();
       if(w.snare&&c.hp>0)c.snared=Math.max(c.snared,2);
       if(!c.veilMiss&&c.hp>0){wpnRule(w,braced);if(c.waim)wardAim();}c.waim=0; // v0.39: the warden's bow-ring
       if(!c.veilMiss&&c.hp>0&&ty==='fire')burnHedge();
@@ -2567,7 +2567,7 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
 function endTurn(){
   const c=S.c;
   godTurn(); // v0.61 (oruun.js)
-  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;c.i++;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
+  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;if(c.prey>0)c.prey--;c.i++;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
@@ -3120,7 +3120,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.84.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.85.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4233,22 +4233,29 @@ function heavyBtn(){const c=S.c;if(!c||S.cls!==HEAVY.cls||!S.wield[S.style])retu
 
 /* ---------- v0.50 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Ranger: PINNING SHOT ----------
    The Ranger's way is distance: Aim, Deadeye from 4 tiles, stepping back. Its special keeps that distance: a shot (or a hooked cut, or a
-   binding bolt, with whatever weapon is in hand) at its feet. A short draw (a green "pin…" tag and a creak of the string), then a lighter
-   blow at ×0.8 in that weapon's damage type, and the foe is PINNED: it cannot take a single step on its next move. If it can already reach
+   binding bolt, with whatever weapon is in hand) at its feet. A short draw (a green "pin…" tag and a creak of the string), then a
+   blow (×0.8 until v0.84) in that weapon's damage type, and the foe is PINNED: it cannot take a single step on its next move. If it can already reach
    you it still swings, so the skill is in the timing: pin it while it still has to walk to you, then step back or shoot again.
    An Opening (Aim, Deadeye) adds to it as to any shot. Ready again 3 turns later. No new bar; the "Pinned" chip and the arrow in the
    ground show it in every view. */
-const PIN={cls:'ranger',cd:3,mult:.8};
+/* v0.85 (the director, 27 Dec, 13:08): the Ranger's special was the weakest of the three. Now ×2 (was ×0.8); you spring back up to 3 tiles, so a
+   pinned foe cannot reach you; your next blow on pinned prey is an Opening worth +100% instead of +50% (never on top of another Opening); and an
+   arrow that pins finds the crack in stone (no halving). One button, the Ranger's alone. */
+const PIN={cls:'ranger',cd:3,mult:2,leap:3,prey:2};
+const crackM=(st,ty)=>S.c&&S.c.pn&&st==='ranged'&&ty==='arrow'&&fbody()==='stone'?1/bodyMult(ty,'stone'):1;
+/* where the leap ends: the free tile, at most PIN.leap steps away, that is furthest from the foe but still in range of the bow or rod in hand; ground with something on it is left alone */
+function leapTo(){const c=S.c,far=S.style==='melee'?99:RANGE[S.style][1];let b=null,bd=dist();const q=[[c.hx,c.hz,0]],was={[kAt(c.hx,c.hz)]:1};while(q.length){const [x,y,n]=q.shift(),d=mdist(x,y,c.fx,c.fz);if(n&&d>bd&&d<=far&&!featAt(x,y)){bd=d;b=[x,y];}if(n<PIN.leap)for(const [i,j] of DIRS4){const X=x+i,Y=y+j,k=kAt(X,Y);if(was[k]||X===c.fx&&Y===c.fz||!inArena(X,Y))continue;was[k]=1;q.push([X,Y,n+1]);}}return b;}
 const pinOk=()=>{const c=S.c;return !!c&&S.cls===PIN.cls&&!(c.cd.pin>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
-const pinEst=()=>Math.max(1,Math.round(strikeEst()*PIN.mult));
+const pinEst=()=>{const c=S.c,o=c.pn;c.pn=1;const e=Math.max(1,Math.round(strikeEst()*PIN.mult));c.pn=o;return e;};
 function pinUp(){const c=S.c;c.cd.pin=PIN.cd+1-(ksOn('fletch')?1:0);fx('mark','hero','pinup');fxT+=300;}
 function pinAfter(){const c=S.c;if(!c||!c.pn)return;c.pn=0;
   if(c.veilMiss||c.hp<=0)return;const two=ksOn('line');c.rooted=Math.max(c.rooted||0,two?2:1);c.pinF=1;c.hunt=0;fxT+=220;fx('mark','foe','pinned');
-  c.log.push('<span class="gold">Pinned:</span> it cannot take a step on its next '+(two?'two moves.':'move.'));}
+  c.log.push('<span class="gold">Pinned:</span> it cannot take a step on its next '+(two?'two moves.':'move.'));
+  c.prey=two?3:2;const to=leapTo();if(to){fxT+=160;c.hx=to[0];c.hz=to[1];fx('hmove','hero',to);fxT+=300;c.log.push('You spring back out of its reach. <span class="gold">It is prey now:</span> your next blow lands double.');}else c.log.push('<span class="gold">It is prey now:</span> your next blow lands double.');}
 /* art slot icon/i_pin (32x32 or 64x64): the button shows the old snare drawing until it is in the art list */
 function pinBtn(){const c=S.c;if(!c||S.cls!==PIN.cls||!S.wield[S.style])return '';const cd=c.cd.pin>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,w=weapon();
   const t=w.style==='ranged'?'Pinning shot':w.style==='magic'?'Binding bolt':'Hamstring';
-  return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins it '+(ksOn('line')?2:1)+' turn'+(ksOn('line')?'s':''),'k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
+  return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins'+(ksOn('line')?' 2 turns':'')+', you leap back','k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
 /* ---------- v0.56 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Mage: SPELLBURST ----------
    The Mage's special is an area spell: the blow lands at ×1.25 in the held weapon's damage type and bursts, so every other foe within
    BURST.r tiles of the target takes BURST.share of it. A brood-mate it catches keeps the wound: called in, stepping in front or met later,

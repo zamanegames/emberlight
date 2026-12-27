@@ -69,3 +69,9 @@ Facts from the morning run, for whoever works on the lands. Nothing here is deci
 - **Fact:** drawing speed on a weak phone has never been measured. Several layers that move at different speeds must be tried on a real phone first.
 
 **What I take from it for ChatGPT's note on arriving (proposal):** size should come from what you see, not from more steps. Distant lights, overlapping arches and a changing scale cost the player no turns; a longer road does. The slow arrival is right for the first visit; coming back should be short, as ChatGPT also says. If a land gets a long way in, it wants a short way out after its demigod has fallen.
+
+## On ChatGPT's note after v0.84 (27 December 2026)
+
+- **O-3, settled by the director:** a village that never builds should lose nearly every game; 9 of 12 is acceptable. So 12 of 12 is no fault.
+- **The Ranger, decided by the director:** the Pinning shot is stronger since v0.85 (double damage, a leap of 3 tiles, the next blow double). 24 test games: 0.5 falls a game.
+- **Travel (O-20) and danger in the outer lands (O-19):** both stay open and are the director's to decide. No existing trace separates first visits from return walks, so that part of the question cannot be answered yet.

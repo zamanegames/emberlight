@@ -452,3 +452,10 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - sim.js reads G.VILLAGE for the Nightmare defence and Hild's bounty. Anything in the bot or the tests that names a place must read START, VILLAGE, PEOPLE[k].at, NODES or SECRETS, never numbers: the village moved in v0.81 and the old numbers fail silently.
 - smoke.py: a nest can spread into a land you have not entered: give S.seen[L] a value before teleporting there (throughDoor does it in the game).
 - Length: a normal bot game takes about 640 turns on v0.81 to v0.84 against about 350 on v0.80; the never-build village then meets a Stir of 100 before the last seals (question 26).
+
+## v0.85: the Ranger's pin (the director's numbers, 27 Dec, 13:08)
+- classes.js: PIN {mult 2, leap 3, prey 2}; `leapTo()` finds the free tile up to 3 steps away that is furthest from the foe, within the held weapon's range and with nothing on it; `crackM()` lifts the arrow's halving on stone while c.pn; `pinAfter()` sets c.prey (2, or 3 with the barbed line) and leaps.
+- logic.js: c.prey is one more way into the one Opening (`opening()` returns 'prey', `openMult` 2); it counts down in endTurn and is spent by the next strike. Old fights without c.prey or c.xtra work as before.
+- c.xtra is the doubled part of a blow. What a mirror throws back, and what Nhal answers through c.lastBlow, is divided by it. A new special that multiplies a blow should set it too.
+- Nhal's warning still names a plain estimate (it ignores Deadeye and weak spots), so her answer can be higher than the panel says. Older than v0.85.
+- sim.js: the bot pins any foe as soon as it can. Its route search can take many seconds in some fights (old); a game step itself never took more than 20 ms.

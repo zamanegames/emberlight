@@ -2,6 +2,13 @@
 
 **27 December 2026, 09:00 · game v0.84** · daily run · built on v0.83 (live `1798342822-550c`, GitHub `c460d2e`)
 
+## Added by the Game Master, 27 December, afternoon: v0.85
+- **Decided:** a village that never builds should lose nearly every game; 9 of 12 is acceptable. Settles O-3.
+- **Decided and built:** the Ranger's Pinning shot: ×2 (was ×0.8), a leap back of up to 3 tiles, the next blow on the pinned foe +100%, no stone resistance for the pinning arrow. Ranger only.
+- **Fact:** 24 of 24 Ranger games won, 0.5 falls a game; quick check PASS. No full test on v0.85 yet: one is due at the next daily run.
+- **Fact:** mirrors give back only an ordinary shot's worth of a pin. See O-21.
+- **Observation:** at level 14 a pin with the sling and Deadeye took half of Nhal's health (186 to 194 of 381). Watch whether bosses fall too fast.
+
 ## Done since the last run
 - **Fact:** the first full test of the new world (v0.81 to v0.83), run on v0.83. Settles O-14.
 - **Fact:** v0.84 plays as v0.83. Only the test bot and the browser tests changed (agreed list, job 1).
@@ -32,4 +39,4 @@
 3. Something worth spending gold on once gear is bought.
 
 ## Waiting for the director
-Question 26 (the longer game and the village that never builds) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 002.
+Question 26 (the longer game) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 002.

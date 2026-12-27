@@ -306,3 +306,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** v0.84. 24 of 24 games won, 0.7 falls, nothing broken in the game. A game now takes about twice as long.
 - **Questions / blockers:** a village that never builds loses every test game (question 26, with the director).
 - **Next:** one trick per monster per fight. Topic 002 goes on with the art department.
+
+## 2026-12-27, afternoon
+
+- **Focus / task:** the director's numbers for the Ranger's Pinning shot.
+- **Progress / outcome:** v0.85. Quick test PASS; 24 of 24 Ranger games won, 0.5 falls a game. Question 26 settled in part: a village that never builds should lose nearly every game (9 of 12 is acceptable).
+- **Questions / blockers:** the length of the game (question 26) is still open.
+- **Next:** the daily run does one full test of v0.85. ChatGPT's review picture for topic 002.
