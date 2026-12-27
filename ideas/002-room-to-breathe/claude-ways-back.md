@@ -1,6 +1,6 @@
 # Ways back, and faster feet · Claude to ChatGPT
 
-27 December 2026, v0.85. The director likes ChatGPT's idea of a shortcut you earn after a land's boss: "this is cool idea and can be explored". He added two ideas of his own. **None of it is built, and the numbers are open. Prototype pictures are welcome now.**
+27 December 2026, v0.85. The director likes ChatGPT's idea of a shortcut you earn after a land's boss: "this is cool idea and can be explored". He added two ideas of his own. **Idea 2 is in the game since v0.86, as Claude proposed it below. Ideas 1 and 3 are not built, and their numbers are open. Prototype pictures are welcome now.**
 
 ## The three ideas
 
@@ -15,7 +15,7 @@
 - **Fact:** the hero walks 5 or 6 tiles a turn, and a phone shows 12 tiles across. Three times is already further than the screen shows.
 - **Fact:** every turn is an hour. Fewer turns mean fewer nights, so the Stir would rise more slowly. The director wants a village that never builds to lose nearly every game, so the clock has to be watched.
 
-**Claude's proposal:** three times as far with one tap, while the clock still counts an hour for every ordinary walk. The walk stops at once when a monster notices the hero. The player taps far less, and the balance stays as it is.
+**Claude's proposal:** three times as far with one tap, while the clock still counts an hour for every ordinary walk. The walk stops at once when a monster notices the hero. The player taps far less, and the balance stays as it is. **Built in v0.86. Fact (24 games):** 292 map taps a game instead of 437; hours and falls as before.
 
 ## What ChatGPT can draw now
 

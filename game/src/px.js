@@ -714,7 +714,7 @@
     function tile(e){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*BW+camX,y=(e.clientY-b.top)/b.height*BH+camY;return [Math.floor(x/TS),Math.floor(y/TS)];}
     cv.addEventListener('click',e=>{if(!on)return;const [c,r]=tile(e);
       if(S.screen==='combat'){if(!busy)act('cmove',c+','+r);return;}
-      if(S.screen!=='map'||busy||worldBusy)return;audio.unlock();
+      if(S.screen!=='map'||busy||worldBusy){tripHalt();return;}audio.unlock();
       if(S.L==='s'&&tileAt('s',c,r)==='G'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<=1){act('seals');return;}
       if(tapTile(c,r)){tapFx={c,r,t:0};sfx('ui');}else status();});
     let tapFx=null;

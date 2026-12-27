@@ -568,7 +568,7 @@ function buildWorld(){
     }
     if(!S.c)stage.visible=false;
     if(S.screen!=='map'||worldBusy||S.px===undefined){ov.visible=false;return;}
-    const L=S.L,reach=reachable(),threat=new Set();
+    const L=S.L,reach=reachable(),far=farReach(),threat=new Set();
     S.mobs.forEach(m=>{if(!m.alive||m.L!==L)return;const e=EN[m.k],dist=Math.abs(m.c-S.px)+Math.abs(m.r-S.pz);if(dist>senseOf(e)+1)return; // v0.13: only what will come for you this turn
       const d={},q=[[m.c,m.r]];d[kAt(m.c,m.r)]=0;threat.add(kAt(m.c,m.r));
       while(q.length){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>=mobSpd(m))continue;for(const [a,b] of DIRS){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!passable(L,cc,rr))continue;d[n]=d[k]+1;threat.add(n);q.push([cc,rr]);}}});
@@ -576,6 +576,7 @@ function buildWorld(){
     const add=(k,cl)=>{const c=kC(k),r=kR(k),y=hgt(L,c,r)*YS+.05,n=pos.length/3,i=.04;pos.push(c+i,y,r+i,c+1-i,y,r+i,c+1-i,y,r+1-i,c+i,y,r+1-i);for(let j=0;j<4;j++)col.push(...cl);idx.push(n,n+3,n+2,n,n+2,n+1);};
     for(const k in reach){if(+k===kAt(S.px,S.pz))continue;add(+k,threat.has(+k)?[1,.5,.35]:[.7,.92,1]);}
     threat.forEach(k=>{if(!(k in reach)&&S.seen[L][k]==='1')add(k,[.62,.2,.17]);});
+    for(const k in far)if(!(k in reach)&&!threat.has(+k)&&S.seen[L][k]==='1')add(+k,[.3,.42,.5]); // v0.86: one tap walks this far (stride.js)
     ovGeo.setAttribute('uv',new THREE.Float32BufferAttribute(ovUV(pos.length/12),2));
     ovGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ovGeo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));ovGeo.setIndex(idx);ovGeo.computeBoundingSphere();ov.visible=true;
   }
@@ -622,7 +623,7 @@ function buildWorld(){
   let tipT=0; // v0.15: first-time tips on the map, one at a time
   function mapTip(){const el=$('tip');if(!el)return;
     if(S.screen!=='map'){el.classList.remove('on');return;}
-    if(el.classList.contains('on')||(typeof walking!=='undefined'&&walking)||worldBusy)return;
+    if(el.classList.contains('on')||(typeof walking!=='undefined'&&walking)||worldBusy||trip)return;
     const t=nextTip('map');if(!t)return;el.innerHTML='<b>Tip</b> '+t.text;el.classList.add('on');sfx('goal');clearTimeout(tipT);tipT=setTimeout(()=>el.classList.remove('on'),9000);
     el.onclick=()=>{el.classList.remove('on');clearTimeout(tipT);};}
   function status(){
@@ -1188,7 +1189,7 @@ function buildWorld(){
   $('gl').addEventListener('click',e=>{
     if(S.screen==='combat'&&!busy){const b=$('gl').getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},cam);
       const hit=ray.intersectObject(LAY[S.L].land)[0];if(hit){const q=hit.point.clone().addScaledVector(ray.ray.direction,.02);act('cmove',Math.floor(q.x)+','+Math.floor(q.z));}return;}
-    if(S.screen!=='map'||busy||worldBusy)return;audio.unlock();
+    if(S.screen!=='map'||busy||worldBusy){tripHalt();return;}audio.unlock();
     const b=$('gl').getBoundingClientRect();
     ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},cam);
     const mh=ray.intersectObjects(mobs.filter(m=>m.visible))[0];
@@ -1208,7 +1209,7 @@ function buildWorld(){
 }
 document.addEventListener('keydown',e=>{
   const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
-  if(!d||S.screen!=='map'||busy||worldBusy)return;e.preventDefault();tapTile(S.px+d[0],S.pz+d[1]);
+  if(!d||S.screen!=='map'||busy||worldBusy){tripHalt();return;}e.preventDefault();tapTile(S.px+d[0],S.pz+d[1]);
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;act(b.dataset.a,b.dataset.v);});
 function start(d){if(d&&d.screen&&(d.dream||d.screen==='title'))S=fixSave(d);

@@ -1414,29 +1414,31 @@ function plan(c,r){ // returns {path, charge} for a tap on (c,r)
   return {path:budget(trace(all.prev,k))};
 }
 function planTo(c,r){const all=bfs(999);let b=null;for(const [x,y] of DIRS4){const k=kAt(c+x,r+y);if(k in all.d&&siteAt(S.L,c+x,r+y)===undefined&&(b===null||all.d[k]<all.d[b]))b=k;}return b===null?null:{path:budget(trace(all.prev,b))};} // v0.27: up to someone, not onto them
-function tapTile(c,r){
-  if(S.screen!=='map'||worldBusy||busy||walking)return false;
+function tapTile(c,r,on){ // on: the trip this walk belongs to (stride.js)
+  if(S.screen!=='map'||worldBusy||busy||walking){tripHalt();return false;}
+  if(!on)trip=null;
   const L=S.L,mi=mobAt(L,c,r),pid=mi<0?personAt(L,c,r):'';
   const plk=mi<0&&!pid?placeTap(L,c,r):'';if(plk&&near1(c,r)){openPlace(plk);render();return true;} // v0.69: touch the thing itself (places.js)
   if(pid&&mdist(c,r,S.px,S.pz)<=1){talkTo(pid);render();return true;} // v0.27: walk up to someone and talk
   if(c===S.px&&r===S.pz){if(siteAt(L,c,r)===0){enter(0);render();return true;}if('v^'.includes(tileAt(L,c,r))&&step(c,r,true))return true;return false;} // v0.25: tap the stairs you stand on to take them (the bot stood on them for ever) // v0.21: tap Emberfall while you stand on it to go in (the bot got stuck here too)
   if(L==='s'&&c===DOOR[0]&&r===DOOR[1]&&mdist(c,r,S.px,S.pz)===1&&openSlab())return true;
-  const p=pid||plk?planTo(c,r):plan(c,r),fin=()=>{if(plk&&near1(c,r)){openPlace(plk);render();}else if(pid&&mdist(c,r,S.px,S.pz)===1){S.pendingWorld=true;talkTo(pid);render();}else finishMove(p.charge);};
+  const p=pid||plk?planTo(c,r):plan(c,r),fin=()=>{if(plk&&near1(c,r)){trip=null;openPlace(plk);render();}else if(pid&&mdist(c,r,S.px,S.pz)===1){trip=null;S.pendingWorld=true;talkTo(pid);render();}else{if(trip)trip.go=true;finishMove(p.charge);}};
   if(!p){const why=gateWhy(L,c,r);S.msg=why||'You cannot get there from here.';if(world)world.status();return false;}
   if(!p.path.length&&p.charge===undefined)return false;
+  if(on){if(p.charge!==undefined)return false;p.path=tripSafe(p.path);if(!p.path.length)return false;}else if(p.charge===undefined)tripStart(c,r);
   if(mi>=0&&p.charge===undefined){const m=S.mobs[mi],e=EN[m.k],T=tempOf(m);S.msg=mobName(m)+': moves '+mobSpd(m)+', hunts within '+senseOf(e)+'. Too far to charge this turn.'+(T?' '+T.line.split(': ')[1].split('.')[0]+'.':'');}
   else S.msg='';
   clearInterval(walk);
   const path=p.path.slice();
   if(!path.length){fin();return true;}
-  if(window.NOFX){while(path.length){const n=path.shift();if(step(n[0],n[1],!path.length))return true;}fin();return true;}
+  if(window.NOFX){while(path.length){const n=path.shift();if(step(n[0],n[1],!path.length)){trip=null;return true;}}fin();return true;}
   walking=true;
   walk=setInterval(()=>{
-    if(S.screen!=='map'){clearInterval(walk);walking=false;return;}
+    if(S.screen!=='map'){clearInterval(walk);walking=false;trip=null;return;}
     const n=path.shift();
-    if(step(n[0],n[1],!path.length)){clearInterval(walk);walking=false;return;}
+    if(step(n[0],n[1],!path.length)){clearInterval(walk);walking=false;trip=null;return;}
     if(!path.length){clearInterval(walk);walking=false;fin();}
-  },110);
+  },on?80:110);
   return true;
 }
 const senseOf=e=>Math.max(1,e.sense+(night()?2:0)-(worn('huntcloak')?2:0)-(S.tal||[]).reduce((n,k)=>n+(TALENT[k].quiet||0),0));
@@ -1568,9 +1570,9 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   const done=()=>{
     worldBusy=false;
     const atk=moves.find(mv=>{const m=S.mobs[mv.i];return mv.hunt&&m.alive&&m.L===S.L&&Math.abs(m.c-S.px)+Math.abs(m.r-S.pz)===1;});
-    if(atk){const m=S.mobs[atk.i];S.prev=[S.px,S.pz];startFight(m.k,-1,atk.i,'foe');render();return;}
-    if(S.stir>=100){render();return;}
-    save();if(world)world.sync();else render();
+    if(atk){trip=null;const m=S.mobs[atk.i];S.prev=[S.px,S.pz];startFight(m.k,-1,atk.i,'foe');render();return;}
+    if(S.stir>=100){trip=null;render();return;}
+    save();if(world)world.sync();else render();tripOn();
   };
   if(!maxLen||window.NOFX){moves.forEach(mv=>{const p=mv.path[mv.path.length-1];if(p){S.mobs[mv.i].c=p[0];S.mobs[mv.i].r=p[1];}});done();return;}
   worldBusy=true;let s=0;
@@ -1613,7 +1615,7 @@ function act(a,v){
       if(S.hp<=0){FXQ=[];defeat();render();return;}}
     render();return;}
   if(a==='bag'){if(S.screen==='combat'&&S.c){S.c.bag=!S.c.bag;sfx('ui');render();}return;}
-  if(a==='wait'){if(S.screen==='map'&&!walk_active()){sfx('ui');if(placeWait()){render();return;}worldTurn(dreamBite());}return;}
+  if(a==='wait'){trip=null;if(S.screen==='map'&&!walk_active()){sfx('ui');if(placeWait()){render();return;}worldTurn(dreamBite());}return;}
   if(!was)sfx('ui');
   if(S.screen==='create'&&typeof document!=='undefined'){const i=document.getElementById('hname');if(i&&typeof i.value==='string')S.name=i.value.replace(/[<>&"]/g,'').trim().slice(0,14);}
   if(a==='new'){S=fresh();reveal();S.screen='create';}
@@ -1621,7 +1623,7 @@ function act(a,v){
   else if(a==='looksok'){if(S.screen!=='create')return;S.screen='path';}
   else if(a==='diff'){if(!['create','path'].includes(S.screen)||!DIFF[v])return;S.diff=v;sfx(v==='nightmare'?'tell':'ui');}
   else if(a==='pick'){if(!['create','path'].includes(S.screen)||!CLASS[v])return;pickClass(v);sfx('lvlup');notice('Emberlight',(S.name?'<span class="gold">'+S.name+', '+CLASS[v].name.toLowerCase()+' of Emberfall.</span> ':'')+'Gods sleep in this country. Their children do not. Twelve demigods keep the twelve seals on the Gate below the lake where Oruun lies. Break all twelve and you can face him.<br><br><span class="stir">He is already reaching for the valley.</span> The bar at the top is <b>the Stir</b>: how close the Nightmare is to waking him. It rises every night, and every seal you break makes it surge. Nightmares climb out of his dream and march on Emberfall. Emberfall pushes the Stir back every dawn, and the stronger the village, the harder it pushes. <b>At 100, Emberfall falls asleep for good.</b> Light the old Emberlights, and bring home what you take from the demigods: the village grows on it.','intro2');}
-  else if(a==='intro2'){notice('How a turn works','<span class="gold">Each turn you walk up to '+S.move+' tiles. Then the world takes its turn:</span> an hour passes, and every monster moves too. Monsters that reach you charge. Charge them first and you strike harder.<br><br>You carry one weapon, the '+WPN[S.wield[S.style]].name.toLowerCase()+'. Beat three monsters and someone in Emberfall will lend you a second. <span class="gold">Melee beats ranged, ranged beats magic, magic beats melee.</span> Watch what a thing is made of.<br><br>Some places are shut until you hold the right gift. Some of the valley is underground. The notice board in Emberfall has work, and the crowned champions of each brood wait in the far corners for when you are stronger.'+(myQuest()?'<br><br><span class="gold">Before you go:</span> '+QUESTS[myQuest()].giver+' has asked you for something. It is the first job in your Journal.':''),'map');}
+  else if(a==='intro2'){notice('How a turn works','<span class="gold">Each turn you walk up to '+S.move+' tiles. Then the world takes its turn:</span> an hour passes, and every monster moves too. Tap further away and you walk on for up to '+STRIDE+' turns, until something is near. Tap again to stop. Monsters that reach you charge. Charge them first and you strike harder.<br><br>You carry one weapon, the '+WPN[S.wield[S.style]].name.toLowerCase()+'. Beat three monsters and someone in Emberfall will lend you a second. <span class="gold">Melee beats ranged, ranged beats magic, magic beats melee.</span> Watch what a thing is made of.<br><br>Some places are shut until you hold the right gift. Some of the valley is underground. The notice board in Emberfall has work, and the crowned champions of each brood wait in the far corners for when you are stronger.'+(myQuest()?'<br><br><span class="gold">Before you go:</span> '+QUESTS[myQuest()].giver+' has asked you for something. It is the first job in your Journal.':''),'map');}
   else if(a==='continue'){try{const d=loadSave();if(d&&d.screen&&d.dream)S=fixSave(d);}catch(e){}}
   else if(a==='choose'){
     const ev=EVENTS[S.ev.key],o=ev.opts[+v],txt=o.run();
@@ -1817,7 +1819,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.85.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.86.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

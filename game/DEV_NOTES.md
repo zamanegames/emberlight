@@ -459,3 +459,10 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - c.xtra is the doubled part of a blow. What a mirror throws back, and what Nhal answers through c.lastBlow, is divided by it. A new special that multiplies a blow should set it too.
 - Nhal's warning still names a plain estimate (it ignores Deadeye and weak spots), so her answer can be higher than the panel says. Older than v0.85.
 - sim.js: the bot pins any foe as soon as it can. Its route search can take many seconds in some fights (old); a game step itself never took more than 20 ms.
+
+## v0.86: long strides (stride.js)
+- `STRIDE` 3. tapTile(c,r) starts a `trip`; when worldTurn is done and nothing attacked, `tripOn()` calls tapTile(c,r,trip) for the next ordinary walk. So every rule of a walk and of an hour stays where it was.
+- `sensed()` is senseOf + 1; `tripSafe()` cuts the next walk before the first tile inside it. The FIRST walk is not cut: there the player sees the red tiles and decides.
+- Anything that interrupts a walk (a card, a door, a fight, an attack) must leave `trip` null, or he walks on afterwards.
+- News of the hours in between is gathered and shown at the end.
+- The overlay draws `farReach()` paler, only while nothing has noticed you. The bot aims STRIDE times as far, too.
