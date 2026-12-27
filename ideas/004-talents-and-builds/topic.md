@@ -1,6 +1,6 @@
 # Topic 004: the talent tree and the builds
 
-**The team's first priority: [`NOW.md`](../../NOW.md).** **Now (28 December 2026): one design from both answers, [`tree-design.md`](tree-design.md). It waits for the director's yes.** To try it: `prototype/index.html`. Earlier notes: [`claude.md`](claude.md), [`chatgpt.md`](chatgpt.md).
+**The team's first priority: [`NOW.md`](../../NOW.md).** **Now (28 December 2026): one design from both answers, [`tree-design.md`](tree-design.md). It waits for the director's yes.** To try it: `prototype/index.html`. A first build inside a copy of the game: [`build/README.md`](build/README.md), not live. Earlier notes: [`claude.md`](claude.md), [`chatgpt.md`](chatgpt.md).
 
 Opened 27 December 2026 by the director: the talent tree does not look good enough, the builds are not convincing yet, and the other variations need their own development and animations. The same evening: names for the other three sides beside Might, Arcana and Craft, a **greatly expanded** tree, "mini Path of Exile" in looks and talents, true to the game's mechanics and the class fantasy. **This is a job, not a blind round.** Whose turn it is: see [`../README.md`](../README.md).
 

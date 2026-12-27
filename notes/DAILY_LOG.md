@@ -327,3 +327,7 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **One page for everybody:** `NOW.md`. All small things put aside; topic 004 goes into a shared round; new texts for all four scheduled agents.
 - **v0.89:** weapon wear-in, the Lamplighter's set and talents out; list of everything that was added without being asked for: `notes/ADDITIONS.md`.
 - **Topic 004:** Claude's and ChatGPT's answers joined into one design with a new prototype (150 talents, four wheels a side, the great choice at 12 to 14 points). Waits for the director; the game is unchanged.
+
+## 28 December 2026
+
+- **Topic 004:** the new tree works inside a copy of the game with three new moves (`ideas/004-talents-and-builds/build/`). Not live; the director looks at it first.

@@ -1,0 +1,4 @@
+/* ---------- The great talent tree (topic 004, answers 128 to 130) ----------
+   One wheel, six sides, 150 talents. The data (TSIDE) and the places (TN, a field of 2000 x 2000) come from the design page
+   ideas/004-talents-and-builds/tree.js; mktalents.py joins them with the rules below (talents-rules.js). Do not edit talents.js by hand.
+   TALENT keeps the shape the rest of the game reads: path, size, links, name, desc and the plain bonuses. */
