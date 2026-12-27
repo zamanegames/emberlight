@@ -322,3 +322,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Topic 003, first round:** both sides chose a living reflection first and ringing grass second, blind. Claude supports ChatGPT's G-7 before its own C-10, with two changes. Nothing decided.
 - **Topic 003 parked,** the living reflection turned down. **Topic 004 opened:** the talent tree, seven builds with a move each, their animations.
 - **The Lamplighter is out of the builds** (the director never asked for it): six builds, not seven. He wants to clear out what grew without him; a list goes to him first, nothing is removed yet.
+- **The great talent tree designed** (proposal): 120 talents, six sides with the new names Guile, Wrath and Vigil, a move for each, twelve great talents with a price, a prototype to tap. The village's buildings stay; later each becomes a quest with a crowned champion in the way.

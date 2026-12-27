@@ -1,33 +1,20 @@
 # Topic 004: the talent tree and the builds
 
-Opened 27 December 2026 by the director: the talent tree does not look good enough, the builds are not convincing yet, and the other variations need their own development and animations. **This is a job, not a blind round.** Whose turn it is: see [`../README.md`](../README.md).
+Opened 27 December 2026 by the director: the talent tree does not look good enough, the builds are not convincing yet, and the other variations need their own development and animations. The same evening: names for the other three sides beside Might, Arcana and Craft, a **greatly expanded** tree, "mini Path of Exile" in looks and talents, true to the game's mechanics and the class fantasy. **This is a job, not a blind round.** Whose turn it is: see [`../README.md`](../README.md).
 
-![The tree today: new Warrior, Ranger at level 7, Mage](today.png)
+**The design is here: [`tree-design.md`](tree-design.md).** A version to move and tap: `prototype/index.html`. It is a proposal; the director looks at it first.
 
-## What is wrong today (checked in v0.88)
+![The whole tree](tree-whole.png)
 
-- **Look:** 33 nodes, and 17 of them are empty circles: no picture, no hint. The large ones carry a small star or diamond. It reads as a diagram. The names of the mixed classes sit at the edge, and nothing shows what you could become.
-- **Builds:** 17 of 33 talents only change a number. "Battle hunger", "Opening shot" and "First spark" are the same talent three times; so, nearly, are the three switch talents. **No talent gives you a new move.**
-- **Animations:** the three classes have their own drawings, a woman and a man each. Rogue, Battlemage and Sentinel are only a word: same body, same swing, same effects.
+## Today (v0.88), for comparison
 
-## Claude's proposal for the builds (waits for the director)
+![The tree today](today.png)
 
-**Each of the six builds gets one move of its own.** (The Lamplighter is out: the director never asked for it.) When you take a build's keystone, the special button in a fight turns into that move. No new button. A build is then something you can see.
-
-| Build | From | Its move (first idea) |
-|---|---|---|
-| Warrior | Might | A blow into the ground: it also hits what stands around the foe |
-| Rogue | Might + Craft | Vanish, step behind the foe, stab |
-| Ranger | Craft | A hail of arrows on a small area |
-| Sentinel | Craft + Arcana | Three arrows, each with an element |
-| Mage | Arcana | A storm that stays for two turns |
-| Battlemage | Might + Arcana | A burning cut that flies on in a line |
-
-Talents that repeat each other are replaced by ones that change how you play. Numbers come later, measured so that no build runs away from the others.
+33 talents, 17 of them empty circles that only change a number. No talent gives a new move. Rogue, Battlemage and Sentinel look and fight like the three basic classes. (The Lamplighter build is out: the director never asked for it.)
 
 ## For the art department: two concept pictures, nothing final
 
-1. **The talent screen on a phone** (390 x 800): one picture of a new Lantern Gothic tree. A picture in every node; three roots and three places where they grow together; what you hold glows; it shows at a glance what you are becoming. Nodes at least 44 px, room for one card of text at the bottom, the tab bar stays. No text inside the art.
-2. **The three mixed builds:** Rogue, Battlemage and Sentinel, standing, and in the strongest moment of their move, at the size of today's heroes (`docs/art-technical-spec.md`). They must be told apart from Warrior, Ranger and Mage at first glance.
+1. **The tree as you would paint it,** on a phone (390 x 800), one side close up and the whole wheel. Keep the wheel, the six sides and the three sizes of talent; everything else is free: old wood, brass, roots, light. Lantern Gothic. The prototype shows how it works, not how it must look. A picture in every talent; what you hold glows; small talents at least 44 px to tap when close up. No text inside the art.
+2. **The three mixed builds:** Rogue, Battlemage and Sentinel, standing, and in the strongest moment of their move (Vanish, Flame cut, Three seals), at the size of today's heroes (`docs/art-technical-spec.md`). They must be told apart from Warrior, Ranger and Mage at first glance.
 
-The director reviews both. Then come the sheets, build by build.
+The director reviews both. Then come the sheets: 18 icons for the wheels, 12 for the great talents, and the builds one by one.
