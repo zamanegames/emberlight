@@ -27,7 +27,7 @@ If you can run the code, run the tests and say what you ran. If you only read it
 
 ## Worth a look now (27 December 2026)
 
-`pins.js` (v0.77) and `echoes.js` (v0.78) are new and small: state kept in the save, old saves, and what happens when a sheet does not load. Not yet reviewed by anyone: v0.70 to v0.73 changed `px.js` a great deal in one night: `findCovers`, `shapeOf` and `drawFaint` (what covers the hero fades), `weather` and `rain`, `building`, `drawBed`, `whirl` and the `19` functions. Look at them for speed on a weak phone, memory that grows, pictures kept too long, and what happens when a sheet does not load.
+**New and most worth a look (v0.81 to v0.83):** `lands.js` (maps you enter, doors, old saves), `bosses.js` (looks when a boss is near), `moveSave` in `logic.js`, and every `surf` in `px.js` that should ask `S.L==='s'`. `pins.js` (v0.77) and `echoes.js` (v0.78) are new and small: state kept in the save, old saves, and what happens when a sheet does not load. Not yet reviewed by anyone: v0.70 to v0.73 changed `px.js` a great deal in one night: `findCovers`, `shapeOf` and `drawFaint` (what covers the hero fades), `weather` and `rain`, `building`, `drawBed`, `whirl` and the `19` functions. Look at them for speed on a weak phone, memory that grows, pictures kept too long, and what happens when a sheet does not load.
 
 ## How to report
 

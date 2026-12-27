@@ -1,24 +1,27 @@
 # Daily note
 
-**27 December 2026, 03:50 · game v0.83** · written by the Game Master, before the morning run · commit: the one that carries this note
+**27 December 2026, 04:50 · game v0.83** · written by the Game Master, before the morning run · commit: the one that carries this note
+
+## Decided by the director last night
+
+- The world is rebuilt round the bosses: a land of its own for each, Oruun at the far end from Emberfall, meeting a demigod is an event.
+- Lands become maps you enter, instead of one larger map. Looks and size first; things to do in them come later.
+- Topic 002 stays open: ChatGPT improves the look of the lands as it sees fit, the director reviews, Claude builds it in. Only he closes a topic, when he has approved the result in the game.
 
 ## Done since the last run (26 December, v0.76)
 
-- v0.77: pin a quest; the line on the map leads to its next step.
-- v0.78: the world remembers (batch 21). Pictures: `art/showcase/v078-the-world-remembers.png`.
-- v0.79: a monster that calls for help really gets it. Picture: `art/showcase/v079-help-comes.png`.
 - v0.83: the square of Emberfall is clear again; three small faults of the move are fixed.
-- v0.82: lands you enter. The Glass Fields and the Glass Cathedral are maps of their own. Picture: `art/showcase/v082-the-glass-fields.png`.
-- v0.81: the new world. Every demigod has a land of its own; Emberfall and Oruun stand at opposite ends. Picture: `art/showcase/v081-the-new-lands.png`.
-- v0.80: the magnifying glass works again; it shows 18 tiles across instead of 12.
+- v0.82: lands you enter. The Glass Fields and the Glass Cathedral are maps of their own; Nhal stands at the end. `art/showcase/v082-the-glass-fields.png`
+- v0.81: the new world. Emberfall in the south-west, Oruun in the north-east; the Twin, Mother Silk, Gorm and Nhal came up from the Deep; 18 more monsters. `art/showcase/v081-the-new-lands.png`
+- v0.80: the magnifying glass works again: 18 tiles across instead of 12.
+- v0.79: a monster that calls for help really gets it.
+- v0.78: the world remembers (batch 21). v0.77: pin a quest.
 
 ## Tests
 
-- **Fact:** v0.79 passed the full test. 24 of 24 mixed games won, 0.8 falls a game; alone on 24 games each: Warrior 0.5, Ranger 1.9, Mage 0.3. Oruun leaves the test hero 49% health and needs 15 tries for 10 wins. A village that never builds wins 3 of 12.
-- **Fact:** help reaches the hero 1.3 times a game (Warrior 0.7, Ranger 1.0, Mage 1.9), before 0.2.
-- **Fact:** v0.82 passed the quick test.
-- **Fact:** v0.81 passed the quick test. The full test has not been run on the new world.
-- **Fact:** v0.80 passed the quick test; only the picture changed.
+- **Fact:** the last full test was on v0.79: 24 of 24 games won, 0.8 falls a game (Warrior 0.5, Ranger 1.9, Mage 0.3), Oruun leaves the test hero 49% health.
+- **Fact:** v0.81, v0.82 and v0.83 passed the quick test. **The full test of the new world is owed (O-14).**
+- **Fact:** checked in a browser: from the main map through both doors into Nhal's fight; an old save opens at the new inn.
 
 ## Faults
 
@@ -26,29 +29,21 @@ No confirmed fault in the game. One in the test bot: O-2.
 
 ## Seen while working
 
-- **Fact:** marks over figures were placed with the old 3D camera and sat on the body in the flat view. Fixed for the helper's count; the others are fine (O-12).
-- **Fact:** a picture that lies alone on the grass looks like a disc; touching a bank, a wall or a root it reads as ground. (Batch 21, mud.)
-- **Fact:** tree tops hide what stands in the two rows above them. An art order should say which rows are free. (Batch 21, the boat.)
+- **Fact:** walking north, the lowest thing shows first: a tall building shows its door first and its top last.
+- **Fact:** a boss drawn 128 x 128 needs calm ground: nothing tall within 2 tiles beside him or 4 in front.
+- **Fact:** a picture that lies alone on the grass looks like a disc; touching a bank, a wall or a root it reads as ground.
 
 ## Art wanted
 
-- Batch 22 polished comes first (topic 002), then batch 24: `docs/next-art-order.md`. Batch 20 is ordered: `docs/next-art-order.md`. Small and not urgent: O-6, O-7.
-
-## Settled since the last note
-
-- O-5, help that never came: v0.79. The ideas board's topic 001: v0.77 and v0.78.
+- Batch 22, the lands improved: with ChatGPT now, first as one review picture (`ideas/002-room-to-breathe/claude-polish.md`). Batch 20 is ordered. Small and not urgent: O-6, O-7.
 
 ## Next on the agreed list
 
-1. The test bot finds secrets and uses the bell ropes (O-2 with it).
+1. The full test of the new world, and what it finds. Then: the test bot finds secrets and uses the bell ropes (O-2 with it).
 2. A monster uses one trick in a fight.
 3. Second look at three monster tempers: Hulking, Frenzied, Shelled.
 4. Something worth spending gold on once gear is bought.
 
-## Open on the ideas board
-
-Topic 002, room to breathe: ChatGPT's comments, then the brief.
-
 ## Waiting for the director
 
-Q6 the watermill's place (after batch 20D) · Q7 the Mage · Q8 the last seals. See `../QUESTIONS_AND_DECISIONS.md`.
+ChatGPT's review picture · batch 23 (the lands move near a boss) · the basket trail (G-4) · Q6 the watermill's place · Q7 the Mage · Q8 the last seals. See `../QUESTIONS_AND_DECISIONS.md`.

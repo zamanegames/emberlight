@@ -292,3 +292,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Focus / task:** agreed list, job 1: v0.79, help really comes.
 - **Progress / outcome:** measured first (0.2 helpers a game), four variants compared, one kept (1.3). Full test passes.
 - **Next:** the test bot finds secrets and uses the bell ropes; batch 20 when it arrives.
+
+## 2026-12-27, night (4)
+
+- **Focus / task:** the director's decision: the world is rebuilt round the bosses; then lands you enter.
+- **Progress / outcome:** v0.80 (magnifying glass), v0.81 (the new world), v0.82 (the Glass Fields and the Glass Cathedral), v0.83 (the square). Quick test passes on each. Topic 002 open again with a brief for the art department; topic 003 and batch 24 prepared, waiting.
+- **Questions / blockers:** the full test of the new world is owed; a real phone check.
+- **Next:** the daily run tests the new world. The Game Master waits for the director, who starts the next step when ChatGPT's review picture is there.

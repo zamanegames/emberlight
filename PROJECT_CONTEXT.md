@@ -22,11 +22,13 @@ Use `TBD` where the team has not decided yet.
 
 ## Current priorities
 
-1. Batch 20, Emberfall as a living settlement (20A to 20E): the art department is producing it; what the game expects is in `docs/next-art-order.md`.
-2. The agreed list: `notes/think-tank/daily-latest.md`.
-3. A check on a real phone, then polish.
+1. **The new world round the bosses.** Every demigod in a land of its own, Oruun at the far end from Emberfall, and lands you enter as maps of their own. Looks and size first; things to do in each land come later (the director, 27 December).
+2. **Ideas board topic 002, open:** the art department improves the look of the lands (batch 22), the director reviews, Claude builds it in. It closes when he has approved it in the game. Batch 23 (the lands move when a boss is near) waits for his word, batch 24 and topic 003 wait for 002.
+3. Batch 20, Emberfall as a living settlement (20A to 20E): in production; `docs/next-art-order.md`.
+4. The daily run's agreed list: `notes/think-tank/daily-latest.md`.
+5. A check on a real phone, then polish.
 
-Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72), the last seals (v0.74), a protect and a choice (v0.75), loot moments (v0.76), pin a quest (v0.77), the world remembers (v0.78), help really comes (v0.79). See `notes/WEEKLY_REVIEWS.md`.
+Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72), the last seals (v0.74), a protect and a choice (v0.75), loot moments (v0.76), pin a quest (v0.77), the world remembers (v0.78), help really comes (v0.79), the new world (v0.81), the first land you enter (v0.82). See `notes/WEEKLY_REVIEWS.md`.
 
 ## Constraints and conventions
 
@@ -37,6 +39,7 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus 
 
 ## Current state (27 December 2026, v0.83)
 
+- **v0.83:** Emberfall's square is clear again.
 - **v0.82:** lands you enter. The Glass Fields and the Glass Cathedral are maps of their own (`game/src/lands.js`); the other lands follow the same way.
 - **v0.81:** the new world. Every demigod has a land of its own, Emberfall is in the south-west, Oruun in the far north-east (`game/src/mapdata.js`, `game/src/bosses.js`).
 - **v0.80:** the magnifying glass on the map works again.

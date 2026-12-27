@@ -2,7 +2,7 @@
 
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
-<p align="center"><img src="art/showcase/v073-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun on his floating bed" width="100%"></p>
+<p align="center"><img src="art/showcase/v083-game.png" alt="The title screen, Emberfall by night, the cathedral of glass, a loading painting, and Nhal in her hall" width="100%"></p>
 <p align="center"><sub>Playable browser prototype <b>v0.83</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 | **Classes** | Warrior (Heavy), Ranger (Pinning shot), Mage (Spellburst), mixing into Rogue, Battlemage and Sentinel on one talent web |
 | **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Every big move is warned one turn before. Read the enemy and choose |
 | **The one clock** | **The Stir** (0 to 100) rises every night and with every broken seal. At 100, Emberfall falls asleep |
-| **The land** | 65 x 65 tiles above ground, and the Deep below. Quiet places nothing points to |
+| **The land** | 65 x 65 tiles: Emberfall in the south-west, Oruun in the far north-east, a land of its own for every demigod. Some lands are maps you enter; the Deep lies below. Quiet places nothing points to |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
 | **Size** | The free core game first: one map, 12 demigods, one last boss, about 3 to 4 hours. Three difficulties, no permadeath |
 | **Plays on** | Phones, portrait, one thumb. Today in the browser |
@@ -37,13 +37,16 @@
 <p align="center"><img src="art/showcase/v073-oruun.png" alt="The card before the fight, Oruun in four stages, and his end" width="100%"></p>
 
 **Emberfall comes back.** It starts half empty. Every family you bring home restores a house; the next one waits in scaffolding.
-<p align="center"><img src="art/showcase/v072-village.png" alt="Emberfall at the start, half way, full, and full by night" width="100%"></p>
+<p align="center"><img src="art/showcase/v083-village.png" alt="Emberfall at the start, half way, full, and full by night" width="100%"></p>
 
 **The demigods**, each in an arena of its own, with a trick you can turn against it.
 <p align="center"><img src="art/showcase/v073-demigods.png" alt="Hob Mire, Brakka Thornhide, Skarn Stormcrow, Mother Silk and Nhal in their arenas" width="100%"></p>
 
-**The land and the Deep.** The demigods wait on the map at a size that fits between the houses.
-<p align="center"><img src="art/showcase/v073-valley.png" alt="Emberfall, the Sunken Chapel, the crossing at night, the orchard and the Glass Cathedral" width="100%"></p>
+**Lands you enter: the first one, the Glass Fields.**
+<p align="center"><img src="art/showcase/v082-the-glass-fields.png" alt="The gate of glass, the loading painting, the Glass Fields, the cathedral and Nhal" width="100%"></p>
+
+**A land for each boss.** The drawings that make them different are a first idea; the art department is improving them now.
+<p align="center"><img src="art/showcase/v081-the-new-lands.png" alt="The twelve demigods and Oruun, each in a land of its own" width="100%"></p>
 
 **Four quiet places.** No quest leads here and nothing marks them; you find them by walking.
 <p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
@@ -54,12 +57,6 @@
 **Weather of their own:** mist at Pinefall, low sun at the spring, rain at the landing.
 <p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
 
-**Lands you enter: the first one, the Glass Fields.**
-<p align="center"><img src="art/showcase/v082-the-glass-fields.png" alt="The gate of glass, the loading painting, the Glass Fields, the cathedral and Nhal" width="100%"></p>
-
-**Thirteen lands, one for each boss.**
-<p align="center"><img src="art/showcase/v081-the-new-lands.png" alt="The twelve demigods and Oruun, each in a land of its own" width="100%"></p>
-
 **The menus.**
 <p align="center"><img src="art/showcase/v069-menus.png" alt="The village, the smith, the talent web, the Stir and the twelve seals" width="100%"></p>
 
@@ -69,6 +66,7 @@
 
 | Lately | Version |
 |---|---|
+| Emberfall's square is clear, with room for everyone | v0.83 |
 | Lands you enter: the Glass Fields and their cathedral are maps of their own | v0.82 |
 | The new world: every demigod has a land of its own, Emberfall and Oruun stand at opposite ends, and meeting a boss is an event | v0.81 |
 | The magnifying glass shows half again as much of the land | v0.80 |
@@ -88,7 +86,7 @@
 | Next | Who |
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
-| A monster's brood-mate that really arrives when it is called; smaller second passes | Development |
+| A full test of the new world; then one trick per monster and second looks at three tempers | Daily run |
 | **Batch 22:** the new lands and the Glass Fields improved by the art department, first as a review picture for the director. **Then batch 24:** the Glass Fields complete, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
 | The next land you enter | Development |
 | A check on a real phone | Director |

@@ -24,7 +24,7 @@ A 65 × 65 tile map (since v0.67): the old 33 × 33 valley in the middle and qui
 | Place | What it looks like |
 |---|---|
 | **Emberfall** (village, south centre) | Houses of its own round a square: inn, chapel, herbalist, bakery, carpenter, smithy and cottages (batch 19B), with a granary, watchtower, lamp hall and palisade the player builds. Eight houses start abandoned and are restored as families come home. Windows glow at night. |
-| **Oruun's lake** (north centre) | A big still lake. At its centre the water holds *stars*, even by day: the god's dreaming face lies under it. |
+| **Oruun's lake** (since v0.81 in the far north-east) | A big still lake. At its centre the water holds *stars*, even by day: the god's dreaming face lies under it. |
 | **Emberlights** (8 across the map) | Old stone lamps or braziers the hero relights. Lit ones hold back the dream. A key visual: warm fire against violet dream. |
 | **Mill Road** (south east) | Barley fields, a windmill that turns with no wind, lamp posts covered in moths. |
 | **Reed Marsh** (west) | Reeds, black water, a drowned kiln, will-o'-wisps. |

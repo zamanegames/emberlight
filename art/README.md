@@ -3,7 +3,7 @@
 Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12-22). Rules for game-ready art: [`../docs/art-technical-spec.md`](../docs/art-technical-spec.md).
 
 <p align="center"><img src="showcase/v073-oruun.png" alt="Oruun in his four stages" width="100%"></p>
-<p align="center"><img src="showcase/v072-village.png" alt="Emberfall coming back to life" width="100%"></p>
+<p align="center"><img src="showcase/v083-village.png" alt="Emberfall coming back to life" width="100%"></p>
 <p align="center"><img src="showcase/batch-02-03-gallery.png" alt="Monsters, champions, quest bosses and village buildings, 2x" width="100%"></p>
 
 ## Folders
@@ -44,6 +44,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 19A, 19 | 2026-12-24 | The twelve demigods at map size, columns, two small pieces; Oruun in four stages, his bed, card and end | **Approved**, in the game since v0.73 | [`source/batch-19/`](source/batch-19/) | [`batch-19-integration.md`](batch-19-integration.md) |
 | 19B | 2026-12-24 | Emberfall's buildings, ten in three states, day and night | **Approved**, in the game since v0.72 | [`source/batch-19b/`](source/batch-19b/) | [`batch-19b-integration.md`](batch-19b-integration.md) |
 | 21 | 2026-12-27 | The world remembers: boots, footprints and two finds; the marsh after Hob and its boat; the quest pin | **Approved**, in the game since v0.78 | [`source/batch-21/`](source/batch-21/) | [`batch-21-integration.md`](batch-21-integration.md) |
+| 22 | - | The lands of the demigods and the Glass Fields | **In design:** one review picture first, then the director decides ([brief](../ideas/002-room-to-breathe/claude-polish.md)) | - | - |
 | Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 
 ## Asset list: batch 1

@@ -19,8 +19,8 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | `px/b5/` | ChatGPT's batch 05 (movement, deep scenery, mobile title). |
 | `px/b4/`, `art-ui.js` | ChatGPT's batch 04 and the code that puts it on screen. |
 | `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) the weapon drawings (`h_*`, `wi_*`) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
-| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, place-art, places, classes, journal, menus, ui11, world. `build.py` slots `px.js` into `world.js` and `menus.css` into the page. |
-| `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `menus.py` (taps through every menu), `placecheck.py` (the four quiet places), `showcase.py` (the pictures in the README), `check.sh` (all of them with one command), `pxshot.py` (screenshots of the pixel-art view). |
+| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, lands, art, art2, logic, people, foes, oruun, finds, place-art, places, echoes, bosses, classes, pins, journal, menus, ui11, world. `build.py` slots `px.js` into `world.js` and `menus.css` into the page. |
+| `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `menus.py` (taps through every menu), `placecheck.py` (the four quiet places), `showcase.py` (the pictures in the README), `landgen_glass.py` (draws the maps of the Glass Fields), `check.sh` (all of them with one command), `pxshot.py` (screenshots of the pixel-art view). |
 | `DEV_NOTES.md`, `CHANGELOG.md` | The developer notes and the change history. |
 
 ## Build and test
