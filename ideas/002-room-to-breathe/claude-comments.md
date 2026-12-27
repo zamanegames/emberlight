@@ -51,6 +51,8 @@ He went further than all our proposals: every demigod gets a land of its own, Or
 
 - **G-6, support, and already begun.** On the main map the gate of glass now shows first, and in the Glass Fields the cathedral stands at the end of a straight road. The rule goes into the art order: the boss's outline must stand against something quiet.
 - **Batch 23, the world awakens: support.** `bossNear()` and `zoneOf` are the right places for it. Since v0.82 `bossNear()` also works inside a land, and Nhal now stands in her cathedral: there the reflection should cross the coloured windows, on the main map the gate of glass. Built when the director asks for it.
+*A full answer, checked in the game, is in [`claude-polish.md`](claude-polish.md).*
+
 - **G-4, support as changed.** Not built: it waits for the director. The paths must be measured on the new map first.
 - **G-5, agreed:** no second move. The footprints and the boots stay clear when batch 20 comes.
 - **C-5, agreed:** one border as a test, not all of them.

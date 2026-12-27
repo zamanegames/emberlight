@@ -98,7 +98,7 @@ function buildLands(){for(const L in LANDS){const A=LANDS[L],[oc,or]=A.off,g=[];
 /* the first door on the way from one layer to another, or null */
 function doorTo(a,b){if(a===b)return null;const q=[[a,null]],was={[a]:1};while(q.length){const [L,f]=q.shift();for(const d of DOORS){if(d.L!==L||was[d.to])continue;was[d.to]=1;const g=f||d;if(d.to===b)return g;q.push([d.to,g]);}}return null;}
 function throughDoor(D){S.L=D.to;S.px=D.at[0];S.pz=D.at[1];S.prev=D.at.slice();if(!S.seen[D.to])S.seen[D.to]='0'.repeat(W*HH);reveal();S.pendingWorld=true;}
-function enterDoor(D){if(typeof window==='undefined'||window.NOFX||typeof document==='undefined'||!document.getElementById('view')){throughDoor(D);S.pendingWorld=false;worldTurn();return;}
+function enterDoor(D){{const z=typeof document!=='undefined'&&document.getElementById&&document.getElementById('zban');if(z)z.className='';}if(typeof window==='undefined'||window.NOFX||typeof document==='undefined'||!document.getElementById('view')){throughDoor(D);S.pendingWorld=false;worldTurn();return;}
   busy=true;clearInterval(walk);walking=false;sfx('gong');const A=LANDS[D.to],e=landCard(A?A.name:'The Valley',A?A.line:'The air is warm again, and nothing rings.',D.to);
   requestAnimationFrame(()=>e.className='on');
   setTimeout(()=>{throughDoor(D);busy=false;S.screen='map';S.pendingWorld=false;render();},420);

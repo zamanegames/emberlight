@@ -1,12 +1,13 @@
 # Daily note
 
-**27 December 2026, 03:50 · game v0.82** · written by the Game Master, before the morning run · commit: the one that carries this note
+**27 December 2026, 03:50 · game v0.83** · written by the Game Master, before the morning run · commit: the one that carries this note
 
 ## Done since the last run (26 December, v0.76)
 
 - v0.77: pin a quest; the line on the map leads to its next step.
 - v0.78: the world remembers (batch 21). Pictures: `art/showcase/v078-the-world-remembers.png`.
 - v0.79: a monster that calls for help really gets it. Picture: `art/showcase/v079-help-comes.png`.
+- v0.83: the square of Emberfall is clear again; three small faults of the move are fixed.
 - v0.82: lands you enter. The Glass Fields and the Glass Cathedral are maps of their own. Picture: `art/showcase/v082-the-glass-fields.png`.
 - v0.81: the new world. Every demigod has a land of its own; Emberfall and Oruun stand at opposite ends. Picture: `art/showcase/v081-the-new-lands.png`.
 - v0.80: the magnifying glass works again; it shows 18 tiles across instead of 12.
@@ -31,7 +32,7 @@ No confirmed fault in the game. One in the test bot: O-2.
 
 ## Art wanted
 
-- Batch 24, lands you enter (batch 22 is drawn, batch 23 needs no pictures): `docs/next-art-order.md`. Batch 20 is ordered: `docs/next-art-order.md`. Small and not urgent: O-6, O-7.
+- Batch 22 polished comes first (topic 002), then batch 24: `docs/next-art-order.md`. Batch 20 is ordered: `docs/next-art-order.md`. Small and not urgent: O-6, O-7.
 
 ## Settled since the last note
 

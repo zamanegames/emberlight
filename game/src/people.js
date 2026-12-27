@@ -14,7 +14,7 @@ const PEOPLE={
   fell:'"You went down. So did every tree I ever cut, #, and half of them grew back."',
   rise:'"I hear it at night now. Like a saw, a long way off, in wet wood."',late:'"I told them it would be you. I did not, but I tell them I did."',
   end:{them:'Old Bram never put his fence back up. He says he likes the company.',self:'Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer.'}},
- hild:{name:'Hild',spr:'p_hild',at:[-2,43],wpn:'bow',lend:'Ask for the hunting bow',
+ hild:{name:'Hild',spr:'p_hild',at:[-3,43],wpn:'bow',lend:'Ask for the hunting bow',
   lendSay:'Hild has already strung it. "It pulls left, #. So did he."',
   ask:'"Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?"',
   opts:[{k:'lit',label:'"Keep it lit. I need to find the door too."',sub:'The Stir falls by 4. Her lamp burns every night',run(){addStir(-4,null,'folk');return 'She does not say anything. She trims the wick, and then trims it again, and it did not need it the first time.';}},

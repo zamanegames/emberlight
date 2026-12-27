@@ -1,5 +1,7 @@
 # Topic 003: lands you enter
 
+**Waits until topic 002 is closed (the director, 27 December 2026).**
+
 Opened 27 December 2026. Whose turn it is: see the table in [`../README.md`](../README.md).
 
 ## The question

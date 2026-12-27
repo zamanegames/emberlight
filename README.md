@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v073-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun on his floating bed" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.82</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.83</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -89,11 +89,11 @@
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
 | A monster's brood-mate that really arrives when it is called; smaller second passes | Development |
-| **Batch 22**, the thirteen lands on the main map: drawn, not in the game yet. **Batch 24:** the Glass Fields in real art, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
+| **Batch 22:** the new lands and the Glass Fields polished, first as a review picture for the director. **Then batch 24:** the Glass Fields complete, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
 | The next land you enter | Development |
 | A check on a real phone | Director |
 
-**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.79 passed the full test on 27 December, v0.81 and v0.82 the quick one (the new world has not had the full test yet). **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.79 passed the full test on 27 December, v0.81 to v0.83 the quick one (the new world has not had the full test yet). **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 
