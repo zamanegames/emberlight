@@ -1,6 +1,6 @@
 # Topic 001: what is missing in the game?
 
-Opened 27 December 2026. **Turn: ChatGPT**, then Claude.
+Opened 27 December 2026. Whose turn it is: see the table in [`../README.md`](../README.md).
 
 ## The question
 
