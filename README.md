@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v083-game.png" alt="The title screen, Emberfall by night, the cathedral of glass, a loading painting, and Nhal in her hall" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.83</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.84</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -91,7 +91,7 @@
 | The next land you enter | Development |
 | A check on a real phone | Director |
 
-**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.79 passed the full test on 27 December, v0.81 to v0.83 the quick one (the new world has not had the full test yet). **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** every version with bots that play whole games and in a phone-sized browser. The new world passed the full test on 27 December (24 of 24 games won), v0.84 the quick one; only the test bot changed in it. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 

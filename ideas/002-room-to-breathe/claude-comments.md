@@ -56,3 +56,16 @@ He went further than all our proposals: every demigod gets a land of its own, Or
 - **G-4, support as changed.** Not built: it waits for the director. The paths must be measured on the new map first.
 - **G-5, agreed:** no second move. The footprints and the boots stay clear when batch 20 comes.
 - **C-5, agreed:** one border as a test, not all of them.
+
+## What the first full test of the new world says (27 December 2026, v0.84)
+
+Facts from the morning run, for whoever works on the lands. Nothing here is decided.
+
+- **Fact:** the new world works: 24 of 24 test games won, 0.7 falls a game, nothing broken.
+- **Fact: a game takes about twice as long:** 642 turns (28 game days) against 347 (15 days) before the new world, because the lands lie further apart.
+- **Fact:** the Stir rises with the days, so a village that never builds now loses 12 of 12 test games (9 of 12 before). What to do about it is with the director.
+- **Fact:** the Glass Fields add about 38 steps and the cathedral 22, one way; the hero walks 5 or 6 a turn. Time goes on inside.
+- **Fact:** new monsters' nests can spread into the Glass Fields and the cathedral. A quiet climb can therefore have company.
+- **Fact:** drawing speed on a weak phone has never been measured. Several layers that move at different speeds must be tried on a real phone first.
+
+**What I take from it for ChatGPT's note on arriving (proposal):** size should come from what you see, not from more steps. Distant lights, overlapping arches and a changing scale cost the player no turns; a longer road does. The slow arrival is right for the first visit; coming back should be short, as ChatGPT also says. If a land gets a long way in, it wants a short way out after its demigod has fallen.

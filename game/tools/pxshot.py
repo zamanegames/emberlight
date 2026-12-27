@@ -14,12 +14,12 @@ def local(src):
     out=os.path.dirname(os.path.abspath(src))+'/_cap_'+os.path.basename(src);open(out,'w').write(h);return out # v0.35: beside its own game.js
 TIPS="for(const k in TIPS)S.flags['tip_'+k]=1;"
 SC={
- 'village':(VIL+TIPS+"S.turn=4;S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
- 'vdusk':(VIL+TIPS+"S.turn=13;S.lit={};BEACONS.forEach((b,i)=>S.lit[i]=1);S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
- 'vnight':(VIL+TIPS+"S.turn=15;S.lit={};BEACONS.forEach((b,i)=>S.lit[i]=1);S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
- 'heroes':(SETUP+TIPS+"S.turn=4;S.L='s';S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",1500),
- 'ranger_f':(SETUP.replace("'warrior'","'ranger'")+TIPS+"S.turn=4;S.L='s';S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",1500),
- 'mage_m':(SETUP.replace("'warrior'","'mage'").replace("sex:'f'","sex:'m'")+TIPS+"S.turn=4;S.L='s';S.px=16;S.pz=26;S.prev=[16,26];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",1500),
+ 'village':(VIL+TIPS+"S.turn=4;S.px=VILLAGE[0];S.pz=VILLAGE[1]+1;S.prev=[S.px,S.pz];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
+ 'vdusk':(VIL+TIPS+"S.turn=13;S.lit={};BEACONS.forEach((b,i)=>S.lit[i]=1);S.px=VILLAGE[0];S.pz=VILLAGE[1]+1;S.prev=[S.px,S.pz];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
+ 'vnight':(VIL+TIPS+"S.turn=15;S.lit={};BEACONS.forEach((b,i)=>S.lit[i]=1);S.px=VILLAGE[0];S.pz=VILLAGE[1]+1;S.prev=[S.px,S.pz];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
+ 'heroes':(SETUP+TIPS+"S.turn=4;S.L='s';S.px=VILLAGE[0];S.pz=VILLAGE[1]+1;S.prev=[S.px,S.pz];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",1500),
+ 'ranger_f':(SETUP.replace("'warrior'","'ranger'")+TIPS+"S.turn=4;S.L='s';S.px=VILLAGE[0];S.pz=VILLAGE[1]+1;S.prev=[S.px,S.pz];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",1500),
+ 'mage_m':(SETUP.replace("'warrior'","'mage'").replace("sex:'f'","sex:'m'")+TIPS+"S.turn=4;S.L='s';S.px=VILLAGE[0];S.pz=VILLAGE[1]+1;S.prev=[S.px,S.pz];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",1500),
  'rangerfight':(FIGHT.replace("'warrior'","'ranger'"),2500),
  'dusk':(SETUP+TIPS+"S.turn=10;S.L='s';S.px=16;S.pz=16;S.prev=[16,16];S.seen.s='1'.repeat(W*HH);reveal();S.screen='map';render()",2500),
  'night':(SETUP+NIGHT+"S.px=8;S.pz=16;S.prev=[8,16];reveal();S.screen='map';render()",2500),

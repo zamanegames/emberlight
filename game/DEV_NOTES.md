@@ -446,3 +446,9 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - Looks (landGround, landThing, landLight, landAir, landPaint, landCard) are drawn in code until batch 24 replaces them. game/tools/landgen_glass.py draws the two maps.
 - LANDLOAD (2300 ms): how long the painting stays. enterDoor counts as one turn. Saves: flags.nw 2.
 - Quick test PASS. The full test has not been run on v0.81 or v0.82.
+
+## v0.84: the bot, the new world (daily run)
+- sim.js: secrets. When an unfound secret on your layer is within 4 tiles and its tile is seen (the motes, world.js), and health is 50%+ with no monster within 2, the bot walks to the nearest open tile beside it (route at most 10, 12 tries a secret). NOSECRET=1 is the control. Summary line: "motes followed", "ropes that answered his toll" (rope0 in Aldous's fights).
+- sim.js reads G.VILLAGE for the Nightmare defence and Hild's bounty. Anything in the bot or the tests that names a place must read START, VILLAGE, PEOPLE[k].at, NODES or SECRETS, never numbers: the village moved in v0.81 and the old numbers fail silently.
+- smoke.py: a nest can spread into a land you have not entered: give S.seen[L] a value before teleporting there (throughDoor does it in the game).
+- Length: a normal bot game takes about 640 turns on v0.81 to v0.84 against about 350 on v0.80; the never-build village then meets a Stir of 100 before the last seals (question 26).

@@ -299,3 +299,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** v0.80 (magnifying glass), v0.81 (the new world), v0.82 (the Glass Fields and the Glass Cathedral), v0.83 (the square). Quick test passes on each. Topic 002 open again with a brief for the art department; topic 003 and batch 24 prepared, waiting.
 - **Questions / blockers:** the full test of the new world is owed; a real phone check.
 - **Next:** the daily run tests the new world. The Game Master waits for the director, who starts the next step when ChatGPT's review picture is there.
+
+## 2026-12-27, morning (daily run)
+
+- **Focus / task:** the first full test of the new world; agreed list, job 1 (the test bot looks for secrets).
+- **Progress / outcome:** v0.84. 24 of 24 games won, 0.7 falls, nothing broken in the game. A game now takes about twice as long.
+- **Questions / blockers:** a village that never builds loses every test game (question 26, with the director).
+- **Next:** one trick per monster per fight. Topic 002 goes on with the art department.

@@ -96,8 +96,8 @@ async def main():
         if await pg.evaluate("S.screen")=='notice':await shot(pg,'temper_spoils',900);await click(pg,'ok')
         await pg.evaluate("if(S.screen!=='map'){S.screen='map';render()}")
         # v0.27: a gold mark over somebody's head: walk up to Old Bram and answer him, then see who will lend a weapon
-        for c,r in ((17,27),(21,27)):
-            for t in range(3):
+        for c,r in [tuple(x) for x in await pg.evaluate("[PEOPLE.bram.at,PEOPLE.hild.at]")]: # v0.84: the people moved with the village in v0.81
+            for t in range(8): # v0.84: the walks are longer since v0.81
                 if await pg.evaluate("S.screen")!='map':break
                 await pg.evaluate("tapTile(%d,%d)"%(c,r));await pg.wait_for_timeout(2200)
             if await pg.evaluate("S.screen")=='person':
@@ -116,7 +116,7 @@ async def main():
             if await pg.evaluate("S.screen")!='map':break
             # v0.13: follow the gold "Next:" pill at the top of the map, the way a new player would
             if await pg.locator('#goal').is_visible():await pg.locator('#goal').click()
-            else:await pg.evaluate("tapTile(19,29)")
+            else:await pg.evaluate("(()=>{const n=NODES.find(n=>n.enemy==='vessa');tapTile(n.c,n.r);})()")
             await shot(pg,'to_vessa',2600)
             for k in range(3):
                 if await pg.evaluate("S.screen")=='notice':await click(pg,'ok');await shot(pg,'notice_ok',900)
@@ -139,7 +139,7 @@ async def main():
             await shot(pg,'demigod_end',900)
         # v0.21: Vessa's haul comes home: a new player opens Emberfall's Hearth and builds the first thing they can afford
         if await pg.evaluate("S.screen")=='notice':await click(pg,'ok');await shot(pg,'back_on_map',900)
-        await pg.evaluate("if(!S.c){S.L='s';S.px=16;S.pz=25;S.prev=[16,26];S.screen='village';render()}");await pg.evaluate("document.querySelector('.hearth')&&document.querySelector('.hearth').scrollIntoView()");await shot(pg,'hearth_after_vessa',400)
+        await pg.evaluate("if(!S.c){S.L='s';S.px=VILLAGE[0];S.pz=VILLAGE[1];S.prev=[VILLAGE[0],VILLAGE[1]+1];S.screen='village';render()}");await pg.evaluate("document.querySelector('.hearth')&&document.querySelector('.hearth').scrollIntoView()");await shot(pg,'hearth_after_vessa',400)
         if await pg.evaluate("!!document.querySelector('button.bld.ok')"):
             await pg.locator('button.bld.ok').first.click();await pg.evaluate("document.querySelector('.hearth').scrollIntoView()");await shot(pg,'hearth_built',400)
         # v0.26: the Forge is the new thing Vessa's haul can pay for. Build it, then go and have a weapon marked
