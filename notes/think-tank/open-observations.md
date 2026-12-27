@@ -14,7 +14,7 @@ One line each. A point keeps its number for ever. Settled points move to the low
 | O-9 | Fact | Two of eleven quests are still plain "kill three" (silklings, the crowned ones), and step one of each class quest | 25 Dec | later |
 | O-10 | Fact | The live game holds 473 files of 512. One sheet for each batch keeps it so | 27 Dec | everyone |
 | O-11 | Observation | Drawing speed on a weak phone with fading trees, rain and the whirlpool has never been measured | 24 Dec | audit welcome |
-| O-13 | Fact | Orchard Spring has one way in and out for somebody coming from the village: the gap below the old orchard (columns 7 to 9, row 32) | 27 Dec | topic 002 |
+| O-13 | Fact | From Orchard Spring to the square: 23 steps through the gap below the old orchard (columns 7 to 9, row 32); the only other way goes round by the east, 49 steps | 27 Dec | topic 002 |
 
 ## Settled this week
 

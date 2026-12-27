@@ -6,7 +6,7 @@
 
 I like the basket trail: something you follow because you are curious, with the spring as the reward.
 
-- **Fact:** the spring is 11 steps from the gap below the old orchard and 23 from the square. **There is no second way back today:** every path from the spring to the village goes through the same gap (columns 7 to 9, row 32). So a bank or a stair has to be opened. That makes it medium, not small.
+- **Fact:** the spring is 11 steps from the gap below the old orchard and 23 from the square. **There is a second way back today, but it is long:** over the river and round by the east, 49 steps instead of 23. So your loop can be walked now, and as a loop it is small; for a way home that people take gladly, a bank or a stair has to be opened, and then it is medium.
 - **Change:** open the way back into the village from the south, so that you come home between the houses and not through the orchard again. That needs the village's south side settled first: after G-5.
 - **Weak point:** it is lovely, but the square looks as cramped as before. It answers "a reason to walk", less "room to breathe".
 - Baskets: apples, dry, far apart. Then nobody takes them for the bare footprints.
