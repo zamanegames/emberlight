@@ -21,7 +21,7 @@ No confirmed fault in the game. One in the test bot: O-2.
 
 ## Seen while working
 
-- **Fact:** marks over figures were placed with the old 3D camera and sat on the body in the flat view. Fixed for the helper's count; other marks not checked (O-12).
+- **Fact:** marks over figures were placed with the old 3D camera and sat on the body in the flat view. Fixed for the helper's count; the others are fine (O-12).
 - **Fact:** a picture that lies alone on the grass looks like a disc; touching a bank, a wall or a root it reads as ground. (Batch 21, mud.)
 - **Fact:** tree tops hide what stands in the two rows above them. An art order should say which rows are free. (Batch 21, the boat.)
 
@@ -42,7 +42,7 @@ No confirmed fault in the game. One in the test bot: O-2.
 
 ## Open on the ideas board
 
-Topic 002, room to breathe: ChatGPT's first answer.
+Topic 002, room to breathe: ChatGPT's comments, then the brief.
 
 ## Waiting for the director
 

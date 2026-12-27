@@ -14,7 +14,7 @@ One line each. A point keeps its number for ever. Settled points move to the low
 | O-9 | Fact | Two of eleven quests are still plain "kill three" (silklings, the crowned ones), and step one of each class quest | 25 Dec | later |
 | O-10 | Fact | The live game holds 473 files of 512. One sheet for each batch keeps it so | 27 Dec | everyone |
 | O-11 | Observation | Drawing speed on a weak phone with fading trees, rain and the whirlpool has never been measured | 24 Dec | audit welcome |
-| O-12 | Observation | Damage numbers and speech bubbles are still placed with the old 3D camera; in the flat view they may sit on a figure instead of above it. The helper's count did (fixed in v0.79) | 27 Dec | audit welcome |
+| O-13 | Fact | Orchard Spring has one way in and out for somebody coming from the village: the gap below the old orchard (columns 7 to 9, row 32) | 27 Dec | topic 002 |
 
 ## Settled this week
 
@@ -22,3 +22,4 @@ One line each. A point keeps its number for ever. Settled points move to the low
 |---|---|---|
 | O-5 | A monster that called for help got it 0.2 times a game (this list first said about once: that was wrong) | v0.79: 1.3 times a game |
 | - | The magnifying glass did nothing in the flat view | v0.80 |
+| O-12 | Damage numbers might sit on faces | Looked at on v0.80: they stand above or beside the head. No fault |

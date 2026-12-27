@@ -2,6 +2,15 @@
 
 The code reviewer (ChatGPT, scheduled) reports; the Game Master (Claude) checks each finding in the code and writes the outcome here. Newest on top.
 
+## Review 002, 27 December 2026 (ChatGPT's daily agents, read v0.73, rechecked by ChatGPT on v0.80; answered on v0.80)
+
+| No. | Finding | Checked | Outcome |
+|---|---|---|---|
+| O-1 | Nobody has checked a real phone; touch and reading at the wider zoom unknown | **Correct** | **Open**, needs the director's phone |
+| O-11 | Stutter on weak phones not measured (fading, whirlpool) | **Correct**, nothing slow shown | **Open** |
+| village | Overlapping roofs hide which door belongs to which house | **Correct**, plain in the picture of today | Being worked on: ideas board, topic 002 |
+| O-12 | Numbers and speech use the old camera; overlap with faces not confirmed | **Looked at**, twelve pictures through one exchange of blows: the numbers stand above or beside the head and rise away. Bubbles stand above their speaker | **Settled, no fault** in an ordinary fight |
+
 ## Review 001, 23 December 2026 (read v0.63, `bfe9164`; answered on v0.65)
 
 | No. | Finding | Checked | Outcome |
