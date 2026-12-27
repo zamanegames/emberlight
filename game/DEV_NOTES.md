@@ -476,3 +476,6 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - `zoneArt(L,c,r)` says whose art a tile takes. `F2` holds the large pieces by hand ('c,r' -> piece); `thing2()` in px.js decides the rest. `nearBoss2()` keeps the ground round a boss free of tall things.
 - `landTurf()` paints the ground once; `bankOf()` keeps one tinted water sheet for each land that has water. `pickAir()` chooses at most six pieces a frame (three when slow) that carry light and air.
 - Anything drawn in `airOn()` must stay out while `noSmoke` is set: shapes for the fade are read there.
+
+## v0.89, clearing out
+Gone: `WORNKILLS`, `LENTMARK`, `canWorn`, `wornTake` and their kin (people.js), `SETS.lamp`, `ITEM.lampcoat`, talents h1 to h3, `REGION.heart`, `LAMPCOMBO`. `oldFlame()` (logic.js) = wearing Ysolde's lantern with her quest done; do not confuse it with `lampLit()` (standing in Vessa's lamplight). `any:true` on an item means no class pill. fixSave gives points and gold back.

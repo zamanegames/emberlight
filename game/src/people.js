@@ -55,41 +55,18 @@ const stylesOwned=()=>['melee','ranged','magic'].filter(s=>S.wield&&S.wield[s]);
 const lendWpn=id=>id==='hild'&&S.cls==='ranger'?'sling':PEOPLE[id].wpn,slingLend=id=>!!lendWpn(id)&&lendWpn(id)!==PEOPLE[id].wpn; // v0.37: Orrin lends nothing (wpn null)
 const canLend=id=>{const k=lendWpn(id),w=WPN[k];if(!S.wield||!w)return false;if(slingLend(id))return !S.weapons.includes(k)&&S.kills>=1;if(S.wield[w.style])return false;const n=stylesOwned().length;return n<2?S.kills>=LENDKILLS:sealsDone()>=1;};
 const lenders=()=>Object.keys(PEOPLE).filter(id=>!lendWpn(id)?false:slingLend(id)?!S.weapons.includes('sling'):!S.wield[WPN[PEOPLE[id].wpn].style]);
-const folkNews=id=>!(S.folk&&S.folk[id])||canLend(id)||canWorn(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
+const folkNews=id=>!(S.folk&&S.folk[id])||canLend(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
 function lendHint(){const all=lenders().filter(canLend);if(all.some(slingLend)&&!S.flags.lendsl){S.flags.lendsl=1;return '<span class="gold">First blood. Hild in Emberfall has a sling for you:</span> arrows skip off stone, and a stone does not. Walk up to her.';} /* v0.36 (answer 68) */const l=all.filter(id=>!slingLend(id));if(!l.length)return '';const key='lend'+stylesOwned().length;if(S.flags[key])return '';S.flags[key]=1;
   return '<span class="gold">'+(S.flags.lend2?'A seal is broken. ':'Three down, and Emberfall saw it. ')+l.map(id=>PEOPLE[id].name).join(' or ')+' will lend you a weapon:</span> walk up to them in Emberfall.';}
-/* v0.39 (review 3 plan item 7, second passes: the second weapon, answers 8 and 44): a lent weapon wears in. Land WORNKILLS killing blows
-   with what a villager lent you and they want to see it: walk up and they work their own mark into it (Bram: Weighted, Hild: Keen, Pell:
-   Banked; the same marks as Benna's forge, so a tag and a sound already go with each). If Benna has marked it already, they pay for the
-   work instead. S.flags.lent {weaponKey:personId}, S.flags.wk {weaponKey:kills}, S.flags.worn {weaponKey:1}. */
-const WORNKILLS=5,LENTMARK={bram:'weighted',hild:'keen',pell:'banked'};
-const WORNSAY={bram:'Old Bram runs a thumb down the edge and grunts. "You have been using it, #. Not well. But you have." He takes it to the block behind the house and comes back an hour later with lead run into the head.',
- hild:'Hild sights along it and does not say anything for a long time. "He would have taken the pull out of it, #." She does, there and then, with a knife and some horn glue.',
- pell:'Pell holds the rod over the oven mouth until it sings. "There. A bit of my fire in it now, #. It wakes up once a fight, same as me."'};
-const WORNASK={bram:'"Let me see my axe, #. I can hear it from here. It wants lead in the head."',hild:'"You have been using his bow, #. I can tell by your shoulder. Give it here a moment."',pell:'"My rod has been busy, #. It smells of other people\'s smoke. Hand it over, I will put some of mine back."'};
-const lentBy=k=>{const L=(S.flags&&S.flags.lent)||{};if(L[k])return L[k];if(!S.weapons||!S.weapons.includes(k)||STARTW[CLASS[S.cls].style]===k)return '';return Object.keys(LENTMARK).find(id=>lendWpn(id)===k)||'';};
-const wornKills=k=>((S.flags&&S.flags.wk)||{})[k]||0,isWorn=k=>!!((S.flags&&S.flags.worn)||{})[k];
-const canWorn=id=>{if(!LENTMARK[id]||!S.weapons)return false;const k=lendWpn(id);return !!k&&lentBy(k)===id&&!isWorn(k)&&wornKills(k)>=WORNKILLS;};
-function wornKill(k,lines){const id=lentBy(k);if(!id||isWorn(k))return;S.flags.wk=S.flags.wk||{};const n=(S.flags.wk[k]=(S.flags.wk[k]||0)+1);
-  if(n===WORNKILLS){lines.push('<span class="gold">'+PEOPLE[id].name+' would like to see '+(id==='bram'?'his':'her')+' '+WPN[k].name.replace(/^.*?(axe|bow|rod|sling)$/i,'$1').toLowerCase()+'.</span> Walk up in Emberfall.');sfx('goal');}}
-const wornLine=k=>{const id=lentBy(k);if(!id||!LENTMARK[id])return '';if(isWorn(k))return ' <span class="gold">'+PEOPLE[id].name+'\'s mark is in it.</span>';
-  const n=Math.min(WORNKILLS,wornKills(k));return ' <span class="calm">Lent by '+PEOPLE[id].name+': '+(n>=WORNKILLS?'show it to '+(id==='bram'?'him':'her')+' now':n+' of '+WORNKILLS+' kills, then show '+(id==='bram'?'him':'her'))+'.</span>';};
-function wornTake(id){const k=lendWpn(id),m=LENTMARK[id],M=WMARK[m];S.flags.worn=S.flags.worn||{};S.flags.worn[k]=1;let t='<p>'+herName(WORNSAY[id])+'</p>';
-  if(!wmarkOf(k)){S.wmark=S.wmark||{};S.wmark[k]=m;t+='<p class="gold">'+M.name+' mark on the '+WPN[k].name+': '+M.desc+'</p>';}
-  else{S.gold+=30;t+='<p class="gold">Benna has marked it already, so '+PEOPLE[id].name+' gives you 30 gold for her next one.</p>';}
-  sfx('forge');return t;}
-// v0.39 (interface): the build card's style tiles say where the next weapon comes from (who lends it, and how close you are), and show a
-// lent weapon's wear-in as pips, so the second weapon (answer 8: about 20 minutes in) is something you can see coming.
+// v0.39 (interface): the build card's style tiles say where the next weapon comes from (who lends it, and how close you are).
 function styleNote(st){const k=S.wield&&S.wield[st];
-  if(!k){const id=Object.keys(LENTMARK).find(i=>!slingLend(i)&&WPN[lendWpn(i)]&&WPN[lendWpn(i)].style===st);if(!id)return '';const P=PEOPLE[id];
+  if(!k){const id=['bram','hild','pell'].find(i=>!slingLend(i)&&WPN[lendWpn(i)]&&WPN[lendWpn(i)].style===st);if(!id)return '';const P=PEOPLE[id];
     if(canLend(id))return '<i class="bsn go">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' has one: ask</i>';
     return '<i class="bsn">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
-  const id=lentBy(k);if(!id||!LENTMARK[id])return '';if(isWorn(k))return '<i class="bsn go">'+WMARK[LENTMARK[id]].name+' mark</i>';
-  const n=Math.min(WORNKILLS,wornKills(k));return '<i class="bsn"><span class="wpips">'+Array.from({length:WORNKILLS},(_,j)=>'<b class="'+(j<n?'on':'')+'"></b>').join('')+'</span>'+(n>=WORNKILLS?' show '+(id==='bram'?'him':'her'):'')+'</i>';}
+  return '';}
 function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.screen='person';sfx('talk_'+id);}
 function personLine(id){const P=PEOPLE[id],m=(S.folk||{})[id],d=S.flags.deed;
   {const cl=chainLine(id);if(cl)return cl;} // v0.28: your class quest comes first
-  if(canWorn(id))return WORNASK[id]; // v0.39: a lent weapon that has worn in
   if(d&&d.k==='fell'&&dayNum()-d.day<=1)return P.fell;
   if(stepOf()>=3)return P.rise;
   if(sealsDone()>=8)return P.late;
@@ -97,16 +74,15 @@ function personLine(id){const P=PEOPLE[id],m=(S.folk||{})[id],d=S.flags.deed;
 function personAct(a,v){const id=S.person,P=PEOPLE[id];if(S.screen!=='person'||!P)return false;
   if(a==='pchoose'){const o=P.opts[+v];if(!o||(S.folk||{})[id])return false;(S.folk=S.folk||{})[id]=o.k;S.ptalk='<p>'+herName(o.run())+'</p><p class="gold">'+o.sub+'.</p>';sfx('goal');return true;}
   if(a==='pbounty'&&id==='hild'){const t=payBounty();if(!t)return false;S.ptalk=t;return true;} // v0.30
-  if(a==='pworn'){if(!canWorn(id))return false;S.ptalk=wornTake(id);return true;} // v0.39
-  if(a==='plend'){if(!canLend(id))return false;const sl=slingLend(id);S.ptalk=gainWeapon(lendWpn(id),herName(sl?SLINGSAY:P.lendSay));(S.flags.lent=S.flags.lent||{})[lendWpn(id)]=id;if(sl)S.wield.ranged='sling';sfx('chest');return true;}
+  if(a==='plend'){if(!canLend(id))return false;const sl=slingLend(id);S.ptalk=gainWeapon(lendWpn(id),herName(sl?SLINGSAY:P.lendSay));if(sl)S.wield.ranged='sling';sfx('chest');return true;}
   return false;}
 V.person=()=>{const id=S.person,P=PEOPLE[id],m=(S.folk||{})[id],lend=canLend(id),own=!S.ptalk&&m?personLine(id):'',qk={bram:'bram',hild:'hild',orrin:'orrin'}[id],Q=QUESTS[qk],q=Q&&Q.cls===S.cls&&S.quests[qk];
   const body=S.ptalk?S.ptalk+(m?'':'<p class="pline" style="clear:both">'+herName(P.ask)+'</p>'):'<p class="pline">'+herName(m?own:P.ask)+'</p>';
   const w=WPN[lendWpn(id)],later=w&&!slingLend(id)&&!S.wield[w.style]&&!lend?`<p class="dim sm"><img class="ic" alt="" style="width:24px;height:24px;vertical-align:middle" src="${url(w.icon)}"> ${w.name}: ${stylesOwned().length<2?'lent once you have beaten '+LENDKILLS+' monsters ('+Math.min(LENDKILLS,S.kills)+' of '+LENDKILLS+')':'lent once you have broken a seal'}.</p>`:'';
   return `<div class="person"><img class="pface" alt="" src="${portrait(P.spr)}"><h2>${P.name}</h2></div><div class="panel psay">${body}${q&&q.st===1?`<p class="calm sm">${Q.name}: ${q.n} of ${Q.need}.</p>`:q&&(q.st===2||q.st===3)?`<p class="calm sm">${Q.name}, step ${q.st} of 3: ${CHAIN[qk].steps[q.st-1]}${q.st===2?' ('+CHAIN[qk].find.where+')':''}.</p>`:''}${later}</div>
   ${id==='hild'?bountyPanel():''}
-  <div class="stack">${id==='hild'&&S.flags.bounty&&S.flags.bounty.done?btn('pbounty','','Collect the bounty','She counts it out of the chimney tin','go',false,'i_coin'):''}${canWorn(id)?btn('pworn','','Show '+(id==='bram'?'him':'her')+' the '+WPN[lendWpn(id)].name,WMARK[LENTMARK[id]].name+' mark, free: '+WMARK[LENTMARK[id]].desc,'go',false,WMARK[LENTMARK[id]].icon):''}${lend?btn('plend','',slingLend(id)?"Ask for the fowler's sling":P.lend,w.name+': '+STYLE[w.style].name.toLowerCase()+', reach '+RANGE[w.style][1]+'. Yours to keep.','go',false,w.icon):''}
-  ${!m?P.opts.map((o,i)=>btn('pchoose',i,o.label,o.sub,i?'k':'w')).join(''):''}${btn('map','',m||lend||canWorn(id)?'Walk on':'Not now','',m&&!lend?'go':'')}</div>`;};
+  <div class="stack">${id==='hild'&&S.flags.bounty&&S.flags.bounty.done?btn('pbounty','','Collect the bounty','She counts it out of the chimney tin','go',false,'i_coin'):''}${lend?btn('plend','',slingLend(id)?"Ask for the fowler's sling":P.lend,w.name+': '+STYLE[w.style].name.toLowerCase()+', reach '+RANGE[w.style][1]+'. Yours to keep.','go',false,w.icon):''}
+  ${!m?P.opts.map((o,i)=>btn('pchoose',i,o.label,o.sub,i?'k':'w')).join(''):''}${btn('map','',m||lend?'Walk on':'Not now','',m&&!lend?'go':'')}</div>`;};
 
 /* ---------- v0.28 (weekly review 2, plan items 2 and 11; answer 16): each class quest grows to three steps, ending in a small boss.
    Step 1 is the old "kill three" (it still pays the class weapon). Step 2: walk to a place and find out something about who you were before

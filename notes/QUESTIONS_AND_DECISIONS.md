@@ -22,6 +22,12 @@ accepted.
 For each answer, include the date, the answer or decision, and its impact.
 Link to related work where useful.
 
+### 2026-12-27: what grew without the director
+
+- **Answer / decision:** Wear-in, the Lamplighter's set and talents go out. Brewing, landmarks with their bonuses, bounties (not developed), Ysolde's quest and forge marks stay; forge marks will later cost what you find in the world. Mining and smithing are for the future.
+- **Rationale:** Too much was added without his approval; both AIs must work on core RPG systems and mechanics.
+- **Impact / follow-up:** Built in v0.89. Every such addition is listed in [`ADDITIONS.md`](ADDITIONS.md); nothing of this kind goes in without his yes.
+
 ### 2026-12-27: systems before small things, one page for everybody
 
 - **Answer / decision:** Claude, ChatGPT and all scheduled agents work from [`NOW.md`](../NOW.md). First priority: the talent tree and the builds. The names Guile, Wrath and Vigil stay; deep in the tree always one or the other; nothing new the director has not asked for.

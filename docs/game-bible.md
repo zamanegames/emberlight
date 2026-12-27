@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.88 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.89 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -140,7 +140,7 @@ Step 1 is the old "kill three" and still pays the class weapon. Step 2: walk to 
 | The cold kiln | Kill three Bog-spawn / Find the flooded drain behind the reeds / Put down the Drain-mouth | The flooded drain (6,15) | Under the water, the drain stones are cut with kiln-marks, one for every firing for a hundred years. The newest ones are Orrin's. The very last is not a kiln-mark at all. It is your name, cut the day you came to him, and under it:  "Hears the dream. Keep near the fire."   He knew. He has always known what you are. The water bulges, and opens a mouth. | The Drain-mouth (9,12), 50 health, attack 6. A mouth in the reeds the size of a well, with an arm of black water. It grabs what stands beside it and pulls. | fluid, melee; hit undertow heavy hit | The Drain-mouth goes down the drain it came up, all at once, with a sound like a bath. That night the kiln draws properly for the first time since the dream began. Orrin says it to the fire, not to you:  "Yes, I knew. You hear him because the fire never let you sleep through it. That is why it is you, #. Keep near the fire."  |
 
 ## The talent web (v0.20, talent-tree.md)
-One web, three corners (Might, Craft, Arcana) and three bridges where they meet: Rogue (Might + Craft), Battlemage (Might + Arcana), Sentinel (Craft + Arcana), and the Lamplighter heart. The class starts on its corner node. One point per level; you may learn any node joined to one you hold (Lamplighter: both Ember-sworn). Small nodes give numbers, notables (◆) a rule, keystones (★) a big rule. Your title follows your points: a bridge keystone makes you that class.
+One web, three corners (Might, Craft, Arcana) and three bridges where they meet: Rogue (Might + Craft), Battlemage (Might + Arcana), Sentinel (Craft + Arcana); The class starts on its corner node. One point per level; you may learn any node joined to one you hold. Small nodes give numbers, notables (◆) a rule, keystones (★) a big rule. Your title follows your points: a bridge keystone makes you that class.
 
 | Region | Node | Size | Effect | Joins |
 |---|---|---|---|---|
@@ -161,24 +161,21 @@ One web, three corners (Might, Craft, Arcana) and three bridges where they meet:
 | Arcana | Wildfire | keystone | Every magic strike that lands sets the foe burning for 2 turns. | Deep well |
 | Rogue | Knife work | small | Melee and ranged strikes +1. | Iron skin, Hit and run |
 | Rogue | Hit and run | notable | Switch melee and ranged between two blows: the second lands 25% harder and staggers (the foe moves 1 tile less). | Knife work, Backstab, Shadowstep |
-| Rogue | Backstab | notable | Melee strikes on a staggered, snared, netted or pinned foe land 50% harder. | Hit and run, Quiet feet, Shadowstep, Ember-sworn |
+| Rogue | Backstab | notable | Melee strikes on a staggered, snared, netted or pinned foe land 50% harder. | Hit and run, Quiet feet, Shadowstep |
 | Rogue | Quiet feet | small | Monsters on the map notice you 2 tiles later. | Backstab, Light feet |
 | Rogue | Shadowstep | keystone | Once in every fight, a blow that would hit you misses as you slip aside, and your next strike is an Opening (+50%). | Hit and run, Backstab |
 | Battlemage | Runed grip | small | Melee and magic strikes +1. | Battle hunger, Spell-blade |
 | Battlemage | Spell-blade | notable | Switch melee and magic between two blows: the second lands 25% harder and sets the foe burning. | Runed grip, Ember edge, Living forge |
-| Battlemage | Ember edge | notable | Your melee strikes also count as fire: the better of your blade and fire finds the weak spot. | Spell-blade, Warded hide, Living forge, Ember-sworn |
+| Battlemage | Ember edge | notable | Your melee strikes also count as fire: the better of your blade and fire finds the weak spot. | Spell-blade, Warded hide, Living forge |
 | Battlemage | Warded hide | small | +1 defense, spells on you lose 10%. | Ember edge, Spellward |
 | Battlemage | Living forge | keystone | Every skill you use heats your blade: your next melee strike +4, and you mend 2. | Spell-blade, Ember edge |
 | Sentinel | Runed fletching | small | Ranged and magic strikes +1. | Opening shot, Spell arrow |
-| Sentinel | Spell arrow | notable | Switch ranged and magic between two blows: the second lands 25% harder and goes through armour and bracing. | Runed fletching, Sigil shot, Spellbound arrows, Ember-sworn |
-| Sentinel | Sigil shot | notable | Your first ranged hit in every fight marks the foe with a sigil: your arrows on it land 20% harder, your magic 30%. | Spell arrow, Ward-cloak, Spellbound arrows, Ember-sworn |
+| Sentinel | Spell arrow | notable | Switch ranged and magic between two blows: the second lands 25% harder and goes through armour and bracing. | Runed fletching, Sigil shot, Spellbound arrows |
+| Sentinel | Sigil shot | notable | Your first ranged hit in every fight marks the foe with a sigil: your arrows on it land 20% harder, your magic 30%. | Spell arrow, Ward-cloak, Spellbound arrows |
 | Sentinel | Ward-cloak | small | +8 max health. Arrows and spells on you lose 15%: a watcher on the walls knows how to stand behind the stone. | Sigil shot, First spark |
 | Sentinel | Spellbound arrows | keystone | Every ranged hit also carries the element of your magic weapon: the better weak spot counts, and the element lands (fire burns, water soaks). | Spell arrow, Sigil shot |
-| Lamplighter | Ember-sworn | small | Melee, ranged and magic strikes +1. | Backstab, Spell arrow, Lamplighter |
-| Lamplighter | Ember-sworn | small | Melee, ranged and magic strikes +1. | Ember edge, Sigil shot, Lamplighter |
-| Lamplighter | Lamplighter | keystone | Any style switch makes the second blow 20% harder, whatever the pair, and your first blow in every fight sets the foe burning. Needs both Ember-sworn. | Ember-sworn, Ember-sworn |
 
-Switch notables (Hit and run, Spell-blade, Spell arrow): a strike in one style of the pair right after a strike or skill in the other lands x1.25 (bridge gear +0.15) plus its effect (stagger, burn, pierce). The Lamplighter keystone gives x1.2 for any switch. Guard, potion and brews break the chain.
+Switch notables (Hit and run, Spell-blade, Spell arrow): a strike in one style of the pair right after a strike or skill in the other lands x1.25 (bridge gear +0.15) plus its effect (stagger, burn, pierce). Guard, potion and brews break the chain.
 
 ## Arena features (v0.15)
 Brood monster and champion fights (not demigods) place: one coals tile between you and the foe (a second in wide arenas), a high rock (70%) 1 to 3 tiles from you, an ember shard (50%) 2 to 4 tiles from you. Water and marsh are features too.
@@ -350,14 +347,13 @@ Two Epic keepsakes per class, each making that class's own special better. They 
 ## Item sets (v0.18)
 | Set | Pieces | Bonus with all pieces worn |
 |---|---|---|
-| Lamplighter's set | Lamplighter's coat + Ysolde's lantern | Kindled: your first blow in every fight sets the foe burning, and every blow on a burning foe lands +2. |
 | Huntsman's set | Huntsman's hood + Greywing ring | Still hunter (Ranger only): when you Aim, you also mend 3. |
 
 
 ## Gear
 Five slots: armour, talisman, back, two rings. Smith stock: Quilted jerkin, Ranger's leathers, Hedge-witch robe, Riveted brigandine, Traveller's cloak, Deep quiver, Ash-grey mantle, Hearth wardstone, Ember focus, Flint ring, Feather ring, Coal ring, Iron band, Runed hauberk, Rogue's cloak, Starglass ring.
 
-Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green = smith build gear; Rare blue = drops, chests, quests and the bridge-class pieces; Epic purple = champion trophies; Legendary amber = the Lamplighter set; gold Relic = demigod gear. Weapons: starting = Common, class-quest = Rare, demigod = Relic. Hybrid pieces add +0.15 to their own combo (1.4 to 1.55).
+Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green = smith build gear; Rare blue = drops, chests, quests and the bridge-class pieces; Epic purple = champion trophies; Legendary amber = Ysolde's lantern; gold Relic = demigod gear. Weapons: starting = Common, class-quest = Rare, demigod = Relic. Hybrid pieces add +0.15 to their own combo (1.4 to 1.55).
 
 | Item | Rarity | Slot | Effect | Price | Source |
 |---|---|---|---|---|---|
@@ -401,10 +397,9 @@ Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green =
 | Runed hauberk | Rare | armour | +1 defense, melee and magic strikes +1. Battlemage gear: Spell-blade switches land +15% more. | 70 | smith |
 | Rogue's cloak | Rare | back | +4 max health, melee and ranged strikes +1. Rogue gear: Hit and run switches land +15% more. | 70 | smith |
 | Starglass ring | Rare | ring | Ranged and magic strikes +1. Sentinel gear: Spell arrow switches land +15% more. | 65 | smith |
-| Ysolde's lantern | Legendary | talisman | Skills hit 10% harder, magic strikes +1. |  |  |
+| Ysolde's lantern | Legendary | talisman | Skills hit 10% harder, magic strikes +1. Once you have lit three Emberlights for Ysolde, your first blow in every fight sets the foe on fire, whatever your class. |  |  |
 | Ember-welded plate | Epic | armour | +3 defense, +8 max health. Nothing that burns can make it any hotter: fire on you loses 30%. | 150 |  |
 | Mothglass lens | Epic | talisman | Your skills hit 20% harder, and a foe's veil of dust never hides it from you. | 140 |  |
-| Lamplighter's coat | Legendary | armour | +1 defense, +6 max health, melee strikes +1. |  |  |
 | Weaver's shawl | Epic | back | Webs and pinning shots cannot hold you: your skills stay free and you can always change style. |  | The Weaver |
 | Lamp-miner's harness | Epic | back | +8 max health, melee strikes +1. Leather and iron rings, made to carry a pick all day. |  |  |
 | Lamp-miner's sling-bag | Epic | back | +1 defense, ranged strikes +2. They hunted rats down here, and never missed one. |  |  |
@@ -559,7 +554,7 @@ Quests marked with a class are that class's own: taken from the start, shown fir
 | Thirty winters | Warrior | Old Bram, who taught you the axe | "The hedge-things walked out of the Thornwood and took my felling axe with them. I am too old to go after it. Put down three of them, north-east of here, and the axe is yours. It always liked you better." | 3 Thornling | Bram's felling axe (+2 melee) |
 | Aske's bow | Ranger | Hild, the huntsman's widow | "Aske went out after the moths that eat the lamplight and the moths came back without him. Three of them, for him. Then take his bow; it should not hang on a nail." | 3 Mothling | Aske's recurve (+2 ranged) |
 | The cold kiln | Mage | Master Orrin at the kiln | "Marsh water came up the drain the night the dream started and put my kiln out. Thirty years it never went out. Something in the reeds east of here is pushing the water. Kill three and I will fire you a proper rod." | 3 Bog-spawn | the Kiln-heart rod (+2 magic) |
-| The last lamplighter |  | Ysolde, the last of the lamplighters | "Forty years I lit those braziers, every dusk, lake shore to quarry. We were the Moth-Mother's once, before she turned: she gave us the coals. The night the god lay down they all went cold at once, and the guild went with them. I am too old for the hills. Light them again. Bring the first one back and you carry my lantern. Three, and you can have my coat. It knows the way." | 3 Emberlights | Ysolde's lantern, then her coat (the Lamplighter's set) |
+| The last lamplighter |  | Ysolde, the last of the lamplighters | "Forty years I lit those braziers, every dusk, lake shore to quarry. We were the Moth-Mother's once, before she turned: she gave us the coals. The night the god lay down they all went cold at once, and the guild went with them. I am too old for the hills. Light them again. Bring the first one back and you carry my lantern. Three, and its old flame is yours as well. It knows the way." | 3 Emberlights | Ysolde's lantern, then the flame in it |
 | The quarrymen stopped coming home |  | A quarryman's daughter | "Six of them went up to the old quarry. We hear them some nights, all saying the same thing a moment apart." | 4 Stone-kin | (story) |
 
 Find (v0.30): the washerwoman's quest: three glints in the reeds at 4,12 / 7,17 / 3,20; walk onto one to search it; the ring is always in the second searched; pays 2 potions and 15 gold. Bounties (v0.30, answer 17): Hild keeps Aske's bounty book, names a grown monster (a temper or grizzled), and pays in Emberfall when it is down: its gold, 6 + 2 per broken seal Salvage, 2 of its material, and every second bounty a ring for your style (flint, feather, coal) or a potion. Mother Silk's well-bottom (v0.30): four shafts of daylight; her web on a hero in a shaft lands at 60% and binds nothing, then that shaft is spun shut. First-time fight tips show for two turns; a boss arena's own key line shows all fight.
@@ -641,8 +636,6 @@ Every dawn a nest nobody has broken lays an egg; the eggs show on its twig ring 
 ## The old skeps (v0.38, living world)
 A secret in the orchard ([1,23]): Straw hives in the nettles. Wenna's mother's bees, still working. Once found, the skeps stand there; by day bees work the orchard round them, and once a day (a new day) walking up beside them gives a comb: +10 health (a hum, a sweet note, "+N honey"). Honey drips from the skeps while a comb is waiting. The square talks about it.
 
-## A lent weapon wears in (v0.39, second pass on the second weapon, answers 8 and 44)
-Land 5 killing blows with a weapon a villager lent you and they ask to see it (the gold mark over their head). Walk up and they work their own mark into it, free: Old Bram Weighted (+2 attack, and every hit staggers: the foe moves 1 tile less on its next turn.); Hild Keen (+4 attack with this weapon.); Pell the baker Banked (+2 attack, and your first blow in every fight is an Opening (+50%).). If Benna has already marked it, they give 30 gold instead. The Kit's build card shows the wear-in as pips, and an empty style names who lends it and how many kills are left.
 ## The Gate-warden's cell (v0.39, builds and loot)
 A secret in the deep's long west walk ([12,9]): A door in the corridor wall. An iron door with a kept lamp above it marks the place before you find it. You take your own class's Epic ring: warrior Warden's axe-ring (Stand fast answers 3 harder. Iron, worn smooth on the inside.); ranger Warden's bow-ring (An aimed shot also staggers: the foe moves 1 tile less next turn. Horn, with a groove for the string.); mage Warden's eye-ring (Guard against a big move you heard coming and it blocks 80%, not 60%. Glass, and something moves in it.). Each strengthens only its own class's way (answer 76); a tag and a chime when it wakes.
 ## Class specials (v0.40, the director 22 Dec, answers 98 to 101)

@@ -325,3 +325,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **The great talent tree designed** (proposal): 120 talents, six sides with the new names Guile, Wrath and Vigil, a move for each, twelve great talents with a price, a prototype to tap. The village's buildings stay; later each becomes a quest with a crowned champion in the way.
 - **The director likes the new tree.** Wrath stays. His rule: deep in the tree always one or the other; the two great talents of a side now exclude each other.
 - **One page for everybody:** `NOW.md`. All small things put aside; topic 004 goes into a shared round; new texts for all four scheduled agents.
+- **v0.89:** weapon wear-in, the Lamplighter's set and talents out; list of everything that was added without being asked for: `notes/ADDITIONS.md`.

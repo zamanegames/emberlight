@@ -22,6 +22,11 @@
 - **Fact:** quick check PASS; 16 to 17 ms a frame on the test machine; not measured on a phone (O-11).
 - **Fact:** settles O-16 and most of O-18 (Maudie's cliff). Topic 002 is closed (the director, 27 December).
 
+## Added by the Game Master, 27 December, 23:45: v0.89
+- **Decided and built:** weapon wear-in, the Lamplighter's set and the three talents in the middle are out; Ysolde's lantern alone sets the first foe on fire, for every class.
+- **Fact:** quick check and smoke.py PASS; 24 of 24 mixed games won, 0.7 falls (Warrior 1.0, Ranger 0.5, Mage 0.5 on 8 games each). The full test that is due covers v0.85 to v0.89.
+- **Decided:** brewing, landmark bonuses, forge marks and bounties stay. See `NOW.md`.
+
 ## Done since the last run
 - **Fact:** the first full test of the new world (v0.81 to v0.83), run on v0.83. Settles O-14.
 - **Fact:** v0.84 plays as v0.83. Only the test bot and the browser tests changed (agreed list, job 1).
@@ -47,7 +52,7 @@
 - **Fact:** the first-play test never reaches Bram or Hild from where its first fight ends; it walks too little. A test fault.
 
 ## Next on the agreed list
-See [`NOW.md`](../../NOW.md): one full test of v0.88, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
+See [`NOW.md`](../../NOW.md): one full test of v0.89, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
 
 ## Waiting for the director
-Topic 004; and whether what grew without him is taken out.
+Topic 004; the open lines in `notes/ADDITIONS.md`.

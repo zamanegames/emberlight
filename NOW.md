@@ -41,6 +41,9 @@ How early the first great choice comes; what the small talents do; the six moves
 - The Mage's balance and the last seals as single questions: the new builds change both.
 - The lullaby, a friend's playtest.
 
-## Waits for the director's clear yes
+## Decided on 27 December, 23:29
 
-Taking out what grew without him: brewing, forge marks, weapon wear-in, landmark bonuses, bounties, and what is left of the Lamplighter outside the village's building.
+- **Stay:** brewing; the landmarks and their bonuses; bounties (not developed now); Ysolde's quest; forge marks (idea good; later paid with things you find in the world instead of gold).
+- **Out since v0.89:** weapon wear-in, the Lamplighter's set, the Lamplighter's talents. Setting foes on fire is now one item, Ysolde's lantern, for every class. Later each class may get its own way to do it.
+- **Future, not now:** mining and smithing.
+- The full list of what grew without him: [`notes/ADDITIONS.md`](notes/ADDITIONS.md). **Both AIs: core RPG systems and mechanics. Nothing goes in without his yes, and he hears of every addition.**

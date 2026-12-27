@@ -133,12 +133,11 @@ const ITEM={
  runemail:{slot:'armour',name:'Runed hauberk',icon:'i_mail',def:1,bonus:{melee:1,magic:1},cb:{x1:.15},rar:'rare',price:70,from:'the Emberfall smith',desc:'+1 defense, melee and magic strikes +1. Battlemage gear: Spell-blade switches land +15% more.'},
  warcloak:{slot:'back',name:"Rogue's cloak",icon:'i_cloak',hp:4,bonus:{melee:1,ranged:1},cb:{x2:.15},rar:'rare',price:70,from:'the Emberfall smith',desc:'+4 max health, melee and ranged strikes +1. Rogue gear: Hit and run switches land +15% more.'},
  r_star:{slot:'ring',name:'Starglass ring',icon:'i_ring',bonus:{ranged:1,magic:1},cb:{x3:.15},rar:'rare',price:65,from:'the Emberfall smith',desc:'Ranged and magic strikes +1. Sentinel gear: Spell arrow switches land +15% more.'},
- /* v0.18: the Lamplighter's set, Ysolde's quest. Wear both: Kindled */
- lantern:{slot:'talisman',name:"Ysolde's lantern",icon:'i_lantern',set:'lamp',pot:.1,bonus:{magic:1},rar:'legendary',from:'Ysolde the lamplighter (quest)',desc:'Skills hit 10% harder, magic strikes +1.'},
+ /* v0.18: Ysolde's lantern. v0.89 (answer 131): the Lamplighter's set is gone; the lantern alone carries the flame once her quest is done, for every class */
+ lantern:{slot:'talisman',name:"Ysolde's lantern",icon:'i_lantern',any:true,pot:.1,bonus:{magic:1},rar:'legendary',from:'Ysolde the lamplighter (quest)',desc:'Skills hit 10% harder, magic strikes +1. Once you have lit three Emberlights for Ysolde, your first blow in every fight sets the foe on fire, whatever your class.'},
  // v0.26: the Master forge's own two pieces (answers 6, 9, 26: Epic stock worth saving gold for)
  emberplate:{slot:'armour',name:'Ember-welded plate',icon:'i_mail',def:3,hp:8,rar:'epic',price:150,from:'the Emberfall forge',desc:'+3 defense, +8 max health. Nothing that burns can make it any hotter: fire on you loses 30%.',take:{fire:.7}},
  mothglass:{slot:'talisman',name:'Mothglass lens',icon:'i_tali',pot:.2,rar:'epic',price:140,from:'the Emberfall forge',desc:'Your skills hit 20% harder, and a foe\'s veil of dust never hides it from you.'},
- lampcoat:{slot:'armour',name:"Lamplighter's coat",icon:'i_lcoat',set:'lamp',def:1,hp:6,bonus:{melee:1},rar:'legendary',from:'Ysolde the lamplighter (quest)',desc:'+1 defense, +6 max health, melee strikes +1.'},
  weavershawl:{slot:'back',name:"Weaver's shawl",icon:'i_cloak',from:'The Weaver (champion)',desc:'Webs and pinning shots cannot hold you: your skills stay free and you can always change style.'}
 };
 const GEARDROP={vessa:'dustcloak',hob:'r_tide',cinder:'emberheart',brakka:'barkhide',aldous:'lullaby',skarn:'stormmantle',rust:'mail',corve:'huntcloak',twin:'r_stone',gorm:'r_root',nhal:'glass'};
@@ -200,12 +199,12 @@ const dif=()=>DIFF[S.diff]||DIFF.standard;
 const PATHS={might:{name:'Might',style:'melee',icon:'b4:melee:i_sword'},craft:{name:'Craft',style:'ranged',icon:'b4:ranged:i_bow'},arcana:{name:'Arcana',style:'magic',icon:'b4:magic:i_wand'}};
 /* v0.20 (the director, 28 Nov): ONE talent web, no separate hybrid board. Three corners (Might, Craft, Arcana) bleed into each other like the
    Path of Exile passive tree. Where two corners meet the mix is its own class: Rogue (Might+Craft), Battlemage (Might+Arcana), Sentinel
-   (Craft+Arcana, the arcane archer), and the Lamplighter heart in the middle. Design: project doc oruun-sleeps/talent-tree.md.
+   (Craft+Arcana, the arcane archer). v0.89: the Lamplighter heart in the middle is gone. Design: project doc oruun-sleeps/talent-tree.md.
    Every node: region, size (small, notable, keystone), at [x,y] on the 360x420 web, links (the nodes it joins). You may learn a node
    joined to one you hold (all:true: joined to all of its links). The old keys m1..a5 and x1..x3 keep their effects. */
 const REGION={might:{name:'Might',cls:'Warrior',col:'#e0604a'},craft:{name:'Craft',cls:'Ranger',col:'#7ac25a'},arcana:{name:'Arcana',cls:'Mage',col:'#c07ae6'},
  rogue:{name:'Rogue',cls:'Rogue',col:'#e8b040',pair:['might','craft']},battlemage:{name:'Battlemage',cls:'Battlemage',col:'#f08a4a',pair:['might','arcana']},
- sentinel:{name:'Sentinel',cls:'Sentinel',col:'#5ab0f0',pair:['craft','arcana']},heart:{name:'Lamplighter',cls:'Lamplighter',col:'#ffd870'}};
+ sentinel:{name:'Sentinel',cls:'Sentinel',col:'#5ab0f0',pair:['craft','arcana']}};
 const TALENT={
  m1:{path:'might',size:'small',at:[180,30],links:['m2','m3','m4'],name:'Heavy hands',bonus:{melee:2},desc:'Melee strikes +2.'},
  m2:{path:'might',size:'small',at:[146,80],links:['m1','g1'],name:'Iron skin',def:1,desc:'+1 defense.'},
@@ -225,29 +224,25 @@ const TALENT={
  // Rogue: Might + Craft, along the left edge
  g1:{path:'rogue',size:'small',at:[122,130],links:['m2','x2'],name:'Knife work',bonus:{melee:1,ranged:1},desc:'Melee and ranged strikes +1.'},
  x2:{path:'rogue',size:'notable',at:[98,186],links:['g1','g3','g4'],combo:['melee','ranged'],eff:'stagger',name:'Hit and run',desc:'Switch melee and ranged between two blows: the second lands 25% harder and staggers (the foe moves 1 tile less).'},
- g3:{path:'rogue',size:'notable',at:[76,240],links:['x2','g2','g4','h1'],name:'Backstab',desc:'Melee strikes on a staggered, snared, netted or pinned foe land 50% harder.'},
+ g3:{path:'rogue',size:'notable',at:[76,240],links:['x2','g2','g4'],name:'Backstab',desc:'Melee strikes on a staggered, snared, netted or pinned foe land 50% harder.'},
  g2:{path:'rogue',size:'small',at:[58,288],links:['g3','r2'],quiet:2,name:'Quiet feet',desc:'Monsters on the map notice you 2 tiles later.'},
  g4:{path:'rogue',size:'keystone',at:[132,214],links:['x2','g3'],name:'Shadowstep',desc:'Once in every fight, a blow that would hit you misses as you slip aside, and your next strike is an Opening (+50%).'},
  // Battlemage: Might + Arcana, along the right edge
  b1:{path:'battlemage',size:'small',at:[238,130],links:['m3','x1'],name:'Runed grip',bonus:{melee:1,magic:1},desc:'Melee and magic strikes +1.'},
  x1:{path:'battlemage',size:'notable',at:[262,186],links:['b1','b3','b4'],combo:['melee','magic'],eff:'burn',name:'Spell-blade',desc:'Switch melee and magic between two blows: the second lands 25% harder and sets the foe burning.'},
- b3:{path:'battlemage',size:'notable',at:[284,240],links:['x1','b2','b4','h2'],name:'Ember edge',desc:'Your melee strikes also count as fire: the better of your blade and fire finds the weak spot.'},
+ b3:{path:'battlemage',size:'notable',at:[284,240],links:['x1','b2','b4'],name:'Ember edge',desc:'Your melee strikes also count as fire: the better of your blade and fire finds the weak spot.'},
  b2:{path:'battlemage',size:'small',at:[302,288],links:['b3','a4'],def:1,take:{magic:.9},name:'Warded hide',desc:'+1 defense, spells on you lose 10%.'},
  b4:{path:'battlemage',size:'keystone',at:[228,214],links:['x1','b3'],name:'Living forge',desc:'Every skill you use heats your blade: your next melee strike +4, and you mend 2.'},
  // Sentinel: Craft + Arcana, the arcane archer, along the bottom edge
  s1:{path:'sentinel',size:'small',at:[132,390],links:['r3','x3'],bonus:{ranged:1,magic:1},name:'Runed fletching',desc:'Ranged and magic strikes +1.'},
- x3:{path:'sentinel',size:'notable',at:[160,366],links:['s1','s3','s4','h1'],combo:['ranged','magic'],eff:'pierce',name:'Spell arrow',desc:'Switch ranged and magic between two blows: the second lands 25% harder and goes through armour and bracing.'},
- s3:{path:'sentinel',size:'notable',at:[200,366],links:['x3','s2','s4','h2'],name:'Sigil shot',desc:'Your first ranged hit in every fight marks the foe with a sigil: your arrows on it land 20% harder, your magic 30%.'},
+ x3:{path:'sentinel',size:'notable',at:[160,366],links:['s1','s3','s4'],combo:['ranged','magic'],eff:'pierce',name:'Spell arrow',desc:'Switch ranged and magic between two blows: the second lands 25% harder and goes through armour and bracing.'},
+ s3:{path:'sentinel',size:'notable',at:[200,366],links:['x3','s2','s4'],name:'Sigil shot',desc:'Your first ranged hit in every fight marks the foe with a sigil: your arrows on it land 20% harder, your magic 30%.'},
  s2:{path:'sentinel',size:'small',at:[228,390],links:['s3','a3'],hp:8,take:{ranged:.85,magic:.85},name:'Ward-cloak',desc:'+8 max health. Arrows and spells on you lose 15%: a watcher on the walls knows how to stand behind the stone.'},
  s4:{path:'sentinel',size:'keystone',at:[180,330],links:['x3','s3'],name:'Spellbound arrows',desc:'Every ranged hit also carries the element of your magic weapon: the better weak spot counts, and the element lands (fire burns, water soaks).'},
- // the heart: Lamplighter, for builds that touch all three
- h1:{path:'heart',size:'small',at:[132,284],links:['g3','x3','h3'],bonus:{melee:1,ranged:1,magic:1},name:'Ember-sworn',desc:'Melee, ranged and magic strikes +1.'},
- h2:{path:'heart',size:'small',at:[228,284],links:['b3','s3','h3'],bonus:{melee:1,ranged:1,magic:1},name:'Ember-sworn',desc:'Melee, ranged and magic strikes +1.'},
- h3:{path:'heart',size:'keystone',at:[180,262],links:['h1','h2'],all:true,name:'Lamplighter',desc:'Any style switch makes the second blow 20% harder, whatever the pair, and your first blow in every fight sets the foe burning. Needs both Ember-sworn.'}
 };
-const COMBO=1.25,LAMPCOMBO=1.2;
+const COMBO=1.25;
 const comboKey=st=>{const c=S.c;if(!c||!c.lastSt||c.lastSt===st)return null;return (S.tal||[]).find(k=>{const T=TALENT[k];return T.combo&&T.combo.includes(st)&&T.combo.includes(c.lastSt);})||null;};
-const comboMult=st=>{const c=S.c;if(!c||!c.lastSt||c.lastSt===st)return 1;const k=comboKey(st);return k?COMBO+comboGear(k):hasT('h3')?LAMPCOMBO:1;};
+const comboMult=st=>{const c=S.c;if(!c||!c.lastSt||c.lastSt===st)return 1;const k=comboKey(st);return k?COMBO+comboGear(k):1;};
 const comboGear=t=>{let n=0;if(S.gear)for(const k of Object.values(S.gear)){const cb=k&&ITEM[k].cb;if(cb&&cb[t])n+=cb[t];}return n;}; // v0.17: bridge gear sharpens its own switch notable
 const deadeye=()=>!!S.c&&hasT('r5')&&S.style==='ranged'&&dist()>=4;
 const hasT=k=>!!S.tal&&S.tal.includes(k);
@@ -264,7 +259,7 @@ function learn(k,free){const T=TALENT[k];if(!T||hasT(k)||(!free&&!canLearn(k)))r
   S.def+=T.def||0;if(T.hp){S.maxHp+=T.hp;S.hp+=T.hp;}S.move+=T.move||0;return true;}
 // v0.20: your title follows where your points are: a bridge's keystone (or most of your points in it) makes you that class
 function titleOf(){const t=S.tal||[],n={};t.forEach(k=>n[TALENT[k].path]=(n[TALENT[k].path]||0)+1);
-  if(hasT('h3'))return 'heart';for(const [k,r] of [['g4','rogue'],['b4','battlemage'],['s4','sentinel']])if(hasT(k))return r;
+  for(const [k,r] of [['g4','rogue'],['b4','battlemage'],['s4','sentinel']])if(hasT(k))return r;
   const br=['rogue','battlemage','sentinel'].sort((a,b)=>(n[b]||0)-(n[a]||0))[0],co=['might','craft','arcana'].sort((a,b)=>(n[b]||0)-(n[a]||0))[0];
   if((n[br]||0)>=3&&(n[br]||0)>=(n[co]||0))return br;return (n[co]||0)?co:({warrior:'might',ranger:'craft',mage:'arcana'}[S.cls]||'might');}
 const titleName=()=>REGION[titleOf()].cls;
@@ -455,9 +450,9 @@ const QUESTS={
  orrin:{cls:'mage',name:'The cold kiln',giver:'Master Orrin at the kiln',text:'"Marsh water came up the drain the night the dream started and put my kiln out. Thirty years it never went out. Something in the reeds east of here is pushing the water. Kill three and I will fire you a proper rod."',mob:'bogspawn',need:3,pay:'the Kiln-heart rod (+2 magic)',
   reward(){return gainWeapon('kilnrod','The kiln breathes again. Orrin hands you the rod with tongs. "Do not hold it by that end."');}},
  // v0.18: Ysolde and the Emberlights. Everyone has it from the start; every Emberlight you light counts
- lamp:{all:true,name:'The last lamplighter',giver:'Ysolde, the last of the lamplighters',text:'"Forty years I lit those braziers, every dusk, lake shore to quarry. We were the Moth-Mother\'s once, before she turned: she gave us the coals. The night the god lay down they all went cold at once, and the guild went with them. I am too old for the hills. Light them again. Bring the first one back and you carry my lantern. Three, and you can have my coat. It knows the way."',mob:'light',need:3,pay:"Ysolde's lantern, then her coat (the Lamplighter's set)",
+ lamp:{all:true,name:'The last lamplighter',giver:'Ysolde, the last of the lamplighters',text:'"Forty years I lit those braziers, every dusk, lake shore to quarry. We were the Moth-Mother\'s once, before she turned: she gave us the coals. The night the god lay down they all went cold at once, and the guild went with them. I am too old for the hills. Light them again. Bring the first one back and you carry my lantern. Three, and its old flame is yours as well. It knows the way."',mob:'light',need:3,pay:"Ysolde's lantern, then the flame in it",
   mid:{at:1,run(){return gainItem('lantern',true)+' Ysolde\'s lantern comes with a boy from Emberfall at a run: "She says you\'re one of them now. Mind the wick."';}},
-  reward(){return gainItem('lampcoat',true)+' Ysolde\'s coat smells of lamp oil and smoke. Wear coat and lantern together and the old flame goes with you: <span class="gold">Kindled</span>.';}},
+  reward(){return 'Ysolde breathes on the wick of your lantern, once, and it changes colour. "There. That is the old flame. It does not like the things out there any more than I do." <span class="gold">While you wear her lantern, your first blow in every fight sets the foe on fire.</span>'+(worn('lantern')?'':' Put it on in your Kit.');}},
  quarry:{name:'The quarrymen stopped coming home',giver:'A quarryman\'s daughter',text:'"Six of them went up to the old quarry. We hear them some nights, all saying the same thing a moment apart."',road:true,need:4,mob:'stonekin',
   steps:['Hear of it','Thin its brood: break 4 Stone-kin on the quarry terraces','Open its lair: take the chisel to the sealed slab at the top of the quarry','Face what is in the quarry']}
 };
@@ -514,6 +509,11 @@ function fixSave(d){growSeen(d);moveSave(d);if(d&&d.hp!==undefined){if(!d.cls){d
   if(!d.guards){d.guards=[];for(let i=0;i<((d.bld&&d.bld.tower)||0);i++)d.guards.push({nm:GUARDN[i],c:VILLAGE[0],r:VILLAGE[1],up:true,w:0,kills:0});} // v0.22: the watch walks
   d.guards.forEach(g=>{if(!g.up){g.up=true;g.w=1;}else g.w=Math.min(g.w||0,1);}); // v0.31: a guard carried home in an older save is back on the watch with one wound
   if(d.brews&&d.brews.tonic){d.potions=(d.potions||0)+d.brews.tonic;delete d.brews.tonic;} // v0.21: tonics are potions now
+  if(d.items&&d.items.includes('lampcoat')){ // v0.89 (answer 131): the Lamplighter's coat is gone: its effect comes off, 40 gold for it
+    if(d.gear)for(const s in d.gear)if(d.gear[s]==='lampcoat'){d.gear[s]=null;d.def-=1;d.maxHp-=6;d.hp=Math.max(1,Math.min(d.hp,d.maxHp));}
+    d.items=d.items.filter(k=>k!=='lampcoat');d.gold=(d.gold||0)+40;}
+  if(d.tal){const n=d.tal.length;d.tal=d.tal.filter(k=>!/^h[123]$/.test(k));d.tp=(d.tp||0)+n-d.tal.length;} // v0.89: the Lamplighter's talents are gone: their points come back
+  if(d.flags){delete d.flags.wk;delete d.flags.worn;} // v0.89: lent weapons no longer wear in; a mark already won stays
   if(d.tal){for(const [x,e] of [['x1','b1'],['x2','g1'],['x3','s1']])if(d.tal.includes(x)&&!d.tal.includes(e))d.tal.push(e);d.tal=d.tal.filter(k=>TALENT[k]);} // v0.20: old hybrid talents become the bridges' switch notables, with their entry node
   {const o=S;S=d;try{refreshDream();}catch(e){}S=o;}
   if(!d.look)d.look={sex:'m',skin:1,hair:1};if(d.name===undefined)d.name=''; // v0.19: heroes from older saves get a default look
@@ -1042,7 +1042,7 @@ const strikeType=w=>{const b=fbody();let ty=wtype(w,b);const alt=w.style==='mele
 const comboEff=st=>{const k=comboKey(st);return k?TALENT[k].eff:null;};
 const webMult=st=>{const c=S.c;return (st==='melee'&&hasT('g3')&&(c.slow>0||c.snared>0||c.rooted>0)?1.5:1)*(c.sigil?(st==='magic'?1.3:st==='ranged'?1.2:1):1);};
 const strikeBase=()=>{const c=S.c,w=weapon(),pc=comboEff(w.style)==='pierce';return Math.max(1,S.atk+w.pow+wmAtk(w)+styleBonus(w.style)+nightRing(w.style)+(c.poise?4:0)+(c.shardB||0)+(c.forge&&w.style==='melee'?4:0)-((pc?0:c.def)+(w.pierce||w.breaker||pc||deadeye()?0:c.brace)));};
-const strikeEst=()=>{const c=S.c,w=weapon();return Math.max(1,Math.round((strikeBase()+1)*mult(w.style,strikeType(w))*crackM(w.style,strikeType(w))*(c.charge?1.5:1)*(opening(w.style)?openMult(w.style):1)*comboMult(w.style)*capMult(w.style)*webMult(w.style)))+(c.snared>0?3:0)+(c.burn>0&&setOn('lamp')?2:0);};
+const strikeEst=()=>{const c=S.c,w=weapon();return Math.max(1,Math.round((strikeBase()+1)*mult(w.style,strikeType(w))*crackM(w.style,strikeType(w))*(c.charge?1.5:1)*(opening(w.style)?openMult(w.style):1)*comboMult(w.style)*capMult(w.style)*webMult(w.style)))+(c.snared>0?3:0);};
 const capMult=st=>(st==='melee'&&S.c&&S.c.rally?2:1)*(st==='ranged'&&deadeye()?DEADEYE:1); /* v0.24: the two keystone rules: Unbroken's rally, Deadeye's range */ // v0.17: Unbroken's rally (a keystone rule of the web). v0.23: Deadeye is an Opening now
 const bellDmg=()=>Math.max(1,Math.round((S.atk*2+8)*pot()*bodyMult('crush',fbody())));
 const tideDmg=()=>Math.max(1,Math.round(((S.atk+4)*pot()-(S.c.def+S.c.brace))*mult('magic','water')));
@@ -1061,8 +1061,9 @@ function wpnRule(w,braced){ // v0.18: what each smith weapon does beyond its dam
   if(w.soak)douse();
   if(w.soak){c.soaked=Math.max(c.soaked,2);if(c.burn>0){c.burn=0;c.log.push('Steam hisses off it: the fire on it goes out.');}else c.log.push('<span class="calm">It is soaked: lightning does double.</span>');}
 }
-const SETS={lamp:{name:"Lamplighter's set",pieces:['lampcoat','lantern'],text:'Kindled: your first blow in every fight sets the foe burning, and every blow on a burning foe lands +2.'}, // v0.18: the first item set
+const SETS={
  hunt:{name:"Huntsman's set",pieces:['huntcloak','r_grey'],text:'Still hunter (Ranger only): when you Aim, you also mend 3.'}}; // v0.33 (answer 7): a second set, from a demigod (Corve) and a champion (Old Greywing); armour stays free
+const oldFlame=()=>worn('lantern')&&!!S.quests&&!!S.quests.lamp&&S.quests.lamp.st===9; // v0.89
 const setOn=k=>SETS[k].pieces.every(worn);
 const setLine=k=>{const I=ITEM[k],X=I&&I.set&&SETS[I.set];if(!X)return '';const n=X.pieces.filter(worn).length;return ' <span class="setl'+(n===X.pieces.length?' on':'')+'">'+X.name+' ('+n+' of '+X.pieces.length+' worn): '+X.text+'</span>';};
 function strikeFoe(d,msg,o){
@@ -1079,7 +1080,6 @@ function strikeFoe(d,msg,o){
     let tag=o.tag||'';
     if(c.ambush){c.ambush=false;if(!o.opened){d=Math.round(d*OPEN);c.log.push('<span class="gold">Opening: +50%</span>, out of the dust.');tag='opening';}} // v0.23: a skill can spend the Opening too
     if(c.snared>0)d+=3;
-    if(c.burn>0&&setOn('lamp'))d+=2;
     c.hp=Math.max(0,c.hp-d);c.lastBlow=(c.lastBlow||0)+d/(c.xtra||1);c.log.push(msg.replace('#',d));fx(o.fx||'hit','foe',d);if(tag)FXQ[FXQ.length-1].tag=tag;
     if(c.shell>0&&c.hp>0){c.shell--;c.def--;c.log.push(c.shell?'A plate cracks off its shell: '+c.shell+' left.':'The last plate falls. Its shell is gone.');fxT+=320;fx('crack','foe',c.shell);}
   }
@@ -1132,9 +1132,9 @@ function playerAct(a,v){
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
-      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));c.burstD=d;const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
+      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ck=comboKey(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));c.burstD=d;const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
       if(fg){c.forge=false;const h=Math.min(2,S.maxHp-S.hp);S.hp+=h;}
-      const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(cm>1?' <span class="gold">'+(comboKey(w.style)?TALENT[comboKey(w.style)].name:'Lamplighter')+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
+      const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(cm>1?' <span class="gold">'+TALENT[ck].name+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
       if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}if(op==='prey')c.prey=0;c.xtra=(c.pn?PIN.mult:1)*(op==='prey'?PIN.prey:1);strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.xtra=1;c.poise=false;heavyAfter();pinAfter();burstAfter();
       if(w.snare&&c.hp>0)c.snared=Math.max(c.snared,2);
       if(!c.veilMiss&&c.hp>0){wpnRule(w,braced);if(c.waim)wardAim();}c.waim=0; // v0.39: the warden's bow-ring
@@ -1145,7 +1145,7 @@ function playerAct(a,v){
         else if(ce==='pierce')c.log.push('<span class="gold">Spell arrow:</span> it goes clean through its armour.');}
       if(!c.veilMiss&&c.hp>0&&w.style==='ranged'&&hasT('s3')&&!c.sigil){c.sigil=true;c.log.push('<span class="gold">Sigil shot:</span> a sigil burns on it. Your magic on it lands 30% harder.');fx('mark','foe','sigil');}
       if(!c.veilMiss&&c.hp>0&&sb){if(ty==='fire'){c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');}else if(ty==='water')c.soaked=Math.max(c.soaked,2);}
-      if(!c.veilMiss&&c.hp>0&&(setOn('lamp')||hasT('h3'))&&!c.kindled){c.kindled=true;c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());c.log.push('<span class="gold">Kindled:</span> the lamplighter\'s flame catches on it.');fx('kindle','foe');}
+      if(!c.veilMiss&&c.hp>0&&oldFlame()&&!c.kindled){c.kindled=true;c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());c.log.push('<span class="gold">Ysolde\'s lantern:</span> the old flame catches on it.');fx('kindle','foe');}
       if(w.style==='magic'&&hasT('a5')&&c.hp>0&&c.prism<=0&&!c.veilMiss){c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());c.log.push('<span class="gold">Wildfire:</span> it catches and burns.');fx('kindle','foe');}
     }}
   else if(a==='guard'){c.lastSt=null;c.guard=true;const gw=guardWay();
@@ -1314,7 +1314,7 @@ function win(){
   chips[1][2]=S.xp+' of '+need()+' to level '+(S.lvl+1);
   const up=S.lvl>lvl?'<div class="lvlup"><b>Level '+S.lvl+'!</b><small>+'+4*(S.lvl-lvl)+' max health'+(Math.ceil(S.lvl/2)-Math.ceil(lvl/2)>0?', +'+(Math.ceil((S.lvl)/2)-Math.ceil(lvl/2))+' attack':'')+', fully healed. <span class="gold">+'+(S.lvl-lvl)+' talent point'+(S.lvl-lvl>1?'s':'')+': open your Kit.</span></small></div>':'';
   if(up){fxT+=420;fx('lvlup','hero',S.lvl);Object.assign(FXQ[FXQ.length-1],{fhp:0,fmax:c.maxHp});}
-  if(e.mob){const m=S.mobs[c.mob];m.alive=false;m.dead=S.turn;S.kills++;(S.flags.kk=S.flags.kk||{})[c.key]=S.turn;if(m.nest)nestBreak(m,c.key,lines);if(m.raid)raidWin(m,lines);questKill(e.champ?'champ':c.key,lines);if(e.qb)chainWin(c.key,lines);helpWin(c,lines);shieldWin(c,lines);const lh=lendHint();if(lh)lines.push(lh);wornKill(S.wield[S.style],lines);}
+  if(e.mob){const m=S.mobs[c.mob];m.alive=false;m.dead=S.turn;S.kills++;(S.flags.kk=S.flags.kk||{})[c.key]=S.turn;if(m.nest)nestBreak(m,c.key,lines);if(m.raid)raidWin(m,lines);questKill(e.champ?'champ':c.key,lines);if(e.qb)chainWin(c.key,lines);helpWin(c,lines);shieldWin(c,lines);const lh=lendHint();if(lh)lines.push(lh);}
   else{S.cleared[c.node]=true;const n=sealsDone(),sr=sealRise(n),so=[];addStir(sr,so,'seal');if(n===HELD.from)so.push('<b>He is close now.</b> Dawn can push the Stir no lower than '+stirHeld()+'.');
     if(c.key==='hob')hobFell(lines); // v0.78: the marsh lets go (echoes.js)
     S.flags.cart=S.turn; // v0.23: the cart stands by the gate for a day
@@ -1820,7 +1820,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.88.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.89.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1847,7 +1847,7 @@ const V={
   const nodes=ks.map(k=>{const T=TALENT[k],[x,y]=T.at,h=hasT(k),ok=canLearn(k),open=!h&&linked(k),r=T.size==='keystone'?21:T.size==='notable'?17:13,c=ri[k]?'#ffd870':R(k),s=k===sel;
     const shape=T.size==='keystone'?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" transform="rotate(45 ${x} ${y})"`:`<circle cx="${x}" cy="${y}" r="${r}"`;
     return `<g data-a="tsel" data-v="${k}" class="tn${h?' on':''}${ok?' ok':''}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${shape} fill="${h?c:'#1a1210'}" stroke="${s?'#ffffff':h||open?c:'#7a5238'}" stroke-width="${s?4:3}"/>${T.size!=='small'?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="${h?'#17140f':c}">${T.size==='keystone'?'★':'◆'}</text>`:''}${ok?`<circle cx="${x+r-2}" cy="${y-r+2}" r="5" fill="#f0d060"/>`:''}${ri[k]&&k!==sel?`<circle cx="${x-r+1}" cy="${y-r+1}" r="8" fill="#ffd870"/><text x="${x-r+1}" y="${y-r+5}" text-anchor="middle" font-size="11" fill="#17140f">${ri[k]}</text>`:''}</g>`;}).join('');
-  const labels=Object.keys(REGION).filter(g=>g!=='heart').map(g=>{const at={might:[180,8],craft:[4,416],arcana:[356,416],rogue:[6,206],battlemage:[354,206],sentinel:[180,416]}[g],an=g==='craft'||g==='rogue'?'start':g==='arcana'||g==='battlemage'?'end':'middle';
+  const labels=Object.keys(REGION).map(g=>{const at={might:[180,8],craft:[4,416],arcana:[356,416],rogue:[6,206],battlemage:[354,206],sentinel:[180,416]}[g],an=g==='craft'||g==='rogue'?'start':g==='arcana'||g==='battlemage'?'end':'middle';
     return `<text x="${at[0]}" y="${at[1]+4}" text-anchor="${an}" font-size="12" fill="${REGION[g].col}" opacity="${inPath(g)?1:.7}">${REGION[g].name.toUpperCase()}</text>`;}).join('');
   // v0.23: each bridge's own gear sits on the web beside its switch notable: gold-ringed when yours, dim while it is still at the smith
   const bgear=Object.keys(ITEM).filter(k=>ITEM[k].cb),gearAt={x1:[292,158],x2:[68,158],x3:[166,398]};
@@ -1882,7 +1882,7 @@ const V={
   <div class="seals">${rows}</div>${btn('back','','Done','','go')}`;},
  gifts(){
   const wp=['melee','ranged','magic'].map(s=>{const own=S.weapons.filter(w=>WPN[w].style===s);
-    return own.map(w=>{const on=S.wield[s]===w,X=WPN[w];const r=wrarOf(w);return btn('wield',w,rarTag(r)+(on?'In hand: ':'')+X.name+suitPill(X),STYLE[s].name+'. '+X.desc+wornLine(w),(on?'w ':'')+'r-'+r,on||own.length<2,X.icon);}).join('');}).join('');
+    return own.map(w=>{const on=S.wield[s]===w,X=WPN[w];const r=wrarOf(w);return btn('wield',w,rarTag(r)+(on?'In hand: ':'')+X.name+suitPill(X),STYLE[s].name+'. '+X.desc,(on?'w ':'')+'r-'+r,on||own.length<2,X.icon);}).join('');}).join('');
   const rows=S.powers.filter(p=>POW[p].cd!==undefined).map(p=>{const P=POW[p],on=S.equip.includes(p);
     return btn('equip',p,(on?'Carried: ':'')+P.name+suitPill(P),(P.style?STYLE[P.style].name+' skill. ':'Any style. ')+P.desc+' <span class="calm">'+P.combo+'</span> Taken from '+P.from+'.',on?'k':'',!on&&S.equip.length>=SLOTS,P.icon);}).join('');
   return `${buildCard()}<p class="dim kitnote">One weapon in hand per style (swap free, even in a fight), five gear slots, ${SLOTS} skills. A skill works only in its own style, and opens ground in the world carried or not.</p>
