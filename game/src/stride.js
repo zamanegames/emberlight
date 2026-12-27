@@ -19,4 +19,14 @@ function tripOn(){
   if(window.NOFX)next();else setTimeout(next,30);
 }
 /* the tiles one tap can reach beyond the first walk: only while nothing has noticed you */
-function farReach(){return sensed(S.px,S.pz)?{}:bfs(S.move*STRIDE).d;}
+function farReach(){return sensed(S.px,S.pz)?{}:bfs(walkN()*STRIDE).d;}
+/* v0.87 (the director, 27 Dec, 13:38 and 19:34): LASTING BONUSES. A land is completed when its demigod has fallen; secrets stay optional.
+   Six completed lands: +1 tile on every walk, all twelve: +1 more. Counted from the seals, never saved, so old games have it at once.
+   Only on the map: fights use cMove. Shown quietly in the Kit under You: twelve small badges that fill up. */
+const LANDWALK=[6,12];
+const landWalk=()=>LANDWALK.filter(n=>sealsDone()>=n).length;
+const walkN=()=>S.move+landWalk();
+const LANDTIP={6:'Half the valley knows your step now: you walk 1 tile further on every walk.',12:'Every land knows your step: 1 tile further again.'};
+/* badges are the demigods' own small pictures until drawn ones come; a land not completed yet is a dark outline */
+function landCardK(){const n=sealsDone(),nx=LANDWALK.find(k=>n<k),w=landWalk();
+  return `<h3 class="sm">Lasting bonuses</h3><div class="mlands">${SEALS.map(i=>{const e=EN[NODES[i].enemy];return `<img alt="${S.cleared[i]?e.name+': land completed':'A land not completed yet'}" class="${S.cleared[i]?'done':''}" src="${url(e.spr)}">`;}).join('')}<p>${n} of 12 lands completed.${w?' <b>+'+w+' tile'+(w>1?'s':'')+' on every walk.</b>':''}${nx?' At '+(nx===6?'six':'twelve')+': +1 tile'+(w?' more':' on every walk')+'.':''}</p></div>`;}

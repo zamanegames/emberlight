@@ -466,3 +466,7 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - Anything that interrupts a walk (a card, a door, a fight, an attack) must leave `trip` null, or he walks on afterwards.
 - News of the hours in between is gathered and shown at the end.
 - The overlay draws `farReach()` paler, only while nothing has noticed you. The bot aims STRIDE times as far, too.
+
+## v0.87: lasting bonuses (end of stride.js)
+- `walkN()` = S.move + landWalk(): use it for walking on the map, never S.move alone. LANDWALK [6,12] counts sealsDone(); nothing new is saved. Fights use cMove and are not touched.
+- `landCardK()` draws the badges (Kit, You). They are the demigods' small pictures until ChatGPT's 32 x 32 badges come; css `.mlands` in menus.css.

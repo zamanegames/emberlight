@@ -13,6 +13,10 @@
 - **Decided and built:** outside fights one tap walks up to three times as far; every ordinary walk still costs an hour.
 - **Fact (24 games on each version):** 292 map taps a game (v0.85: 437), 515 hours (509), 0.5 falls (0.4), all won. Quick check PASS. The full test that is due covers v0.85 and v0.86.
 
+## Added by the Game Master, 27 December, evening: v0.87
+- **Decided and built:** a land is completed when its demigod has fallen; +1 tile a walk at six lands, +1 more at twelve; badges in the Kit.
+- **Fact (24 games):** all won, 0.3 falls, 488 hours, 267 map taps a game. Quick check PASS. The full test that is due covers v0.85 to v0.87.
+
 ## Done since the last run
 - **Fact:** the first full test of the new world (v0.81 to v0.83), run on v0.83. Settles O-14.
 - **Fact:** v0.84 plays as v0.83. Only the test bot and the browser tests changed (agreed list, job 1).
@@ -43,4 +47,4 @@
 3. Something worth spending gold on once gear is bought.
 
 ## Waiting for the director
-Question 26 (the longer game: ways back and a bonus for completed lands are being explored in topic 002, nothing decided) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 002.
+Question 26 (the longer game: ways back are being explored in topic 002, nothing decided) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 002.

@@ -42,7 +42,7 @@ V.gifts=()=>{const k=mtab('kit'),burnOk=S.back==='map'||S.back==='village';
   const P={wpn:()=>`<p class="mhint">One in hand for each style. Swapping is free, even in a fight.</p>`+wp,gear:()=>slots+(typeof ksRows==='function'?ksRows():'')+(gear||mnone('Nothing yet. Demigods, some monsters, chests, quests and the smith have gear.')),
     skill:()=>`<p class="mhint">${S.equip.length} of ${SLOTS} carried. A skill works only in its own style.</p>`+(sk||mnone('None yet. Demigods carry them.')),
     bag:()=>mrow('b:potion',{ic:'i_potion',name:'Potion',line:'Heals '+potHeal()+', puts out fire',tag:'<i class="mtag">×'+S.potions+'</i>',desc:'Heals '+potHeal()+' and shakes off fire, silk and pins. Drink it in a fight.'})+(br||mnone('No brews. Wenna in Emberfall makes them from what monsters leave behind.')),
-    you:()=>buildCard()};
+    you:()=>buildCard()+landCardK()};
   return mtabs('kit',[['wpn','Weapons'],['gear','Gear'],['skill','Skills'],['bag','Satchel'],['you','You']])+`<div class="mlist">${(P[k]||P.wpn)()}</div>`;};
 
 /* the smith: Weapons, Gear, Forge */

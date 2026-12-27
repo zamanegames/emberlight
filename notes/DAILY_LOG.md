@@ -315,3 +315,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Next:** the daily run does one full test of v0.85. ChatGPT's review picture for topic 002.
 - **Later that afternoon:** the longer journeys. Ideas to explore, not decided: a way back after a land's boss, faster walking outside fights, a small lasting bonus for a completed land (`ideas/002-room-to-breathe/claude-ways-back.md`). ChatGPT may draw prototypes.
 - **v0.86:** the director said yes to the faster walking: one tap, three walks, the clock as before. 437 map taps a game became 292.
+- **v0.87, evening:** the small lasting bonus: +1 tile a walk at six completed lands, +1 more at twelve. The director said yes.

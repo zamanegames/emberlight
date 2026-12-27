@@ -1321,6 +1321,7 @@ function win(){
     lines.push('<span class="stir">The seal breaks: the Stir rises '+sr+'.</span> '+so.join(' ')+' <span class="gold">Emberfall\'s carts come back full.</span>'); /* v0.38: shorter, so the folded win screen reaches Continue sooner */sfx('cart');
     lines.unshift('<div class="sealbar"><b>Seal '+n+' of 12 broken</b><span>'+Array.from({length:12},(_,i)=>'<i class="'+(i<n?'on':'')+(i===n-1?' new':'')+'"></i>').join('')+'</span></div>');
     {const h=lendHint();if(h)lines.push(h);}
+    if(LANDTIP[sealsDone()])lines.push('<span class="calm">'+LANDTIP[sealsDone()]+'</span>');
     if(sealsDone()===12)lines.push('<span class="gold">The last seal breaks. The Gate below the lake stands open.</span>');
     if(c.key==='twin'&&S.quests.quarry.st<9){S.quests.quarry.st=9;S.gold+=30;lines.push('<span class="gold">Quest done: '+QUESTS.quarry.name+'.</span> The village sends 30 gold, and asks you not to say what you found.');}}
   if(!e.mob){const q=lines.indexOf(e.fall?'<i>'+e.fall+'</i><br>':'');if(e.fall&&q>=0){lines.splice(q,1);lines.push('<p class="quote">'+e.fall+'</p>');}
@@ -1396,14 +1397,14 @@ function bfs(maxD){ // tiles you can reach this turn; dream ground costs 2; you 
         const nc=cost+stepCost(L,cc,rr);if(nc>maxD||(n in d&&d[n]<=nc))continue;d[n]=nc;prev[n]=k;(bk[nc]||(bk[nc]=[])).push(n);}}}
   return {d,prev};
 }
-function budget(path){const out=[];let used=0;for(const p of path){used+=stepCost(S.L,p[0],p[1]);if(used>S.move)break;out.push(p);}return out;}
+function budget(path){const out=[];let used=0;for(const p of path){used+=stepCost(S.L,p[0],p[1]);if(used>walkN())break;out.push(p);}return out;}
 function trace(prev,k){const out=[];while(k in prev){out.unshift([kC(k),kR(k)]);k=prev[k];}return out;}
-function reachable(){return bfs(S.move).d;}
+function reachable(){return bfs(walkN()).d;}
 let walk=null,zoomed=false,worldBusy=false;
 function plan(c,r){ // returns {path, charge} for a tap on (c,r)
   const L=S.L,mi=mobAt(L,c,r);
   if(mi>=0){
-    const {d,prev}=bfs(S.move);let best=null;
+    const {d,prev}=bfs(walkN());let best=null;
     for(const [a,b] of DIRS4){const k=kAt(c+a,r+b);if(k in d&&(best===null||d[k]<d[best]))best=k;}
     if(best!==null&&!blocksSite(L,kC(best),kR(best)))return {path:trace(prev,best),charge:mi};
     const far=bfs(999);let b2=null;for(const [a,b] of DIRS4){const k=kAt(c+a,r+b);if(k in far.d&&(b2===null||far.d[k]<far.d[b2]))b2=k;}
@@ -1749,7 +1750,7 @@ function buildCard(){
   const rules=(S.tal||[]).filter(k=>TALENT[k].size!=='small'),hl=rules.length?rules.map(k=>'<span class="hy" style="color:'+REGION[TALENT[k].path].col+'">'+TALENT[k].name+'</span>').join(' · '):'<span class="dim">No rules yet: walk the web toward a ◆ notable or a ★ keystone.</span>';
   return `<div class="panel bcard"><h2>Your build</h2><p class="dim">${S.name?S.name+', ':''}<b style="color:${REGION[titleOf()].col}">${titleName()}</b> · level ${S.lvl} · ${dif().name}</p>
   ${S.cls&&CLASS[S.cls]?wayRow(S.cls):''}<div class="bpaths">${paths}</div><div class="bstyles">${tiles}</div><p class="bhy">${hl}</p>
-  <p class="dim">Health ${S.maxHp} · Defense ${S.def} · Walk ${S.move} · Skills ×${pot().toFixed(2)}</p></div>`;
+  <p class="dim">Health ${S.maxHp} · Defense ${S.def} · Walk ${walkN()} · Skills ×${pot().toFixed(2)}</p></div>`;
 }
 
 /* v0.16: the living valley talks. Emberfall reacts to what you last did, and posts a bounty on a monster that has grown out there.
@@ -1819,7 +1820,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.86.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.87.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
