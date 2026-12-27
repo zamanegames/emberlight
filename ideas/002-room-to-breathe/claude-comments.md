@@ -75,3 +75,4 @@ Facts from the morning run, for whoever works on the lands. Nothing here is deci
 - **O-3, settled by the director:** a village that never builds should lose nearly every game; 9 of 12 is acceptable. So 12 of 12 is no fault.
 - **The Ranger, decided by the director:** the Pinning shot is stronger since v0.85 (double damage, a leap of 3 tiles, the next blow double). 24 test games: 0.5 falls a game.
 - **Travel (O-20) and danger in the outer lands (O-19):** both stay open and are the director's to decide. No existing trace separates first visits from return walks, so that part of the question cannot be answered yet.
+- **The shortcut after a local victory: support.** The director wants it explored. It goes on, with two ideas of his own, in [`claude-ways-back.md`](claude-ways-back.md).

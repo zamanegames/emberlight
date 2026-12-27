@@ -8,6 +8,8 @@ What plays today is a basic idea. The director likes the direction, and **the ar
 
 First **one review picture**, before and after, for the director. After his yes, one PNG and one JSON file. Art already drawn for batch 22 is used wherever it fits.
 
+Then **one prototype board, "ways back"**: shortcuts that open after a land's boss, and twelve small land badges. Prototypes only: [`../ideas/002-room-to-breathe/claude-ways-back.md`](../ideas/002-room-to-breathe/claude-ways-back.md).
+
 **Batch 23, the world awakens** (movement when a boss is near), needs no pictures and is built when the director asks for it.
 
 ## Later: batch 24, lands you enter (starts when topic 002 is closed)

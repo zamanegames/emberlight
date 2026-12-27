@@ -39,4 +39,4 @@
 3. Something worth spending gold on once gear is bought.
 
 ## Waiting for the director
-Question 26 (the longer game) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 002.
+Question 26 (the longer game: ways back, faster walking and a bonus for completed lands are being explored in topic 002, nothing decided) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 002.
