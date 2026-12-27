@@ -14,7 +14,7 @@ Opened 27 December 2026 by the director: the talent tree does not look good enou
 
 33 talents, 17 of them empty circles that only change a number. No talent gives a new move. Rogue, Battlemage and Sentinel look and fight like the three basic classes. (The Lamplighter build is out: the director never asked for it.)
 
-## For the art department: two concept pictures, nothing final
+## For the art department (the current order: [`next-art-order.md`](../../docs/next-art-order.md))
 
 1. **The tree as you would paint it,** on a phone (390 x 800), one side close up and the whole wheel. Keep the wheel, the six sides and the three sizes of talent; since 28 December each side has four wheels of talents, not three, and a row of 11 marks that opens its two great ones; everything else is free: old wood, brass, roots, light. Lantern Gothic. The prototype shows how it works, not how it must look. A picture in every talent; what you hold glows; small talents at least 44 px to tap when close up. No text inside the art.
 2. **The three mixed builds:** Rogue, Battlemage and Sentinel, standing, and in the strongest moment of their move (Vanish, Flame cut, Three seals), at the size of today's heroes (`docs/art-technical-spec.md`). They must be told apart from Warrior, Ranger and Mage at first glance.

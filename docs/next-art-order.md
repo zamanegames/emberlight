@@ -2,12 +2,30 @@
 
 The Game Master keeps this page up to date. The art department draws from it; Art Development (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Now: two concept pictures for topic 004
+## Now: topic 004, three steps
 
-1. **The talent tree on a phone,** one side close up and the whole wheel.
-2. **Rogue, Battlemage and Sentinel,** standing and in their move.
+The design: [`tree-design.md`](../ideas/004-talents-and-builds/tree-design.md). The layout to paint on: [`tree-whole.png`](../ideas/004-talents-and-builds/tree-whole.png), positions in [`tree.js`](../ideas/004-talents-and-builds/tree.js) (a field of 2000 x 2000, middle at 1000, 1000).
 
-Details: [`../ideas/004-talents-and-builds/topic.md`](../ideas/004-talents-and-builds/topic.md). Concepts for the director's review, no final sheets. **Everything below is put aside** ([`../NOW.md`](../NOW.md)): do not draw from it until this page says so.
+**Step 1. Review the design** in `ideas/004-talents-and-builds/chatgpt-comments.md`: at most three changes, best first. Look hardest at the twelve great talents: is each pair a real choice, or is one always better? Which one would nobody take?
+
+**Step 2. Concept pictures, for the director's review.**
+
+- **The tree in your best look, on this layout,** three phone pictures (390 x 800): the whole wheel; one side close up; the choice between two great talents. They must show without reading: what is yours, what you can take next, the way to a talent, the great talent you are about to lose, the one that is closed for good, and the row of 11 marks that opens the great ones.
+- **Rogue, Battlemage and Sentinel:** each standing and in the strongest moment of its move (Vanish, Flame cut, Three seals), at the size of today's heroes (frames of 64 x 64). Told apart from Warrior, Ranger and Mage at first glance.
+
+**Step 3. Final parts, only after the director's yes to step 2.** One PNG and one JSON, as always. No text in the art.
+
+| Part | Size | How many |
+|---|---|---|
+| The board behind the tree, without talents and links | 1024 x 1024 | 1 |
+| Rims for talents: small, strong, great, start | 96 x 96 each | 4 kinds in 4 states: out of reach, can be taken, yours, closed |
+| A link between talents, seamless along its length | 64 x 16 | 2: dark, lit |
+| Icons: 24 wheels, 12 great talents, 3 moves | 32 x 32 | 39 |
+| Rogue, Battlemage, Sentinel and their moves | order follows after the pictures | |
+
+The game draws the glow, the side's colour and the links' curves itself.
+
+**Everything below is put aside** ([`../NOW.md`](../NOW.md)): do not draw from it until this page says so.
 
 ### Batch 22, the lands improved (topic 002)
 
