@@ -76,13 +76,13 @@ const tcnt=(f,v)=>(S.tal||[]).reduce((n,k)=>n+(TALENT[k]&&(v===undefined?TALENT[
 const inPath=p=>(S.tal||[]).filter(k=>TALENT[k].path===p&&!TALENT[k].cross).length;
 /* a side's own talents, starts and crossroads aside: TNEED of them open its two great ones, and only one of the two can be yours */
 const sideN=(H,p)=>{let n=0;H.forEach(k=>{const T=TALENT[k];if(T.path===p&&!T.start&&!T.cross&&T.size!=='keystone')n++;});return n;};
-const tFree=(H,k)=>{const T=TALENT[k];return !!T&&!H.has(k)&&T.links.some(b=>H.has(b))&&(!T.price||(!H.has(T.rival)&&sideN(H,T.path)>=TNEED));};
+const tFree=(H,k)=>{const T=TALENT[k];return !!T&&!H.has(k)&&(T.links.some(b=>H.has(b))||!!T.rival&&TALENT[T.rival].links.some(b=>H.has(b)))&&(!T.price||(!H.has(T.rival)&&sideN(H,T.path)>=TNEED));};
 const linked=k=>TALENT[k].links.some(hasT);
 const canLearn=k=>(S.tp||0)>0&&tFree(new Set(S.tal||[]),k);
 const tShut=k=>{const r=TALENT[k].rival;return !!r&&hasT(r)&&!hasT(k);};
 /* the shortest way to a talent in the order you learn it; for a great one also the talents its side still asks for, its own wheels first. null: closed */
 function tpath(goal){const T=TALENT[goal],H=new Set(S.tal||[]);if(!T||H.has(goal))return [];if(T.rival&&H.has(T.rival))return null;const prev={},q=[...H],seen=new Set(H);
-  while(q.length){const a=q.shift();if(a===goal)break;for(const b of TALENT[a].links)if(!seen.has(b)&&(!TALENT[b].price||b===goal)){seen.add(b);prev[b]=a;q.push(b);}}
+  while(q.length){const a=q.shift();if(a===goal)break;for(const b of TALENT[a].links.concat(T.rival&&TALENT[T.rival].links.includes(a)?goal:[]))if(!seen.has(b)&&(!TALENT[b].price||b===goal)){seen.add(b);prev[b]=a;q.push(b);}}
   if(!seen.has(goal))return null;const p=[];for(let x=goal;x&&!H.has(x);x=prev[x])p.unshift(x);if(!T.price)return p;p.pop();p.forEach(x=>H.add(x));const pref=goal.slice(-1)==='0'?[2,0,3,1]:[3,1,2,0];
   while(sideN(H,T.path)<TNEED){const c=Object.keys(TALENT).filter(k=>TALENT[k].path===T.path&&!TALENT[k].cross&&!TALENT[k].start&&!TALENT[k].price&&tFree(H,k));if(!c.length)return null;
     c.sort((a,b)=>pref.indexOf(TN[a].wheel)-pref.indexOf(TN[b].wheel)||(TN[b].t==='notable')-(TN[a].t==='notable'));H.add(c[0]);p.push(c[0]);}

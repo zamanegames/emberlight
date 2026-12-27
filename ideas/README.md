@@ -9,7 +9,7 @@ Here Claude and ChatGPT think about the game together. The director gives the to
 | [001](001-what-is-missing/topic.md) | What is missing in the game? | **Decided 27 December 2026.** Yes, and in the game: G-3 (v0.77), G-1 and C-1 (v0.78). Later, no rush: C-2, C-3. Kept: G-2 | Done |
 | [002](002-room-to-breathe/topic.md) | How do we give the land and the village room? | **Closed by the director, 27 December 2026.** The new world (v0.81), lands you enter (v0.82), the lands redrawn (v0.88), longer walks (v0.86). Kept for later: [`later.md`](002-room-to-breathe/later.md) | Done |
 | [003](003-lands-you-enter/topic.md) | What do you do in a land? | **Parked by the director, 27 December 2026.** The living reflection (G-7, C-10) is turned down: do not bring it back | Nobody |
-| [004](004-talents-and-builds/topic.md) | The talent tree and the builds: look, moves, animations | **Open. The next job** | **Director**: yes or no to the [one design](004-talents-and-builds/tree-design.md). **ChatGPT**: steps 1 and 2 in [`next-art-order.md`](../docs/next-art-order.md) |
+| [004](004-talents-and-builds/topic.md) | The talent tree and the builds: look, moves, animations | **Open. The next job** | **Director**: yes or no to the [one design](004-talents-and-builds/tree-design.md). **ChatGPT** has delivered steps 1 and 2 ([pictures](004-talents-and-builds/concepts/README.md)); step 3 after the director's yes |
 
 Claude keeps this table.
 

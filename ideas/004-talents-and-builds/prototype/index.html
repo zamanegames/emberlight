@@ -65,10 +65,10 @@ SIDES.forEach((s,i)=>link(s.k+'23',SIDES[(i+1)%6].k+'11'));
 const rival=k=>N[k].t==='key'?k.slice(0,-1)+(k.slice(-1)==='0'?'1':'0'):null;
 /* a side's own talents: starts and crossroads do not count */
 const count=(H,side)=>{let n=0;H.forEach(k=>{const q=N[k];if(q.side===side&&!q.cross&&(q.t==='small'||q.t==='notable'))n++;});return n;};
-const can=(H,k)=>{const n=N[k],r=rival(k);return !H.has(k)&&n.l.some(b=>H.has(b))&&(n.t!=='key'||(!H.has(r)&&count(H,n.side)>=NEED));};
+const can=(H,k)=>{const n=N[k],r=rival(k);return !H.has(k)&&(n.l.some(b=>H.has(b))||!!r&&N[r].l.some(b=>H.has(b)))&&(n.t!=='key'||(!H.has(r)&&count(H,n.side)>=NEED));};
 /* the shortest way to a talent, in the order you learn it; for a great talent the talents its side still asks for as well, its own wheels first. null: closed */
 function route(H,goal){if(H.has(goal))return [];const n=N[goal],r=rival(goal);if(r&&H.has(r))return null;const prev={},q=[...H],seen=new Set(H);
- while(q.length){const a=q.shift();if(a===goal)break;for(const b of N[a].l)if(!seen.has(b)&&(N[b].t!=='key'||b===goal)){seen.add(b);prev[b]=a;q.push(b);}}
+ while(q.length){const a=q.shift();if(a===goal)break;for(const b of N[a].l.concat(r&&N[r].l.includes(a)?goal:[]))if(!seen.has(b)&&(N[b].t!=='key'||b===goal)){seen.add(b);prev[b]=a;q.push(b);}}
  const p=[];for(let x=goal;x&&!H.has(x);x=prev[x])p.unshift(x);if(n.t!=='key')return p;p.pop();const T=new Set([...H,...p]),pref=goal.slice(-1)==='0'?[2,0,3,1]:[3,1,2,0];
  while(count(T,n.side)<NEED){const c=Object.keys(N).filter(k=>N[k].side===n.side&&!N[k].cross&&(N[k].t==='small'||N[k].t==='notable')&&can(T,k));if(!c.length)return null;c.sort((a,b)=>pref.indexOf(N[a].wheel)-pref.indexOf(N[b].wheel)||(N[b].t==='notable')-(N[a].t==='notable'));T.add(c[0]);p.push(c[0]);}
  return p.concat([goal]);}
