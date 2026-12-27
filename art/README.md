@@ -43,6 +43,7 @@ Everything visual for Oruun Sleeps. Style: **Lantern Gothic** (confirmed 2026-12
 | 18 | 2026-12-24 | Weather and light at the quiet places; the hero stays in sight | **Approved**, in the game since v0.70 | [`source/batch-18/`](source/batch-18/) | [`batch-18-integration.md`](batch-18-integration.md) |
 | 19A, 19 | 2026-12-24 | The twelve demigods at map size, columns, two small pieces; Oruun in four stages, his bed, card and end | **Approved**, in the game since v0.73 | [`source/batch-19/`](source/batch-19/) | [`batch-19-integration.md`](batch-19-integration.md) |
 | 19B | 2026-12-24 | Emberfall's buildings, ten in three states, day and night | **Approved**, in the game since v0.72 | [`source/batch-19b/`](source/batch-19b/) | [`batch-19b-integration.md`](batch-19b-integration.md) |
+| 21 | 2026-12-27 | The world remembers: boots, footprints and two finds; the marsh after Hob and its boat; the quest pin | **Approved**, in the game since v0.78 | [`source/batch-21/`](source/batch-21/) | [`batch-21-integration.md`](batch-21-integration.md) |
 | Title | 2026-12-22 | Title screen "Emberfall at Dusk": painted village, logo, buttons | **Approved**, in the game since v0.49 | [`source/title/`](source/title/) | this page |
 
 ## Asset list: batch 1
@@ -64,7 +65,7 @@ The game loads them from one packed sheet: [`../game/px/emberfall.png`](../game/
 | 02, 03 | [`../game/px/art/`](../game/px/art/) (the title picture is saved as JPEG for phones) |
 | 04 to 09, 11 | `../game/px/b4/` to `b9/`, `b11/` |
 | 12 to 15 | `../game/px/slots/`, `fx13.png`, `amb15.png` |
-| 16 to 19B | `../game/px/b16.png`, `b17.png`, `b18.png`, `b19b.png`, `b19a.png`, `b19.png` |
+| 16 to 19B, 21 | `../game/px/b16.png`, `b17.png`, `b18.png`, `b19b.png`, `b19a.png`, `b19.png`, `b21.png` |
 
 `batch-02-preview/` is the old preview loader, kept for history.
 

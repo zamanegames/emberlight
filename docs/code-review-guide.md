@@ -11,7 +11,7 @@ You read this repository, look for faults in the game's code, and recommend fixe
 ## Where the code is
 
 - Edit points are in `game/src/`. **`game/game.js` is built from them** by `game/tools/build.py`: never report a fault only there; name the source file.
-- Order of loading: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, place-art, places, classes, journal, menus, ui11, world (with px.js inside it).
+- Order of loading: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, place-art, places, echoes, classes, journal, menus, ui11, world (with px.js inside it).
 - `logic.js` rules and screens, `foes.js` monster and boss moves, `oruun.js` the last fight, `classes.js` class specials, `finds.js` and `places.js` secrets and the quiet places, `menus.js` menus and navigation, `px.js` the pixel-art drawing (weather, fading of what hides the hero, Emberfall's houses, Oruun's arena), `world.js` input, effects and the older 3D fallback.
 - Tests: `game/tools/check.sh quick` (1 minute) and `full` (12 minutes). `sim.js` plays whole games with a bot.
 

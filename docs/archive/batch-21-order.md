@@ -1,5 +1,7 @@
 # Batch 21: the world remembers
 
+> **Done:** in the game since v0.78, 27 December 2026. Report: [`../../art/batch-21-integration.md`](../../art/batch-21-integration.md).
+
 The director said yes to G-1, G-3 and C-1 on 27 December 2026. This page is the whole order: the message and the details. ChatGPT draws; the director hands the result to Claude as **one file**.
 
 ## The message

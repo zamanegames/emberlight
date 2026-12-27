@@ -1,0 +1,214 @@
+{
+  "batch": "21",
+  "message_to_claude": "Director handover for implementation of G-1 and C-1 per docs/art-order-batch-21.md. Import assets[0] to game/px/b21.png after SHA-256 verification. Sprite coordinates are top left, width per frame, horizontal strips. See each message. Preserve v0.77 quest pin behavior. Keep the two branches equal and trail distinct from Empty Landing. Use existing tree and inn. Keep clues passable. Restore full boots only after discovery. At Hob defeat show tips over existing marsh, play ring once. On following dawn swap to full wreck and lowered decorative pools. Never drain skill crossings. The coat, basket and oar are scenery. Only the carved boat changes to its impression. Respect normal night tint and hero visibility. No extra menus or mechanics. Check bounds and state swaps directly, no full playthrough. Report any mismatch once with slot and state. Update project records on integration.",
+  "assets": [
+    {
+      "name": "b21.png",
+      "bytes": 9199,
+      "sha256": "0ce2f0f2d3a6f4d9a135b25d1d1d1a9df3b473a380f424df53eb1121eb351578",
+      "base64": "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",
+      "width": 256,
+      "height": 256,
+      "sprites": [
+        {
+          "slot": "g1/boots-row",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Next morning beside inn door after either orchard choice. Third pair missing."
+        },
+        {
+          "slot": "g1/boots-full",
+          "x": 0,
+          "y": 32,
+          "width": 64,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Replace row in place after resolution."
+        },
+        {
+          "slot": "g1/print-side",
+          "x": 64,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Trail right. Mirror horizontally for left."
+        },
+        {
+          "slot": "g1/print-up",
+          "x": 96,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Trail up. Rotate 180 degrees for down."
+        },
+        {
+          "slot": "g1/print-turn",
+          "x": 128,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Pause and turn at the trail end."
+        },
+        {
+          "slot": "g1/scene-orchard",
+          "x": 0,
+          "y": 64,
+          "width": 64,
+          "height": 64,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Walked them home. Place below existing apple tree. Flattened sleeping hollow on right."
+        },
+        {
+          "slot": "g1/scene-inn",
+          "x": 64,
+          "y": 64,
+          "width": 64,
+          "height": 64,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Followed them. Place beside inn threshold at trail end. Sand, weed and one offering coin."
+        },
+        {
+          "slot": "c1/wreck-hint",
+          "x": 0,
+          "y": 128,
+          "width": 128,
+          "height": 96,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "At defeat use same anchor 64,92. Keep existing reeds and water underneath."
+        },
+        {
+          "slot": "c1/wreck",
+          "x": 128,
+          "y": 128,
+          "width": 128,
+          "height": 96,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Dawn after Hob, replace hint south of fight off path. Anchor 64,92. Fade for hero behind."
+        },
+        {
+          "slot": "c1/wreck-find",
+          "x": 192,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "After reveal overlay at wreck origin plus (64,48)."
+        },
+        {
+          "slot": "c1/wreck-empty",
+          "x": 224,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "After collection swap in place."
+        },
+        {
+          "slot": "c1/pool-low-long",
+          "x": 64,
+          "y": 32,
+          "width": 64,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Dawn after Hob. Decorative long pool only."
+        },
+        {
+          "slot": "c1/pool-low-small",
+          "x": 128,
+          "y": 32,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Dawn after Hob. Decorative round pool only."
+        },
+        {
+          "slot": "c1/mud-1",
+          "x": 160,
+          "y": 32,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Scatter on exposed bank after the water drops."
+        },
+        {
+          "slot": "c1/mud-2",
+          "x": 192,
+          "y": 32,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Scatter on exposed bank after the water drops."
+        },
+        {
+          "slot": "c1/reeds-down",
+          "x": 224,
+          "y": 32,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Beside exposed pools at dawn."
+        },
+        {
+          "slot": "c1/ring",
+          "x": 0,
+          "y": 224,
+          "width": 64,
+          "height": 32,
+          "frames": 4,
+          "frame_ms": 180,
+          "still_frame": 0,
+          "message": "Play once on water at defeat then remove. Skip under reduced motion."
+        },
+        {
+          "slot": "icon/pin",
+          "x": 160,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "frame_ms": 0,
+          "still_frame": 0,
+          "message": "Quest pin only. Render nearest at 16px. Preserve existing pin logic and Ranger i_pin."
+        }
+      ]
+    }
+  ]
+}

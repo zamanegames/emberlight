@@ -168,7 +168,7 @@ Link to related work where useful.
 
 - **Answer / decision:** The director: yes to G-1 (the orchard remembers), G-3 (pin a quest) and C-1 (a place changes when its demigod falls, beginning with Hob's marsh). C-2 (the lullaby) and C-3 (a friend plays for 15 minutes) wait; no rush. G-2 stays on the board for later.
 - **Rationale:** Both assistants said, without reading each other, that the world does not remember what you did.
-- **Impact / follow-up:** G-3 is in the game (v0.77). Art for G-1 and C-1: `docs/art-order-batch-21.md`.
+- **Impact / follow-up:** G-3 is in the game (v0.77). G-1 and C-1 are in the game (v0.78, batch 21: `art/batch-21-integration.md`).
 
 ### 2026-12-27: Priorities are decided together, once a week
 

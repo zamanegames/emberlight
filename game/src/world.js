@@ -630,7 +630,7 @@ function buildWorld(){
     mapTip();
     const p=$('stat');p.innerHTML=`<b>${regionName(S.L,S.px,S.pz)}</b>${S.L==='s'&&dreamAt(S.px,S.pz)?' <span class="stir">(dreaming)</span>':''} · Day ${dayNum()}, ${dayPart().toLowerCase()}${S.msg?'<br><span>'+S.msg+'</span>':''}`;
     {const vp=$('vpill'),pi=pillInfo();if(vp){if(pi){vp.style.display='';vp.className=pi.cls||'';if(vp.setAttribute)vp.setAttribute('aria-label',pi.t+': '+pi.s);vp.innerHTML=`<img alt="" src="${url(pi.ic)}"><span><b>${pi.t}</b><small>${pi.s}</small></span><i>›</i>`;if(pi.k!==pillKey)sfx(pi.cls?'gutter':'hint');}else vp.style.display='none';pillKey=pi?pi.k:'';}} // v0.25: the Emberfall pill
-    const gl=$('goal'),g=nextGoal();
+    const gl=$('goal'),g=nextGoal();if(gl)gl.classList.toggle('pinned',!!(g&&g.pin));
     if(gl){const pb=pillInfo();if(g&&S.screen==='map'&&!(pb&&pb.cls==='bad')){gl.style.display='';gl.innerHTML=`<b>${cap(g.name)}</b><small>${g.pin?g.sub:g.d+' '+(g.dir||'tiles')}</small><span class="go">${g.c===undefined?'Open':'Go'}</span>`;}else gl.style.display='none';}
     minimap();
   }

@@ -2,8 +2,6 @@
 
 The Game Master keeps this page up to date. The art department draws from it; the art assistant (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-**Also ordered: [batch 21, the world remembers](art-order-batch-21.md)** (27 December 2026): boots outside the inn, and a wreck in Hob's marsh. Small; before or after batch 20, as it suits the art department.
-
 ## Now: batch 20, Emberfall, a living settlement
 
 The art department is producing it (the director, 24 December 2026). It is approved when the director hands it over.
@@ -74,7 +72,7 @@ Tiles are column, row. The hero can walk columns 14 to 18, rows 23 to 27 (the sq
 ## Good to know
 
 - Numbers in the game: the old valley is 0 to 32, the new land -16 to 48.
-- The live game may hold 512 files; it holds 466. One sheet per section is best.
+- The live game may hold 512 files; it holds 473. One sheet per section is best.
 - The new land is for secrets, side quests and beautiful places first; enemies and bosses maybe later (the director, 23 December).
 
 ## Do not draw

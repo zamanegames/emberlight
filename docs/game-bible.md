@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.77 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.78 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -660,6 +660,9 @@ A secret in the deep's long south walk ([17,25]): Chalk on the wall. The lamp-mi
 - Orchard Spring ([14,37], living): Below the little fall the pool goes still, and you can see right down to the stones. Apples from the old trees have rolled in and lie there, red as the day they dropped. A tin cup hangs from a nail in the bark. Somebody has scratched on it: FOR ANYONE.You are anyone, #. You drink.
 Rewards: the ledge 30 gold and a potion; the landing lamp burns every night; the court lowers the Stir by 3, once; the spring mends 15 health, once a day, by walking up to it.
 
+## The world remembers (v0.78, batch 21; echoes.js)
+- The Old Orchard: the morning after the sleepwalkers a row of work boots stands outside the inn (15,26), one pair missing. You walked them home: footprints to the apple trees, the boots full of apples. You followed them: footprints from the lake to the inn door, the boots full of lake sand. Either way +1 potion and Stir -3. The next morning the row is whole; two days later it is gone.
+- The Reed Marsh: when Hob falls, rib tips show in the reeds; at the next dawn the pools have sunk and an old boat stands at 8,17. A little carved boat lies in it: Stir -3. The pools stay solid.
 ## More at the four quiet places (v0.69, batch 17; places.js)
 - Pinefall: touch the rock again for the listening room (lamp, moon, closed mouth). End turn beside the ledge at night, say yes: the hours pass until 7:00 and that night's rise of the Stir is taken back, once a game. Later nights, by Stir step: "You wait. Behind the water there is nothing at all. You had forgotten what nothing sounds like." "You wait. Nothing. Then you catch yourself listening for him, and stop." "You wait. The water holds. You can feel him through the rock now, but you cannot hear him." "You wait. The water is only just loud enough tonight." "You wait. For the first time there is something under the sound of the water. You leave before you can make out the words."
 - The Empty Landing: 10 hours after the lamp is lit a red scarf hangs on the post; wet footprints from 21:00, dry by noon. Take it to Old Bram, whose brother was the ferryman. He keeps it (prints stop): Old Bram is never seen without a red scarf. In the hard winter he lends it to nobody. Or you tie it back: The ferry lamp still burns on the west water. Every spring the scarf on the post is a new one, and Bram says he has no idea who knits them.

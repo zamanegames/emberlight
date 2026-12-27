@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v073-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun on his floating bed" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.77</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.78</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -48,6 +48,9 @@
 **Four quiet places.** No quest leads here and nothing marks them; you find them by walking.
 <p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
 
+**The world remembers.** What you did in the orchard stands outside the inn the next morning. When Hob falls, his marsh sinks, and something old comes up.
+<p align="center"><img src="art/showcase/v078-the-world-remembers.png" alt="A row of boots outside the inn, a pair full of apples under a tree, the marsh as Hob falls, and the old boat the morning after" width="100%"></p>
+
 **Weather of their own:** mist at Pinefall, low sun at the spring, rain at the landing.
 <p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
 
@@ -56,10 +59,11 @@
 
 ## Where we are
 
-**In the game and playable from start to finish:** the land and the Deep, all twelve demigods and Oruun, quests, loot, talents, the village, three classes with their own special attack, a title screen, music and sound. All large art is our own (batches 1 to 19B, [`art/`](art/)).
+**In the game and playable from start to finish:** the land and the Deep, all twelve demigods and Oruun, quests, loot, talents, the village, three classes with their own special attack, a title screen, music and sound. All large art is our own (batches 1 to 19B and 21, [`art/`](art/)).
 
 | Lately | Version |
 |---|---|
+| The world remembers: boots outside the inn after the orchard; Hob's marsh sinks and shows an old boat | v0.78 |
 | Pin a quest, and the line on the map leads you to its next step | v0.77 |
 | Keepsakes: two rare finds for each class that make its special better | v0.76 |
 | Protect the mill from the moths at dusk; a quest with a choice | v0.75 |
@@ -77,7 +81,7 @@
 | A monster's brood-mate that really arrives when it is called; smaller second passes | Development |
 | A check on a real phone | Director |
 
-**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.76 passed the full test on 26 December, v0.77 the quick one. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.76 passed the full test on 26 December, v0.77 and v0.78 the quick one. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 

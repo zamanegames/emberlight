@@ -64,8 +64,8 @@
     const onScreen=(c,r)=>{const x=c*TS-camX,y=r*TS-camY;return x>-64&&y>-64&&x<BW+32&&y<BH+32;};
     /* an event at a site: plays its eight frames once, then waits. -1 while waiting. */
     const once=(t,c,r,min,spread)=>{const u=(t+hsh(c,r,70)*60)%(min+hsh(c,r,71)*spread);return !STILL&&u<1.44?Math.floor(u/.18):-1;};
-    function drawWater(t){const ph=STILL?0:Math.floor(t/.18)%8,h=hour();
-      for(const w of waters){if(!onScreen(w.c,w.r))continue;const x=w.c*TS-camX,y=w.r*TS-camY,sheet=B6[w.body+'-47'];if(!sheet)continue;
+    function drawWater(t){const ph=STILL?0:Math.floor(t/.18)%8,h=hour(),low=P21&&marshStage()===2; // v0.78: the marsh has sunk
+      for(const w of waters){if(!onScreen(w.c,w.r)||low&&LOWTILE.has(w.c+','+w.r))continue;const x=w.c*TS-camX,y=w.r*TS-camY,sheet=B6[w.body+'-47'];if(!sheet)continue;
         g.drawImage(sheet,(w.i%8)*TS,ph*192+Math.floor(w.i/8)*TS,TS,TS,x,y,TS,TS);
         if(w.br||w.ford)continue;
         const open=w.m===255,q=hsh(w.c,w.r,63);
@@ -108,6 +108,7 @@
     let faceT=-9,faceWas;const faceShows=t=>{const f=plGet().face;if(faceWas===undefined)faceWas=f||0;if(f&&f!==faceWas){faceWas=f;faceT=t;}return t-faceT<3.5;}; // the worn face can be made out for a moment, once all twelve are lit and you have touched the stone
     const nearHero=(c,r,d)=>Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=d;
     function placeGround(t){if(S.L!=='s'||!S.flags)return; // over the water and the jetty, under everything that stands
+      echoGround(t);
       if(onScreen(16,-3)){const q=(plGet().quiet||0)+((S.flags.finds||{}).ledge||0);if(partWas!==q){if(partWas>=0&&q)partT=t;partWas=q;}const a=pa('place/pinefall/part');if(a&&partT>=0&&!STILL){const f=Math.floor((t-partT)*1000/(a.ms||85));if(f<(a.f||8))pd('place/pinefall/part',16*TS-camX,-3*TS-camY,t,{f});else partT=-1;}}
       const w=wetSteps();if(w>0&&onScreen(-13,14)){g.globalAlpha=w;pd('place/landing/steps',-14*TS-camX,14*TS-camY,t,{f:0});if(w===1)pd('place/landing/things',...foot('place/landing/things',-15,14),t,{f:0});g.globalAlpha=1;}
       if(onScreen(45,8)&&foundIt('court')){const X=44*TS-camX,Y=8*TS-camY;pd('place/court/cups',X,Y,t,{f:0});const C=PLACEART.cups||CUPSPOT;cupsLit().forEach((on,i)=>{if(!on)return;const [x,y]=C[i];if(!pd('place/court/light',X+x-8,Y+y-8,t+i*.37)){g.fillStyle='#ffe0a0';g.fillRect(Math.round(X+x-1),Math.round(Y+y-1),3,2);}});}
@@ -118,6 +119,22 @@
     function placeLight(t){if(S.L!=='s'||!S.flags||S.screen==='combat')return;g.globalCompositeOperation='lighter';if(wetSteps()===1&&onScreen(-13,14)&&NK>0){const a=pa('place/landing/steps');if(a&&!wetC){let q;[wetC,q]=mk(a.w,a.h);q.drawImage(P17,a.x,a.y,a.w,a.h,0,0,a.w,a.h);q.globalCompositeOperation='source-in';q.fillStyle='#9cc4dc';q.fillRect(0,0,a.w,a.h);}if(wetC){g.globalAlpha=.6*NK;g.drawImage(wetC,Math.round(-14*TS-camX),Math.round(14*TS-camY));g.globalAlpha=1;}} // wet boards shine a little at night
       springNight(t,.55); // after the night has been laid over: they shine a little by themselves
       if(foundIt('court')&&onScreen(45,8)&&NK>0){const C=PLACEART.cups||CUPSPOT;cupsLit().forEach((on,i)=>{if(on)glow(g,44*TS+C[i][0]-camX,8*TS+C[i][1]-camY,9,'255,214,130',.45*NK);});}g.globalCompositeOperation='source-over';}
+    /* ---- batch 21 (ChatGPT): the world remembers, one sheet px/b21.png, table B21 (echoes.js, which has the rules). On the ground: prints, sunk pools, mud, the ring. Standing: boots, scenes, the boat. ---- */
+    let P21=null;if(!window.NOFX){const i=new Image();i.onload=()=>{P21=i;};i.src=SRC('b21','px/b21.png');}
+    const e21=(n,x,y,f=0)=>{const a=B21[n];g.drawImage(P21,a[0]+f*a[2],a[1],a[2],a[3],Math.round(x-camX),Math.round(y-camY),a[2],a[3]);};
+    let mStage=-1,ringT=-1;
+    function echoGround(t){if(!P21)return;const st=marshStage();
+      if(st!==mStage&&S.screen==='map'){if(mStage===0&&st===1)ringT=t;mStage=st;}
+      if(st===2&&onScreen(5,16)){for(const [n,c,r] of LOWMUD)if(n!=='reeds-down')e21(n,c*TS,r*TS);for(const [n,c,r] of LOWPOOL)e21(n,c*TS,r*TS);for(const [n,c,r] of LOWMUD)if(n==='reeds-down')e21(n,c*TS,r*TS);}
+      if(ringT>=0){const f=Math.floor((t-ringT)*1000/180);if(STILL||f>=8||st!==1)ringT=-1;else e21('ring',7*TS,13*TS,f%4);} // twice, once Hob's card is closed
+      const w=trailOut();if(w<0)return;const P=TRAILS[w];
+      P.forEach(([c,r],i)=>{if(!onScreen(c,r))return;const X=c*TS,Y=r*TS;if(i===P.length-1)return e21('print-turn',X,Y);const [a,b]=P[i+1],dx=Math.sign(a-c),dy=Math.sign(b-r),n=dx?'print-side':'print-up';
+        g.save();g.translate(Math.round(X-camX)+16,Math.round(Y-camY)+16);if(dx<0)g.scale(-1,1);if(!dx&&dy>0)g.rotate(Math.PI);const s=B21[n];g.drawImage(P21,s[0],s[1],32,32,-16,-16,32,32);g.restore();});}
+    function echoStand(add){if(!P21)return;
+      if(bootsOut()&&onScreen(15,26)){const n=bootsFull()?'boots-full':'boots-row';add(26*TS+9,()=>e21(n,14*TS+20,26*TS-13),n,null);}
+      const w=trailOut();if(w===0&&onScreen(4,26))add(27*TS-6,()=>e21('scene-orchard',3*TS,27*TS-56),'scene',null);else if(w===1&&onScreen(17,26))add(27*TS-6,()=>e21('scene-inn',17*TS-14,27*TS-62),'scene',null);
+      const st=marshStage();if(st&&onScreen(8,17)){const X=WRECK[0]*TS-64,Y=WRECK[1]*TS-96,at=[WRECK[0]*TS,WRECK[1]*TS-4];
+        if(st===1)add(at[1],()=>e21('wreck-hint',X,Y),'wreck1',at);else{const got=S.flags.boat!==undefined;add(at[1],()=>{e21('wreck',X,Y);e21(got?'wreck-empty':'wreck-find',X+64,Y+48);},got?'wreck3':'wreck2',at);}}}
     /* ---- batch 18 (ChatGPT): weather and light round the quiet places, one sheet px/b18.png. Looks only: no rule reads any of this. It lies on the ground, under
        everything that stands. Near a place (4 tiles: full, 9: gone) by the hour of the day; none in a fight. The Broken Court has none on purpose.
        name: [x, y, frame w, h, frames, ms]; ms 0: the frames are fixed variants, not an animation. ---- */
@@ -195,7 +212,7 @@
       if(!fb||fb.width!==BW||fb.height!==BH)[fb,fbg]=mk(BW,BH);inBuffer(fbg,0,0,()=>{for(let n=i;n<j;n++)drawItem(L[n],t);});
       g.save();g.globalAlpha=a;g.drawImage(fb,0,0);g.restore();return j-1;}
     /* things that stand, sorted with the people */
-    function placeStand(L){if(!S.flags)return;const add=(y,f,id,at)=>L.push([y,8,f,id,at]);
+    function placeStand(L){if(!S.flags)return;const add=(y,f,id,at)=>L.push([y,8,f,id,at]);echoStand(add);
       if(onScreen(13,-4))add(-4*TS+27,t=>{const [x,y]=foot('place/pinefall/mark',13,-4);pd('place/pinefall/mark',x,y-2,t,{f:0});},'mark',[13*TS+16,-3*TS]);
       if(onScreen(-11,15))add(16*TS,t=>{const out=scarfOut(),[x,y]=foot('place/landing/post',-11,15);if(pa('place/landing/post')){const a=pa('place/landing/post'),n=(a.f||9)-1;pd('place/landing/post',x,y,t,{f:out?(STILL?a.still||0:Math.floor(t*1000/(a.ms||160))%n):n});return;}
         g.fillStyle='#3a2618';g.fillRect(Math.round(x+12),Math.round(y),8,28);if(out){g.fillStyle='#b02a24';g.fillRect(Math.round(x+11),Math.round(y+6),10,4);g.fillRect(Math.round(x+20),Math.round(y+8+(STILL?0:Math.sin(t*3))),5,9);}},'post',[-11*TS+16,16*TS]);
@@ -751,7 +768,7 @@
       if(fight&&F&&S.L==='A_oruun')drawAura(t);
       // back to front
       const L=[];
-      if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
+      const low21=surf&&P21&&marshStage()===2;if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1&&!(low21&&p.c===8&&p.r===18))L.push([p.y,0,p]); // the birch by the south pool stood where the boat rises: its own dead tree takes its place
       for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
         if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?LOOKS[m.userData.k]||featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
         const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;

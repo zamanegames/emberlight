@@ -414,3 +414,10 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - logic.js: nextGoal() asks pinGoal() first; `pinKey()` is part of its cache key. act('goal') opens the quest when there is no place; act('qpin',id) pins and unpins. world.js (goal line, minimap, pillar) and px.js (beam) follow nextGoal.
 - A new quest with a place needs a line in pinSpot, and a short name in PINNAME when its name is longer than about 20 letters. Never return a secret's place.
 - menus.py taps the pin in and out. The bot does not use it.
+## v0.78: the world remembers (ideas board topic 001, G-1 and C-1; batch 21)
+- echoes.js (new, built after places.js): rules, texts, positions and the sheet table `B21`. State: `S.flags.orch={way,t,seen,got}` (way 0 walked them home, 1 followed), `S.flags.hobt` (turn Hob fell; missing in old saves means the marsh is low at once), `S.flags.hobn` (dawn news shown), `S.flags.boat`. `nextDawn(t)` is the first 7:00 after a turn.
+- `bootsOut/bootsFull/trailOut` and `marshStage()` (0, 1 tips, 2 sunk) say what shows. Both ways pay through the one `ECHOPAY`.
+- places.js asks `echoTap` and `echoStep` first, so touching and walking up work as at the quiet places. EVENTS.walkers' two options are wrapped to remember the choice. logic.js: win() calls hobFell(), worldTurn's 7:00 news calls marshDawn().
+- px.js: `echoGround` (prints, pools, mud, ring) from placeGround, `echoStand` (boots, scenes, boat) from placeStand; the boat fades in front of the hero like a house. drawWater skips `LOWTILE` when the marsh is low; the birch at 8,18 is not drawn then. No tile changes: pools stay '~'.
+- Another demigod's place that changes: a stage function like marshStage, a hook beside hobFell, and drawing in echoGround and echoStand.
+- placecheck.py plays orchard0, orchard1 and marsh. px/b21-pin.png is the pin cut out of the sheet, for the CSS.

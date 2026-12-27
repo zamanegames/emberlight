@@ -1308,6 +1308,7 @@ function win(){
   if(up){fxT+=420;fx('lvlup','hero',S.lvl);Object.assign(FXQ[FXQ.length-1],{fhp:0,fmax:c.maxHp});}
   if(e.mob){const m=S.mobs[c.mob];m.alive=false;m.dead=S.turn;S.kills++;(S.flags.kk=S.flags.kk||{})[c.key]=S.turn;if(m.nest)nestBreak(m,c.key,lines);if(m.raid)raidWin(m,lines);questKill(e.champ?'champ':c.key,lines);if(e.qb)chainWin(c.key,lines);helpWin(c,lines);shieldWin(c,lines);const lh=lendHint();if(lh)lines.push(lh);wornKill(S.wield[S.style],lines);}
   else{S.cleared[c.node]=true;const n=sealsDone(),sr=sealRise(n),so=[];addStir(sr,so,'seal');if(n===HELD.from)so.push('<b>He is close now.</b> Dawn can push the Stir no lower than '+stirHeld()+'.');
+    if(c.key==='hob')hobFell(lines); // v0.78: the marsh lets go (echoes.js)
     S.flags.cart=S.turn; // v0.23: the cart stands by the gate for a day
     lines.push('<span class="stir">The seal breaks: the Stir rises '+sr+'.</span> '+so.join(' ')+' <span class="gold">Emberfall\'s carts come back full.</span>'); /* v0.38: shorter, so the folded win screen reaches Continue sooner */sfx('cart');
     lines.unshift('<div class="sealbar"><b>Seal '+n+' of 12 broken</b><span>'+Array.from({length:12},(_,i)=>'<i class="'+(i<n?'on':'')+(i===n-1?' new':'')+'"></i>').join('')+'</span></div>');
@@ -1552,7 +1553,7 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   });
   if(!wasNight&&night())out.push('Night falls. Things hunt further in the dark.');
   if(S.L==='s'&&dreamAt(S.px,S.pz)&&!pre)out.push('You are standing in the dream.');
-  if(hour()===7){out.push('Day '+dayNum()+' begins.');const news=ageBroods();if(news)out.push(news);const nest=spreadBroods();if(nest)out.push(nest);nestDawn(out);} // v0.38: nests lay and hatch (foes.js)
+  if(hour()===7){out.push('Day '+dayNum()+' begins.');const news=ageBroods();if(news)out.push(news);const md=marshDawn();if(md)out.push(md);const nest=spreadBroods();if(nest)out.push(nest);nestDawn(out);} // v0.38: nests lay and hatch (foes.js)
   S.msg=out.join(' ');
   const maxLen=Math.max(0,...moves.map(m=>m.path.length));
   const done=()=>{
@@ -1807,7 +1808,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.77.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.78.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

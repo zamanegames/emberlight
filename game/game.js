@@ -2422,6 +2422,7 @@ function win(){
   if(up){fxT+=420;fx('lvlup','hero',S.lvl);Object.assign(FXQ[FXQ.length-1],{fhp:0,fmax:c.maxHp});}
   if(e.mob){const m=S.mobs[c.mob];m.alive=false;m.dead=S.turn;S.kills++;(S.flags.kk=S.flags.kk||{})[c.key]=S.turn;if(m.nest)nestBreak(m,c.key,lines);if(m.raid)raidWin(m,lines);questKill(e.champ?'champ':c.key,lines);if(e.qb)chainWin(c.key,lines);helpWin(c,lines);shieldWin(c,lines);const lh=lendHint();if(lh)lines.push(lh);wornKill(S.wield[S.style],lines);}
   else{S.cleared[c.node]=true;const n=sealsDone(),sr=sealRise(n),so=[];addStir(sr,so,'seal');if(n===HELD.from)so.push('<b>He is close now.</b> Dawn can push the Stir no lower than '+stirHeld()+'.');
+    if(c.key==='hob')hobFell(lines); // v0.78: the marsh lets go (echoes.js)
     S.flags.cart=S.turn; // v0.23: the cart stands by the gate for a day
     lines.push('<span class="stir">The seal breaks: the Stir rises '+sr+'.</span> '+so.join(' ')+' <span class="gold">Emberfall\'s carts come back full.</span>'); /* v0.38: shorter, so the folded win screen reaches Continue sooner */sfx('cart');
     lines.unshift('<div class="sealbar"><b>Seal '+n+' of 12 broken</b><span>'+Array.from({length:12},(_,i)=>'<i class="'+(i<n?'on':'')+(i===n-1?' new':'')+'"></i>').join('')+'</span></div>');
@@ -2666,7 +2667,7 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   });
   if(!wasNight&&night())out.push('Night falls. Things hunt further in the dark.');
   if(S.L==='s'&&dreamAt(S.px,S.pz)&&!pre)out.push('You are standing in the dream.');
-  if(hour()===7){out.push('Day '+dayNum()+' begins.');const news=ageBroods();if(news)out.push(news);const nest=spreadBroods();if(nest)out.push(nest);nestDawn(out);} // v0.38: nests lay and hatch (foes.js)
+  if(hour()===7){out.push('Day '+dayNum()+' begins.');const news=ageBroods();if(news)out.push(news);const md=marshDawn();if(md)out.push(md);const nest=spreadBroods();if(nest)out.push(nest);nestDawn(out);} // v0.38: nests lay and hatch (foes.js)
   S.msg=out.join(' ');
   const maxLen=Math.max(0,...moves.map(m=>m.path.length));
   const done=()=>{
@@ -2921,7 +2922,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.77.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.78.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3903,9 +3904,9 @@ EVENTS.springnight={title:'The spring after dark',bare:1,get text(){return ['The
    {label:'Drink',sub:'',cls:'k',run(){return 'You take the cup down and drink without looking. It tastes of apples and cold stone, the same as by day.<br><br>'+springTake();}}];}};
 
 /* -- touching a place: a tap on the thing itself, or (once, when there is something new) walking up to it -- */
-const placeTap=(L,c,r)=>{if(L!=='s')return '';const k=PLACETAP[c+','+r];return k&&foundIt(k==='post'?'landing':k)?k:'';};
-function openPlace(k){S.pendingWorld=true;({ledge:ledgeCard,post:postCard,court:courtCard,spring:springCard})[k]();}
-function placeStep(L,c,r){if(L!=='s')return '';const p=plGet(),n=k=>Math.max(Math.abs(PLACEAT[k][0]-c),Math.abs(PLACEAT[k][1]-r))<=1;
+const placeTap=(L,c,r)=>{if(L!=='s')return '';const e=echoTap(c,r);if(e)return e;const k=PLACETAP[c+','+r];return k&&foundIt(k==='post'?'landing':k)?k:'';};
+function openPlace(k){S.pendingWorld=true;({ledge:ledgeCard,post:postCard,court:courtCard,spring:springCard,boots:bootsCard,scene:sceneCard,boat:boatCard})[k]();}
+function placeStep(L,c,r){if(L!=='s')return '';const e=echoStep(c,r);if(e)return e;const p=plGet(),n=k=>Math.max(Math.abs(PLACEAT[k][0]-c),Math.abs(PLACEAT[k][1]-r))<=1;
   if(foundIt('landing')&&n('post')&&(p.scarf==='tie'||scarfOut()&&!p.scarf&&p.seen===undefined))return 'post';
   if(foundIt('court')&&n('court')&&S.turn>S.flags.finds.court&&cupsLit().filter(x=>x).length>(p.cups||0))return 'court';
   if(foundIt('spring')&&n('spring')&&night()&&p.night===undefined&&S.turn>S.flags.finds.spring)return 'spring';
@@ -3915,6 +3916,50 @@ function placeSound(){if(S.L!=='s'||S.screen!=='map')return '';const c=S.px,r=S.
   if(RING.drops.some(d=>Math.max(Math.abs(d.fall[0]-c),Math.abs(d.fall[1]-r))<=5))return 'pl_water';
   if(Math.max(Math.abs(-12-c),Math.abs(15-r))<=5)return Math.random()<.5?'pl_creak':'pl_water';if(Math.max(Math.abs(45-c),Math.abs(8-r))<=4)return 'pl_stone';
   if(inCore(c,r))return '';if(r>=CORE&&(night()||hour()>=19))return 'pl_crickets';if(r<0)return 'pl_wind';return c<0||c>=CORE?(Math.random()<.5?'pl_wind':''):'';}
+
+/* ---------- v0.78 (ideas board G-1 and C-1, the director 27 Dec 2026; art: ChatGPT, batch 21): the world remembers ----------
+   THE ORCHARD (G-1): the morning after the sleepwalkers, a row of work boots stands outside the inn with one pair missing. Big bare footprints lead to it.
+   You walked them home: back to the orchard. You followed them: from the lake to the inn. Two scenes, worth exactly the same (ECHOPAY). S.flags.orch = {way, t, seen, got}.
+   THE MARSH (C-1): when Hob falls, rib tips show in the reeds south of him; at the next dawn the marsh has sunk and an old boat stands there. S.flags.hobt = the turn
+   he fell (a save from before has none: there the marsh is low at once); S.flags.boat = the turn you took the little boat.
+   No quests, no markers, nothing in the Journal. No tile changes what it is: the pools stay solid, the fords stay fords. px.js draws all of it from px/b21.png. */
+const B21={'boots-row':[0,0,64,32],'boots-full':[0,32,64,32],'print-side':[64,0,32,32],'print-up':[96,0,32,32],'print-turn':[128,0,32,32],'scene-orchard':[0,64,64,64],'scene-inn':[64,64,64,64],
+ 'wreck-hint':[0,128,128,96],wreck:[128,128,128,96],'wreck-find':[192,0,32,32],'wreck-empty':[224,0,32,32],'pool-low-long':[64,32,64,32],'pool-low-small':[128,32,32,32],'mud-1':[160,32,32,32],'mud-2':[192,32,32,32],'reeds-down':[224,32,32,32],ring:[0,224,64,32,4,180]};
+const nextDawn=t=>(Math.floor(t/24)+1)*24; // the first 7:00 after turn t (hour() is (7+turn)%24)
+const echo=()=>(S.flags&&S.flags.orch)||{};
+/* -- the orchard -- */
+const BOOTAT=[15,26],SCENEAT=[[[3,26],[4,26]],[[17,26]]]; // where the row stands; where each scene lies
+const TRAILS=[[[14,26],[13,26],[13,25],[12,25],[11,25],[10,25],[9,25],[9,26],[8,26],[7,26],[6,26],[5,26]],
+ [[16,12],[16,13],[16,15],[16,16],[16,17],[16,18],[16,19],[16,20],[16,21],[16,22],[16,23],[17,23],[18,23],[18,24],[18,25],[18,26]]]; // walked home: inn to orchard. followed: from the lake, over the bridge, round the inn to its door
+const bootsOut=()=>{const e=echo();return e.way!==undefined&&S.turn>=nextDawn(e.t)&&(e.got===undefined||S.turn<nextDawn(e.got)+48);}; // two days after they are whole again, people have gone back to wearing them
+const bootsFull=()=>{const e=echo();return e.got!==undefined&&S.turn>=nextDawn(e.got);};
+const trailOut=()=>{const e=echo();return bootsOut()&&e.got===undefined?e.way:-1;};
+const ECHOPAY=()=>{S.potions+=1;addStir(-3,null,'folk');return '<span class="calm">+1 potion. Stir −3.</span>';}; // the same for both
+{const [a,b]=EVENTS.walkers.opts;[a,b].forEach((o,i)=>{const run=o.run;o.run=()=>{(S.flags=S.flags||{}).orch={way:i,t:S.turn};return run();};});}
+function bootsCard(){const e=echo();e.seen=S.turn;sfx('hint');
+  placeCard('A row of boots',e.got!==undefined?'Five pairs, and a gap that will not be there tomorrow.':'Work boots, toes to the wall of the inn. In every pair the laces are tied together, left to right, with a good hard knot. You need to be awake to undo a knot like that, #. That is what it is for.<br><br>Five pairs. Where the sixth should stand there is only the mark of it in the dust, and beside the mark, a bare foot. A big one. '+(e.way===0?'Then another, walking away.':'It is pointing at the inn.'));}
+function sceneCard(){const e=echo();if(e.got!==undefined)return;e.got=S.turn;(S.flags.finds=S.flags.finds||{}).boots=S.turn;sfx('secret');gainXp(6);
+  placeCard(e.way===0?'Under the apple tree':'By the door',(e.way===0?
+   'The missing boots. They are full to the top with apples, and the laces are still tied.<br><br>Beside them the grass is pressed flat, the length of one tall person. Nobody dropped here, #, and nobody was led. Somebody walked back to the place they were most afraid of, lay down on purpose, and slept until morning. And stayed put.<br><br>There is a bottle in with the apples, and a bit of slate: <i>"For whoever turned us round."</i>':
+   'The missing boots. They are full to the top with lake sand, and the laces are still tied.<br><br>You follow the prints with your eyes, back up to the water. Somebody woke down there in the dark, #, up to the knees, with nobody to fetch them. They stopped. They turned round. They walked all the way home, by themselves, awake. Nobody has ever done that before.<br><br>On the sand lies one of the old offerings, the kind you know. There is a bottle in the other boot, and a bit of slate: <i>"Found the way back. Yours."</i>')+'<br><br>'+ECHOPAY());}
+BARK.finds.boots=['Six pairs outside the inn again, #. All six. I counted twice.','I slept. All night. In my own bed. Do not tell the others, they will want to know how.','We tie our laces together at night now. It is Bram\'s knot. Nobody asks where Bram learned it.'];
+/* -- the marsh -- */
+const HOBN=NODES.find(n=>n.enemy==='hob').id,WRECK=[8,19],BOATAT=[8,17]; // WRECK: the foot of the picture, in tiles. One row lower and the orchard's crowns hide it
+const marshStage=()=>!S||!S.cleared||!S.cleared[HOBN]?0:S.flags&&S.flags.hobt!==undefined&&S.turn<nextDawn(S.flags.hobt)?1:2; // 0 as ever, 1 the first tips, 2 sunk
+const LOWPOOL=[['pool-low-long',7,13],['pool-low-long',2,14],['pool-low-small',2,17]],LOWMUD=[['mud-1',6.35,13.1],['mud-2',8.6,12.95],['mud-1',3.55,14.15],['mud-2',2.45,17.2],['reeds-down',6,13],['reeds-down',4,15],['reeds-down',1,17]];
+const LOWTILE=new Set(['7,13','8,13','2,14','3,14','2,17']);
+function hobFell(lines){S.flags.hobt=S.turn;lines.push('<span class="calm">Behind you the marsh lets out a long breath. Something dark is standing in the reeds that was not there before.</span>');setTimeout(()=>sfx('pooldry'),1500);}
+function marshDawn(){if(marshStage()!==2||S.flags.hobt===undefined||S.flags.hobn)return '';S.flags.hobn=true;return '<span class="gold">Word from Orrin\'s kiln:</span> the marsh went down in the night. There is a boat in it.';}
+function boatCard(){if(S.flags.boat!==undefined)return placeCard('The old boat','The shape of it is still there in the mud, no longer than your hand. The water has not come back for it.');
+  S.flags.boat=S.turn;(S.flags.finds=S.flags.finds||{}).boat=S.turn;sfx('secret');gainXp(6);addStir(-3,null,'folk');
+  placeCard('The old boat','She must have gone down before anyone in Emberfall was born. A tree has grown up through her since. A coat still hangs on its nail.<br><br>Between the ribs sits another boat, no longer than your hand, cut from a single piece of root. It has been held so much that the wood has gone round. On one side there is a groove, where a thumb went. It is a very small thumb, #.<br><br>All that water. You had thought he was keeping people out of it.<br><br>You take the little boat with you. It should be somewhere dry.<br><br><span class="calm">Somewhere under the lake, something is a little easier in its sleep: Stir −3.</span>');}
+BARK.finds.boat=['The marsh has gone down, #. My washing dries now. I do not know why that makes me want to cry.','There was always a boat in that story. I thought they put it in to make it longer.'];
+/* -- touching and walking up to them: places.js asks here first -- */
+const near2=([c,r],x,y)=>Math.max(Math.abs(c-x),Math.abs(r-y))<=1;
+function echoTap(c,r){const w=trailOut();if(w>=0){if(c===BOOTAT[0]&&r===BOOTAT[1])return 'boots';if(SCENEAT[w].some(([x,y])=>x===c&&y===r))return 'scene';}
+  return marshStage()===2&&(c===BOATAT[0]&&r===BOATAT[1]||(c===7||c===8)&&r===18)?'boat':'';}
+function echoStep(c,r){const w=trailOut();if(w>=0){if(SCENEAT[w].some(p=>near2(p,c,r)))return 'scene';if(echo().seen===undefined&&near2(BOOTAT,c,r))return 'boots';}
+  return marshStage()===2&&S.flags.boat===undefined&&near2(BOATAT,c,r)?'boat':'';}
 
 /* ---------- v0.35 (weekly review 3, plan item 6; answer 64): every skill, weapon and piece of gear says which class it suits ----------
    A small pill after the name in the Kit and at the smith: the class colour from the talent web, a star when it suits your own class.
@@ -4866,7 +4911,7 @@ function buildWorld(){
     mapTip();
     const p=$('stat');p.innerHTML=`<b>${regionName(S.L,S.px,S.pz)}</b>${S.L==='s'&&dreamAt(S.px,S.pz)?' <span class="stir">(dreaming)</span>':''} · Day ${dayNum()}, ${dayPart().toLowerCase()}${S.msg?'<br><span>'+S.msg+'</span>':''}`;
     {const vp=$('vpill'),pi=pillInfo();if(vp){if(pi){vp.style.display='';vp.className=pi.cls||'';if(vp.setAttribute)vp.setAttribute('aria-label',pi.t+': '+pi.s);vp.innerHTML=`<img alt="" src="${url(pi.ic)}"><span><b>${pi.t}</b><small>${pi.s}</small></span><i>›</i>`;if(pi.k!==pillKey)sfx(pi.cls?'gutter':'hint');}else vp.style.display='none';pillKey=pi?pi.k:'';}} // v0.25: the Emberfall pill
-    const gl=$('goal'),g=nextGoal();
+    const gl=$('goal'),g=nextGoal();if(gl)gl.classList.toggle('pinned',!!(g&&g.pin));
     if(gl){const pb=pillInfo();if(g&&S.screen==='map'&&!(pb&&pb.cls==='bad')){gl.style.display='';gl.innerHTML=`<b>${cap(g.name)}</b><small>${g.pin?g.sub:g.d+' '+(g.dir||'tiles')}</small><span class="go">${g.c===undefined?'Open':'Go'}</span>`;}else gl.style.display='none';}
     minimap();
   }
@@ -5350,8 +5395,8 @@ function buildWorld(){
     const onScreen=(c,r)=>{const x=c*TS-camX,y=r*TS-camY;return x>-64&&y>-64&&x<BW+32&&y<BH+32;};
     /* an event at a site: plays its eight frames once, then waits. -1 while waiting. */
     const once=(t,c,r,min,spread)=>{const u=(t+hsh(c,r,70)*60)%(min+hsh(c,r,71)*spread);return !STILL&&u<1.44?Math.floor(u/.18):-1;};
-    function drawWater(t){const ph=STILL?0:Math.floor(t/.18)%8,h=hour();
-      for(const w of waters){if(!onScreen(w.c,w.r))continue;const x=w.c*TS-camX,y=w.r*TS-camY,sheet=B6[w.body+'-47'];if(!sheet)continue;
+    function drawWater(t){const ph=STILL?0:Math.floor(t/.18)%8,h=hour(),low=P21&&marshStage()===2; // v0.78: the marsh has sunk
+      for(const w of waters){if(!onScreen(w.c,w.r)||low&&LOWTILE.has(w.c+','+w.r))continue;const x=w.c*TS-camX,y=w.r*TS-camY,sheet=B6[w.body+'-47'];if(!sheet)continue;
         g.drawImage(sheet,(w.i%8)*TS,ph*192+Math.floor(w.i/8)*TS,TS,TS,x,y,TS,TS);
         if(w.br||w.ford)continue;
         const open=w.m===255,q=hsh(w.c,w.r,63);
@@ -5394,6 +5439,7 @@ function buildWorld(){
     let faceT=-9,faceWas;const faceShows=t=>{const f=plGet().face;if(faceWas===undefined)faceWas=f||0;if(f&&f!==faceWas){faceWas=f;faceT=t;}return t-faceT<3.5;}; // the worn face can be made out for a moment, once all twelve are lit and you have touched the stone
     const nearHero=(c,r,d)=>Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=d;
     function placeGround(t){if(S.L!=='s'||!S.flags)return; // over the water and the jetty, under everything that stands
+      echoGround(t);
       if(onScreen(16,-3)){const q=(plGet().quiet||0)+((S.flags.finds||{}).ledge||0);if(partWas!==q){if(partWas>=0&&q)partT=t;partWas=q;}const a=pa('place/pinefall/part');if(a&&partT>=0&&!STILL){const f=Math.floor((t-partT)*1000/(a.ms||85));if(f<(a.f||8))pd('place/pinefall/part',16*TS-camX,-3*TS-camY,t,{f});else partT=-1;}}
       const w=wetSteps();if(w>0&&onScreen(-13,14)){g.globalAlpha=w;pd('place/landing/steps',-14*TS-camX,14*TS-camY,t,{f:0});if(w===1)pd('place/landing/things',...foot('place/landing/things',-15,14),t,{f:0});g.globalAlpha=1;}
       if(onScreen(45,8)&&foundIt('court')){const X=44*TS-camX,Y=8*TS-camY;pd('place/court/cups',X,Y,t,{f:0});const C=PLACEART.cups||CUPSPOT;cupsLit().forEach((on,i)=>{if(!on)return;const [x,y]=C[i];if(!pd('place/court/light',X+x-8,Y+y-8,t+i*.37)){g.fillStyle='#ffe0a0';g.fillRect(Math.round(X+x-1),Math.round(Y+y-1),3,2);}});}
@@ -5404,6 +5450,22 @@ function buildWorld(){
     function placeLight(t){if(S.L!=='s'||!S.flags||S.screen==='combat')return;g.globalCompositeOperation='lighter';if(wetSteps()===1&&onScreen(-13,14)&&NK>0){const a=pa('place/landing/steps');if(a&&!wetC){let q;[wetC,q]=mk(a.w,a.h);q.drawImage(P17,a.x,a.y,a.w,a.h,0,0,a.w,a.h);q.globalCompositeOperation='source-in';q.fillStyle='#9cc4dc';q.fillRect(0,0,a.w,a.h);}if(wetC){g.globalAlpha=.6*NK;g.drawImage(wetC,Math.round(-14*TS-camX),Math.round(14*TS-camY));g.globalAlpha=1;}} // wet boards shine a little at night
       springNight(t,.55); // after the night has been laid over: they shine a little by themselves
       if(foundIt('court')&&onScreen(45,8)&&NK>0){const C=PLACEART.cups||CUPSPOT;cupsLit().forEach((on,i)=>{if(on)glow(g,44*TS+C[i][0]-camX,8*TS+C[i][1]-camY,9,'255,214,130',.45*NK);});}g.globalCompositeOperation='source-over';}
+    /* ---- batch 21 (ChatGPT): the world remembers, one sheet px/b21.png, table B21 (echoes.js, which has the rules). On the ground: prints, sunk pools, mud, the ring. Standing: boots, scenes, the boat. ---- */
+    let P21=null;if(!window.NOFX){const i=new Image();i.onload=()=>{P21=i;};i.src=SRC('b21','px/b21.png');}
+    const e21=(n,x,y,f=0)=>{const a=B21[n];g.drawImage(P21,a[0]+f*a[2],a[1],a[2],a[3],Math.round(x-camX),Math.round(y-camY),a[2],a[3]);};
+    let mStage=-1,ringT=-1;
+    function echoGround(t){if(!P21)return;const st=marshStage();
+      if(st!==mStage&&S.screen==='map'){if(mStage===0&&st===1)ringT=t;mStage=st;}
+      if(st===2&&onScreen(5,16)){for(const [n,c,r] of LOWMUD)if(n!=='reeds-down')e21(n,c*TS,r*TS);for(const [n,c,r] of LOWPOOL)e21(n,c*TS,r*TS);for(const [n,c,r] of LOWMUD)if(n==='reeds-down')e21(n,c*TS,r*TS);}
+      if(ringT>=0){const f=Math.floor((t-ringT)*1000/180);if(STILL||f>=8||st!==1)ringT=-1;else e21('ring',7*TS,13*TS,f%4);} // twice, once Hob's card is closed
+      const w=trailOut();if(w<0)return;const P=TRAILS[w];
+      P.forEach(([c,r],i)=>{if(!onScreen(c,r))return;const X=c*TS,Y=r*TS;if(i===P.length-1)return e21('print-turn',X,Y);const [a,b]=P[i+1],dx=Math.sign(a-c),dy=Math.sign(b-r),n=dx?'print-side':'print-up';
+        g.save();g.translate(Math.round(X-camX)+16,Math.round(Y-camY)+16);if(dx<0)g.scale(-1,1);if(!dx&&dy>0)g.rotate(Math.PI);const s=B21[n];g.drawImage(P21,s[0],s[1],32,32,-16,-16,32,32);g.restore();});}
+    function echoStand(add){if(!P21)return;
+      if(bootsOut()&&onScreen(15,26)){const n=bootsFull()?'boots-full':'boots-row';add(26*TS+9,()=>e21(n,14*TS+20,26*TS-13),n,null);}
+      const w=trailOut();if(w===0&&onScreen(4,26))add(27*TS-6,()=>e21('scene-orchard',3*TS,27*TS-56),'scene',null);else if(w===1&&onScreen(17,26))add(27*TS-6,()=>e21('scene-inn',17*TS-14,27*TS-62),'scene',null);
+      const st=marshStage();if(st&&onScreen(8,17)){const X=WRECK[0]*TS-64,Y=WRECK[1]*TS-96,at=[WRECK[0]*TS,WRECK[1]*TS-4];
+        if(st===1)add(at[1],()=>e21('wreck-hint',X,Y),'wreck1',at);else{const got=S.flags.boat!==undefined;add(at[1],()=>{e21('wreck',X,Y);e21(got?'wreck-empty':'wreck-find',X+64,Y+48);},got?'wreck3':'wreck2',at);}}}
     /* ---- batch 18 (ChatGPT): weather and light round the quiet places, one sheet px/b18.png. Looks only: no rule reads any of this. It lies on the ground, under
        everything that stands. Near a place (4 tiles: full, 9: gone) by the hour of the day; none in a fight. The Broken Court has none on purpose.
        name: [x, y, frame w, h, frames, ms]; ms 0: the frames are fixed variants, not an animation. ---- */
@@ -5481,7 +5543,7 @@ function buildWorld(){
       if(!fb||fb.width!==BW||fb.height!==BH)[fb,fbg]=mk(BW,BH);inBuffer(fbg,0,0,()=>{for(let n=i;n<j;n++)drawItem(L[n],t);});
       g.save();g.globalAlpha=a;g.drawImage(fb,0,0);g.restore();return j-1;}
     /* things that stand, sorted with the people */
-    function placeStand(L){if(!S.flags)return;const add=(y,f,id,at)=>L.push([y,8,f,id,at]);
+    function placeStand(L){if(!S.flags)return;const add=(y,f,id,at)=>L.push([y,8,f,id,at]);echoStand(add);
       if(onScreen(13,-4))add(-4*TS+27,t=>{const [x,y]=foot('place/pinefall/mark',13,-4);pd('place/pinefall/mark',x,y-2,t,{f:0});},'mark',[13*TS+16,-3*TS]);
       if(onScreen(-11,15))add(16*TS,t=>{const out=scarfOut(),[x,y]=foot('place/landing/post',-11,15);if(pa('place/landing/post')){const a=pa('place/landing/post'),n=(a.f||9)-1;pd('place/landing/post',x,y,t,{f:out?(STILL?a.still||0:Math.floor(t*1000/(a.ms||160))%n):n});return;}
         g.fillStyle='#3a2618';g.fillRect(Math.round(x+12),Math.round(y),8,28);if(out){g.fillStyle='#b02a24';g.fillRect(Math.round(x+11),Math.round(y+6),10,4);g.fillRect(Math.round(x+20),Math.round(y+8+(STILL?0:Math.sin(t*3))),5,9);}},'post',[-11*TS+16,16*TS]);
@@ -6037,7 +6099,7 @@ function buildWorld(){
       if(fight&&F&&S.L==='A_oruun')drawAura(t);
       // back to front
       const L=[];
-      if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1)L.push([p.y,0,p]);
+      const low21=surf&&P21&&marshStage()===2;if(surf)for(const p of props)if(p.c>=c0-2&&p.c<=c1+2&&p.r>=r0-1&&p.r<=r1&&!(low21&&p.c===8&&p.r===18))L.push([p.y,0,p]); // the birch by the south pool stood where the boat rises: its own dead tree takes its place
       for(const m of CARDS){if(!m.visible||m===hero||m!==F&&m.userData.L&&m.userData.L!==S.L)continue;
         if(!surf&&featM.indexOf(m)>=0&&(isDemi(S.L.slice(2))?LOOKS[m.userData.k]||featOf(S.L.slice(2),m.userData.k):FEATART[m.userData.k]))continue; // drawn flat by drawFeats
         const y=(m.userData.base.z+.1)*TS;if(y<camY-20||y>camY+BH+140)continue;

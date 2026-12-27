@@ -101,9 +101,9 @@ EVENTS.springnight={title:'The spring after dark',bare:1,get text(){return ['The
    {label:'Drink',sub:'',cls:'k',run(){return 'You take the cup down and drink without looking. It tastes of apples and cold stone, the same as by day.<br><br>'+springTake();}}];}};
 
 /* -- touching a place: a tap on the thing itself, or (once, when there is something new) walking up to it -- */
-const placeTap=(L,c,r)=>{if(L!=='s')return '';const k=PLACETAP[c+','+r];return k&&foundIt(k==='post'?'landing':k)?k:'';};
-function openPlace(k){S.pendingWorld=true;({ledge:ledgeCard,post:postCard,court:courtCard,spring:springCard})[k]();}
-function placeStep(L,c,r){if(L!=='s')return '';const p=plGet(),n=k=>Math.max(Math.abs(PLACEAT[k][0]-c),Math.abs(PLACEAT[k][1]-r))<=1;
+const placeTap=(L,c,r)=>{if(L!=='s')return '';const e=echoTap(c,r);if(e)return e;const k=PLACETAP[c+','+r];return k&&foundIt(k==='post'?'landing':k)?k:'';};
+function openPlace(k){S.pendingWorld=true;({ledge:ledgeCard,post:postCard,court:courtCard,spring:springCard,boots:bootsCard,scene:sceneCard,boat:boatCard})[k]();}
+function placeStep(L,c,r){if(L!=='s')return '';const e=echoStep(c,r);if(e)return e;const p=plGet(),n=k=>Math.max(Math.abs(PLACEAT[k][0]-c),Math.abs(PLACEAT[k][1]-r))<=1;
   if(foundIt('landing')&&n('post')&&(p.scarf==='tie'||scarfOut()&&!p.scarf&&p.seen===undefined))return 'post';
   if(foundIt('court')&&n('court')&&S.turn>S.flags.finds.court&&cupsLit().filter(x=>x).length>(p.cups||0))return 'court';
   if(foundIt('spring')&&n('spring')&&night()&&p.night===undefined&&S.turn>S.flags.finds.spring)return 'spring';
