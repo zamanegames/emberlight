@@ -203,75 +203,75 @@ const sfx=n=>audio.sfx(n);
 /* v0.67: the surface is 65 x 65. The old valley (33 x 33) is its middle and keeps its own numbers, 0 to 32; the land round it (ChatGPT, batch 16)
    has numbers from LO (-16) up to HI-1 (48). So no place, quest or saved game had to move. A tile's place in a list or string is kAt(c,r). */
 const MAPS={s:["#################################################################",
- "#..........po................p.~~o..p.........p.....o..........p#",
- "#.......o..p.p...p..p.........~~......p...o.oo.p..............p.#",
- "#.oo.o......p......po.......o.~~o........p.....p.....op......o.o#",
- "#.p..............p.p..........~~....p...........................#",
- "#........................::::..~~......o.........::::.......p...#",
- "#.....................:::::::::~~::...........::::::::::....p.o.#",
- "#......:::.....p...::::::::::::~~::.....:::.::::::::::::::..p.p.#",
- "#o.....::::::...:::::::::...p::bb::::...:::::::::..op:::::..p...#",
- "#......::::::::::::::::......::bb:::::::::::::...ppp...:::.....p#",
- "#.....:::.:::::::::.:::......:.~~:::::::::::............:::....p#",
- "#.poo.:::....:::....:::......:.~~~:..::::::.............:::..p.p#",
- "#....p:::o.......p..:::o.....o.~~~.o....:::p.p..........:::o..p.#",
- "#####################SS#########~########==#############==#######",
+ "#..........po................p.~~o..p.........p#................#",
+ "#.......o..p.p...p..p.........~~......po..o.oo.#..~~~~~~~~~~~~~.#",
+ "#.oo.o......p..........o....o.~~o....o.........#..~~~~~~~~~~~~~.#",
+ "#.p..............po...........~~...............#..~~~~~~~~~~~~~.#",
+ "#....................:..o::::..~~......:..o....#..~~~~~~~~~~~~~.#",
+ "#....oo...........o..:..:::::::~~::.o..:......:#..~~~~~~~~~~~~~.#",
+ "#.......::.....p...:.:.::::::::~~::..o.::::.:::#..~~~~~~~~~~~~~.#",
+ "#o.o.....::::...:::::::::...p::bb::::.oo:::::::#...:::::::::::..#",
+ "#.....:::::::::::::::::......::bb:::::::::::::.#...:::::::::::..#",
+ "#........o:::::::::.:::......:.~~:::::::::::...#....o...:...o...#",
+ "#.poo...:....:::....:::......:.~~~:..::::::....#........:.......#",
+ "#.....:::o.......p..:::o.....o.~~~.o....:::p.p.#....o...:...o...#",
+ "#####################SS#########~########==#############G########",
  "#....:::.....op.....:::..o.....~~~....p.:::...p..pp.....::::....#",
  "#...p:::::..p..po...:::pp....p.~~~..p...:::p....p...p...::::p...#",
  "#....o::::..t.tt####:::#################:::######.p.....:::.....#",
- "########SS#######.........#~~~~~~~~~~~#..o.#....########SS#######",
- "#....t::::......#..cp..c..#~~~~~~~~~~~#.o.o#....#.......:::o....#",
- "#t.t...:::o.....#.........#~~~~~~~~~~~#....#....#p.....:::op....#",
- "#.tt.t.::::::::::.gg.:.gg.#~~~~~~~~~~~#.....:####.....o:::.p.p.p#",
- "#...o..::::::::::.g..:..g.#~~~~~~~~~~~#o...o:...::::::::::.....p#",
- "#.tt...::::::::::..c.:.c..#r~~~~~~~~~r#...:::...::::::::::...ooo#",
- "#o......:::tt...#.v.g:g...#...........#...:..o..::::::::::...o.o#",
- "#.......:::.tt..#.p..:p...#.:::::::::.#.o.:....o#.....:::......o#",
- "#........:::..o.#....:....######G######...:.....#....:::........#",
- "#........:::.oo.#####::####t....:.....####::#####....:::........#",
- "#........:::..o.#....:..r.#..o..:...p.#qqqq:qqvq#....:::..o.....#",
- "#........:::....#.v.r:rr..#....t:..o..::::::qqqq#....:::..o.....#",
- "#o......:::.o...#r:..:.~~r#.....:::::::qqqqqqqqq#....p:::p..p...#",
- "#....o.:::::....#.~~r:rr.r#~~~~~bb~~~~####:######.....::::::p..p#",
- "#....~.:::::t...#t:..:...r:.....:.....#pp..pu...#o~~~.::::::pp..#",
- "#~~~~~~~bb~~..~~#.:::::::::::::::..t..:.....ux..#~~~~~~~bb~~..~~#",
+ "########SS#######.........#.....:.....#..o.#....########SS#######",
+ "#....t::::......#..c...c..#..~~.:..o..#.o.o#....#.......:::o....#",
+ "#t.t...:::o.....#.........#.~~~.:.....#....#....#p.....:::op....#",
+ "#.tt.t.::::::::::.gg.:.gg.:.~~~.:.....:.....:####.....o:::.p.p.p#",
+ "#...o..::::::::::.g..:..g.:::::::::::::o...o:...::::::::::.....p#",
+ "#.tt...::::::::::..c.:.c..#...o.:.....#...:::...::::::::::...ooo#",
+ "#o......:::tt...#.v.g:g...#.o...:.o...#...:..o..::::::::::...o.o#",
+ "#.......:::.tt..#.p..:p...#.....:.....#.o.:....o#.....:::......o#",
+ "#........:::..o.#....:....######:######...:.....#....:::....o...#",
+ "#........:::.oo.#####::####t....:.....####::#####....:::.oqqqo..#",
+ "#........:::..o.#....:..r.#..o..:...p.#qqqq:qqvq#....:::oqqqqqo.#",
+ "#........:::....#.v.r:rr..#....t:..o..::::::qqqq#....:::.qqqqqo.#",
+ "#o......:::.o...#r:..:.~~r#.....:::::::qqqqqqqqq#....p:::qqqqqo.#",
+ "#....o.:::::....#.~~r:rr.r#~~~~~bb~~~~####:######.....::::qqqo.p#",
+ "#....~.:::::t...#t:..:...r:.....:.....#pp..pu...#o~~~.::::::....#",
+ "#~~~~~~~bb~~..~~#.:::::::::::::::..t..:.....u...#~~~~~~~bb~~..~~#",
  "#~..~~~~bb~~~~~~#.~.r:rrr.#.....::::::::::::.uuu#~...~~~bb~~~~~~#",
- "#t....::::::~~..#r.:::r.tr#..:..:...p.#....:...p#....p::::::~~..#",
- "#.o...::::::...t#rK:.:.~~.#.o:..:o....#....:....#.pp..::::::.p..#",
- "#.t...:::......t#.rrr:..rr#..:..:..t..#..p.:p...#...ppp.:::.....#",
- "#....:::........#####:#######:#::##########:#####po......:::...o#",
- "#....:::.......t#....:....#.t:h.:.i...#p.tp:....#....p...:::....#",
- "#....::::::::::::..a.a.at.#..:........#.p.p:..p.#........:::....#",
- "#....::::::::::::.a..:..a.#..h.....h..#..p.:.p.p#pp.p....:::....#",
- "#..t..:::::::::::..a.:.a..::::........#pp..:....:::::::::::.....#",
- "#.....:::......t#....::::::.v......:::::::::::..:::::::::::.....#",
- "#.....:::....ot.#~~~~~~...:..h.....h..:.ttp..:p.:::::::::::.....#",
- "#.t....:::.ttt.t#~...~~...#t..........#pp..p.:..#p.....:::.o....#",
- "#......:::.t....#~...FF...#\"\"\"\".::::..#..ptp.vpp#......:::o.....#",
- "########==#######~...~~...#\"\"\"\"\".\"\"\"\"M#....t.t..########==#######",
- "#....o..:::..t..#~~~~~~...#f\"\"\"..\"\"\"\"f#p.......t#.....::::....p.#",
- "#.t...o.:::..o..#######:::##############:::######..p..::::......#",
- "#.ao....::::......o....:::...a.a~~......:::..........:::::....pp#",
- "#....o..::::aao....o...:::...a.~~~...aaa:::.....o.o..:::::......#",
- "########SS##############==######~########SS#############SS#######",
- "#...o...::::aa...oaa.o.:::...t.~~~....a.:::.a........:::::......#",
- "#..o....:::.a:::.o.a...:::.....~~~.t.::::::...........::::......#",
- "#.......:::::::::::a...:::..ooo.~~::::::::::..........:::.....p.#",
- "#.......::::::::::::::.:::..a..:~~:t::::::::::aa......:::.......#",
- "#......::::::...::::::::::...:::bb:::...:::::::::....:::::......#",
- "#......:::......o..:::::::::::::bb::....:::.::::::::::::::......#",
- "#..o............a.o...::::::::::~~::o.........::::::::::....p...#",
- "#..o.............a.......::::.::~~::..........o..::::........p..#",
- "#..o..ao........a......a...a...ao~~.......aoo........p....p.pppp#",
- "#..a.....a...o........oo.......ao~~..aa...a.....o..pp....p.pp...#",
- "#......a.....a...a...o..........~~....o.o......................o#",
- "#..............o............o.o.~~.a...........o.op.........o...#",
+ "#~~~~~~~::::~~..#r.:::r..r#..:..:...p.#....:...p#....p::::::~~..#",
+ "#~...~~~::::...t#rK:.:.~~.#.o:..:o....#....:....#.pp..::::::.p..#",
+ "#~...FFF::.....t#.rrr:..rr#..:..:..t..#....:....#...ppp.:::.....#",
+ "#~...~~~::......#####:#######:#::##########:#####po......:::...o#",
+ "#~...~~~::.....t#....:....#\"\":\"\":\"\"\"\".#p...:....#....p...:::....#",
+ "#~~~~~~~:::::::::..a.a.at.#\".:\"\":\"\"\".\"#.p.p:..p.#........:::....#",
+ "#~~~~~~~:::::::::.a..:..a.#\"\"\"\"\":\"\"\"\"\"#..p.:.p.p#pp.p....:::....#",
+ "#..t..:::::::::::..a.:.a..:::M\"\":\"\"\"\"\"#pp..:....:::::::::::.....#",
+ "#.....::::.....t#....:::::::::::::::::::::::::..:::::::::.......#",
+ "#.....::::...ot.#~~~~~~...:\"\"\"\"\":::\"\"\":.ttp..:p.::::::::.:......#",
+ "#.t....:::.ttt.t#~...~~...#\"\".\"\":::::\"#pp..p.:..#p.....:.::.....#",
+ "#......:::.t....#~...FF...#\"\"\"\".::::::#..ptp.vpp#......:........#",
+ "########==#######~...~~...#\"\"\"\"\":\":::.#....t.t..########==#######",
+ "#.o.oo..:::..t..#~~~~~~...#f\"\"\".:\"\":\"f#p.......t#.....::::....p.#",
+ "#..::::::::..o..#######:::######::######:::######..p..::::......#",
+ "#......................:::..a....~......:::..........:::::....pp#",
+ "#....o..a.....a....i...:::...p...~...aaa:::.....o.o..:::::......#",
+ "#######....t.....:::::::::.....#~########SS#############SS#######",
+ "#...o............:.....:.......~~~....a.:::.a........:::::......#",
+ "#..o.........h...:.....:.......~~~.t.::::::...........::::......#",
+ "#............::::::::::::::.....~~::::::::::..........:::.....p.#",
+ "#................:.:t..........:~~:t::::::::::aa......:::.......#",
+ "#...........h....:.:...........:bb:::...:::::::::....:::::......#",
+ "#...............::.:..h...\"\"...:bb::....:::.::::::::::::::......#",
+ "#..o..::::::::::::::::::::::::::~~::o.........::::::::::....p...#",
+ "#..o.......:...::::::.....\"\"...:~~::..........o..::::........p..#",
+ "#..o..a....:...::::::..........ao~~.......aoo........p....p.pppp#",
+ "#..a.....h.:...................ao~~..aa...a.....o..pp....p.pp...#",
+ "#......a...:.......\"\"\"\".h.....p.~~....o.o......................o#",
+ "#..................\"\"\"\".....M...~~.a...........o.op.........o...#",
  "#################################################################"],
  d:["#################################", "#################################", "#######################.........#", "#..c..c..##############.o.......#", "#........##############.........#", "#........##############.........#", "#........##############.........#", "#.^......##############...o.o...#", "#........##############.......:.#", "#..c:.c..#####################:##", "####:::::::::::::::::::::#####:##", "####:###################:#####^##", "#.^.:.....##.C.....C.###:########", "#.........##.........###:########", "#........::R.........###:########", "#.........##C.......C###:########", "#WWWWW######.........R:::########", "#.........##.........###:########", "#......~~~##.........###:########", "#......~~~##.C.....C.###:########", "#......~~~######R#######:########", "################:#######:########", "############:::::######.:.......#", "############:##########..m....m.#", "###########.:.#########.........#", "###########...#########m........#", "###########.^:::::::::::........#", "###########...#########........m#", "#######################.........#", "#######################.m....^..#", "#######################.....m...#", "#################################", "#################################"]};
 /* where the art of batch 16 stands, in valley numbers: [c, r, piece]. "cross" pieces are drawn once from their top left tile. */
-const RING={"cross": [[15, -8, "stone-ew"], [16, 40, "wood-ew"], [-8, 16, "wood-ns"], [40, 16, "stone-ns"], [5, -3, "stair-2"], [25, -3, "ramp-2"], [40, -3, "ramp-2"], [-8, 35, "stair-2"], [8, 35, "ramp-2"], [25, 35, "stair-2"], [40, 35, "stair-2"], [-8, 1, "stair-2"], [40, 1, "stair-2"], [-8, 30, "ramp-2"], [40, 30, "ramp-2"], [16, 14, "river-span"], [-14, 14, "quay"]], "road": [[-15, 13, "lamp"], [-11, 14, "wall"], [45, 6, "wall"], [46, 6, "wall"], [47, 6, "wall"], [47, 7, "wall"], [47, 8, "wall"], [42, 11, "lamp"], [12, 38, "wall"], [13, 38, "wall"], [14, 38, "wall"]], "scenic": [[13, -4, "rock-64x64"], [19, -4, "rock-64x64"], [13, -1, "pine"], [20, -1, "pine"], [45, 7, "statue"], [13, 36, "red"], [19, 37, "gold"], [19, 39, "red"], [-14, 20, "gold"]], "drops": [{"fall": [16, -3], "rapids": [16, -1], "seed": 0}, {"fall": [16, 35], "rapids": [16, 37], "seed": 0.5}]};
+const RING={"cross": [[15, -8, "stone-ew"], [16, 40, "wood-ew"], [-8, 16, "wood-ns"], [40, 16, "stone-ns"], [5, -3, "stair-2"], [25, -3, "ramp-2"], [-8, 35, "stair-2"], [25, 35, "stair-2"], [40, 35, "stair-2"], [-8, 1, "stair-2"], [40, 1, "stair-2"], [-8, 30, "ramp-2"], [40, 30, "ramp-2"], [-14, 14, "quay"], [16, 14, "river-span"]], "road": [[-15, 13, "lamp"], [-11, 14, "wall"], [45, 6, "wall"], [46, 6, "wall"], [47, 6, "wall"], [47, 7, "wall"], [47, 8, "wall"], [42, 11, "lamp"], [12, 38, "wall"], [13, 38, "wall"], [14, 38, "wall"]], "scenic": [[13, -4, "rock-64x64"], [19, -4, "rock-64x64"], [13, -1, "pine"], [20, -1, "pine"], [45, 7, "statue"], [13, 36, "red"], [19, 37, "gold"], [19, 39, "red"]], "drops": [{"fall": [16, -3], "rapids": [16, -1], "seed": 0}, {"fall": [16, 35], "rapids": [16, 37], "seed": 0.5}]};
 const SHGT=["000000000000000000000000000000000", "022222222203333333333302222244440", "022222222203333333333302222244440", "022222222203333333333302222244440", "022222222203333333333302222232220", "022222222203333333333302222222220", "022222222203333333333302222222220", "022222222203333333333302222222220", "022222222203333333333302222222220", "022222222200000020000002222222220", "000001100001111111111100000200000", "011111111101111111111102222222220", "011111111101111111111112222222220", "011111111101111111111102222222220", "011111111101111111111101111111110", "011111111111111111111101111111110", "011111111111111111111111111111110", "011111111101111111111111111111110", "011111111101111111111101111111110", "011111111101111111111101111111110", "011111111101111111111101111111110", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000", "000000000000000000000000000000000"];
-const PLACE={"0": ["s", 16, 25], "1": ["s", 19, 29], "2": ["s", 5, 15], "3": ["s", 27, 18], "4": ["s", 5, 3], "5": ["s", 30, 2], "6": ["s", 3, 19], "8": ["s", 3, 29], "10": ["s", 25, 5], "13": ["s", 16, 7], "14": ["s", 6, 24], "15": ["s", 16, 11], "16": ["s", 13, 18], "7": ["d", 27, 4], "9": ["d", 3, 19], "11": ["d", 27, 25], "12": ["d", 16, 15]};
+const PLACE={"0": ["s", 1, 41], "1": ["s", 19, 29], "2": ["s", 5, 15], "3": ["s", 27, 18], "4": ["s", 5, 3], "5": ["s", 5, -11], "6": ["s", -13, 32], "8": ["s", -13, 20], "10": ["s", 25, 5], "13": ["s", 40, -8], "14": ["s", 6, 24], "15": ["s", 16, 11], "16": ["s", 13, 18], "7": ["s", 43, 12], "9": ["s", -10, -7], "11": ["s", 42, 28], "12": ["s", 23, -11]};
 const FRAGS=[["s", 30, 15], ["s", 4, 30], ["s", 31, 1], ["d", 7, 4], ["d", 19, 18], ["d", 31, 2]];
 const CHESTS=[["s", 1, 11], ["s", 9, 31], ["s", 31, 22], ["s", 23, 20], ["s", 1, 1], ["d", 1, 20], ["d", 9, 12], ["d", 31, 30]];
 
@@ -1126,13 +1126,13 @@ const NODES=[
  {id:3,name:'Thornwood',enemy:'brakka'},
  {id:4,name:'Sunken Chapel',enemy:'aldous'},
  {id:5,name:"Stormcrow's Perch",enemy:'skarn'},
- {id:6,name:'The Old Kiln',enemy:'cinder'},
+ {id:6,name:'The Ashlands',enemy:'cinder'},
  {id:7,name:'Echo Quarry',enemy:'twin'},
- {id:8,name:"Huntsman's Isle",enemy:'corve'},
- {id:9,name:'Silk Hollows',enemy:'silk'},
+ {id:8,name:"The Huntsman's Mere",enemy:'corve'},
+ {id:9,name:'The Webwood',enemy:'silk'},
  {id:10,name:'The Rustfield',enemy:'rust'},
- {id:11,name:'Root Halls',enemy:'gorm'},
- {id:12,name:'Glass Cathedral',enemy:'nhal'},
+ {id:11,name:'The Rootwood',enemy:'gorm'},
+ {id:12,name:'The Glass Fields',enemy:'nhal'},
  {id:13,name:"Oruun's Shore",enemy:'oruun',boss:true},
  {id:14,name:'Old Orchard',event:'walkers'},
  {id:15,name:"Pilgrim's Stair",event:'whisper'},
@@ -1140,18 +1140,20 @@ const NODES=[
 ];
 NODES.forEach(n=>{const p=PLACE[n.id];n.L=p[0];n.c=p[1];n.r=p[2];});
 const SITE={s:{},d:{}};NODES.forEach(n=>SITE[n.L][kAt(n.c,n.r)]=n.id);
-const START=[16,27],GATE=[16,9],DOOR=[30,11],SEALS=[1,2,3,4,5,6,7,8,9,10,11,12],VILLAGE=[16,25];
-const BEACONS=[[16,19],[13,10],[7,11],[6,5],[24,7],[26,16],[8,22],[25,23]];
+const START=[1,43],GATE=[40,-3],DOOR=[30,11],SEALS=[1,2,3,4,5,6,7,8,9,10,11,12],VILLAGE=[1,41];
+const BEACONS=[[16,19],[39,0],[7,11],[6,5],[24,7],[26,16],[8,22],[25,23]];
 const BEACON_SAFE=3,VILLAGE_SAFE=2;
 const SOLID='#~tpoahcgxfwMiKCm ';
 buildArenas();
 const tileAt=(L,c,r)=>{const t=mapAt(L,c,r);return t===undefined||t===' '&&L==='d'?'#':t;};
 const RINGPLACE=[[14,-4,'Pinefall'],[-13,14,'The Empty Landing'],[46,8,'The Broken Court'],[14,37,'Orchard Spring']]; // v0.67: four quiet, beautiful places in the new land
+const ZONE=[[1, 41, 8, "Emberfall"], [18, 27, 7, "Mill Road"], [43, 12, 6, "Echo Quarry"], [40, -9, 9, "Oruun's Shore"], [5, -11, 6, "Stormcrow's Perch"], [23, -11, 6, "The Glass Fields"], [-10, -8, 6, "The Webwood"], [-12, 20, 5, "The Huntsman's Mere"], [-12, 32, 4, "The Ashlands"], [42, 28, 7, "The Rootwood"]];
 function regionName(L,c,r){
   if(isArenaL(L))return arenaOfL(L).name; // v0.19
   if(L==='d'){
     if(c<=9&&r<=10)return 'The Crypt';if(c<=9&&r<=20)return 'Silk Hollows';if(c>=23&&r<=9)return 'Echo Quarry';
     if(c>=12&&c<=20&&r>=12&&r<=19)return 'Glass Cathedral';if(c>=23&&r>=22)return 'Root Halls';if(c<=13&&r>=22)return 'Under the Well';return 'The Deep Ways';}
+  for(const [x,z,q,n] of ZONE)if((c-x)**2+(r-z)**2<=q*q)return n;
   if(!inCore(c,r)){for(const [x,z,n] of RINGPLACE)if(Math.max(Math.abs(c-x),Math.abs(r-z))<=4)return n;return r<0?'The High Pines':r>=CORE?'The Far Orchards':c<0?'The West Road':'The East Road';} // v0.67
   if(r<=9){if(c<=10)return 'Sunken Chapel';if(c<=22)return r===9?'The Gate':"Oruun's Shore";return c>=28&&r<=4?"Stormcrow's Perch":'The Rustfield';}
   if(r<=21){if(c<=4&&r>=18)return 'The Old Kiln';if(c<=10)return 'Reed Marsh';if(c<=22)return 'The Crossing';return r<=13?'Old Quarry':'Thornwood';}
@@ -1495,6 +1497,7 @@ const SPAWN=[
  ['thornling','s',24,16],['thornling','s',30,19],['thornling','s',25,20],['thornling','d',29,26],['thornling','d',25,28],
  ['ghoul','s',2,2],['ghoul','s',8,8],['ghoul','d',5,5],['ghoul','d',3,8],['ghoul','d',16,10],
  ['silkling','d',3,13],['silkling','d',7,13],['silkling','d',5,15],['silkling','d',8,15],
+ ['stonekin','s',2,-8],['stonekin','s',8,-8],['silkling','s',-7,-10],['silkling','s',-12,-6],['silkling','s',-5,-5],['ghoul','s',20,-8],['ghoul','s',26,-9],['stonekin','s',40,14],['stonekin','s',45,15],['thornling','s',39,29],['thornling','s',45,26],['thornling','s',40,24],['mothling','s',-10,32],['mothling','s',-14,27],['bogspawn','s',-6,22],['bogspawn','s',-5,18],['ghoul','s',36,0],['ghoul','s',44,-2], // the new lands (v0.81)
  ['greywing','s',30,30],['bloated','s',1,13],['bramblejack','s',31,16],['gravedigger','s',9,1],['cairn','d',31,8],['weaver','d',1,17]
 ];
 /* v0.13: tempers. Brood monsters are not all alike: a Swift one closes fast and strikes first, a Hulking one braces and hits like a cart,
@@ -1549,11 +1552,11 @@ const QUESTS={
  moths:{name:'Moths at the mill',giver:'The miller',text:'"They come at dusk, straight for the flour, a few at a time. Be near Emberfall when it gets dark and stop three before they reach the mill. Every sack you save, I pay for."',mob:'raid',icon:'mothling',need:3,protect:1,pay:'up to 25 gold and flour for Emberfall',line:q=>q.st===1?'At dusk (18:00) stop 3 moths before they reach Emberfall: '+(q.n||0)+' stopped, '+(3-(q.lost||0))+' of 3 sacks left':'Protect the mill from the moths at dusk'}, // v0.75 (review 4 plan item 6): no longer "kill three": a protect (people.js millTurn)
  // v0.30 (review 2, plan item 3): no longer "kill three". Find: three glints in the reeds by the marsh road; search them, and the ring is in the second.
  bog:{name:'The washerwoman\'s ring',giver:'Greta the washerwoman',text:'"Something spat on my sheets on the marsh road and they blew into the reeds. My mother\'s ring was pinned in the corner of one. I cannot go in there, # . You can."',
-  find:{spots:[[4,12],[7,17],[3,20]],where:'in the reeds by the marsh road, west of Emberfall',step:'Search the reeds where her sheets blew'},need:2,pay:'2 potions and 15 gold',reward(){S.potions+=2;S.gold+=15;}},
+  find:{spots:[[4,12],[7,17],[3,20]],where:'in the reeds of the marsh, a long walk north of Emberfall',step:'Search the reeds where her sheets blew'},need:2,pay:'2 potions and 15 gold',reward(){S.potions+=2;S.gold+=15;}},
  // v0.29 (review 2, plan item 3; review cleanup 6): no longer "kill three". Bring someone home: find Tam in the Thornwood and walk him back to Emberfall.
  // The old boots (+1 move) are now one of three things the woodcutter offers, and you choose. If you fall on the way, Tam runs back to his hiding place.
  thorn:{name:'The woodcutter\'s boy',giver:'The woodcutter',text:'"My boy Tam took the handcart into the Thornwood for kindling the night the hedge-things woke. He is alive: he shouts at them. He will not come out for me. He might for you."',
-  home:{at:[30,18],who:'Tam',where:'deep in the Thornwood, east',steps:['Find Tam in the Thornwood','Walk him home to Emberfall']},need:1,pay:'your choice: his old boots, the kindling, or his purse'},
+  home:{at:[30,18],who:'Tam',where:'deep in the Thornwood, far to the north-east',steps:['Find Tam in the Thornwood','Walk him home to Emberfall']},need:1,pay:'your choice: his old boots, the kindling, or his purse'},
  ghoul:{name:'The crypt will not stay shut',giver:'The sexton\'s widow',text:'"Something in the crypt under the chapel keeps knocking. Put three of them back down."',mob:'ghoul',need:3,choice:'widow',pay:'her husband\'s ring, or something else',line:q=>q.st===2?'The third one is waiting for your answer':'Put 3 Crypt ghouls back down'+(q.st===1?': '+q.n+' of 3':'')}, // v0.75 (review 4 plan item 6): the third one asks you to choose (people.js EVENTS.widow)
  silk:{name:'Webs in the wells',giver:'The innkeeper',text:'"Our well comes up full of thread. Something under it is breeding. Three, and I\'ll pay well."',mob:'silkling',need:3,pay:'45 gold',reward(){S.gold+=45;}},
  champ:{name:'The crowned ones',giver:'Old Teodor the trapper',text:'"Every brood has a crowned one: older, bigger, meaner. They hold the far corners and they never come back once they fall. Put down three and I\'ll give you my best."',mob:'champ',need:3,pay:'60 gold and 2 potions',reward(){S.gold+=60;S.potions+=2;}},
@@ -1590,7 +1593,7 @@ let S={screen:'title'};
 function fresh(){
   const s={screen:'map',hp:40,maxHp:40,atk:6,def:1,lvl:1,xp:0,gold:0,potions:2,stir:STIRR.start,prov:10,salv:0,bld:{wall:0,tower:0,granary:0,hall:0,forge:0},posts:[],guards:[],wmark:{},amark:'',homes:0,relics:{},marks:{},woke:false,move:5,turn:1,
   cls:null,diff:'standard',name:'',look:{sex:'f',skin:1,hair:1},aret:null,tal:[],tp:0,powers:[],equip:[],items:[],mats:{},brews:{},gear:{armour:null,talisman:null,back:null,ring1:null,ring2:null},weapons:['axe','bow','wand'],wield:{melee:'axe',ranged:'bow',magic:'wand'},style:'melee',
-  loot:{},frags:{},flags:{},quests:{},kills:0,seen:{s:'0'.repeat(W*HH),d:'0'.repeat(W*HH)},
+  loot:{},frags:{},flags:{nw:1},quests:{},kills:0,seen:{s:'0'.repeat(W*HH),d:'0'.repeat(W*HH)},
   mobs:SPAWN.map(([k,L,c,r],i)=>({k,L,c,r,hc:c,hr:r,alive:true,dead:0,once:!!EN[k].champ,born:1,tr:EN[k].champ?'':i===0?'':i===1?'swift':i===2?'hulking':['','shelled','frenzied','ember','','swift','hulking',''][(i*5+3)%8]})),
   L:'s',px:START[0],pz:START[1],prev:START.slice(),cleared:{0:true},lit:{},folk:{},dream:initDream(),c:null,notice:null,ev:null,scene:null,back:'map',end:null,wins:0,msg:''};
   Object.keys(QUESTS).forEach(k=>s.quests[k]={st:QUESTS[k].all?1:0,n:0});
@@ -1601,7 +1604,11 @@ function growSeen(d){if(!d||!d.seen)return;for(const L in d.seen){const a=d.seen
   if(isArenaL(L)){d.seen[L]='1'.repeat(W*HH);continue;}const b=new Array(W*HH).fill('0');if(a.length===CORE*CORE)for(let k=0;k<a.length;k++)if(a[k]==='1')b[kAt(k%CORE,(k/CORE)|0)]='1';d.seen[L]=b.join('');}
   if(d.dream&&d.dream.length!==W*HH)d.dream='0'.repeat(W*HH); // refreshDream draws it again
   if(!d.c&&d.L==='s'&&SOLID.includes(tileAt('s',d.px,d.pz))){d.px=START[0];d.pz=START[1];d.prev=START.slice();}}
-function fixSave(d){growSeen(d);if(d&&d.hp!==undefined){if(!d.cls){d.cls='warrior';d.tal=['m1'];d.tp=Math.max(0,(d.lvl||1)-1);}if(!d.items)d.items=[];if(!d.gear)d.gear={armour:null,talisman:null,back:null,ring1:null,ring2:null};if(!d.mats)d.mats={};if(!d.brews)d.brews={};if(!d.diff)d.diff='standard';if(d.quests)Object.keys(QUESTS).forEach(k=>{if(!d.quests[k])d.quests[k]={st:QUESTS[k].all||QUESTS[k].cls&&QUESTS[k].cls===d.cls?1:0,n:QUESTS[k].all?Math.min(QUESTS[k].need-1,Object.keys(d.lit||{}).length):0};});if(d.quests&&d.quests.lamp&&d.quests.lamp.n>=1&&!d.items.includes('lantern'))d.items.push('lantern');(d.mobs||[]).forEach(m=>{if(m.tr===undefined){m.tr='';m.born=d.turn||1;}});
+/* v0.81: a save from before the new world. What you did stays; you wake at the inn, monsters left standing in a wall or a lake are gone, and the new lands get theirs. */
+function moveSave(d){if(!d||d.hp===undefined||!d.flags||d.flags.nw)return;d.flags.nw=1;if(!d.c){d.L='s';d.px=START[0];d.pz=START[1];d.prev=START.slice();d.aret=null;}
+  if(d.guards)d.guards.forEach(g=>{g.c=VILLAGE[0];g.r=VILLAGE[1];});
+  if(d.mobs){d.mobs=d.mobs.filter(m=>m.L!=='s'||!SOLID.includes(tileAt('s',m.c,m.r))&&siteAt('s',m.c,m.r)===undefined);SPAWN.forEach(([k,L,c,r])=>{if(L==='s'&&!inCore(c,r)&&!d.mobs.some(m=>m.L===L&&m.hc===c&&m.hr===r))d.mobs.push({k,L,c,r,hc:c,hr:r,alive:true,dead:0,once:false,born:1,tr:''});});}}
+function fixSave(d){growSeen(d);moveSave(d);if(d&&d.hp!==undefined){if(!d.cls){d.cls='warrior';d.tal=['m1'];d.tp=Math.max(0,(d.lvl||1)-1);}if(!d.items)d.items=[];if(!d.gear)d.gear={armour:null,talisman:null,back:null,ring1:null,ring2:null};if(!d.mats)d.mats={};if(!d.brews)d.brews={};if(!d.diff)d.diff='standard';if(d.quests)Object.keys(QUESTS).forEach(k=>{if(!d.quests[k])d.quests[k]={st:QUESTS[k].all||QUESTS[k].cls&&QUESTS[k].cls===d.cls?1:0,n:QUESTS[k].all?Math.min(QUESTS[k].need-1,Object.keys(d.lit||{}).length):0};});if(d.quests&&d.quests.lamp&&d.quests.lamp.n>=1&&!d.items.includes('lantern'))d.items.push('lantern');(d.mobs||[]).forEach(m=>{if(m.tr===undefined){m.tr='';m.born=d.turn||1;}});
   if(d.ward!==undefined||d.tideAcc!==undefined){ // v0.20: the dream tide and the ward merge into the one Stir. Old seals now count against it, a worn ward adds to it
     const sl=SEALS.filter(i=>d.cleared&&d.cleared[i]).length;d.stir=Math.max(5,Math.min(90,Math.round(STIRR.start+sl*STIRR.seal+Math.max(0,100-(d.ward??100))*.5+Math.max(0,(d.stir||20)-20)*.3)));
     delete d.ward;delete d.tideAcc;if(d.prov===undefined){d.prov=10+sl*20;d.salv=sl*40;}if(d.woke)d.woke=false;}
@@ -1635,7 +1642,7 @@ const STEPS=[{name:'Quiet',col:'#7fc8d8',say:'Oruun sleeps deep. The Nightmares 
  {name:'Oruun stirs',col:'#ff5a6a',say:'He is nearly awake. At 100 Emberfall falls asleep for good.'}];
 const stepOf=v=>Math.max(0,Math.min(4,Math.floor((v===undefined?S.stir:v)/20)));
 const band=()=>[0,0,1,1,2][stepOf()]; // what his children gain: nothing while Quiet or Restless, more from Waking and Rising on
-function initDream(){const a=new Array(W*HH).fill('0');for(let r=1;r<=9;r++)for(let c=11;c<=21;c++){const t=mapAt('s',c,r);if(t!=='#'&&t!=='~')a[kAt(c,r)]='1';}return a.join('');}
+function initDream(){const a=new Array(W*HH).fill('0');for(let r=-14;r<=-4;r++)for(let c=33;c<=47;c++){const t=mapAt('s',c,r);if(t!=='#'&&t!=='~')a[kAt(c,r)]='1';}return a.join('');}
 const dreamAt=(c,r)=>!!S.dream&&S.dream[kAt(c,r)]==='1';
 const dreamCount=()=>S.dream?S.dream.split('1').length-1:0;
 const stepCost=(L,c,r)=>L==='s'&&dreamAt(c,r)&&!worn('emberheart')?2:1;
@@ -1643,11 +1650,11 @@ function safeTile(c,r){
   if((c-VILLAGE[0])**2+(r-VILLAGE[1])**2<=VILLAGE_SAFE*VILLAGE_SAFE+1)return true;
   return BEACONS.some(([bc,br],i)=>S.lit[i]&&(c-bc)**2+(r-br)**2<=beaconR(i)*beaconR(i)+1); // v0.25: a lamplighter's light reaches 1 tile further
 }
-const dreamable=(c,r)=>{const t=mapAt('s',c,r);return inCore(c,r)&&!!t&&t!=='#'&&t!=='~'&&t!=='F'&&!safeTile(c,r);};
+const dreamable=(c,r)=>{const t=mapAt('s',c,r);return inMap(c,r)&&!!t&&t!=='#'&&t!=='~'&&t!=='F'&&!safeTile(c,r);};
 let DD=null; // steps from the lake to every surface tile, walking over open ground (the dream's road toward Emberfall)
 function dreamDist(){if(DD)return DD;DD=new Int16Array(W*HH).fill(999);const a=initDream(),q=[];
   for(let k=0;k<W*HH;k++)if(a[k]==='1'){DD[k]=0;q.push(k);}
-  while(q.length){const k=q.shift(),c=kC(k),r=kR(k);for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const cc=c+x,rr=r+y,n=kAt(cc,rr);if(!inCore(cc,rr)||DD[n]<999)continue;const t=mapAt('s',cc,rr);if(t==='#'||t==='~'||t==='F')continue;DD[n]=DD[k]+1;q.push(n);}}
+  while(q.length){const k=q.shift(),c=kC(k),r=kR(k);for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const cc=c+x,rr=r+y,n=kAt(cc,rr);if(!inMap(cc,rr)||DD[n]<999)continue;const t=mapAt('s',cc,rr);if(t==='#'||t==='~'||t==='F')continue;DD[n]=DD[k]+1;q.push(n);}}
   return DD;}
 const dreamReach=()=>Math.round(Math.min(100,S.stir)/100*(dreamDist()[kAt(VILLAGE[0],VILLAGE[1])]-VILLAGE_SAFE)); // at 100 the dream is at the fences
 function refreshDream(){if(!S||!S.lit)return;const D=dreamDist(),R=dreamReach(),a=initDream().split('');
@@ -1666,7 +1673,7 @@ function addStir(n,out,why){if(!n||S.end)return;const was=S.stir;if(window.NOFX)
 function stirTurn(out){ // one hour of the Nightmare pressing on the valley
   const st=stepOf(),live=S.mobs.filter(m=>m.alive&&m.k==='nightmare').length;
   if(S.turn>=STIRR.firstNm&&S.turn%STIRR.every[st]===0&&live<STIRR.cap[st]){ // Nightmares climb out of the edge of the dream: more, more often, with every step
-    const edge=[];for(let k=0;k<W*HH;k++){if(S.dream[k]!=='1')continue;const c=kC(k),r=kR(k);if(r<=9||!passable('s',c,r)||mobAt('s',c,r)>=0||siteAt('s',c,r)!==undefined)continue;if(S.L==='s'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<5)continue;
+    const edge=[];for(let k=0;k<W*HH;k++){if(S.dream[k]!=='1')continue;const c=kC(k),r=kR(k);if(c>=32&&r<=-3||!passable('s',c,r)||mobAt('s',c,r)>=0||siteAt('s',c,r)!==undefined)continue;if(S.L==='s'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<5)continue;
       if(!dreamAt(c-1,r)||!dreamAt(c+1,r)||!dreamAt(c,r-1)||!dreamAt(c,r+1))edge.push([c,r]);}
     if(edge.length){const [c,r]=edge[Math.floor(Math.random()*edge.length)];const tg=stepOf()>=2&&Math.random()<LIGHTSHARE?lightTarget(c,r):-1; /* v0.37 (answer 74): most march on Emberfall itself */S.mobs.push({k:'nightmare',L:'s',c,r,hc:c,hr:r,alive:true,dead:0,once:true,tgt:tg});out.push(tg>=0?'A Nightmare climbs out of the dream and turns toward the Emberlight at '+lightName(tg)+'.':'A Nightmare climbs out of the dream and turns toward Emberfall.');}
   }
@@ -1705,14 +1712,14 @@ const BUILD={
  // v0.26 (emberfall-hearth.md step 7, review cleanup 6): the forge. It takes over from the old flat whetstone, coat and boots: Benna works marks you choose (paid in gold since v0.29), and her stock grows with it
  forge:{names:['Forge','Great forge','Master forge'],icon:'i_forge',hearth:1,cost:[[25,5],[70,20],[115,30]],desc:['Benna gets her own fire back. She will work a mark into any weapon you carry and one into your armour: your choice of three each, for Salvage, changed whenever you like.','Her rare shelf opens: the bridge-class gear at two thirds the gold.','Benna\'s best: two Epic pieces on the shelf, and every mark costs half the gold.']}
 };
-const BLDAT={tower:[[11,22]],granary:[[21,23]],wall:[[11,24],[21,25],[12,28],[20,28]],hall:[[12,24]],forge:[[20,23]]}; // where each building stands on the map (solid once built)
+const BLDAT={"tower": [[3, 33]], "granary": [[-8, 40]], "wall": [[-1, 35], [13, 43], [-7, 47], [9, 47]], "hall": [[-7, 39]], "forge": [[9, 39]]}; // where each building stands on the map (solid once built)
 const bld=k=>(S.bld&&S.bld[k])||0;
 /* v0.23 (emberfall-hearth.md step 4): the village you can see. Families come home. At dawn, if Emberfall is safe enough for one more
    household (1, +2 per granary level, +1 per wall and tower level, at most 8) and the stores hold 12 Provisions, a family comes back:
    a house goes up round the fields, its windows lit at night. Every four lit homes add 1 to the Hearth. When the Stir is Rising or worse
    the windows go dark: dark homes add nothing, and the square empties. Villagers walk the square by day; a cart stands by the gate for a
    day after each seal breaks. S.homes is how many families are back. */
-const HOMEAT=[[11,23],[21,24],[12,27],[20,27],[21,22],[11,26],[15,29],[21,28]]; // checked: no house ever cuts a path
+const HOMEAT=[[5, 36], [10, 36], [12, 40], [-3, 46], [1, 47], [-7, 37], [-1, 33], [11, 44]]; // checked: no house ever cuts a path
 const FAMILY=[['The Ferrows','by the west fence'],['Old Mother Quill','by the granary'],['The Ashbys','under the mill road'],['The Tamms','by the east stakes'],['The Lantry twins','at the top of the lane'],['Pell\'s cousins','by the old stair'],['The Brewers','at the barley edge'],['The Hollins','at the far corner']];
 const HOMECOST=12;
 const homes=()=>S.homes||0;
@@ -1835,18 +1842,18 @@ function guardDawn(out){const t=bld('tower');if(!t)return;postGuards();
   else{S.flags.unfed=true;out.push('<span class="bad">No Provisions for the watch: the guards stay home today.</span>');}}
 /* v0.24 (emberfall-hearth.md step 5): seal relics and landmarks; the full rules are in emberfall-hearth.md and the game bible. */
 const MARK={
- vessa:{relic:"Vessa's last lamp",name:'Moth lantern',spr:'lamp',at:[15,24],job:'Its light finds Nightmares at the fences: the watch brings one down in 2 blows, not 3.',lore:'Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance.'},
- hob:{relic:"Hob's well-stone",name:'Drowned well',spr:'well',at:[19,23],job:'Clean water for the fields: +3 Provisions every dawn.',lore:'Hob dug the first well in Emberfall, the story goes, then fell in and decided he liked it down there. The water tastes faintly of apology.'},
- brakka:{relic:"Brakka's heart-thorn",name:'Thorn hedge',spr:'hedge',at:[14,28],job:'A Nightmare at the fences is torn by the hedge every hour: three tears bring it down.',lore:'Brakka planted the first hedges round these fields, when wolves were the worst thing in the valley. The new one grew overnight and will not let the goat through.'},
- aldous:{relic:"Aldous's clapper",name:'Bell tower',spr:'belltower',at:[17,22],job:'At night every guard on the watch strikes twice.',lore:'Aldous rang for weddings once, before he rang for the god. The children ring the new bell every dusk, badly, and the watch walks out to it.'},
- cinder:{relic:"Cinder's first coal",name:"Maudie's hearthstone",spr:'mark_cinder',at:[18,28],job:'Warm ovens all night: Emberfall holds back 1 more Stir every dawn.',lore:'Maudie Cinder kept every oven in Emberfall lit for a hundred winters. The bakers leave a crust on her stone, and it is always gone by morning.'},
- skarn:{relic:'A storm feather',name:'Stormcrow vane',spr:'mark_skarn',at:[20,22],job:'It turns before the dark does: the Stir rises 1 less at nightfall.',lore:'Skarn used to tell the farmers when to cut the hay. The vane still turns before the rain does, and nobody argues with it.'},
- rust:{relic:"The Rust Knight's helm",name:"The old knight's post",spr:'mark_rust',at:[14,22],job:'The watch touch the helm: every guard takes 1 more wound before falling.',lore:'He stood guard for a war nobody remembers. The watch touch the helm on their way out, and on their way back.'},
- corve:{relic:"Corve's arrowhead",name:"Huntsman's stone",spr:'mark_corve',at:[18,24],job:'The hunters follow you out: +1 Provisions for every brood monster you bring down.',lore:'Corve taught Emberfall to hunt, and then when to stop. The stone marks how far into the fields the deer may come.'},
- twin:{relic:'An echo stone',name:'Echo stone',spr:'mark_twin',at:[19,25],job:'It calls the lamplighters: a guttering Emberlight holds 1 hour longer.',lore:'Speak to the stone and it answers a moment late, in your own voice. The children ask it whether # will come home. It always says yes.'},
- silk:{relic:"Mother Silk's spindle",name:'Silk spindle',spr:'mark_silk',at:[14,24],job:'The weavers bandage the watch: every wound closes at dawn, not just one.',lore:'Every shawl in the valley started on her spindle, long before the wells. The weavers touch it for luck and then wash their hands.'},
- gorm:{relic:'A root-crown shard',name:'Root throne',spr:'mark_gorm',at:[12,23],job:'Roots hold the fences: a Nightmare there raises the Stir 1 less.',lore:'Gorm held the soil together through the flood year. The old men sit on his throne in the evenings and argue about it.'},
- nhal:{relic:'A glass tear',name:'Glass font',spr:'mark_nhal',at:[20,24],job:'Wenna fills your flasks at the font: potions heal 5 more.',lore:'Nhal showed people their faces before there were mirrors. The font still does, slightly wrong, and everyone looks kinder in it.'}
+ vessa:{relic:"Vessa's last lamp",name:'Moth lantern',spr:'lamp',at:[-1, 40],job:'Its light finds Nightmares at the fences: the watch brings one down in 2 blows, not 3.',lore:'Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance.'},
+ hob:{relic:"Hob's well-stone",name:'Drowned well',spr:'well',at:[4, 41],job:'Clean water for the fields: +3 Provisions every dawn.',lore:'Hob dug the first well in Emberfall, the story goes, then fell in and decided he liked it down there. The water tastes faintly of apology.'},
+ brakka:{relic:"Brakka's heart-thorn",name:'Thorn hedge',spr:'hedge',at:[-2, 44],job:'A Nightmare at the fences is torn by the hedge every hour: three tears bring it down.',lore:'Brakka planted the first hedges round these fields, when wolves were the worst thing in the valley. The new one grew overnight and will not let the goat through.'},
+ aldous:{relic:"Aldous's clapper",name:'Bell tower',spr:'belltower',at:[-1, 37],job:'At night every guard on the watch strikes twice.',lore:'Aldous rang for weddings once, before he rang for the god. The children ring the new bell every dusk, badly, and the watch walks out to it.'},
+ cinder:{relic:"Cinder's first coal",name:"Maudie's hearthstone",spr:'mark_cinder',at:[5, 45],job:'Warm ovens all night: Emberfall holds back 1 more Stir every dawn.',lore:'Maudie Cinder kept every oven in Emberfall lit for a hundred winters. The bakers leave a crust on her stone, and it is always gone by morning.'},
+ skarn:{relic:'A storm feather',name:'Stormcrow vane',spr:'mark_skarn',at:[10, 36],job:'It turns before the dark does: the Stir rises 1 less at nightfall.',lore:'Skarn used to tell the farmers when to cut the hay. The vane still turns before the rain does, and nobody argues with it.'},
+ rust:{relic:"The Rust Knight's helm",name:"The old knight's post",spr:'mark_rust',at:[-2, 37],job:'The watch touch the helm: every guard takes 1 more wound before falling.',lore:'He stood guard for a war nobody remembers. The watch touch the helm on their way out, and on their way back.'},
+ corve:{relic:"Corve's arrowhead",name:"Huntsman's stone",spr:'mark_corve',at:[5, 39],job:'The hunters follow you out: +1 Provisions for every brood monster you bring down.',lore:'Corve taught Emberfall to hunt, and then when to stop. The stone marks how far into the fields the deer may come.'},
+ twin:{relic:'An echo stone',name:'Echo stone',spr:'mark_twin',at:[5, 43],job:'It calls the lamplighters: a guttering Emberlight holds 1 hour longer.',lore:'Speak to the stone and it answers a moment late, in your own voice. The children ask it whether # will come home. It always says yes.'},
+ silk:{relic:"Mother Silk's spindle",name:'Silk spindle',spr:'mark_silk',at:[-2, 39],job:'The weavers bandage the watch: every wound closes at dawn, not just one.',lore:'Every shawl in the valley started on her spindle, long before the wells. The weavers touch it for luck and then wash their hands.'},
+ gorm:{relic:'A root-crown shard',name:'Root throne',spr:'mark_gorm',at:[-6, 40],job:'Roots hold the fences: a Nightmare there raises the Stir 1 less.',lore:'Gorm held the soil together through the flood year. The old men sit on his throne in the evenings and argue about it.'},
+ nhal:{relic:'A glass tear',name:'Glass font',spr:'mark_nhal',at:[2, 39],job:'Wenna fills your flasks at the font: potions heal 5 more.',lore:'Nhal showed people their faces before there were mirrors. The font still does, slightly wrong, and everyone looks kinder in it.'}
 };
 const MARKCOST=[20,15],MARKHEARTH=2; // every two landmarks add 1 to the Hearth
 const hasMark=k=>!!(S.marks&&S.marks[k]);
@@ -2922,7 +2929,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.80.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.81.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3121,7 +3128,7 @@ const r=rarOf(k);
    after LENDKILLS monsters, the second after the first seal. '#' is the hero's name. No pill, no building, no resource. */
 const LENDKILLS=3,SLINGSAY='Hild takes it off the nail by the door. "Aske\'s. Arrows skip off stone, #. A stone does not."';
 const PEOPLE={
- bram:{name:'Old Bram',spr:'p_bram',at:[17,27],wpn:'axe',lend:'Ask for his spare axe',
+ bram:{name:'Old Bram',spr:'p_bram',at:[6,44],wpn:'axe',lend:'Ask for his spare axe',
   lendSay:'Old Bram takes it down off two nails. "Let the weight do it, #. You are only there to aim."',
   ask:'"One question, #, and I will not ask it twice. Twelve of them out there, and their father under the lake. Who are you doing it for?"',
   opts:[{k:'them',label:'"For Emberfall."',sub:'+12 Salvage for the village',run(){haul(0,12);return 'He nods, walks home, and starts taking down his own fence. "Then they will want the timber more than I do."';}},
@@ -3131,7 +3138,7 @@ const PEOPLE={
   fell:'"You went down. So did every tree I ever cut, #, and half of them grew back."',
   rise:'"I hear it at night now. Like a saw, a long way off, in wet wood."',late:'"I told them it would be you. I did not, but I tell them I did."',
   end:{them:'Old Bram never put his fence back up. He says he likes the company.',self:'Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer.'}},
- hild:{name:'Hild',spr:'p_hild',at:[21,27],wpn:'bow',lend:'Ask for the hunting bow',
+ hild:{name:'Hild',spr:'p_hild',at:[-2,43],wpn:'bow',lend:'Ask for the hunting bow',
   lendSay:'Hild has already strung it. "It pulls left, #. So did he."',
   ask:'"Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?"',
   opts:[{k:'lit',label:'"Keep it lit. I need to find the door too."',sub:'The Stir falls by 4. Her lamp burns every night',run(){addStir(-4,null,'folk');return 'She does not say anything. She trims the wick, and then trims it again, and it did not need it the first time.';}},
@@ -3141,7 +3148,7 @@ const PEOPLE={
   fell:'"I carried you in. You talk in your sleep, #. Nothing useful."',
   rise:'"The moths have gone quiet. I do not like a thing that eats light and is not hungry."',late:'"He would have walked with you. Slowly. He looked at everything."',
   end:{lit:'Hild still lights the lamp on the east road. People use it to find the door.',dark:'There is a bare hook on the east road where a lamp hung. Hild sleeps until noon.'}},
- pell:{name:'Pell the baker',spr:'p_pell',at:[18,25],wpn:'wand',lend:'Ask for the oven rod',
+ pell:{name:'Pell the baker',spr:'p_pell',at:[5,42],wpn:'wand',lend:'Ask for the oven rod',
   lendSay:'Pell pulls it out of the oven by the wrong end, swears, and hands you the right one. "It lights first time, #. It lights when you do not want it to, as well."',
   ask:'"One sack of flour the moths have not been in. I can bake it for the square, or I can bake it for your road. I cannot do both, #, so do not be polite."',
   opts:[{k:'square',label:'"Bake it for the square."',sub:'+12 Provisions for the village',run(){haul(12,0);return 'It is gone in the time it takes to say so. A child you have never met gives you the crust, because somebody told her to.';}},
@@ -3361,7 +3368,7 @@ const raiders=()=>S.mobs.filter(m=>m.alive&&m.raid);
 function raidSpot(){ // a field tile 9 to 12 steps from the village by land, not near you
   const [vc,vr]=VILLAGE,d={},q=[[vc,vr]],ok=[];d[kAt(vc,vr)]=0;
   while(q.length){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>=MILL.near[1])continue;
-    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!inCore(cc,rr)||!passable('s',cc,rr)||'v^uWFRG'.includes(tileAt('s',cc,rr)))continue;d[n]=d[k]+1;q.push([cc,rr]);
+    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!inMap(cc,rr)||!passable('s',cc,rr)||'v^uWFRG'.includes(tileAt('s',cc,rr)))continue;d[n]=d[k]+1;q.push([cc,rr]);
       if(d[n]>=MILL.near[0]&&siteAt('s',cc,rr)===undefined&&mobAt('s',cc,rr)<0&&!personAt('s',cc,rr)&&mdist(cc,rr,S.px,S.pz)>=6)ok.push([cc,rr]);}}
   return ok.length?ok[Math.floor(Math.random()*ok.length)]:null;}
 function raidPath(m,free){const [vc,vr]=VILLAGE,there=(c,r)=>mdist(c,r,vc,vr)<=3;if(there(m.c,m.r))return [];
@@ -3934,9 +3941,8 @@ const B21={'boots-row':[0,0,64,32],'boots-full':[0,32,64,32],'print-side':[64,0,
 const nextDawn=t=>(Math.floor(t/24)+1)*24; // the first 7:00 after turn t (hour() is (7+turn)%24)
 const echo=()=>(S.flags&&S.flags.orch)||{};
 /* -- the orchard -- */
-const BOOTAT=[15,26],SCENEAT=[[[3,26],[4,26]],[[17,26]]]; // where the row stands; where each scene lies
-const TRAILS=[[[14,26],[13,26],[13,25],[12,25],[11,25],[10,25],[9,25],[9,26],[8,26],[7,26],[6,26],[5,26]],
- [[16,12],[16,13],[16,15],[16,16],[16,17],[16,18],[16,19],[16,20],[16,21],[16,22],[16,23],[17,23],[18,23],[18,24],[18,25],[18,26]]]; // walked home: inn to orchard. followed: from the lake, over the bridge, round the inn to its door
+const BOOTAT=[0,42],SCENEAT=[[[3,26],[4,26]],[[2,42]]];
+const TRAILS=[[[-1,42],[0,42],[1,42],[2,42],[3,42],[4,42],[5,42],[6,42],[7,42],[7,41],[7,40],[7,39],[7,38],[7,37],[7,36],[7,35],[7,34],[7,33],[7,32],[7,31],[7,30],[7,29],[7,28],[7,27],[7,26],[6,26],[5,26]],[[16,33],[15,33],[14,33],[14,34],[14,35],[13,35],[12,35],[11,35],[10,35],[9,35],[8,35],[7,35],[6,35],[5,35],[4,35],[3,35],[3,36],[3,37],[3,38],[3,39],[3,40],[3,41],[3,42]]]; // walked home: inn to orchard. followed: from the lake, over the bridge, round the inn to its door
 const bootsOut=()=>{const e=echo();return e.way!==undefined&&S.turn>=nextDawn(e.t)&&(e.got===undefined||S.turn<nextDawn(e.got)+48);}; // two days after they are whole again, people have gone back to wearing them
 const bootsFull=()=>{const e=echo();return e.got!==undefined&&S.turn>=nextDawn(e.got);};
 const trailOut=()=>{const e=echo();return bootsOut()&&e.got===undefined?e.way:-1;};
@@ -3966,6 +3972,40 @@ function echoTap(c,r){const w=trailOut();if(w>=0){if(c===BOOTAT[0]&&r===BOOTAT[1
   return marshStage()===2&&(c===BOATAT[0]&&r===BOATAT[1]||(c===7||c===8)&&r===18)?'boat':'';}
 function echoStep(c,r){const w=trailOut();if(w>=0){if(SCENEAT[w].some(p=>near2(p,c,r)))return 'scene';if(echo().seen===undefined&&near2(BOOTAT,c,r))return 'boots';}
   return marshStage()===2&&S.flags.boat===undefined&&near2(BOATAT,c,r)?'boat':'';}
+
+/* The new world: every demigod has a land of its own, with its own ground, and you feel one coming before you stand in front of it.
+   ZLOOK: enemy -> [middle c, r, how far it reaches, ground colour, strength, how dark it gets near them]. Looks only; no rule reads this. */
+const ZLOOK={vessa:[18,27,8,'214,168,40',.5,.45],hob:[4,15,7,'30,120,104',.62,.5],cinder:[-12,32,6,'74,40,40',.8,.55],brakka:[27,18,7,'70,104,22',.62,.45],aldous:[5,4,7,'70,110,124',.7,.5],skarn:[5,-11,7,'104,112,140',.8,.5],
+ rust:[26,5,7,'176,70,30',.62,.45],corve:[-12,20,7,'30,96,72',.66,.5],twin:[43,12,7,'206,192,156',.75,.4],silk:[-10,-8,7,'168,158,178',.82,.55],gorm:[42,28,8,'104,66,28',.72,.5],nhal:[23,-11,7,'130,206,220',.75,.4],oruun:[40,-9,10,'92,54,168',.82,.6]};
+const BOSSNEAR=7;
+function bossNear(){if(!S||S.L!=='s'||S.screen!=='map')return null;let b=null;for(const n of NODES){if(!n.enemy||n.L!=='s'||S.cleared[n.id])continue;const d=Math.hypot(n.c-S.px,n.r-S.pz);if(d<=BOSSNEAR&&(!b||d<b.d))b={n,d,k:1-Math.max(0,d-2)/(BOSSNEAR-2)};}return b;}
+let bzone='',bboss=0,bT=0;
+function bossBanner(big,small,cls){if(typeof document==='undefined')return;let e=document.getElementById('zban');const v=document.getElementById('view');if(!v)return;if(!e){e=document.createElement('div');e.id='zban';v.appendChild(e);}
+  e.innerHTML='<b></b><span></span>';e.firstChild.textContent=big;e.lastChild.textContent=small||'';e.className='';void e.offsetWidth;e.className='on '+(cls||'');clearTimeout(bT);bT=setTimeout(()=>{e.className='';},cls?5200:2600);}
+function bossTick(){if(S.screen!=='map'||S.L!=='s'){if(bzone&&typeof document!=='undefined'){const e=document.getElementById('zban');if(e)e.className='';}return;}
+  const b=bossNear();if(b&&bboss!==b.n.id){bboss=b.n.id;bzone=regionName('s',S.px,S.pz);const e=EN[b.n.enemy],q=(e.say||[]).find(x=>x[0]==='"')||'';bossBanner(e.name,q,'boss');sfx('gong');return;}
+  if(!b)bboss=0;const z=regionName('s',S.px,S.pz);if(z!==bzone){bzone=z;const n=NODES.find(n=>n.enemy&&n.L==='s'&&regionName('s',n.c,n.r)===z);if(n&&!b)bossBanner(z,S.cleared[n.id]?'It is quiet here now.':'Something lives here.');}}
+
+const zoneOf=(c,r)=>{let b='',bd=1;for(const k in ZLOOK){const z=ZLOOK[k],d=Math.hypot(c-z[0],r-z[1])/(z[2]+.5);if(d<bd){bd=d;b=k;}}return b;};
+/* what grows or lies in each land: [name, how often on open ground], and the colour its trees take [colour, strength] */
+const ZGROW={vessa:['moth',.05],hob:['wisp',.08],cinder:['ember',.2],brakka:['thorn',.2],aldous:['candle',.12],skarn:['pole',.12],rust:['sword',.17],corve:['reed',.18],twin:['slab',.15],silk:['web',.2],gorm:['root',.2],nhal:['glass',.22],oruun:['eye',.14]};
+const ZTREE={cinder:['30,20,24',.78],silk:['206,200,214',.62],nhal:['150,226,240',.62],skarn:['70,74,100',.62],oruun:['96,50,190',.62],aldous:['60,96,112',.5],rust:['150,58,26',.5],twin:['190,176,140',.55],hob:['24,96,84',.45],corve:['24,84,64',.42],gorm:['96,62,26',.4],brakka:['66,96,20',.4]};
+/* px art in code: one figure at (x,y) = the middle of its foot; h = 0..1 picks a variant, t = seconds */
+function zoneThing(g,k,x,y,h,t){const R=(c,a,b,w,q)=>{g.fillStyle=c;g.fillRect(Math.round(x+a),Math.round(y+b),w,q);},f=h<.5?1:-1,pu=.5+.5*Math.sin(t*2+h*20);
+  g.fillStyle='rgba(12,8,14,.35)';g.fillRect(Math.round(x-9),Math.round(y-2),18,3);
+  if(k==='glass'){const H=16+Math.round(h*16);for(const [a,w,q] of [[-9,5,H*.55],[-4,8,H],[5,5,H*.7]]){R('#1c4a58',a-1,-q-1,w+2,q+1);R('#7fdcea',a,-q,w,q);R('#e8ffff',a+1,-q,2,q-3);R('#3a9ab0',a+w-2,-q+3,2,q-3);}if(pu>.93)R('#ffffff',-1,-H-2,3,3);}
+  else if(k==='sword'){const H=22+Math.round(h*8);R('#2a1a14',-3,-H-1,6,H);R('#b8a898',-2,-H+8,4,H-8);R('#e8dccc',-2,-H+8,1,H-8);R('#8a3a1a',-1,-H*.45,3,5);R('#5a3a20',-7,-H+6,14,3);R('#c07a3a',-7,-H+6,14,1);R('#4a2a18',-1,-H,3,6);if(h>.6){R('#8a2418',3,-H+9,8,9);R('#5e1810',3,-H+16,5,5);}}
+  else if(k==='web'){R('#4a4048',-10,-22,2,22);R('#4a4048',9,-18,2,18);g.strokeStyle='rgba(240,236,248,.85)';g.lineWidth=1;g.beginPath();for(let i=0;i<5;i++){g.moveTo(x-9,y-21+i*4);g.quadraticCurveTo(x,y-12+i*3,x+10,y-17+i*3.5);}for(let i=-1;i<2;i++){g.moveTo(x+i*5,y-17);g.lineTo(x+i*5,y-3);}g.stroke();if(h>.5){R('#e6e0ee',-3,-12,7,9);R('#b4aac0',2,-11,2,8);}}
+  else if(k==='ember'){R('#1a1214',-8,-9,16,9);R('#33262a',-7,-11,13,4);R('#120c0e',-3,-20-h*8,6,12+h*8);R('#ff7a2a',-5,-6,3,2);R(pu>.5?'#ffd060':'#ff6a1a',1,-8,3,3);R('#ff9a3a',4,-4,2,2);const q=(t*.5+h)%1;g.fillStyle='rgba(255,170,70,'+(1-q)+')';g.fillRect(Math.round(x+Math.sin(q*6+h*9)*5),Math.round(y-12-q*30),2,2);}
+  else if(k==='pole'){const H=34+Math.round(h*10);R('#1a1c24',-2,-H,4,H);R('#6a7088',-1,-H,2,H);R('#1a1c24',-9,-H+5,18,3);for(let i=0;i<3;i++){const w=Math.round(Math.sin(t*4+i+h*9)*2);R(['#3a5aa8','#262a3e','#5a7ac8'][i],f>0?2+i*4:-6-i*4,-H+8+w,4,9-i*2);}}
+  else if(k==='root'){R('#2e1a0e',-12,-6,24,6);R('#7a4a22',-11,-7,10,5);R('#8e5a2c',-2,-12-h*8,6,12+h*8);R('#5a3418',3,-11-h*8,2,11+h*8);R('#7a4a22',5,-9,7,4);R('#a87038',-10,-7,6,1);if(h>.45){R('#c8602a',-9,-13,8,4);R('#f0d8a8',-6,-9,2,4);}}
+  else if(k==='thorn'){for(let i=0;i<4;i++){const a=-10+i*6,q=10+((h*37+i*5)%9);R('#1e2a0c',a-1,-q-1,4,q+1);R('#5a7a1e',a,-q,2,q);R('#d8c060',a+(i%2?2:-2),-q+3,2,1);R('#d8c060',a+(i%2?-2:2),-q+7,2,1);}}
+  else if(k==='candle'){R('#3a4248',-8,-5,16,5);R('#76828a',-7,-6,14,2);for(const [a,q] of [[-6,7],[-1,12],[4,8]]){R('#d8ccb0',a,-5-q,3,q);R('#8a7e68',a+2,-5-q,1,q);R(pu>.4?'#ffd878':'#ffb048',a,-8-q,3,3);}g.fillStyle='rgba(255,200,110,.13)';g.beginPath();g.arc(x,y-16,16+pu*2,0,7);g.fill();}
+  else if(k==='slab'){const H=14+Math.round(h*18);for(const a of [-9,2]){R('#4a4234',a-1,-H-1,9,H+1);R('#c8b890',a,-H,7,H);R('#ece0bc',a,-H,7,2);R('#8a7c5c',a+5,-H+2,2,H-2);}R('#ffb040',-1,-H*.6,2,3);}
+  else if(k==='reed'){for(let i=0;i<5;i++){const a=-9+i*4,q=15+((h*31+i*7)%11),w=Math.round(Math.sin(t*1.5+i+h*9));R('#1c4a34',a+w,-q,2,q);if(i%2){R('#6a4222',a-1+w,-q-6,4,8);}}}
+  else if(k==='wisp'){const Y=-14+Math.sin(t*1.6+h*9)*4;g.fillStyle='rgba(110,255,214,'+(.12+pu*.12)+')';g.beginPath();g.arc(x,y+Y,12,0,7);g.fill();R('#bafff0',-2,Y-2,4,4);}
+  else if(k==='moth'){R('#5a3a1a',-1,-28,3,28);R('#3a2410',-6,-30,13,3);R('#2a1a10',-5,-26,10,11);R(pu>.3?'#ffd070':'#ffb848',-3,-24,6,7);g.fillStyle='rgba(255,196,90,.16)';g.beginPath();g.arc(x,y-20,20,0,7);g.fill();for(let i=0;i<2;i++){const q=t*2+i*3+h*9;R('#ffe8b0',Math.cos(q)*13,-21+Math.sin(q*1.3)*8,3,2);}}
+  else if(k==='eye'){const o=Math.sin(t*.7+h*20)>-.6;R('#2a1450',-9,-10,18,10);R('#5a34a0',-8,-12,16,10);R('#7a50c8',-6,-13,12,2);if(o){R('#f0e4ff',-5,-9,10,5);R('#1a0a30',-1,-9,3,5);}else R('#2a1450',-5,-7,10,1);}}
 
 /* ---------- v0.35 (weekly review 3, plan item 6; answer 64): every skill, weapon and piece of gear says which class it suits ----------
    A small pill after the name in the Kit and at the smith: the class colour from the talent web, a star when it suits your own class.
@@ -5469,7 +5509,7 @@ function buildWorld(){
         g.save();g.translate(Math.round(X-camX)+16,Math.round(Y-camY)+16);if(dx<0)g.scale(-1,1);if(!dx&&dy>0)g.rotate(Math.PI);const s=B21[n];g.drawImage(P21,s[0],s[1],32,32,-16,-16,32,32);g.restore();});}
     function echoStand(add){if(!P21)return;
       if(bootsOut()&&onScreen(15,26)){const n=bootsFull()?'boots-full':'boots-row';add(26*TS+9,()=>e21(n,14*TS+20,26*TS-13),n,null);}
-      const w=trailOut();if(w===0&&onScreen(4,26))add(27*TS-6,()=>e21('scene-orchard',3*TS,27*TS-56),'scene',null);else if(w===1&&onScreen(17,26))add(27*TS-6,()=>e21('scene-inn',17*TS-14,27*TS-62),'scene',null);
+      const w=trailOut();if(w===0&&onScreen(4,26))add(27*TS-6,()=>e21('scene-orchard',3*TS,27*TS-56),'scene',null);else if(w===1&&onScreen(2,42))add(43*TS-6,()=>e21('scene-inn',2*TS-14,43*TS-62),'scene',null);
       const st=marshStage();if(st&&onScreen(8,17)){const X=WRECK[0]*TS-64,Y=WRECK[1]*TS-96,at=[WRECK[0]*TS,WRECK[1]*TS-4];
         if(st===1)add(at[1],()=>e21('wreck-hint',X,Y),'wreck1',at);else{const got=S.flags.boat!==undefined;add(at[1],()=>{e21('wreck',X,Y);e21(got?'wreck-empty':'wreck-find',X+64,Y+48);},got?'wreck3':'wreck2',at);}}}
     /* ---- batch 18 (ChatGPT): weather and light round the quiet places, one sheet px/b18.png. Looks only: no rule reads any of this. It lies on the ground, under
@@ -5590,8 +5630,9 @@ function buildWorld(){
     const MAP19=['vessa','hob','cinder','brakka','aldous','skarn','rust','corve','twin','silk','gorm','nhal'],A19=()=>window.ART&&ART.img.b19a;
     const small19=m=>(S.L==='s'||S.L==='d')&&m.userData.L&&A19()?MAP19.indexOf(m.userData.kind):-1;
     function smallDraw(m,n){const u=m.userData,x=Math.round(u.base.x*TS-camX),y=Math.round((u.base.z+.1)*TS-camY),i=STILL?0:(Math.floor(clock*1000/180)+n)%4;
-      if(u.sh&&u.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(x,y,20,3.5,0,0,7);g.fill();}
-      g.drawImage(A19(),n%3*256+i*64,Math.floor(n/3)*64,64,64,x-32,y-60,64,64);}
+      const Z=S.L==='s'?2:1;if(u.sh&&u.sh.visible){g.fillStyle='rgba(16,8,12,.4)';g.beginPath();g.ellipse(x,y,20*Z,4*Z,0,0,7);g.fill();}
+      if(Z>1){const l=ZLOOK[u.kind],p=.5+.2*Math.sin(clock*2);if(l){g.globalCompositeOperation='lighter';glow(g,x,y-34,120,l[3],p*.6);g.globalCompositeOperation='source-over';}}
+      g.drawImage(A19(),n%3*256+i*64,Math.floor(n/3)*64,64,64,x-32*Z,y-60*Z,64*Z,64*Z);}
     /* ---- batch 19 (ChatGPT, 24 Dec): Oruun the Sleeper, drawn at his real size, px/b19.png. T19: slot -> [x, y, width, height, frames, ms a frame, columns]; die and wake wrap
        into a second row. He stands with his foot at (80,156) of a 160 px frame. A slot that is missing or out of bounds keeps the older drawing. Looks only: no rule reads any of this. ---- */
     let P19O=null;const T19={"edge":[640,0,32,48,6,0,6],"pillar":[640,48,32,64,2,0,2],"drift":[640,112,48,48,6,0,6],"wake":[0,1760,192,192,8,70,4],"card":[640,176,160,240,1,0,1],"idle-1":[0,0,160,160,4,180,4],"idle-2":[0,160,160,160,4,180,4],"idle-3":[0,320,160,160,4,180,4],"idle-4":[0,480,160,160,4,180,4],"attack":[0,640,160,160,6,90,6],"cast":[0,800,160,160,6,110,6],"hurt":[0,960,160,160,3,95,3],"die":[0,1120,160,160,10,120,5],"den":[0,1440,480,320,1,0,1],"den-4":[480,1440,480,320,1,0,1]};
@@ -5789,6 +5830,7 @@ function buildWorld(){
       if(have('grass-outer','grass-inner','grass-1','grass-2','grass-3','grass-4')){autotile(x,G_,0,0,0,0,2,null,B6['grass-outer'],B6['grass-inner']);
         for(let r=LO;r<HI;r++)for(let cc=LO;cc<HI;cc++){let all=G_(cc,r);for(let dy=-1;dy<2&&all;dy++)for(let dx=-1;dx<2;dx++)if(!G_(cc+dx,r+dy))all=false;if(all)x.drawImage(B6['grass-'+(1+Math.floor(hsh(cc,r,3)*4))],cc*TS,r*TS);}}
       else autotile(x,G_,0,0,0,192,2,GRASS);
+      for(const k in ZLOOK){const [zc,zr,R,col,a]=ZLOOK[k],X=(zc+.5)*TS,Y=(zr+.5)*TS,Q=(R+1.5)*TS;for(const [op,m] of [['color',1],['multiply',.6]]){const gr=x.createRadialGradient(X,Y,0,X,Y,Q);gr.addColorStop(0,'rgba('+col+','+a*m+')');gr.addColorStop(.72,'rgba('+col+','+a*m*.9+')');gr.addColorStop(1,'rgba('+col+',0)');x.globalCompositeOperation=op;x.fillStyle=gr;x.fillRect(X-Q,Y-Q,Q*2,Q*2);}x.globalCompositeOperation='source-over';}
       const ownWater=have('river-47','lake-47','marsh-47');if(!ownWater)autotile(x,(a,b)=>kind(T(a,b))==='W',0,320,0,416,2,null);
       // the walls between the valley's rooms: a darker, overgrown strip
       for(let r=LO;r<HI;r++)for(let cc=LO;cc<HI;cc++)if(T(cc,r)==='#'&&!isCliff(cc,r)){x.fillStyle='rgba(40,30,12,.38)';x.fillRect(cc*TS,r*TS,TS,TS);}
@@ -5829,11 +5871,14 @@ function buildWorld(){
             if(dn!=='#'&&h<.55&&r>0)add(c,r,Y0+24,'tree',{k:['pine','pine2','tar','ta'][Math.floor(h*8)%4],fl:hsh(c,r,12)<.5});
             add(c,r,Y0+30,'bush',{b:BUSH[Math.floor(h*10)],n:2,wall:1});
             if(up!=='#'&&hsh(c,r,9)<.35)add(c,r,Y0+16,'img',{im:'rocks',s:[128,64,32,32]});break;}
-          case '.':if(CLEAR.has(c+','+r))break;if(h<.05)add(c,r,Y0+20,'img',{im:'plants',s:BUSH[Math.floor(hsh(c,r,8)*10)].concat([32,32])});else if(h<.09)add(c,r,Y0+20,'img',{im:'mush',s:[[0,96],[32,96],[64,96]][Math.floor(hsh(c,r,8)*3)].concat([32,32])});break;
+          case '.':case 'q':if(CLEAR.has(c+','+r))break;{const z=zoneOf(c,r),l=ZGROW[z];if(l){const n=NODES.find(n=>n.enemy===z);if(hsh(c,r,81)<l[1]&&(z==='rust'||Math.hypot(c-n.c,r-n.r)>2)){add(c,r,Y0+26,'zone',{k:l[0],h:hsh(c,r,82)});break;}}}if(t==='q')break;if(h<.05)add(c,r,Y0+20,'img',{im:'plants',s:BUSH[Math.floor(hsh(c,r,8)*10)].concat([32,32])});else if(h<.09)add(c,r,Y0+20,'img',{im:'mush',s:[[0,96],[32,96],[64,96]][Math.floor(hsh(c,r,8)*3)].concat([32,32])});break;
         }}
       return P;}
+    const ZC={};
     function gateGone(c,r){const lay=LAY.s;return !!(lay&&lay.gated.find(q=>q.c===c&&q.r===r&&q.gone));}
     function drawProp(p,t){const sx=p.c*TS-camX,sy=p.y-camY;
+      if(p.f==='zone'){zoneThing(g,p.k,sx+16,sy,p.h,t);return;}
+      if(p.f==='tree'&&p.z===undefined)p.z=zoneOf(p.c,p.r);if(p.f==='tree'&&ZTREE[p.z]&&!p.raw&&B8['pine-1']&&(!p.art||window.ART&&ART.img[p.art])){const key=[p.z,p.k,p.art||'',p.fl?1:0].join();let im=ZC[key];if(!im){const [c,x]=mk(160,176),G=g,X=camX,Y=camY;g=x;camX=p.c*TS-64;camY=p.y-160;drawProp(Object.assign({},p,{raw:1,apple:0}),0);g=G;camX=X;camY=Y;const z=ZTREE[p.z];x.globalCompositeOperation='source-atop';x.fillStyle='rgba('+z[0]+','+z[1]+')';x.fillRect(0,0,160,176);im=ZC[key]=c;}g.drawImage(im,Math.round(sx-64+Math.sin(t*1.2+p.c*.7)*.6),Math.round(sy-160));return;}
       if(scenery(p,sx,sy,t))return;
       switch(p.f){
         case 'tree':{const sw=Math.sin(t*1.2+p.c*.7)*.6;const ni=p.art&&window.ART&&ART.img[p.art];if(ni){g.drawImage(ni,Math.round(sx+16-48+sw),Math.round(sy+4-112));break;}if(EF[p.k]){const e=EF[p.k];efDraw(e,sx+16+sw,sy+4,p.fl);}else{const s=TR[p.k];g.drawImage(IMG.trees,s[0],s[1],s[2],s[3],Math.round(sx+16-48+sw),Math.round(sy-s[3]+6),s[2],s[3]);}
@@ -5858,7 +5903,7 @@ function buildWorld(){
     const HROW={blacksmith:0,inn:1,herbalist:2,carpenter:3,bakery:4,chapel:5,watermill:6,rose:7,thatch:8,blue:9};
     const CHIM={blacksmith:[73,6],inn:[24,9],carpenter:[23,13],bakery:[74,11],watermill:[66,15],rose:[77,3],thatch:[76,12],blue:[21,12]};
     const LAMP={blacksmith:51,inn:53,herbalist:58,carpenter:57,bakery:59,chapel:57,watermill:47,rose:58,thatch:58,blue:57};
-    const HOLD={'14,22':'chapel','13,24':'herbalist','19,24':'bakery','13,27':'blue','19,27':'carpenter'},HFAM=['rose','thatch','thatch','rose','blue','rose','rose','thatch']; // the village chapel, Wenna, Pell, a dwelling, Old Bram; then the families in the order they come home. The house on the square itself, where you rest, is the inn
+    const HOLD={'-3,37':'chapel','-4,40':'herbalist','6,41':'bakery','-7,45':'blue','8,46':'carpenter'},HFAM=['rose','thatch','thatch','rose','blue','rose','rose','thatch']; // the village chapel, Wenna, Pell, a dwelling, Old Bram; then the families in the order they come home. The house on the square itself, where you rest, is the inn
     const hStage=i=>i<homes()?2:i<homeCap()?1:0;
     const homeOf=m=>m.userData.bk==='forge'?['blacksmith',bld('forge')?2:0]:m.userData.hi===undefined?['inn',2]:[HFAM[m.userData.hi]||'blue',hStage(m.userData.hi)];
     function building(id,st,cx,by,seed){const x=Math.round(cx-48),y=Math.round(by-96),sy=HROW[id]*96,put=k=>g.drawImage(P19,(st+k)*96,sy,96,96,x,y,96,96);put(0);
@@ -6071,6 +6116,7 @@ function buildWorld(){
       if(fight&&F&&H.act<0&&H.walkT<=0){const dx=F.userData.base.x*TS-H.x,dy=(F.userData.base.z+.1)*TS-H.y;H.dir=Math.abs(dx)>Math.abs(dy)*1.2?(dx<0?1:3):(dy<0?0:2);}
       lastHX=H.x;lastHY=H.y;
       let fx_=H.x,fy_=H.y-16;if(fight&&F){fx_=(H.x+F.userData.base.x*TS)/2;fy_=(H.y+(F.userData.base.z+.1)*TS)/2-10;}
+      bossTick();const BN=!fight&&surf?bossNear():null;if(BN){const p=.45*BN.k;fx_+=((BN.n.c+.5)*TS-fx_)*p;fy_+=((BN.n.r-.5)*TS-fy_)*p;}
       const m0=surf?LO:0,m1=surf?HI:CORE,tcx=Math.max(m0*TS,Math.min(m1*TS-BW,fx_-BW/2)),tcy=Math.max(m0*TS,Math.min(m1*TS-BH,fy_-BH/2));
       if(!camOk){camX=tcx;camY=tcy;camOk=true;}camX+=(tcx-camX)*Math.min(1,dt*6);camY+=(tcy-camY)*Math.min(1,dt*6);
       if(den){camX=528-BW/2;const cy=fr_?fr_.y:496-BH/2;denY=denY===null||!fr_?cy:denY+(cy-denY)*Math.min(1,dt*7);camY=denY;} // the plate and its crest, centred; in a fight, both fighters in the clear part of the picture

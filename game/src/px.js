@@ -132,7 +132,7 @@
         g.save();g.translate(Math.round(X-camX)+16,Math.round(Y-camY)+16);if(dx<0)g.scale(-1,1);if(!dx&&dy>0)g.rotate(Math.PI);const s=B21[n];g.drawImage(P21,s[0],s[1],32,32,-16,-16,32,32);g.restore();});}
     function echoStand(add){if(!P21)return;
       if(bootsOut()&&onScreen(15,26)){const n=bootsFull()?'boots-full':'boots-row';add(26*TS+9,()=>e21(n,14*TS+20,26*TS-13),n,null);}
-      const w=trailOut();if(w===0&&onScreen(4,26))add(27*TS-6,()=>e21('scene-orchard',3*TS,27*TS-56),'scene',null);else if(w===1&&onScreen(17,26))add(27*TS-6,()=>e21('scene-inn',17*TS-14,27*TS-62),'scene',null);
+      const w=trailOut();if(w===0&&onScreen(4,26))add(27*TS-6,()=>e21('scene-orchard',3*TS,27*TS-56),'scene',null);else if(w===1&&onScreen(2,42))add(43*TS-6,()=>e21('scene-inn',2*TS-14,43*TS-62),'scene',null);
       const st=marshStage();if(st&&onScreen(8,17)){const X=WRECK[0]*TS-64,Y=WRECK[1]*TS-96,at=[WRECK[0]*TS,WRECK[1]*TS-4];
         if(st===1)add(at[1],()=>e21('wreck-hint',X,Y),'wreck1',at);else{const got=S.flags.boat!==undefined;add(at[1],()=>{e21('wreck',X,Y);e21(got?'wreck-empty':'wreck-find',X+64,Y+48);},got?'wreck3':'wreck2',at);}}}
     /* ---- batch 18 (ChatGPT): weather and light round the quiet places, one sheet px/b18.png. Looks only: no rule reads any of this. It lies on the ground, under
@@ -253,8 +253,9 @@
     const MAP19=['vessa','hob','cinder','brakka','aldous','skarn','rust','corve','twin','silk','gorm','nhal'],A19=()=>window.ART&&ART.img.b19a;
     const small19=m=>(S.L==='s'||S.L==='d')&&m.userData.L&&A19()?MAP19.indexOf(m.userData.kind):-1;
     function smallDraw(m,n){const u=m.userData,x=Math.round(u.base.x*TS-camX),y=Math.round((u.base.z+.1)*TS-camY),i=STILL?0:(Math.floor(clock*1000/180)+n)%4;
-      if(u.sh&&u.sh.visible){g.fillStyle='rgba(16,8,12,.35)';g.beginPath();g.ellipse(x,y,20,3.5,0,0,7);g.fill();}
-      g.drawImage(A19(),n%3*256+i*64,Math.floor(n/3)*64,64,64,x-32,y-60,64,64);}
+      const Z=S.L==='s'?2:1;if(u.sh&&u.sh.visible){g.fillStyle='rgba(16,8,12,.4)';g.beginPath();g.ellipse(x,y,20*Z,4*Z,0,0,7);g.fill();}
+      if(Z>1){const l=ZLOOK[u.kind],p=.5+.2*Math.sin(clock*2);if(l){g.globalCompositeOperation='lighter';glow(g,x,y-34,120,l[3],p*.6);g.globalCompositeOperation='source-over';}}
+      g.drawImage(A19(),n%3*256+i*64,Math.floor(n/3)*64,64,64,x-32*Z,y-60*Z,64*Z,64*Z);}
     /* ---- batch 19 (ChatGPT, 24 Dec): Oruun the Sleeper, drawn at his real size, px/b19.png. T19: slot -> [x, y, width, height, frames, ms a frame, columns]; die and wake wrap
        into a second row. He stands with his foot at (80,156) of a 160 px frame. A slot that is missing or out of bounds keeps the older drawing. Looks only: no rule reads any of this. ---- */
     let P19O=null;const T19={"edge":[640,0,32,48,6,0,6],"pillar":[640,48,32,64,2,0,2],"drift":[640,112,48,48,6,0,6],"wake":[0,1760,192,192,8,70,4],"card":[640,176,160,240,1,0,1],"idle-1":[0,0,160,160,4,180,4],"idle-2":[0,160,160,160,4,180,4],"idle-3":[0,320,160,160,4,180,4],"idle-4":[0,480,160,160,4,180,4],"attack":[0,640,160,160,6,90,6],"cast":[0,800,160,160,6,110,6],"hurt":[0,960,160,160,3,95,3],"die":[0,1120,160,160,10,120,5],"den":[0,1440,480,320,1,0,1],"den-4":[480,1440,480,320,1,0,1]};
@@ -452,6 +453,7 @@
       if(have('grass-outer','grass-inner','grass-1','grass-2','grass-3','grass-4')){autotile(x,G_,0,0,0,0,2,null,B6['grass-outer'],B6['grass-inner']);
         for(let r=LO;r<HI;r++)for(let cc=LO;cc<HI;cc++){let all=G_(cc,r);for(let dy=-1;dy<2&&all;dy++)for(let dx=-1;dx<2;dx++)if(!G_(cc+dx,r+dy))all=false;if(all)x.drawImage(B6['grass-'+(1+Math.floor(hsh(cc,r,3)*4))],cc*TS,r*TS);}}
       else autotile(x,G_,0,0,0,192,2,GRASS);
+      for(const k in ZLOOK){const [zc,zr,R,col,a]=ZLOOK[k],X=(zc+.5)*TS,Y=(zr+.5)*TS,Q=(R+1.5)*TS;for(const [op,m] of [['color',1],['multiply',.6]]){const gr=x.createRadialGradient(X,Y,0,X,Y,Q);gr.addColorStop(0,'rgba('+col+','+a*m+')');gr.addColorStop(.72,'rgba('+col+','+a*m*.9+')');gr.addColorStop(1,'rgba('+col+',0)');x.globalCompositeOperation=op;x.fillStyle=gr;x.fillRect(X-Q,Y-Q,Q*2,Q*2);}x.globalCompositeOperation='source-over';}
       const ownWater=have('river-47','lake-47','marsh-47');if(!ownWater)autotile(x,(a,b)=>kind(T(a,b))==='W',0,320,0,416,2,null);
       // the walls between the valley's rooms: a darker, overgrown strip
       for(let r=LO;r<HI;r++)for(let cc=LO;cc<HI;cc++)if(T(cc,r)==='#'&&!isCliff(cc,r)){x.fillStyle='rgba(40,30,12,.38)';x.fillRect(cc*TS,r*TS,TS,TS);}
@@ -492,11 +494,14 @@
             if(dn!=='#'&&h<.55&&r>0)add(c,r,Y0+24,'tree',{k:['pine','pine2','tar','ta'][Math.floor(h*8)%4],fl:hsh(c,r,12)<.5});
             add(c,r,Y0+30,'bush',{b:BUSH[Math.floor(h*10)],n:2,wall:1});
             if(up!=='#'&&hsh(c,r,9)<.35)add(c,r,Y0+16,'img',{im:'rocks',s:[128,64,32,32]});break;}
-          case '.':if(CLEAR.has(c+','+r))break;if(h<.05)add(c,r,Y0+20,'img',{im:'plants',s:BUSH[Math.floor(hsh(c,r,8)*10)].concat([32,32])});else if(h<.09)add(c,r,Y0+20,'img',{im:'mush',s:[[0,96],[32,96],[64,96]][Math.floor(hsh(c,r,8)*3)].concat([32,32])});break;
+          case '.':case 'q':if(CLEAR.has(c+','+r))break;{const z=zoneOf(c,r),l=ZGROW[z];if(l){const n=NODES.find(n=>n.enemy===z);if(hsh(c,r,81)<l[1]&&(z==='rust'||Math.hypot(c-n.c,r-n.r)>2)){add(c,r,Y0+26,'zone',{k:l[0],h:hsh(c,r,82)});break;}}}if(t==='q')break;if(h<.05)add(c,r,Y0+20,'img',{im:'plants',s:BUSH[Math.floor(hsh(c,r,8)*10)].concat([32,32])});else if(h<.09)add(c,r,Y0+20,'img',{im:'mush',s:[[0,96],[32,96],[64,96]][Math.floor(hsh(c,r,8)*3)].concat([32,32])});break;
         }}
       return P;}
+    const ZC={};
     function gateGone(c,r){const lay=LAY.s;return !!(lay&&lay.gated.find(q=>q.c===c&&q.r===r&&q.gone));}
     function drawProp(p,t){const sx=p.c*TS-camX,sy=p.y-camY;
+      if(p.f==='zone'){zoneThing(g,p.k,sx+16,sy,p.h,t);return;}
+      if(p.f==='tree'&&p.z===undefined)p.z=zoneOf(p.c,p.r);if(p.f==='tree'&&ZTREE[p.z]&&!p.raw&&B8['pine-1']&&(!p.art||window.ART&&ART.img[p.art])){const key=[p.z,p.k,p.art||'',p.fl?1:0].join();let im=ZC[key];if(!im){const [c,x]=mk(160,176),G=g,X=camX,Y=camY;g=x;camX=p.c*TS-64;camY=p.y-160;drawProp(Object.assign({},p,{raw:1,apple:0}),0);g=G;camX=X;camY=Y;const z=ZTREE[p.z];x.globalCompositeOperation='source-atop';x.fillStyle='rgba('+z[0]+','+z[1]+')';x.fillRect(0,0,160,176);im=ZC[key]=c;}g.drawImage(im,Math.round(sx-64+Math.sin(t*1.2+p.c*.7)*.6),Math.round(sy-160));return;}
       if(scenery(p,sx,sy,t))return;
       switch(p.f){
         case 'tree':{const sw=Math.sin(t*1.2+p.c*.7)*.6;const ni=p.art&&window.ART&&ART.img[p.art];if(ni){g.drawImage(ni,Math.round(sx+16-48+sw),Math.round(sy+4-112));break;}if(EF[p.k]){const e=EF[p.k];efDraw(e,sx+16+sw,sy+4,p.fl);}else{const s=TR[p.k];g.drawImage(IMG.trees,s[0],s[1],s[2],s[3],Math.round(sx+16-48+sw),Math.round(sy-s[3]+6),s[2],s[3]);}
@@ -521,7 +526,7 @@
     const HROW={blacksmith:0,inn:1,herbalist:2,carpenter:3,bakery:4,chapel:5,watermill:6,rose:7,thatch:8,blue:9};
     const CHIM={blacksmith:[73,6],inn:[24,9],carpenter:[23,13],bakery:[74,11],watermill:[66,15],rose:[77,3],thatch:[76,12],blue:[21,12]};
     const LAMP={blacksmith:51,inn:53,herbalist:58,carpenter:57,bakery:59,chapel:57,watermill:47,rose:58,thatch:58,blue:57};
-    const HOLD={'14,22':'chapel','13,24':'herbalist','19,24':'bakery','13,27':'blue','19,27':'carpenter'},HFAM=['rose','thatch','thatch','rose','blue','rose','rose','thatch']; // the village chapel, Wenna, Pell, a dwelling, Old Bram; then the families in the order they come home. The house on the square itself, where you rest, is the inn
+    const HOLD={'-3,37':'chapel','-4,40':'herbalist','6,41':'bakery','-7,45':'blue','8,46':'carpenter'},HFAM=['rose','thatch','thatch','rose','blue','rose','rose','thatch']; // the village chapel, Wenna, Pell, a dwelling, Old Bram; then the families in the order they come home. The house on the square itself, where you rest, is the inn
     const hStage=i=>i<homes()?2:i<homeCap()?1:0;
     const homeOf=m=>m.userData.bk==='forge'?['blacksmith',bld('forge')?2:0]:m.userData.hi===undefined?['inn',2]:[HFAM[m.userData.hi]||'blue',hStage(m.userData.hi)];
     function building(id,st,cx,by,seed){const x=Math.round(cx-48),y=Math.round(by-96),sy=HROW[id]*96,put=k=>g.drawImage(P19,(st+k)*96,sy,96,96,x,y,96,96);put(0);
@@ -734,6 +739,7 @@
       if(fight&&F&&H.act<0&&H.walkT<=0){const dx=F.userData.base.x*TS-H.x,dy=(F.userData.base.z+.1)*TS-H.y;H.dir=Math.abs(dx)>Math.abs(dy)*1.2?(dx<0?1:3):(dy<0?0:2);}
       lastHX=H.x;lastHY=H.y;
       let fx_=H.x,fy_=H.y-16;if(fight&&F){fx_=(H.x+F.userData.base.x*TS)/2;fy_=(H.y+(F.userData.base.z+.1)*TS)/2-10;}
+      bossTick();const BN=!fight&&surf?bossNear():null;if(BN){const p=.45*BN.k;fx_+=((BN.n.c+.5)*TS-fx_)*p;fy_+=((BN.n.r-.5)*TS-fy_)*p;}
       const m0=surf?LO:0,m1=surf?HI:CORE,tcx=Math.max(m0*TS,Math.min(m1*TS-BW,fx_-BW/2)),tcy=Math.max(m0*TS,Math.min(m1*TS-BH,fy_-BH/2));
       if(!camOk){camX=tcx;camY=tcy;camOk=true;}camX+=(tcx-camX)*Math.min(1,dt*6);camY+=(tcy-camY)*Math.min(1,dt*6);
       if(den){camX=528-BW/2;const cy=fr_?fr_.y:496-BH/2;denY=denY===null||!fr_?cy:denY+(cy-denY)*Math.min(1,dt*7);camY=denY;} // the plate and its crest, centred; in a fight, both fighters in the clear part of the picture

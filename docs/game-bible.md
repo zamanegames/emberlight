@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.80 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.81 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -27,32 +27,32 @@ Each level costs Salvage and Provisions and adds its Hearth to the Stir pushed b
 
 | Building | Levels | Cost per level (Salvage / Provisions) | Hearth per level | What each level does | Map tiles |
 |---|---|---|---|---|---|
-| wall | Palisade → Stone wall | 30 / 0, 70 / 10 | 1 | Stakes round the fields. A Nightmare at the fences raises the Stir 1 less each hour. / Quarry stone over the stakes. Nightmares at the fences raise the Stir 2 less each hour. | 11,24 21,25 12,28 20,28 |
-| tower | Watchtower → Watchtower II → Watchtower III | 35 / 5, 55 / 10, 85 / 15 | 1 | One guard walks the fields with a spear and a lantern, and goes for Nightmares near Emberfall. Militia: 2 wounds and they fall. Eats 1 Provision a dawn. / A second guard, and the watch train as Spearmen: 3 wounds each. Two eat 2 Provisions a dawn. / A third guard, and the watch are Wardens: 4 wounds each. Three eat 3 Provisions a dawn. | 11,22 |
-| granary | Granary → Great granary | 20 / 10, 50 / 20 | 1 | People come back to the fields: +2 Provisions every dawn. / The barns are full again: +4 Provisions every dawn. | 21,23 |
-| hall | Lamp hall → Great lamp hall | 40 / 15, 70 / 25 | 1 | Ysolde's guild comes back. Post lamplighters at 2 lit Emberlights: Nightmares cannot snuff them, and their light reaches 1 tile further. Each eats 1 Provision a dawn. / Four lamplighters out at the Emberlights. | 12,24 |
-| forge | Forge → Great forge → Master forge | 25 / 5, 70 / 20, 115 / 30 | 1 | Benna gets her own fire back. She will work a mark into any weapon you carry and one into your armour: your choice of three each, for Salvage, changed whenever you like. / Her rare shelf opens: the bridge-class gear at two thirds the gold. / Benna's best: two Epic pieces on the shelf, and every mark costs half the gold. | 20,23 |
+| wall | Palisade → Stone wall | 30 / 0, 70 / 10 | 1 | Stakes round the fields. A Nightmare at the fences raises the Stir 1 less each hour. / Quarry stone over the stakes. Nightmares at the fences raise the Stir 2 less each hour. | -1,35 13,43 -7,47 9,47 |
+| tower | Watchtower → Watchtower II → Watchtower III | 35 / 5, 55 / 10, 85 / 15 | 1 | One guard walks the fields with a spear and a lantern, and goes for Nightmares near Emberfall. Militia: 2 wounds and they fall. Eats 1 Provision a dawn. / A second guard, and the watch train as Spearmen: 3 wounds each. Two eat 2 Provisions a dawn. / A third guard, and the watch are Wardens: 4 wounds each. Three eat 3 Provisions a dawn. | 3,33 |
+| granary | Granary → Great granary | 20 / 10, 50 / 20 | 1 | People come back to the fields: +2 Provisions every dawn. / The barns are full again: +4 Provisions every dawn. | -8,40 |
+| hall | Lamp hall → Great lamp hall | 40 / 15, 70 / 25 | 1 | Ysolde's guild comes back. Post lamplighters at 2 lit Emberlights: Nightmares cannot snuff them, and their light reaches 1 tile further. Each eats 1 Provision a dawn. / Four lamplighters out at the Emberlights. | -7,39 |
+| forge | Forge → Great forge → Master forge | 25 / 5, 70 / 20, 115 / 30 | 1 | Benna gets her own fire back. She will work a mark into any weapon you carry and one into your armour: your choice of three each, for Salvage, changed whenever you like. / Her rare shelf opens: the bridge-class gear at two thirds the gold. / Benna's best: two Epic pieces on the shelf, and every mark costs half the gold. | 9,39 |
 
 
 ## Families come home (v0.23, village step 4)
-At dawn, after the watch is fed, one family comes home if Emberfall has room (1 + 2 per granary level + 1 per wall and tower level, at most 8) and the stores hold 12 Provisions. Each takes a house on the map (solid, placed so no path is ever cut): The Ferrows by the west fence (11,23); Old Mother Quill by the granary (21,24); The Ashbys under the mill road (12,27); The Tamms by the east stakes (20,27); The Lantry twins at the top of the lane (21,22); Pell's cousins by the old stair (11,26); The Brewers at the barley edge (15,29); The Hollins at the far corner (21,28). Every four lit homes add 1 to the Hearth. From Rising (Stir 60) the windows go dark: no family comes home, but dark homes still hold the Stir back (v0.29, answer 56). Villagers (1 + homes, at most 5) walk the square by day while the Stir is below 80; a cart stands by the gate for 24 turns after each seal breaks.
+At dawn, after the watch is fed, one family comes home if Emberfall has room (1 + 2 per granary level + 1 per wall and tower level, at most 8) and the stores hold 12 Provisions. Each takes a house on the map (solid, placed so no path is ever cut): The Ferrows by the west fence (5,36); Old Mother Quill by the granary (10,36); The Ashbys under the mill road (12,40); The Tamms by the east stakes (-3,46); The Lantry twins at the top of the lane (1,47); Pell's cousins by the old stair (-7,37); The Brewers at the barley edge (-1,33); The Hollins at the far corner (11,44). Every four lit homes add 1 to the Hearth. From Rising (Stir 60) the windows go dark: no family comes home, but dark homes still hold the Stir back (v0.29, answer 56). Villagers (1 + homes, at most 5) walk the square by day while the Stir is below 80; a cart stands by the gate for 24 turns after each seal breaks.
 
 ## Seal relics and landmarks (v0.24, village step 5)
 Every demigod leaves its seal relic. In the Hearth panel Emberfall raises it as a landmark in the square for 20 Salvage and 15 Provisions. Every 2 landmarks add 1 to the Hearth. Landmarks do not block paths.
 | Demigod | Relic | Landmark | Map tile | Job | Lore |
 |---|---|---|---|---|---|
-| Vessa | Vessa's last lamp | Moth lantern | 15,24 | Its light finds Nightmares at the fences: the watch brings one down in 2 blows, not 3. | Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance. |
-| Hob Mire | Hob's well-stone | Drowned well | 19,23 | Clean water for the fields: +3 Provisions every dawn. | Hob dug the first well in Emberfall, the story goes, then fell in and decided he liked it down there. The water tastes faintly of apology. |
-| Brakka Thornhide | Brakka's heart-thorn | Thorn hedge | 14,28 | A Nightmare at the fences is torn by the hedge every hour: three tears bring it down. | Brakka planted the first hedges round these fields, when wolves were the worst thing in the valley. The new one grew overnight and will not let the goat through. |
-| Saint Aldous the Hollow | Aldous's clapper | Bell tower | 17,22 | At night every guard on the watch strikes twice. | Aldous rang for weddings once, before he rang for the god. The children ring the new bell every dusk, badly, and the watch walks out to it. |
-| Maudie Cinder | Cinder's first coal | Maudie's hearthstone | 18,28 | Warm ovens all night: Emberfall holds back 1 more Stir every dawn. | Maudie Cinder kept every oven in Emberfall lit for a hundred winters. The bakers leave a crust on her stone, and it is always gone by morning. |
-| Skarn Stormcrow | A storm feather | Stormcrow vane | 20,22 | It turns before the dark does: the Stir rises 1 less at nightfall. | Skarn used to tell the farmers when to cut the hay. The vane still turns before the rain does, and nobody argues with it. |
-| The Rust Knight | The Rust Knight's helm | The old knight's post | 14,22 | The watch touch the helm: every guard takes 1 more wound before falling. | He stood guard for a war nobody remembers. The watch touch the helm on their way out, and on their way back. |
-| Corve the Huntsman | Corve's arrowhead | Huntsman's stone | 18,24 | The hunters follow you out: +1 Provisions for every brood monster you bring down. | Corve taught Emberfall to hunt, and then when to stop. The stone marks how far into the fields the deer may come. |
-| The Twin in the Quarry | An echo stone | Echo stone | 19,25 | It calls the lamplighters: a guttering Emberlight holds 1 hour longer. | Speak to the stone and it answers a moment late, in your own voice. The children ask it whether (the hero) will come home. It always says yes. |
-| Mother Silk | Mother Silk's spindle | Silk spindle | 14,24 | The weavers bandage the watch: every wound closes at dawn, not just one. | Every shawl in the valley started on her spindle, long before the wells. The weavers touch it for luck and then wash their hands. |
-| Gorm the Root-King | A root-crown shard | Root throne | 12,23 | Roots hold the fences: a Nightmare there raises the Stir 1 less. | Gorm held the soil together through the flood year. The old men sit on his throne in the evenings and argue about it. |
-| Nhal | A glass tear | Glass font | 20,24 | Wenna fills your flasks at the font: potions heal 5 more. | Nhal showed people their faces before there were mirrors. The font still does, slightly wrong, and everyone looks kinder in it. |
+| Vessa | Vessa's last lamp | Moth lantern | -1,40 | Its light finds Nightmares at the fences: the watch brings one down in 2 blows, not 3. | Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance. |
+| Hob Mire | Hob's well-stone | Drowned well | 4,41 | Clean water for the fields: +3 Provisions every dawn. | Hob dug the first well in Emberfall, the story goes, then fell in and decided he liked it down there. The water tastes faintly of apology. |
+| Brakka Thornhide | Brakka's heart-thorn | Thorn hedge | -2,44 | A Nightmare at the fences is torn by the hedge every hour: three tears bring it down. | Brakka planted the first hedges round these fields, when wolves were the worst thing in the valley. The new one grew overnight and will not let the goat through. |
+| Saint Aldous the Hollow | Aldous's clapper | Bell tower | -1,37 | At night every guard on the watch strikes twice. | Aldous rang for weddings once, before he rang for the god. The children ring the new bell every dusk, badly, and the watch walks out to it. |
+| Maudie Cinder | Cinder's first coal | Maudie's hearthstone | 5,45 | Warm ovens all night: Emberfall holds back 1 more Stir every dawn. | Maudie Cinder kept every oven in Emberfall lit for a hundred winters. The bakers leave a crust on her stone, and it is always gone by morning. |
+| Skarn Stormcrow | A storm feather | Stormcrow vane | 10,36 | It turns before the dark does: the Stir rises 1 less at nightfall. | Skarn used to tell the farmers when to cut the hay. The vane still turns before the rain does, and nobody argues with it. |
+| The Rust Knight | The Rust Knight's helm | The old knight's post | -2,37 | The watch touch the helm: every guard takes 1 more wound before falling. | He stood guard for a war nobody remembers. The watch touch the helm on their way out, and on their way back. |
+| Corve the Huntsman | Corve's arrowhead | Huntsman's stone | 5,39 | The hunters follow you out: +1 Provisions for every brood monster you bring down. | Corve taught Emberfall to hunt, and then when to stop. The stone marks how far into the fields the deer may come. |
+| The Twin in the Quarry | An echo stone | Echo stone | 5,43 | It calls the lamplighters: a guttering Emberlight holds 1 hour longer. | Speak to the stone and it answers a moment late, in your own voice. The children ask it whether (the hero) will come home. It always says yes. |
+| Mother Silk | Mother Silk's spindle | Silk spindle | -2,39 | The weavers bandage the watch: every wound closes at dawn, not just one. | Every shawl in the valley started on her spindle, long before the wells. The weavers touch it for luck and then wash their hands. |
+| Gorm the Root-King | A root-crown shard | Root throne | -6,40 | Roots hold the fences: a Nightmare there raises the Stir 1 less. | Gorm held the soil together through the flood year. The old men sit on his throne in the evenings and argue about it. |
+| Nhal | A glass tear | Glass font | 2,39 | Wenna fills your flasks at the font: potions heal 5 more. | Nhal showed people their faces before there were mirrors. The font still does, slightly wrong, and everyone looks kinder in it. |
 
 
 ## Lamplighters and snuffed Emberlights (v0.25, village step 6)
@@ -80,7 +80,7 @@ The Watchtower's level is the watch's tier: Militia (2 wounds), Spearmen (3 woun
 | Fen | a reed-cutter with long arms and no patience |
 
 
-- Emberlights (8 beacons): The Crossing (16,19); The Crossing (13,10); Reed Marsh (7,11); Sunken Chapel (6,5); The Rustfield (24,7); Thornwood (26,16); Orchard and Mere (8,22); Pinewood (25,23). A lit Emberlight keeps the dream back within 3 tiles. Emberfall is safe within 2.
+- Emberlights (8 beacons): The Crossing (16,19); The East Road (39,0); Reed Marsh (7,11); Sunken Chapel (6,5); The Rustfield (24,7); Thornwood (26,16); Orchard and Mere (8,22); Pinewood (25,23). A lit Emberlight keeps the dream back within 3 tiles. Emberfall is safe within 2.
 - Oruun's stages: stage 1: magic, pattern hit / sleep / heavy / hit; stage 2: melee, pattern briar / heavy / riposte / charge / toll / echo; stage 3: ranged, pattern pin / undertow / storm / web / hit; stage 4: magic, pattern veil / kindle / quake / prism / heavy. He wakes into the next stage at 75%, 50% and 25% health.
 
 ## Benna's forge and forge marks (v0.26, village step 7, review cleanup 6)
@@ -125,9 +125,9 @@ Start kit (v0.27, answer 44): one weapon in total, by style: melee Woodcutter's 
 Three villagers stand in Emberfall and Master Orrin at his kiln west of the reeds (his kiln is solid; he lends nothing, answer 70). Tap one to walk up. Each asks one thing; the answer is kept, changes what they say, the talk of the square and the ending, and cannot be changed. # is the hero's name. A gold mark shows when someone has a question or a weapon to lend.
 | Who | Map tile | Lends | Asks | Answers and what they give | Afterwards | In the ending |
 |---|---|---|---|---|---|---|
-| Old Bram | 17,27 | Woodcutter's axe | "One question, #, and I will not ask it twice. Twelve of them out there, and their father under the lake. Who are you doing it for?" | "For Emberfall." (+12 Salvage for the village) / "For me." (+25 gold) | "I have a very small garden now. You can see right into it. I do not mind." "Still doing it for yourself? Good. The ones who go for other people never come home." "They ask me what you are like, #. I say you answered the question." "One of them down, and you did not even do it for us. Imagine if we were paying." "You went down. So did every tree I ever cut, #, and half of them grew back." "I hear it at night now. Like a saw, a long way off, in wet wood." "I told them it would be you. I did not, but I tell them I did." | Old Bram never put his fence back up. He says he likes the company. / Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer. |
-| Hild | 21,27 | Hunting bow | "Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?" | "Keep it lit. I need to find the door too." (The Stir falls by 4. Her lamp burns every night) / "Let it rest, Hild." (+2 potions) | "I saw you from a long way off. That is what it is for." "I slept. I had forgotten that you can just do that." "You came back by the light, # . I watched you do it." "I do not listen for the door any more. I still heard you." "I carried you in. You talk in your sleep, #. Nothing useful." "The moths have gone quiet. I do not like a thing that eats light and is not hungry." "He would have walked with you. Slowly. He looked at everything." | Hild still lights the lamp on the east road. People use it to find the door. / There is a bare hook on the east road where a lamp hung. Hild sleeps until noon. |
-| Pell the baker | 18,25 | Kiln-ember rod | "One sack of flour the moths have not been in. I can bake it for the square, or I can bake it for your road. I cannot do both, #, so do not be polite." | "Bake it for the square." (+12 Provisions for the village) / "Bake it for the road." (Full health, and +1 potion) | "They have named the loaf after you. It is mostly air, but it stands up very straight." "You have got some colour in you now. Do not let anyone see the crumbs." "I made the demigod out of bread, so the little ones could eat it. They started with the head." "See? Bread. They all think it is the sword arm." "Sit. Eat. You can be ashamed afterwards, #, it keeps." "I have stopped making anything with a face on it. It kept turning round in the oven." "I am saving the good flour. You know what for. Do not say it out loud." | Pell bakes one loaf a year with your name on it. It is mostly air, and it stands up very straight. / Pell tells people it was the bread. Nobody can prove that it was not. |
+| Old Bram | 6,44 | Woodcutter's axe | "One question, #, and I will not ask it twice. Twelve of them out there, and their father under the lake. Who are you doing it for?" | "For Emberfall." (+12 Salvage for the village) / "For me." (+25 gold) | "I have a very small garden now. You can see right into it. I do not mind." "Still doing it for yourself? Good. The ones who go for other people never come home." "They ask me what you are like, #. I say you answered the question." "One of them down, and you did not even do it for us. Imagine if we were paying." "You went down. So did every tree I ever cut, #, and half of them grew back." "I hear it at night now. Like a saw, a long way off, in wet wood." "I told them it would be you. I did not, but I tell them I did." | Old Bram never put his fence back up. He says he likes the company. / Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer. |
+| Hild | -2,43 | Hunting bow | "Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?" | "Keep it lit. I need to find the door too." (The Stir falls by 4. Her lamp burns every night) / "Let it rest, Hild." (+2 potions) | "I saw you from a long way off. That is what it is for." "I slept. I had forgotten that you can just do that." "You came back by the light, # . I watched you do it." "I do not listen for the door any more. I still heard you." "I carried you in. You talk in your sleep, #. Nothing useful." "The moths have gone quiet. I do not like a thing that eats light and is not hungry." "He would have walked with you. Slowly. He looked at everything." | Hild still lights the lamp on the east road. People use it to find the door. / There is a bare hook on the east road where a lamp hung. Hild sleeps until noon. |
+| Pell the baker | 5,42 | Kiln-ember rod | "One sack of flour the moths have not been in. I can bake it for the square, or I can bake it for your road. I cannot do both, #, so do not be polite." | "Bake it for the square." (+12 Provisions for the village) / "Bake it for the road." (Full health, and +1 potion) | "They have named the loaf after you. It is mostly air, but it stands up very straight." "You have got some colour in you now. Do not let anyone see the crumbs." "I made the demigod out of bread, so the little ones could eat it. They started with the head." "See? Bread. They all think it is the sword arm." "Sit. Eat. You can be ashamed afterwards, #, it keeps." "I have stopped making anything with a face on it. It kept turning round in the oven." "I am saving the good flour. You know what for. Do not say it out loud." | Pell bakes one loaf a year with your name on it. It is mostly air, and it stands up very straight. / Pell tells people it was the bread. Nobody can prove that it was not. |
 | Master Orrin | 1,17 | nothing | "The marsh drowned my kiln, #, but I kept one coal alive, in a jar. It will fire one more load of bricks for Emberfall in the little side oven, or it will go with you. Which?" | "Fire the bricks, Master." (+10 Salvage for the village) / "I will carry it." (+20 gold) | "Bricks, #. Rows of them. Emberfall will still be standing when the rest of us are not." "Is it still warm? Do not show me. I will want it back." "I fired a brick with your name in it. It came out a little crooked. So did you." "I feel it when you come home, #. Like a stove somebody left on." "You came back cold. Sit by the kiln. Nobody argues with a kiln, #." "The fire leans toward the lake now. Thirty years, and it never leaned." "Nearly done. I have kept the last firing for you, #." | Master Orrin's kiln never goes out again. Every brick in the new Emberfall has his thumbprint in it. / Somewhere in your pack is a coal that never goes out. Master Orrin asks after it every winter. |
 
 
@@ -457,16 +457,16 @@ Demigods grow with every broken seal: +22% health and +1.35 attack per seal, plu
 |---|---|---|---|---|---|---|---|---|---|---|
 | Vessa, the Moth-Mother | Mill Road | magic | wing | 46 | 7 | 0 | hit / veil / heavy / veil | Dust Veil | 12 | 14 |
 | Hob Mire, the Drowned Son | Reed Marsh | ranged (undertow: magic) | fluid | 52 | 7 | 1 | undertow / hit / hit / heavy | Undertow | 16 | 16 |
-| Maudie Cinder | The Old Kiln | magic (hit: melee, heavy: melee) | ember | 60 | 7 | 2 | kindle / hit / heavy | Kindle | 16 | 22 |
+| Maudie Cinder | The Ashlands | magic (hit: melee, heavy: melee) | ember | 60 | 7 | 2 | kindle / hit / heavy | Kindle | 16 | 22 |
 | Brakka Thornhide | Thornwood | melee | plant | 64 | 8 | 3 | briar / heavy / hit | Thornhide Maul | 20 | 20 |
 | Saint Aldous the Hollow | Sunken Chapel | melee | bone | 80 | 9 | 2 | hit / charge / toll / hit | Toll | 24 | 35 |
 | Skarn Stormcrow | Stormcrow's Perch | ranged (storm: magic) | wing | 50 | 7 | 1 | hit / storm / hit / storm | Stormcall | 20 | 24 |
 | The Rust Knight | The Rustfield | melee | iron | 96 | 14 | 3 | hit / riposte / heavy / riposte | Riposte | 24 | 30 |
-| Corve the Huntsman | Huntsman's Isle | ranged | flesh | 66 | 9 | 1 | pin / hit / heavy / pin | Corve's Longbow | 24 | 30 |
+| Corve the Huntsman | The Huntsman's Mere | ranged | flesh | 66 | 9 | 1 | pin / hit / heavy / pin | Corve's Longbow | 24 | 30 |
 | The Twin in the Quarry | Echo Quarry | melee | stone | 62 | 9 | 2 | heavy / echo / hit / echo | Echo | 22 | 26 |
-| Mother Silk | Silk Hollows | ranged | chitin | 84 | 10 | 2 | web / hit / heavy / web | Silk Snare | 26 | 32 |
-| Gorm the Root-King | Root Halls | magic (hit: melee) | root | 76 | 10 | 2 | quake / hit / brace / hit | Quake | 28 | 34 |
-| Nhal, the Glass Saint | Glass Cathedral | magic | glass | 74 | 10 | 2 | prism / hit / heavy / prism | Prism Staff | 28 | 40 |
+| Mother Silk | The Webwood | ranged | chitin | 84 | 10 | 2 | web / hit / heavy / web | Silk Snare | 26 | 32 |
+| Gorm the Root-King | The Rootwood | magic (hit: melee) | root | 76 | 10 | 2 | quake / hit / brace / hit | Quake | 28 | 34 |
+| Nhal, the Glass Saint | The Glass Fields | magic | glass | 74 | 10 | 2 | prism / hit / heavy / prism | Prism Staff | 28 | 40 |
 | Oruun, the Sleeper | Oruun's Shore | magic | dream | 320 | 12 | 3 |  | Dream |  |  |
 
 ### Demigod voices
@@ -498,7 +498,7 @@ Demigods grow with every broken seal: +22% health and +1.35 attack per seal, plu
 | The Lamp-eater | The moth that ate Aske's lamp | magic | wing | 42 | 6 | 0 | hit / veil / heavy / hit | 3 | 3 | 20 | 20 |
 | The Drain-mouth | What pushes the marsh up the kiln drain | melee | fluid | 50 | 6 | 1 | hit / undertow / heavy / hit | 2 | 3 | 20 | 20 |
 
-Spawns: 4 mothling, 4 bogspawn, 4 stonekin, 2 stonekin (deep), 3 thornling, 2 thornling (deep), 2 ghoul, 3 ghoul (deep), 4 silkling (deep). A killed brood monster comes back after 40 turns (or when you sleep), with a new temper.
+Spawns: 6 mothling, 6 bogspawn, 8 stonekin, 2 stonekin (deep), 6 thornling, 2 thornling (deep), 6 ghoul, 3 ghoul (deep), 4 silkling (deep), 3 silkling. A killed brood monster comes back after 40 turns (or when you sleep), with a new temper.
 
 ## Tempers (v0.13)
 Brood monsters are not all alike. On spawn and respawn, 55% get a temper (the first Mothling never does; the second is Swift, the third Hulking). A brood monster left alone for two days or more may grow Grizzled at dawn (30% a dawn), and Emberfall tells you.
@@ -525,20 +525,20 @@ Brood monsters are not all alike. On spawn and respawn, 55% get a temper (the fi
 ## Places
 | Site | Layer | Tile | Holds |
 |---|---|---|---|
-| Emberfall | surface | 16,25 | the village |
+| Emberfall | surface | 1,41 | the village |
 | Mill Road | surface | 19,29 | Vessa, the Moth-Mother |
 | Reed Marsh | surface | 5,15 | Hob Mire, the Drowned Son |
 | Thornwood | surface | 27,18 | Brakka Thornhide |
 | Sunken Chapel | surface | 5,3 | Saint Aldous the Hollow |
-| Stormcrow's Perch | surface | 30,2 | Skarn Stormcrow |
-| The Old Kiln | surface | 3,19 | Maudie Cinder |
-| Echo Quarry | deep | 27,4 | The Twin in the Quarry |
-| Huntsman's Isle | surface | 3,29 | Corve the Huntsman |
-| Silk Hollows | deep | 3,19 | Mother Silk |
+| Stormcrow's Perch | surface | 5,-11 | Skarn Stormcrow |
+| The Ashlands | surface | -13,32 | Maudie Cinder |
+| Echo Quarry | surface | 43,12 | The Twin in the Quarry |
+| The Huntsman's Mere | surface | -13,20 | Corve the Huntsman |
+| The Webwood | surface | -10,-7 | Mother Silk |
 | The Rustfield | surface | 25,5 | The Rust Knight |
-| Root Halls | deep | 27,25 | Gorm the Root-King |
-| Glass Cathedral | deep | 16,15 | Nhal, the Glass Saint |
-| Oruun's Shore | surface | 16,7 | Oruun, the Sleeper |
+| The Rootwood | surface | 42,28 | Gorm the Root-King |
+| The Glass Fields | surface | 23,-11 | Nhal, the Glass Saint |
+| Oruun's Shore | surface | 40,-8 | Oruun, the Sleeper |
 | Old Orchard | surface | 6,24 | event: Sleepwalkers in the orchard |
 | Pilgrim's Stair | surface | 16,11 | event: The pilgrim on the stair |
 | Dream Spring | surface | 13,18 | event: The dream spring |
@@ -661,7 +661,7 @@ A secret in the deep's long south walk ([17,25]): Chalk on the wall. The lamp-mi
 Rewards: the ledge 30 gold and a potion; the landing lamp burns every night; the court lowers the Stir by 3, once; the spring mends 15 health, once a day, by walking up to it.
 
 ## The world remembers (v0.78, batch 21; echoes.js)
-- The Old Orchard: the morning after the sleepwalkers a row of work boots stands outside the inn (15,26), one pair missing. You walked them home: footprints to the apple trees, the boots full of apples. You followed them: footprints from the lake to the inn door, the boots full of lake sand. Either way +1 potion and Stir -3. The next morning the row is whole; two days later it is gone.
+- The Old Orchard: the morning after the sleepwalkers a row of work boots stands outside the inn (0,42), one pair missing. You walked them home: footprints to the apple trees, the boots full of apples. You followed them: footprints from the lake to the inn door, the boots full of lake sand. Either way +1 potion and Stir -3. The next morning the row is whole; two days later it is gone.
 - The Reed Marsh: when Hob falls, rib tips show in the reeds; at the next dawn the pools have sunk and an old boat stands at 8,17. A little carved boat lies in it: Stir -3. The pools stay solid.
 ## More at the four quiet places (v0.69, batch 17; places.js)
 - Pinefall: touch the rock again for the listening room (lamp, moon, closed mouth). End turn beside the ledge at night, say yes: the hours pass until 7:00 and that night's rise of the Stir is taken back, once a game. Later nights, by Stir step: "You wait. Behind the water there is nothing at all. You had forgotten what nothing sounds like." "You wait. Nothing. Then you catch yourself listening for him, and stop." "You wait. The water holds. You can feel him through the rock now, but you cannot hear him." "You wait. The water is only just loud enough tonight." "You wait. For the first time there is something under the sound of the water. You leave before you can make out the words."

@@ -1,0 +1,33 @@
+/* The new world: every demigod has a land of its own, with its own ground, and you feel one coming before you stand in front of it.
+   ZLOOK: enemy -> [middle c, r, how far it reaches, ground colour, strength, how dark it gets near them]. Looks only; no rule reads this. */
+const ZLOOK={vessa:[18,27,8,'214,168,40',.5,.45],hob:[4,15,7,'30,120,104',.62,.5],cinder:[-12,32,6,'74,40,40',.8,.55],brakka:[27,18,7,'70,104,22',.62,.45],aldous:[5,4,7,'70,110,124',.7,.5],skarn:[5,-11,7,'104,112,140',.8,.5],
+ rust:[26,5,7,'176,70,30',.62,.45],corve:[-12,20,7,'30,96,72',.66,.5],twin:[43,12,7,'206,192,156',.75,.4],silk:[-10,-8,7,'168,158,178',.82,.55],gorm:[42,28,8,'104,66,28',.72,.5],nhal:[23,-11,7,'130,206,220',.75,.4],oruun:[40,-9,10,'92,54,168',.82,.6]};
+const BOSSNEAR=7;
+function bossNear(){if(!S||S.L!=='s'||S.screen!=='map')return null;let b=null;for(const n of NODES){if(!n.enemy||n.L!=='s'||S.cleared[n.id])continue;const d=Math.hypot(n.c-S.px,n.r-S.pz);if(d<=BOSSNEAR&&(!b||d<b.d))b={n,d,k:1-Math.max(0,d-2)/(BOSSNEAR-2)};}return b;}
+let bzone='',bboss=0,bT=0;
+function bossBanner(big,small,cls){if(typeof document==='undefined')return;let e=document.getElementById('zban');const v=document.getElementById('view');if(!v)return;if(!e){e=document.createElement('div');e.id='zban';v.appendChild(e);}
+  e.innerHTML='<b></b><span></span>';e.firstChild.textContent=big;e.lastChild.textContent=small||'';e.className='';void e.offsetWidth;e.className='on '+(cls||'');clearTimeout(bT);bT=setTimeout(()=>{e.className='';},cls?5200:2600);}
+function bossTick(){if(S.screen!=='map'||S.L!=='s'){if(bzone&&typeof document!=='undefined'){const e=document.getElementById('zban');if(e)e.className='';}return;}
+  const b=bossNear();if(b&&bboss!==b.n.id){bboss=b.n.id;bzone=regionName('s',S.px,S.pz);const e=EN[b.n.enemy],q=(e.say||[]).find(x=>x[0]==='"')||'';bossBanner(e.name,q,'boss');sfx('gong');return;}
+  if(!b)bboss=0;const z=regionName('s',S.px,S.pz);if(z!==bzone){bzone=z;const n=NODES.find(n=>n.enemy&&n.L==='s'&&regionName('s',n.c,n.r)===z);if(n&&!b)bossBanner(z,S.cleared[n.id]?'It is quiet here now.':'Something lives here.');}}
+
+const zoneOf=(c,r)=>{let b='',bd=1;for(const k in ZLOOK){const z=ZLOOK[k],d=Math.hypot(c-z[0],r-z[1])/(z[2]+.5);if(d<bd){bd=d;b=k;}}return b;};
+/* what grows or lies in each land: [name, how often on open ground], and the colour its trees take [colour, strength] */
+const ZGROW={vessa:['moth',.05],hob:['wisp',.08],cinder:['ember',.2],brakka:['thorn',.2],aldous:['candle',.12],skarn:['pole',.12],rust:['sword',.17],corve:['reed',.18],twin:['slab',.15],silk:['web',.2],gorm:['root',.2],nhal:['glass',.22],oruun:['eye',.14]};
+const ZTREE={cinder:['30,20,24',.78],silk:['206,200,214',.62],nhal:['150,226,240',.62],skarn:['70,74,100',.62],oruun:['96,50,190',.62],aldous:['60,96,112',.5],rust:['150,58,26',.5],twin:['190,176,140',.55],hob:['24,96,84',.45],corve:['24,84,64',.42],gorm:['96,62,26',.4],brakka:['66,96,20',.4]};
+/* px art in code: one figure at (x,y) = the middle of its foot; h = 0..1 picks a variant, t = seconds */
+function zoneThing(g,k,x,y,h,t){const R=(c,a,b,w,q)=>{g.fillStyle=c;g.fillRect(Math.round(x+a),Math.round(y+b),w,q);},f=h<.5?1:-1,pu=.5+.5*Math.sin(t*2+h*20);
+  g.fillStyle='rgba(12,8,14,.35)';g.fillRect(Math.round(x-9),Math.round(y-2),18,3);
+  if(k==='glass'){const H=16+Math.round(h*16);for(const [a,w,q] of [[-9,5,H*.55],[-4,8,H],[5,5,H*.7]]){R('#1c4a58',a-1,-q-1,w+2,q+1);R('#7fdcea',a,-q,w,q);R('#e8ffff',a+1,-q,2,q-3);R('#3a9ab0',a+w-2,-q+3,2,q-3);}if(pu>.93)R('#ffffff',-1,-H-2,3,3);}
+  else if(k==='sword'){const H=22+Math.round(h*8);R('#2a1a14',-3,-H-1,6,H);R('#b8a898',-2,-H+8,4,H-8);R('#e8dccc',-2,-H+8,1,H-8);R('#8a3a1a',-1,-H*.45,3,5);R('#5a3a20',-7,-H+6,14,3);R('#c07a3a',-7,-H+6,14,1);R('#4a2a18',-1,-H,3,6);if(h>.6){R('#8a2418',3,-H+9,8,9);R('#5e1810',3,-H+16,5,5);}}
+  else if(k==='web'){R('#4a4048',-10,-22,2,22);R('#4a4048',9,-18,2,18);g.strokeStyle='rgba(240,236,248,.85)';g.lineWidth=1;g.beginPath();for(let i=0;i<5;i++){g.moveTo(x-9,y-21+i*4);g.quadraticCurveTo(x,y-12+i*3,x+10,y-17+i*3.5);}for(let i=-1;i<2;i++){g.moveTo(x+i*5,y-17);g.lineTo(x+i*5,y-3);}g.stroke();if(h>.5){R('#e6e0ee',-3,-12,7,9);R('#b4aac0',2,-11,2,8);}}
+  else if(k==='ember'){R('#1a1214',-8,-9,16,9);R('#33262a',-7,-11,13,4);R('#120c0e',-3,-20-h*8,6,12+h*8);R('#ff7a2a',-5,-6,3,2);R(pu>.5?'#ffd060':'#ff6a1a',1,-8,3,3);R('#ff9a3a',4,-4,2,2);const q=(t*.5+h)%1;g.fillStyle='rgba(255,170,70,'+(1-q)+')';g.fillRect(Math.round(x+Math.sin(q*6+h*9)*5),Math.round(y-12-q*30),2,2);}
+  else if(k==='pole'){const H=34+Math.round(h*10);R('#1a1c24',-2,-H,4,H);R('#6a7088',-1,-H,2,H);R('#1a1c24',-9,-H+5,18,3);for(let i=0;i<3;i++){const w=Math.round(Math.sin(t*4+i+h*9)*2);R(['#3a5aa8','#262a3e','#5a7ac8'][i],f>0?2+i*4:-6-i*4,-H+8+w,4,9-i*2);}}
+  else if(k==='root'){R('#2e1a0e',-12,-6,24,6);R('#7a4a22',-11,-7,10,5);R('#8e5a2c',-2,-12-h*8,6,12+h*8);R('#5a3418',3,-11-h*8,2,11+h*8);R('#7a4a22',5,-9,7,4);R('#a87038',-10,-7,6,1);if(h>.45){R('#c8602a',-9,-13,8,4);R('#f0d8a8',-6,-9,2,4);}}
+  else if(k==='thorn'){for(let i=0;i<4;i++){const a=-10+i*6,q=10+((h*37+i*5)%9);R('#1e2a0c',a-1,-q-1,4,q+1);R('#5a7a1e',a,-q,2,q);R('#d8c060',a+(i%2?2:-2),-q+3,2,1);R('#d8c060',a+(i%2?-2:2),-q+7,2,1);}}
+  else if(k==='candle'){R('#3a4248',-8,-5,16,5);R('#76828a',-7,-6,14,2);for(const [a,q] of [[-6,7],[-1,12],[4,8]]){R('#d8ccb0',a,-5-q,3,q);R('#8a7e68',a+2,-5-q,1,q);R(pu>.4?'#ffd878':'#ffb048',a,-8-q,3,3);}g.fillStyle='rgba(255,200,110,.13)';g.beginPath();g.arc(x,y-16,16+pu*2,0,7);g.fill();}
+  else if(k==='slab'){const H=14+Math.round(h*18);for(const a of [-9,2]){R('#4a4234',a-1,-H-1,9,H+1);R('#c8b890',a,-H,7,H);R('#ece0bc',a,-H,7,2);R('#8a7c5c',a+5,-H+2,2,H-2);}R('#ffb040',-1,-H*.6,2,3);}
+  else if(k==='reed'){for(let i=0;i<5;i++){const a=-9+i*4,q=15+((h*31+i*7)%11),w=Math.round(Math.sin(t*1.5+i+h*9));R('#1c4a34',a+w,-q,2,q);if(i%2){R('#6a4222',a-1+w,-q-6,4,8);}}}
+  else if(k==='wisp'){const Y=-14+Math.sin(t*1.6+h*9)*4;g.fillStyle='rgba(110,255,214,'+(.12+pu*.12)+')';g.beginPath();g.arc(x,y+Y,12,0,7);g.fill();R('#bafff0',-2,Y-2,4,4);}
+  else if(k==='moth'){R('#5a3a1a',-1,-28,3,28);R('#3a2410',-6,-30,13,3);R('#2a1a10',-5,-26,10,11);R(pu>.3?'#ffd070':'#ffb848',-3,-24,6,7);g.fillStyle='rgba(255,196,90,.16)';g.beginPath();g.arc(x,y-20,20,0,7);g.fill();for(let i=0;i<2;i++){const q=t*2+i*3+h*9;R('#ffe8b0',Math.cos(q)*13,-21+Math.sin(q*1.3)*8,3,2);}}
+  else if(k==='eye'){const o=Math.sin(t*.7+h*20)>-.6;R('#2a1450',-9,-10,18,10);R('#5a34a0',-8,-12,16,10);R('#7a50c8',-6,-13,12,2);if(o){R('#f0e4ff',-5,-9,10,5);R('#1a0a30',-1,-9,3,5);}else R('#2a1450',-5,-7,10,1);}}

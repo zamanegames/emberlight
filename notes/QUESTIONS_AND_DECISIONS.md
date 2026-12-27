@@ -22,6 +22,12 @@ accepted.
 For each answer, include the date, the answer or decision, and its impact.
 Link to related work where useful.
 
+### 2026-12-27: the world is rebuilt round the bosses
+
+- **Answer / decision:** The director: the available space must be used; scatter all demigods across the map, with Oruun at the opposite end from the village; every zone distinctly different; meeting a demigod must feel like meeting a boss.
+- **Rationale:** Vessa stood 4 steps from the inn, and every surface boss was inside a quarter of the land.
+- **Impact / follow-up:** In the game as v0.81. It replaces "enemies and bosses maybe later" for the new land (the four quiet places keep their quiet). C-4 and C-6 of topic 002 are in it. Batch 22 draws the lands.
+
 ### 2026-12-22: Art direction is flat top-down pixel art
 
 - **Answer / decision:** The director approved the pixel-art "new look" (top-down, 32 px tiles) over the old code-drawn 3D look ("much much much better").

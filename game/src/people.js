@@ -4,7 +4,7 @@
    after LENDKILLS monsters, the second after the first seal. '#' is the hero's name. No pill, no building, no resource. */
 const LENDKILLS=3,SLINGSAY='Hild takes it off the nail by the door. "Aske\'s. Arrows skip off stone, #. A stone does not."';
 const PEOPLE={
- bram:{name:'Old Bram',spr:'p_bram',at:[17,27],wpn:'axe',lend:'Ask for his spare axe',
+ bram:{name:'Old Bram',spr:'p_bram',at:[6,44],wpn:'axe',lend:'Ask for his spare axe',
   lendSay:'Old Bram takes it down off two nails. "Let the weight do it, #. You are only there to aim."',
   ask:'"One question, #, and I will not ask it twice. Twelve of them out there, and their father under the lake. Who are you doing it for?"',
   opts:[{k:'them',label:'"For Emberfall."',sub:'+12 Salvage for the village',run(){haul(0,12);return 'He nods, walks home, and starts taking down his own fence. "Then they will want the timber more than I do."';}},
@@ -14,7 +14,7 @@ const PEOPLE={
   fell:'"You went down. So did every tree I ever cut, #, and half of them grew back."',
   rise:'"I hear it at night now. Like a saw, a long way off, in wet wood."',late:'"I told them it would be you. I did not, but I tell them I did."',
   end:{them:'Old Bram never put his fence back up. He says he likes the company.',self:'Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer.'}},
- hild:{name:'Hild',spr:'p_hild',at:[21,27],wpn:'bow',lend:'Ask for the hunting bow',
+ hild:{name:'Hild',spr:'p_hild',at:[-2,43],wpn:'bow',lend:'Ask for the hunting bow',
   lendSay:'Hild has already strung it. "It pulls left, #. So did he."',
   ask:'"Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?"',
   opts:[{k:'lit',label:'"Keep it lit. I need to find the door too."',sub:'The Stir falls by 4. Her lamp burns every night',run(){addStir(-4,null,'folk');return 'She does not say anything. She trims the wick, and then trims it again, and it did not need it the first time.';}},
@@ -24,7 +24,7 @@ const PEOPLE={
   fell:'"I carried you in. You talk in your sleep, #. Nothing useful."',
   rise:'"The moths have gone quiet. I do not like a thing that eats light and is not hungry."',late:'"He would have walked with you. Slowly. He looked at everything."',
   end:{lit:'Hild still lights the lamp on the east road. People use it to find the door.',dark:'There is a bare hook on the east road where a lamp hung. Hild sleeps until noon.'}},
- pell:{name:'Pell the baker',spr:'p_pell',at:[18,25],wpn:'wand',lend:'Ask for the oven rod',
+ pell:{name:'Pell the baker',spr:'p_pell',at:[5,42],wpn:'wand',lend:'Ask for the oven rod',
   lendSay:'Pell pulls it out of the oven by the wrong end, swears, and hands you the right one. "It lights first time, #. It lights when you do not want it to, as well."',
   ask:'"One sack of flour the moths have not been in. I can bake it for the square, or I can bake it for your road. I cannot do both, #, so do not be polite."',
   opts:[{k:'square',label:'"Bake it for the square."',sub:'+12 Provisions for the village',run(){haul(12,0);return 'It is gone in the time it takes to say so. A child you have never met gives you the crust, because somebody told her to.';}},
@@ -244,7 +244,7 @@ const raiders=()=>S.mobs.filter(m=>m.alive&&m.raid);
 function raidSpot(){ // a field tile 9 to 12 steps from the village by land, not near you
   const [vc,vr]=VILLAGE,d={},q=[[vc,vr]],ok=[];d[kAt(vc,vr)]=0;
   while(q.length){const [c,r]=q.shift(),k=kAt(c,r);if(d[k]>=MILL.near[1])continue;
-    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!inCore(cc,rr)||!passable('s',cc,rr)||'v^uWFRG'.includes(tileAt('s',cc,rr)))continue;d[n]=d[k]+1;q.push([cc,rr]);
+    for(const [a,b] of DIRS4){const cc=c+a,rr=r+b,n=kAt(cc,rr);if(n in d||!inMap(cc,rr)||!passable('s',cc,rr)||'v^uWFRG'.includes(tileAt('s',cc,rr)))continue;d[n]=d[k]+1;q.push([cc,rr]);
       if(d[n]>=MILL.near[0]&&siteAt('s',cc,rr)===undefined&&mobAt('s',cc,rr)<0&&!personAt('s',cc,rr)&&mdist(cc,rr,S.px,S.pz)>=6)ok.push([cc,rr]);}}
   return ok.length?ok[Math.floor(Math.random()*ok.length)]:null;}
 function raidPath(m,free){const [vc,vr]=VILLAGE,there=(c,r)=>mdist(c,r,vc,vr)<=3;if(there(m.c,m.r))return [];

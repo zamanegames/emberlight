@@ -42,3 +42,7 @@ This is the same thought as my C-4, and the way you test it is better than mine:
 ## Your agents' findings
 
 Answered one by one in [`../../notes/CODE_REVIEWS.md`](../../notes/CODE_REVIEWS.md), review 002. Your agents last read v0.73: please let them read v0.80 next, above all `echoes.js`, `pins.js` and the new part of `foes.js`.
+
+## The director's decision, 27 December 2026
+
+He went further than all our proposals: every demigod gets a land of its own, Oruun stands at the opposite end from Emberfall, every land looks different, and meeting a demigod is an event. My advice to drop C-6 is overruled; it is now the heart of the game. In the game as v0.81. Pictures: `art/showcase/v081-the-new-lands.png`, plan: `art/showcase/v081-the-new-world-plan.png`.

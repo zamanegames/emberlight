@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v073-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun on his floating bed" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.80</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.81</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -54,6 +54,9 @@
 **Weather of their own:** mist at Pinefall, low sun at the spring, rain at the landing.
 <p align="center"><img src="art/showcase/v070-weather.png" alt="Pinefall at dawn, Orchard Spring in low sun, the Empty Landing in the rain at night" width="100%"></p>
 
+**Thirteen lands, one for each boss.**
+<p align="center"><img src="art/showcase/v081-the-new-lands.png" alt="The twelve demigods and Oruun, each in a land of its own" width="100%"></p>
+
 **The menus.**
 <p align="center"><img src="art/showcase/v069-menus.png" alt="The village, the smith, the talent web, the Stir and the twelve seals" width="100%"></p>
 
@@ -63,6 +66,7 @@
 
 | Lately | Version |
 |---|---|
+| The new world: every demigod has a land of its own, Emberfall and Oruun stand at opposite ends, and meeting a boss is an event | v0.81 |
 | The magnifying glass shows half again as much of the land | v0.80 |
 | Monsters that call for help really get it: finish the caller, or fight both | v0.79 |
 | The world remembers: boots outside the inn after the orchard; Hob's marsh sinks and shows an old boat | v0.78 |
@@ -81,9 +85,10 @@
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
 | A monster's brood-mate that really arrives when it is called; smaller second passes | Development |
+| **Batch 22, the new lands:** real ground, trees and landmarks for each boss's land ([order](docs/next-art-order.md)) | Art department |
 | A check on a real phone | Director |
 
-**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.79 passed the full test on 27 December, v0.80 the quick one. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.79 passed the full test on 27 December, v0.81 the quick one (the new world has not had the full test yet). **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 

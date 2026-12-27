@@ -9,9 +9,8 @@ const B21={'boots-row':[0,0,64,32],'boots-full':[0,32,64,32],'print-side':[64,0,
 const nextDawn=t=>(Math.floor(t/24)+1)*24; // the first 7:00 after turn t (hour() is (7+turn)%24)
 const echo=()=>(S.flags&&S.flags.orch)||{};
 /* -- the orchard -- */
-const BOOTAT=[15,26],SCENEAT=[[[3,26],[4,26]],[[17,26]]]; // where the row stands; where each scene lies
-const TRAILS=[[[14,26],[13,26],[13,25],[12,25],[11,25],[10,25],[9,25],[9,26],[8,26],[7,26],[6,26],[5,26]],
- [[16,12],[16,13],[16,15],[16,16],[16,17],[16,18],[16,19],[16,20],[16,21],[16,22],[16,23],[17,23],[18,23],[18,24],[18,25],[18,26]]]; // walked home: inn to orchard. followed: from the lake, over the bridge, round the inn to its door
+const BOOTAT=[0,42],SCENEAT=[[[3,26],[4,26]],[[2,42]]];
+const TRAILS=[[[-1,42],[0,42],[1,42],[2,42],[3,42],[4,42],[5,42],[6,42],[7,42],[7,41],[7,40],[7,39],[7,38],[7,37],[7,36],[7,35],[7,34],[7,33],[7,32],[7,31],[7,30],[7,29],[7,28],[7,27],[7,26],[6,26],[5,26]],[[16,33],[15,33],[14,33],[14,34],[14,35],[13,35],[12,35],[11,35],[10,35],[9,35],[8,35],[7,35],[6,35],[5,35],[4,35],[3,35],[3,36],[3,37],[3,38],[3,39],[3,40],[3,41],[3,42]]]; // walked home: inn to orchard. followed: from the lake, over the bridge, round the inn to its door
 const bootsOut=()=>{const e=echo();return e.way!==undefined&&S.turn>=nextDawn(e.t)&&(e.got===undefined||S.turn<nextDawn(e.got)+48);}; // two days after they are whole again, people have gone back to wearing them
 const bootsFull=()=>{const e=echo();return e.got!==undefined&&S.turn>=nextDawn(e.got);};
 const trailOut=()=>{const e=echo();return bootsOut()&&e.got===undefined?e.way:-1;};

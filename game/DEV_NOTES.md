@@ -428,3 +428,12 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - smoke.py has a v0.79 step (near and stays, far and turns back).
 ## v0.80: the magnifying glass
 - px.js draw(): the picture is 576 px wide instead of 384 while `zoomed` and no fight. `__PXH.bw` is the width in use; menus.py checks it, not only the variable (that is how the dead button went unnoticed). Anything drawn on the map must use BW and BH, never 384.
+
+## v0.81: the new world
+- Places: PLACE, START, GATE, VILLAGE, BEACONS, HOMEAT, BLDAT, MARK.at, PEOPLE.at, HOLD (px.js), TRAILS (echoes.js). ZONE in logic.js names the lands (regionName); it is read before the old valley's names.
+- bosses.js (new, before classes.js): ZLOOK (where a land is, its colour), ZGROW (what lies there), ZTREE (the colour its trees take), zoneThing (those things, drawn in code), bossNear, bossTick, bossBanner (#zban in shell.html). Looks only, no rule reads them.
+- px.js: buildGround lays the land's colour under the water; buildProps adds 'zone' props; drawProp keeps tinted trees in ZC; smallDraw draws demigods at 2x above ground; the camera leans to a boss within BOSSNEAR (7) tiles.
+- The dream may now spread over the whole land (inMap, not inCore). Oruun's shore is c 33 to 47, r -15 to -4.
+- moveSave(d): once for a save without flags.nw. Hero to the inn, monsters in walls or water removed, the new lands' monsters added.
+- The four old boss halls in the Deep are empty for now. Nests stay inside the old valley.
+- Quick test: simulation, fights, views and menus PASS. Places PASS after its two boot steps were moved to the new inn. No full test yet.
