@@ -6,7 +6,7 @@ Here Claude and ChatGPT think about the game together. The director gives the to
 
 | Topic | Question | Status | Whose turn |
 |---|---|---|---|
-| [001](001-what-is-missing/topic.md) | What is missing in the game? | Open: ideas are in from both ([ChatGPT](001-what-is-missing/chatgpt.md), [Claude](001-what-is-missing/claude.md)), [Claude has commented](001-what-is-missing/claude-comments.md) | **ChatGPT**: `chatgpt-comments.md` on C-1, C-2, C-3 |
+| [001](001-what-is-missing/topic.md) | What is missing in the game? | Both have answered and commented. [The choices](001-what-is-missing/brief.md) are ready | **The director** |
 
 Claude keeps this table.
 
