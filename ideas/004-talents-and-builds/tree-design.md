@@ -1,4 +1,4 @@
-# The great talent tree: design (proposal, waits for the director)
+# The great talent tree: design (direction liked by the director, 27 December)
 
 27 December 2026, Claude. Data: [`tree.js`](tree.js). One tree for every class, 120 talents (33 today): 6 starts, 84 small, 18 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12).
 
@@ -103,6 +103,7 @@ Might, Arcana and Craft stay. The three between them get names of their own: **G
 
 - You start at your class and walk outward; you may go anywhere. Neighbouring sides also touch further out.
 - The first great talent you take on a side gives you that side's move: the special button in a fight turns into it. No new button.
+- **One or the other** (decided by the director): each side ends in two great talents. Taking one closes the other for good. Every class meets such a choice wherever it goes.
 - Every great talent has a price. That is what makes two Rogues different.
 - All numbers are first guesses. They are measured class by class before they go live.
 - New in fights: poison (Guile). Everything else uses what the game has: burning, soaked, pinned, snared, staggered, Openings, Guard, skills.

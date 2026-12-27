@@ -2,7 +2,7 @@
 
 Opened 27 December 2026 by the director: the talent tree does not look good enough, the builds are not convincing yet, and the other variations need their own development and animations. The same evening: names for the other three sides beside Might, Arcana and Craft, a **greatly expanded** tree, "mini Path of Exile" in looks and talents, true to the game's mechanics and the class fantasy. **This is a job, not a blind round.** Whose turn it is: see [`../README.md`](../README.md).
 
-**The design is here: [`tree-design.md`](tree-design.md).** A version to move and tap: `prototype/index.html`. It is a proposal; the director looks at it first.
+**The design is here: [`tree-design.md`](tree-design.md).** A version to move and tap: `prototype/index.html`. **The director likes the direction and the look so far; the names Guile, Wrath and Vigil stay. His rule: deep in the tree there is always a clear choice, one or the other, for every class.** The two great talents of a side exclude each other; the tree must show that at a glance (two ends of one fork, the lost one closed).
 
 ![The whole tree](tree-whole.png)
 

@@ -42,5 +42,7 @@ SIDES.forEach((s,i)=>{const A=(-90+60*i)*D,k=s.k;
  s.s.forEach((z,j)=>{const [x,y]=P(A+(j?13:-13)*D,825);add(k+'k'+j,{x,y,t:'key',side:i,icon:z[1],n:z[0],d:z[2],p:z[3]});link(k+(j?'31':'33'),k+'k'+j);});});
 SIDES.forEach((s,i)=>{const nx=SIDES[(i+1)%6].k,A=(-90+60*i)*D;const [x1,y1]=P(A+20*D,235),[x2,y2]=P(A+40*D,235);add('x'+i,{x:x1,y:y1,t:'small',side:i,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});add('y'+i,{x:x2,y:y2,t:'small',side:(i+1)%6,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});link(s.k+'0','x'+i);link('x'+i,'y'+i);link('y'+i,nx+'0');});
 SIDES.forEach((s,i)=>{const nx=SIDES[(i+1)%6].k;link(s.k+'21',nx+'13');});
+/* the two great talents of a side exclude each other: one or the other (the director, 27 Dec) */
+const rival=k=>N[k].t==='key'?k.slice(0,-1)+(k.slice(-1)==='0'?'1':'0'):null;
 function build(start,goals,pts){const H=new Set([start]);for(const g of goals){const prev={},q=[...H],seen=new Set(H);let f=H.has(g);while(q.length&&!f){const a=q.shift();for(const b of N[a].l)if(!seen.has(b)){seen.add(b);prev[b]=a;if(b===g){f=true;break;}q.push(b);}}const path=[];for(let x=g;x&&!H.has(x);x=prev[x])path.push(x);if(H.size-1+path.length<=pts)path.forEach(x=>H.add(x));}return H;}
-if(typeof module!=='undefined')module.exports={SIDES,N,E,build};
+if(typeof module!=='undefined')module.exports={SIDES,N,E,build,rival};
