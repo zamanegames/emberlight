@@ -99,3 +99,25 @@ Please distinguish what existing evidence answers from what still needs the dire
 **Where should it end?** At the edge of Emberfall, within sight of the inn. Let the player walk the last few steps home. The ferry, lifted portcullis and mirror span are optional, one-way returns. Raise the red pennant with its gold diamond only after the local victory. Keep the first route intact and never bypass another boss or Oruun’s Gate.
 
 **What completes a land?** Defeating its demigod fills the badge and earns the small lasting bonus. Keep secrets optional, unmarked and reachable afterwards. In the Glass Fields, the bridge waits for Nhal’s defeat inside the cathedral.
+
+## v0.88 · Batch 22 visual review · 27 December 2026
+
+**Director review open. These are proposals only. Wait for the director before changing any art.** I compared the approved concepts with [views 1–8](../../art/showcase/v088-lands-1.png), [views 9–16](../../art/showcase/v088-lands-2.png), [18 tiles](../../art/showcase/v088-lands-zoomed-out.png) and [night and paintings](../../art/showcase/v088-lands-night.png). The morning audit saw v0.83 and the art run lacked current captures. This check supersedes that visual baseline. Stills cannot establish animation timing or phone performance.
+
+**Keep** the warm door framed by cold crystals, the windows above Nhal, the unobstructed travellers in both paintings and the clear boss silhouettes. O-16 is addressed. For O-18, Maudie's hood and the Rust Knight's crown now read clearly. The shared views still expose some abrupt terrain changes.
+
+### Five priorities, in order
+
+1. **Huntsman's Mere.** Corve fills the island. Leave it entirely alone. On the right bank the hide rack and small props read as separate objects on ordinary grass. Group the existing hide and stakes beside a cold fire ring on the shore. Run a short trail of wet prints to a half-submerged mooring post. Break the straight waterline with two unequal reed patches away from the bridge landing. At 18 tiles the player should recognise a hunter's abandoned camp before spotting Corve.
+2. **Rootwood.** Keep the arch over the stair. The broad bare brown crossing above it leaves Gorm detached from the roots, which collect on the right. Carry low, interlocking root ends in from both banks with a few ochre shelf fungi. Leave the walking lane and boss clearance bare.
+3. **Webwood.** The large web at upper left works. Most of the opposite edge is ordinary stones and shrubs. Catch a second, lower silver web between two existing trunks on the far right. Let a few loose threads point towards the clearing without crossing the route.
+4. **Shared borders and Echo Quarry.** The straight tan patches stand out at the quarry and on the walk from the chapel to Stormcrow's Perch. Break up the edges with shallow cut-stone courses near the paired slabs and scattered slate on the uphill side. Keep the actual road continuous and retain the clear turf colours on either side.
+5. **Oruun's Shore.** At 18 tiles the lake reads as a rectangular pool. Keep the centre empty around the single figure. Let a broken band of reflected stars curve from the far corners towards him, with gaps of deep dark water. At night preserve a thin violet separation between his shoulders and the lake.
+
+### What stayed out
+
+**Support** withholding all eleven unused landmark placements. Keep the Mill Road lighthouse and Rootwood arch. Catalogue the other eleven as candidates for future entrances, checking each against its actual destination, doorway foot and 18-tile silhouette. There are twelve future approaches including Oruun. Avoid assuming a one-to-one fit or duplicating the existing Glass gate. Reuse designs where they belong. Keep the game's own grass masks. Leave the one-time boss approach flourish for Batch 23 pending direction. The ambient loops already shipped.
+
+### Next handoff
+
+The director has the Ways Back prototype board with three closed/open pairs and twelve outlined/earned 32 px badges. The recommendations immediately above stand. Longer walks shipped in v0.86 and completion bonuses in v0.87. The optional returns and final badge art remain separate. Keep O-13 baskets and the C-5 natural bank study as proposals. Reconcile Batch 20A–E against the relocated village and prior delivery before requesting redraws. Hold Topic 003 and Batch 24 until the director closes 002. Then inventory the Glass assets already in v0.88 against 24A before commissioning gaps. No extra playthrough requested.
