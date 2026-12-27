@@ -11,7 +11,7 @@ const jFull=(id,inVillage)=>{const Q=QUESTS[id],q=S.quests[id];
     else if(Q.line){body=`<p class="${q.st===9?'dim':''}">${q.st===9?'Done. '+(q.paid||'Paid '+Q.pay)+'.':(q.st>=1?'Now: ':'')+Q.line(q)+'. Pays '+Q.pay+'.'}</p>`;} // v0.75: a protect and a choice
     else if(Q.road){const at=q.st===9?4:q.st;body=Q.steps.map((s,i)=>`<p class="${i===at?'':'dim'}">${i<at?'Done':i===at?'Now':'Later'}: ${s}${i===1&&q.st===1?' ('+q.n+' of '+Q.need+')':''}.</p>`).join('');}
     else{const nn=Q.mob==='champ'?'crowned champions':Q.mob==='light'?'Emberlights':EN[Q.mob].name+'s',vb=Q.mob==='light'?'Light ':'Kill ';body=`<p class="${q.st===9?'dim':''}">${q.st===9?'Done. Paid '+Q.pay+'.':q.st===1?vb+Q.need+' '+nn+': '+q.n+' of '+Q.need+'. Pays '+Q.pay+'.':vb+Q.need+' '+nn+'. Pays '+Q.pay+'.'}</p>`;}
-    return `<div class="panel${Q.cls&&q.st===1?' mine':''}"><h3>${Q.cls?'<small class="gold">Your own · </small>':''}${Q.name}</h3><p class="dim">${Q.giver}: ${herName(Q.text)}</p>${body}${q.st===0?(inVillage?btn('take',id,'Take the job','','go'):'<p class="calm">Take this at the notice board in Emberfall.</p>'):''}</div>`;};
+    return `<div class="panel${Q.cls&&q.st===1?' mine':''}"><h3>${Q.cls?'<small class="gold">Your own · </small>':''}${Q.name}</h3><p class="dim">${Q.giver}: ${herName(Q.text)}</p>${body}${q.st===0?(inVillage?btn('take',id,'Take the job','','go'):'<p class="calm">Take this at the notice board in Emberfall.</p>'):qpinBtn(id)}</div>`;};
 const jIcon=id=>{const Q=QUESTS[id];return Q.icon&&EN[Q.icon]?EN[Q.icon].spr:Q.cls?'i_scroll':Q.home?'i_boots':Q.find?'i_ring':Q.mob==='light'?'i_lantern':Q.mob==='champ'?'i_seal':Q.mob&&EN[Q.mob]?EN[Q.mob].spr:'i_scroll';};
 function jNext(id){const Q=QUESTS[id],q=S.quests[id];
   if(q.st===9)return 'Done';if(q.st===0)return Q.road?Q.steps[0]:'Not taken'+(Q.pay?'. Pays '+Q.pay:'');
@@ -22,7 +22,7 @@ function jNext(id){const Q=QUESTS[id],q=S.quests[id];
   if(Q.road)return (Q.steps[q.st]||'')+(q.st===1?' ('+q.n+' of '+Q.need+')':'');
   const nn=Q.mob==='champ'?'crowned champions':Q.mob==='light'?'Emberlights':EN[Q.mob].name+'s';return (Q.mob==='light'?'Light ':'Kill ')+Q.need+' '+nn+': '+q.n+' of '+Q.need;}
 function jLine(id,inVillage){const Q=QUESTS[id],q=S.quests[id],open=S.jsec==='q:'+id,mine=Q.cls&&q.st>=1&&q.st<9;
-  return `<div class="jq${mine?' mine':''}${open?' open':''}">${btn('jsec','q:'+id,(mine?'<span class="gold">Yours · </span>':'')+Q.name,jNext(id),open?'w':'',false,jIcon(id))}${q.st===0&&inVillage?btn('take',id,'Take','','go jtake'):''}</div>${open?jFull(id,inVillage):''}`;}
+  return `<div class="jq${mine?' mine':''}${open?' open':''}">${btn('jsec','q:'+id,pinTag(id)+(mine?'<span class="gold">Yours · </span>':'')+Q.name,jNext(id),open?'w':'',false,jIcon(id))}${q.st===0&&inVillage?btn('take',id,'Take','','go jtake'):''}</div>${open?jFull(id,inVillage):''}`;}
 const JSEC=[['shards','Lullaby shards','frag',()=>fragsFound()+' of 6'],['champs','Crowned ones','i_seal',()=>champsDown()+' of '+CHAMPS.length],['beasts','Bestiary','i_eye',()=>Object.keys(S.best||{}).filter(k=>EN[k]).length+' known'],['tips','Tips','i_scroll',()=>Object.keys(S.flags&&S.flags.tipt||{}).length+' seen']];
 function jSection(k){
   if(k==='shards'){const fr=FRAGTXT.map((f,i)=>S.frags[i]?`<p>${f[1]}</p>`:'').join('');return `<div class="panel"><h3>The shards of a lullaby</h3><p class="dim">${fragsFound()} of 6 found. ${fragsFound()?'':'They glow where the dream leaks out. Some are behind thorns, water, or stone.'}</p>${fr}</div>`;}

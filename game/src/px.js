@@ -746,7 +746,7 @@
       if(tapFx){tapFx.t+=dt;const k=tapFx.t/.5;if(k>=1)tapFx=null;else{g.strokeStyle=`rgba(255,240,190,${(1-k).toFixed(2)})`;g.beginPath();g.ellipse(tapFx.c*TS+16-camX,tapFx.r*TS+20-camY,6+k*10,3+k*5,0,0,7);g.stroke();}}
       // the goal: a soft gold beam
       const goal=!fight&&S.screen==='map'?nextGoal():null;
-      if(goal&&goal.L===S.L){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
+      if(goal&&goal.L===S.L&&goal.c!==undefined){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
       NK=Math.max(0,Math.min(1,(.95-light())/.5));
       if(fight&&F&&S.L==='A_oruun')drawAura(t);
       // back to front

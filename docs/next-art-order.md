@@ -2,6 +2,8 @@
 
 The Game Master keeps this page up to date. The art department draws from it; the art assistant (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
+**Also ordered: [batch 21, the world remembers](art-order-batch-21.md)** (27 December 2026): boots outside the inn, and a wreck in Hob's marsh. Small; before or after batch 20, as it suits the art department.
+
 ## Now: batch 20, Emberfall, a living settlement
 
 The art department is producing it (the director, 24 December 2026). It is approved when the director hands it over.

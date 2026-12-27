@@ -272,3 +272,10 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** each version passed the full test. Copied here by the Game Master on 27 December.
 - **Questions / blockers:** how hard the end should be (the last seals), the Mage, the watermill: the director.
 - **Next:** a called brood-mate that really arrives.
+
+## 2026-12-27, night
+
+- **Focus / task:** the ideas board's first topic, decided; v0.77 pin a quest (G-3).
+- **Progress / outcome:** every step of all eleven quests checked for where the pin leads; quick test and menus test pass; pictures looked at. Batch 21 ordered.
+- **Questions / blockers:** a real phone check; the watermill (Q6); the Mage (Q7).
+- **Next:** G-1 and C-1 when batch 21 arrives; batch 20 when it arrives.

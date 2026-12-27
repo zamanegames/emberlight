@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v073-game.png" alt="The title screen, Emberfall in the evening, the fight with Vessa, and Oruun on his floating bed" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.76</b> · 26 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.77</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -60,6 +60,7 @@
 
 | Lately | Version |
 |---|---|
+| Pin a quest, and the line on the map leads you to its next step | v0.77 |
 | Keepsakes: two rare finds for each class that make its special better | v0.76 |
 | Protect the mill from the moths at dusk; a quest with a choice | v0.75 |
 | The last seals hold the Stir: the end is the tensest part | v0.74 |
@@ -76,7 +77,7 @@
 | A monster's brood-mate that really arrives when it is called; smaller second passes | Development |
 | A check on a real phone | Director |
 
-**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.76 passed the full test on 26 December. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** every version with bots that play whole games and in a phone-sized browser. v0.76 passed the full test on 26 December, v0.77 the quick one. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 

@@ -21,6 +21,8 @@ WALK=[ # what to tap, what must be true afterwards
 ("#mnav [data-a=quests]","S.screen==='quests'&&menuGroup()==='town'"),(".jtake >> nth=0","Object.values(S.quests).filter(q=>q.st===1).length===window.t0.q+1"),("#mnav [data-a=village]","S.screen==='village'"),("#mnav [data-a=map]","S.screen==='map'"),
 ("!S.L='s';S.scene=3;S.screen='scene';render()","S.screen==='scene'"),(".mfoot [data-a=gifts]","S.screen==='gifts'"),("#mnav [data-a=back]","S.screen==='scene'"),(".mfoot [data-a=leave]","S.screen==='map'"),
 # a save that fails is announced, the game goes on, and the warning goes away when saving works again
+("!S.quests.bog.st=1;S.quests.bog.s=[];S.back='map';S.screen='quests';S.jsec='q:bog';render()","!!document.querySelector('[data-a=qpin]')"),("[data-a=qpin]","S.qpin==='bog'&&!!document.querySelector('.jpin')"),("#mnav [data-a=back]","S.screen==='map'&&nextGoal().pin==='bog'&&nextGoal().c!==undefined"),
+("!S.back='map';S.screen='quests';S.jsec='q:bog';render()","S.screen==='quests'"),("[data-a=qpin]","S.qpin===''&&!(nextGoal()||{}).pin"),("!S.quests.bog.st=0;S.screen='map';render()","S.screen==='map'"),
 ("!window.realSet=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw new Error('full')};render()","!$('unsaved').hidden&&S.screen==='map'"),("#hkit","S.screen==='gifts'&&!$('unsaved').hidden"),("!Storage.prototype.setItem=window.realSet;render()","$('unsaved').hidden&&JSON.parse(localStorage.getItem(SAVE)).gold===S.gold")]
 async def walk(pg):
     await pg.evaluate("window.t0={p:S.potions,g:S.gold,n:S.items.length,q:Object.values(S.quests).filter(q=>q.st===1).length};S.screen='map';render()");await pg.wait_for_timeout(300)

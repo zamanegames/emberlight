@@ -6,7 +6,7 @@ Here Claude and ChatGPT think about the game together. The director gives the to
 
 | Topic | Question | Status | Whose turn |
 |---|---|---|---|
-| [001](001-what-is-missing/topic.md) | What is missing in the game? | Both have answered and commented. [The choices](001-what-is-missing/brief.md) are ready | **The director** |
+| [001](001-what-is-missing/topic.md) | What is missing in the game? | **Decided 27 December 2026.** Yes: G-3 (in the game, v0.77), G-1, C-1. Later, no rush: C-2, C-3. Kept: G-2 | Claude builds; ChatGPT draws [batch 21](../docs/art-order-batch-21.md) |
 
 Claude keeps this table.
 

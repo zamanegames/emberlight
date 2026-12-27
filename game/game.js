@@ -2450,8 +2450,9 @@ function defeat(){
 let goalKey='',goalVal=null;
 function nextGoal(){
   if(S.px===undefined||S.screen==='title')return null;
-  const done=sealsDone(),key=S.L+S.px+','+S.pz+'|'+done+'|'+Object.keys(S.cleared).length+'|'+(S.powers||[]).join('');
+  const done=sealsDone(),key=S.L+S.px+','+S.pz+'|'+done+'|'+Object.keys(S.cleared).length+'|'+(S.powers||[]).join('')+pinKey();
   if(key===goalKey)return goalVal;goalKey=key;
+  {const pg=pinGoal();if(pg)return goalVal=pg;} // v0.77: a pinned quest leads (pins.js)
   const far=bfs(999).d,cand=[];
   NODES.forEach(n=>{if(!n.enemy||S.cleared[n.id]||n.L!==S.L)return;if(n.boss&&done<12)return;
     let best=1e9;for(const [a,b] of DIRS4){const k=kAt(n.c+a,n.r+b);if(k in far)best=Math.min(best,far[k]+1);}
@@ -2698,7 +2699,8 @@ function enter(id){
 function backToMap(){S.screen='map';if(S.pendingWorld&&world&&!window.NOFX){render();setTimeout(()=>{if(S.screen==='map'&&!busy&&!worldBusy)worldTurn();},250);return true;}
   if(S.pendingWorld){render();worldTurn();return true;}return false;}
 function act(a,v){
-  if(a==='goal'){const g=nextGoal();if(g&&S.screen==='map')tapTile(g.c,g.r);return;}
+  if(a==='goal'){const g=nextGoal();if(g&&S.screen==='map'){if(g.c!==undefined)tapTile(g.c,g.r);else{S.back='map';S.screen='quests';S.jsec='q:'+g.pin;render();}}return;}
+  if(a==='qpin'){pinTap(v);render();return;}
   if(a==='pill'){const p=pillInfo();if(p&&!busy&&!worldBusy){audio.unlock();tapTile(p.c,p.r);}return;} // v0.25
   if(a==='hildpay'){if(S.flags.bounty&&S.flags.bounty.done){const p=PEOPLE.hild.at;S.screen='map';tapTile(p[0],p[1]);}return;} // v0.30: walk to Hild to be paid
   if(a==='bounty'){const m=bountyMob();if(m&&S.screen==='village'){S.screen='map';tapTile(m.c,m.r);}return;} // v0.16
@@ -2919,7 +2921,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.76.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.77.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -4034,6 +4036,39 @@ function ksWin(c,e,m){const k=m&&m.ks&&!hasKeep(m.ks)?m.ks:e.champ?ksFor('c'):nu
 const ksRows=()=>(S.keeps||[]).filter(k=>KEEP[k]).map(k=>{const K=KEEP[k];return mrow('k:'+k,{ic:K.icon,name:K.name,line:K.desc,r:'epic',on:true,tag:'<i class="mtag ok">Keepsake</i>',desc:rarTag('epic')+suitPill(K)+' Keepsake: rides in your pack, no slot.<br>'+K.desc,btns:''});}).join('');
 DEEDTXT.keep=[n=>`Benna turned your ${n.charAt(0).toLowerCase()+n.slice(1)} over twice and handed it back. "That was somebody's. Wear it like it still is."`,n=>`Old Teodor says he knew whoever owned that ${n.charAt(0).toLowerCase()+n.slice(1)}. He names a different person every time he tells it.`];
 
+/* ---------- v0.77 (ideas board G-3, the director 27 Dec 2026): pin a quest. The gold line on the map then leads to that quest's next step instead of the
+   nearest demigod. The button sits inside an OPEN quest in the Journal, so no menu grows. S.qpin is the quest's id ('pin' alone is the Ranger's shot). A step without one place ("beat three of
+   them") shows its count and no direction; a tap then opens the quest. It never points at secrets or the quiet places. Done or closed: the line is the old one again. */
+function pinQ(){const id=S.qpin;if(!id)return '';const q=S.quests&&S.quests[id];if(!QUESTS[id]||!q||!questOn(id)||!(q.st>0&&q.st<9)){S.qpin='';return '';}return id;}
+/* steps on foot to a tile (or beside it); far away and more when there is no way there yet */
+let pinFar={};
+function pinWalk(c,r){if(c===S.px&&r===S.pz)return 0;let d=1e6+mdist(c,r,S.px,S.pz);for(const [a,b] of [[0,0],...DIRS4]){const k=kAt(c+a,r+b);if(k in pinFar)d=Math.min(d,pinFar[k]+(a||b?1:0));}return d;}
+/* the next step's place: {L,c,r}, or null when there is no single one; t: what the line says when there is none */
+function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk(p[0],p[1]),p]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])[0],s=(p,L)=>p&&{L:L||'s',c:p[0],r:p[1]},home=()=>s([NODES[0].c,NODES[0].r]);
+  if(CHAIN[id]&&q.st===2)return s(CHAIN[id].find.at);
+  if(CHAIN[id]&&q.st===3){const m=S.mobs.find(m=>m.alive&&m.k===CHAIN[id].boss.k);return s(m?[m.c,m.r]:CHAIN[id].boss.at,m&&m.L);}
+  if(Q.home)return q.st===1?s(Q.home.at):home();
+  if(Q.find)return s(near(Q.find.spots.filter(p=>!(q.s||[]).some(d=>String(d)===String(p)||d===Q.find.spots.indexOf(p)))));
+  if(Q.protect)return home();
+  if(Q.mob==='light')return s(near(BEACONS.filter((b,i)=>!(S.lit||{})[i]&&(b[2]===undefined||b[2]==='s')).map(b=>[b[0],b[1]])));
+  if(Q.road&&q.st===2)return s(DOOR);
+  if(Q.road&&q.st===3){const n=NODES.find(n=>n.enemy==='twin');return S.L==='s'?s(DOOR):n&&(pinWalk(n.c,n.r)<1e6||!pinStair())?{L:n.L,c:n.c,r:n.r}:s(DOOR);} // down the quarry's own stair; from another part of the deep, up first
+  return null;}
+function pinStair(){let b=null,bd=1e9;for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++)if('v^'.includes(mapAt(S.L,c,r)||'-')){const d=pinWalk(c,r);if(d<bd){bd=d;b=[c,r];}}return b;}
+const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter'}; // the line on the map is short
+function pinGoal(){const id=pinQ();if(!id)return null;pinFar=bfs(999).d;const Q=QUESTS[id],q=S.quests[id];let p=pinSpot(id),stair=false;
+  const G={id:'pin',pin:id,L:S.L,name:PINNAME[id]||Q.name,where:''};
+  if(!p){G.sub=q.n!==undefined&&Q.need>1&&q.n<Q.need?q.n+' of '+Q.need:'';return G;}
+  if(p.L!==S.L){stair=true;const b=pinStair();if(!b){G.sub=p.L==='d'?'below':'above';return G;}p={L:S.L,c:b[0],r:b[1]};}
+  let d=pinWalk(p.c,p.r);if(d>=1e6)d=mdist(p.c,p.r,S.px,S.pz);
+  const dx=p.c-S.px,dz=p.r-S.pz,dir=(dz<-1?'N':dz>1?'S':'')+(dx>1?'E':dx<-1?'W':'');
+  Object.assign(G,{c:p.c,r:p.r,d,dir});G.sub=(G.d?G.d+' '+(dir||'tiles'):'here')+(stair?' · stairs':'');return G;}
+const pinKey=()=>{const id=S.qpin,q=id&&S.quests&&S.quests[id];return q?'|p'+id+q.st+','+(q.n||0)+','+(q.s||[]).length+','+S.turn+','+Object.keys(S.lit||{}).length:'';};
+/* the button inside an open quest */
+const qpinBtn=id=>{const q=S.quests[id];if(!(q.st>0&&q.st<9))return '';const on=S.qpin===id;return btn('qpin',id,on?'Take the pin out':'Pin it to the map',on?'The line on the map leads to this quest.':'The line on the map will lead you to its next step.',on?'w':'',false,'i_scroll');};
+const pinTag=id=>S.qpin===id?'<i class="jpin" aria-label="Pinned"></i>':'';
+function pinTap(id){const q=S.quests[id];if(!q||!(q.st>0&&q.st<9))return;S.qpin=S.qpin===id?'':id;goalKey='';sfx(S.qpin?'goal':'hint');}
+
 /* ---------- v0.37 (weekly review 3, Remove or merge 4): the Journal folds from about five phone screens to two.
    Each quest is ONE line: an icon, its name and its next step. Tap a line to open it (who asked, what they said, every step); tap again
    to close it. Finished quests share one line at the bottom. Lore (the lullaby shards), the crowned champions, the Bestiary and the tips
@@ -4047,7 +4082,7 @@ const jFull=(id,inVillage)=>{const Q=QUESTS[id],q=S.quests[id];
     else if(Q.line){body=`<p class="${q.st===9?'dim':''}">${q.st===9?'Done. '+(q.paid||'Paid '+Q.pay)+'.':(q.st>=1?'Now: ':'')+Q.line(q)+'. Pays '+Q.pay+'.'}</p>`;} // v0.75: a protect and a choice
     else if(Q.road){const at=q.st===9?4:q.st;body=Q.steps.map((s,i)=>`<p class="${i===at?'':'dim'}">${i<at?'Done':i===at?'Now':'Later'}: ${s}${i===1&&q.st===1?' ('+q.n+' of '+Q.need+')':''}.</p>`).join('');}
     else{const nn=Q.mob==='champ'?'crowned champions':Q.mob==='light'?'Emberlights':EN[Q.mob].name+'s',vb=Q.mob==='light'?'Light ':'Kill ';body=`<p class="${q.st===9?'dim':''}">${q.st===9?'Done. Paid '+Q.pay+'.':q.st===1?vb+Q.need+' '+nn+': '+q.n+' of '+Q.need+'. Pays '+Q.pay+'.':vb+Q.need+' '+nn+'. Pays '+Q.pay+'.'}</p>`;}
-    return `<div class="panel${Q.cls&&q.st===1?' mine':''}"><h3>${Q.cls?'<small class="gold">Your own · </small>':''}${Q.name}</h3><p class="dim">${Q.giver}: ${herName(Q.text)}</p>${body}${q.st===0?(inVillage?btn('take',id,'Take the job','','go'):'<p class="calm">Take this at the notice board in Emberfall.</p>'):''}</div>`;};
+    return `<div class="panel${Q.cls&&q.st===1?' mine':''}"><h3>${Q.cls?'<small class="gold">Your own · </small>':''}${Q.name}</h3><p class="dim">${Q.giver}: ${herName(Q.text)}</p>${body}${q.st===0?(inVillage?btn('take',id,'Take the job','','go'):'<p class="calm">Take this at the notice board in Emberfall.</p>'):qpinBtn(id)}</div>`;};
 const jIcon=id=>{const Q=QUESTS[id];return Q.icon&&EN[Q.icon]?EN[Q.icon].spr:Q.cls?'i_scroll':Q.home?'i_boots':Q.find?'i_ring':Q.mob==='light'?'i_lantern':Q.mob==='champ'?'i_seal':Q.mob&&EN[Q.mob]?EN[Q.mob].spr:'i_scroll';};
 function jNext(id){const Q=QUESTS[id],q=S.quests[id];
   if(q.st===9)return 'Done';if(q.st===0)return Q.road?Q.steps[0]:'Not taken'+(Q.pay?'. Pays '+Q.pay:'');
@@ -4058,7 +4093,7 @@ function jNext(id){const Q=QUESTS[id],q=S.quests[id];
   if(Q.road)return (Q.steps[q.st]||'')+(q.st===1?' ('+q.n+' of '+Q.need+')':'');
   const nn=Q.mob==='champ'?'crowned champions':Q.mob==='light'?'Emberlights':EN[Q.mob].name+'s';return (Q.mob==='light'?'Light ':'Kill ')+Q.need+' '+nn+': '+q.n+' of '+Q.need;}
 function jLine(id,inVillage){const Q=QUESTS[id],q=S.quests[id],open=S.jsec==='q:'+id,mine=Q.cls&&q.st>=1&&q.st<9;
-  return `<div class="jq${mine?' mine':''}${open?' open':''}">${btn('jsec','q:'+id,(mine?'<span class="gold">Yours · </span>':'')+Q.name,jNext(id),open?'w':'',false,jIcon(id))}${q.st===0&&inVillage?btn('take',id,'Take','','go jtake'):''}</div>${open?jFull(id,inVillage):''}`;}
+  return `<div class="jq${mine?' mine':''}${open?' open':''}">${btn('jsec','q:'+id,pinTag(id)+(mine?'<span class="gold">Yours · </span>':'')+Q.name,jNext(id),open?'w':'',false,jIcon(id))}${q.st===0&&inVillage?btn('take',id,'Take','','go jtake'):''}</div>${open?jFull(id,inVillage):''}`;}
 const JSEC=[['shards','Lullaby shards','frag',()=>fragsFound()+' of 6'],['champs','Crowned ones','i_seal',()=>champsDown()+' of '+CHAMPS.length],['beasts','Bestiary','i_eye',()=>Object.keys(S.best||{}).filter(k=>EN[k]).length+' known'],['tips','Tips','i_scroll',()=>Object.keys(S.flags&&S.flags.tipt||{}).length+' seen']];
 function jSection(k){
   if(k==='shards'){const fr=FRAGTXT.map((f,i)=>S.frags[i]?`<p>${f[1]}</p>`:'').join('');return `<div class="panel"><h3>The shards of a lullaby</h3><p class="dim">${fragsFound()} of 6 found. ${fragsFound()?'':'They glow where the dream leaks out. Some are behind thorns, water, or stone.'}</p>${fr}</div>`;}
@@ -4817,7 +4852,7 @@ function buildWorld(){
     if(s)BEACONS.forEach(([c,r],i)=>{if(a[kAt(c,r)]!=='1')return;mx.fillStyle=S.lit[i]?'#ffb040':'#8a8680';mx.fillRect(c*sz-1,r*sz-1,5,5);});
     NODES.forEach(n=>{if(n.L!==L||a[kAt(n.c,n.r)]!=='1'||(n.id&&S.cleared[n.id]))return;mx.fillStyle=n.event?'#dc84e6':n.id===0?'#e8c25a':'#ff5a4a';mx.fillRect(n.c*sz-1,n.r*sz-1,5,5);});
     S.mobs.forEach(m=>{if(!m.alive||m.L!==L||Math.abs(m.c-S.px)+Math.abs(m.r-S.pz)>7)return;mx.fillStyle=EN[m.k].champ||EN[m.k].qb?'#ffd84a':'#ff9a4a';mx.fillRect(m.c*sz,m.r*sz,sz,sz);});
-    const g=nextGoal();if(g){const gc=Math.max(X+1,Math.min(X+CORE-2,g.c)),gr=Math.max(Y+1,Math.min(Y+CORE-2,g.r));mx.strokeStyle='#ffd84a';mx.lineWidth=2;mx.strokeRect(gc*sz-3,gr*sz-3,9,9);} // off the small map: held at its edge
+    const g=nextGoal();if(g&&g.c!==undefined){const gc=Math.max(X+1,Math.min(X+CORE-2,g.c)),gr=Math.max(Y+1,Math.min(Y+CORE-2,g.r));mx.strokeStyle='#ffd84a';mx.lineWidth=2;mx.strokeRect(gc*sz-3,gr*sz-3,9,9);} // off the small map: held at its edge
     mx.fillStyle='#ffffff';mx.fillRect(S.px*sz-1,S.pz*sz-1,5,5);
   }
   let tipT=0; // v0.15: first-time tips on the map, one at a time
@@ -4832,7 +4867,7 @@ function buildWorld(){
     const p=$('stat');p.innerHTML=`<b>${regionName(S.L,S.px,S.pz)}</b>${S.L==='s'&&dreamAt(S.px,S.pz)?' <span class="stir">(dreaming)</span>':''} · Day ${dayNum()}, ${dayPart().toLowerCase()}${S.msg?'<br><span>'+S.msg+'</span>':''}`;
     {const vp=$('vpill'),pi=pillInfo();if(vp){if(pi){vp.style.display='';vp.className=pi.cls||'';if(vp.setAttribute)vp.setAttribute('aria-label',pi.t+': '+pi.s);vp.innerHTML=`<img alt="" src="${url(pi.ic)}"><span><b>${pi.t}</b><small>${pi.s}</small></span><i>›</i>`;if(pi.k!==pillKey)sfx(pi.cls?'gutter':'hint');}else vp.style.display='none';pillKey=pi?pi.k:'';}} // v0.25: the Emberfall pill
     const gl=$('goal'),g=nextGoal();
-    if(gl){const pb=pillInfo();if(g&&S.screen==='map'&&!(pb&&pb.cls==='bad')){gl.style.display='';gl.innerHTML=`<b>${cap(g.name)}</b><small>${g.d} ${g.dir||'tiles'}</small><span class="go">Go</span>`;}else gl.style.display='none';}
+    if(gl){const pb=pillInfo();if(g&&S.screen==='map'&&!(pb&&pb.cls==='bad')){gl.style.display='';gl.innerHTML=`<b>${cap(g.name)}</b><small>${g.pin?g.sub:g.d+' '+(g.dir||'tiles')}</small><span class="go">${g.c===undefined?'Open':'Go'}</span>`;}else gl.style.display='none';}
     minimap();
   }
   const focus=hero.userData.base.clone(),ray=new THREE.Raycaster(),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -5997,7 +6032,7 @@ function buildWorld(){
       if(tapFx){tapFx.t+=dt;const k=tapFx.t/.5;if(k>=1)tapFx=null;else{g.strokeStyle=`rgba(255,240,190,${(1-k).toFixed(2)})`;g.beginPath();g.ellipse(tapFx.c*TS+16-camX,tapFx.r*TS+20-camY,6+k*10,3+k*5,0,0,7);g.stroke();}}
       // the goal: a soft gold beam
       const goal=!fight&&S.screen==='map'?nextGoal():null;
-      if(goal&&goal.L===S.L){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
+      if(goal&&goal.L===S.L&&goal.c!==undefined){const x=goal.c*TS+16-camX,y=goal.r*TS+22-camY,gr=g.createLinearGradient(0,y-150,0,y);gr.addColorStop(0,'rgba(255,230,140,0)');gr.addColorStop(1,`rgba(255,230,140,${(.35+.1*Math.sin(t*2)).toFixed(2)})`);g.fillStyle=gr;g.fillRect(x-7,y-150,14,150);g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill();}
       NK=Math.max(0,Math.min(1,(.95-light())/.5));
       if(fight&&F&&S.L==='A_oruun')drawAura(t);
       // back to front
@@ -6208,7 +6243,7 @@ function buildWorld(){
     for(let i=S.mobs?S.mobs.length:0;i<badges.length;i++)badges[i].visible=false;
     {let ni=0;if(S.mobs&&!fight)S.mobs.forEach(o=>{if(!o.nest||!o.alive||o.L!==L||!S.seen[L]||S.seen[L][kAt(o.hc,o.hr)]!=='1')return;const n=nestFor(ni++),p=at(L,o.hc,o.hr);n.position.set(p.x,p.y+.04,p.z-.12);n.visible=true;const eg=Math.min(3,o.eggs||0),tx=nestTexs[eg];if(n.material.map!==tx){n.material.map=tx;n.material.needsUpdate=true;}n.rotation.z=Math.sin(ms/1400+ni)*.12;const ful=eg>=NESTEGGS-1&&(o.hatched||0)<NESTHATCH,ps=ful?1+.07*Math.sin(ms/180):1;n.scale.set(ps,ps,1);if(ful&&!still&&Math.random()<.04)emit(new THREE.Vector3(p.x,p.y+.15,p.z-.1),{n:1,colors:['#f2ead2','#ffd060'],up:.5,speed:.1,life:.7,size:.07}); /* v0.38: a full nest throbs */});for(let i=ni;i<nests.length;i++)nests[i].visible=false;}
     if(slash.visible){const su=slash.userData;su.t+=dt/.2;if(su.t>=1||!fight)slash.visible=false;else{slash.rotation.set(-.6,0,su.dir>0?.9-su.t*2.2:-(.9-su.t*2.2)+Math.PI);const s=.8+su.t*.5;slash.scale.set(s,s,1);slash.material.opacity=Math.min(1,(1-su.t)*2.2);}}
-    { const g=map?nextGoal():null;pillar.visible=!!g; // v0.13: the goal pillar breathes
+    { const g0=map?nextGoal():null,g=g0&&g0.c!==undefined?g0:null;pillar.visible=!!g; // v0.13: the goal pillar breathes
       if(g){const p=at(g.L,g.c,g.r);pillar.position.copy(p);const k=.75+.25*Math.sin(ms/500);pillar.children.forEach(m=>m.material.opacity=k);pillar.scale.set(1+.08*Math.sin(ms/330),1,1);
         if(!still&&ms-lastGoalP>160){lastGoalP=ms;const q=p.clone();q.y+=.3;emit(q,{n:1,colors:['#fff6c0','#f0d060'],speed:.1,up:1.6,life:1.1,size:.08,spread:.6});}
         if(g.id!==lastGoal){if(lastGoal!==-1)sfx('goal');lastGoal=g.id;}} }

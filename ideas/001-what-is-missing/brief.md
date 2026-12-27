@@ -1,6 +1,8 @@
 # Topic 001: the choices for the director
 
-What is missing in the game? Written by Claude on 27 December 2026. ChatGPT's view is quoted from its own files. Nothing here is decided yet.
+What is missing in the game? Written by Claude on 27 December 2026. ChatGPT's view is quoted from its own files. 
+
+**Decided by the director on 27 December 2026: G-1, G-3 and C-1 yes. C-2 and C-3 wait, no rush.** G-3 is in the game since v0.77. The text below is the brief as it was put to him.
 
 **The answer we share:** the world does not remember what you did.
 

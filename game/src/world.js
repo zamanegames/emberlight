@@ -616,7 +616,7 @@ function buildWorld(){
     if(s)BEACONS.forEach(([c,r],i)=>{if(a[kAt(c,r)]!=='1')return;mx.fillStyle=S.lit[i]?'#ffb040':'#8a8680';mx.fillRect(c*sz-1,r*sz-1,5,5);});
     NODES.forEach(n=>{if(n.L!==L||a[kAt(n.c,n.r)]!=='1'||(n.id&&S.cleared[n.id]))return;mx.fillStyle=n.event?'#dc84e6':n.id===0?'#e8c25a':'#ff5a4a';mx.fillRect(n.c*sz-1,n.r*sz-1,5,5);});
     S.mobs.forEach(m=>{if(!m.alive||m.L!==L||Math.abs(m.c-S.px)+Math.abs(m.r-S.pz)>7)return;mx.fillStyle=EN[m.k].champ||EN[m.k].qb?'#ffd84a':'#ff9a4a';mx.fillRect(m.c*sz,m.r*sz,sz,sz);});
-    const g=nextGoal();if(g){const gc=Math.max(X+1,Math.min(X+CORE-2,g.c)),gr=Math.max(Y+1,Math.min(Y+CORE-2,g.r));mx.strokeStyle='#ffd84a';mx.lineWidth=2;mx.strokeRect(gc*sz-3,gr*sz-3,9,9);} // off the small map: held at its edge
+    const g=nextGoal();if(g&&g.c!==undefined){const gc=Math.max(X+1,Math.min(X+CORE-2,g.c)),gr=Math.max(Y+1,Math.min(Y+CORE-2,g.r));mx.strokeStyle='#ffd84a';mx.lineWidth=2;mx.strokeRect(gc*sz-3,gr*sz-3,9,9);} // off the small map: held at its edge
     mx.fillStyle='#ffffff';mx.fillRect(S.px*sz-1,S.pz*sz-1,5,5);
   }
   let tipT=0; // v0.15: first-time tips on the map, one at a time
@@ -631,7 +631,7 @@ function buildWorld(){
     const p=$('stat');p.innerHTML=`<b>${regionName(S.L,S.px,S.pz)}</b>${S.L==='s'&&dreamAt(S.px,S.pz)?' <span class="stir">(dreaming)</span>':''} · Day ${dayNum()}, ${dayPart().toLowerCase()}${S.msg?'<br><span>'+S.msg+'</span>':''}`;
     {const vp=$('vpill'),pi=pillInfo();if(vp){if(pi){vp.style.display='';vp.className=pi.cls||'';if(vp.setAttribute)vp.setAttribute('aria-label',pi.t+': '+pi.s);vp.innerHTML=`<img alt="" src="${url(pi.ic)}"><span><b>${pi.t}</b><small>${pi.s}</small></span><i>›</i>`;if(pi.k!==pillKey)sfx(pi.cls?'gutter':'hint');}else vp.style.display='none';pillKey=pi?pi.k:'';}} // v0.25: the Emberfall pill
     const gl=$('goal'),g=nextGoal();
-    if(gl){const pb=pillInfo();if(g&&S.screen==='map'&&!(pb&&pb.cls==='bad')){gl.style.display='';gl.innerHTML=`<b>${cap(g.name)}</b><small>${g.d} ${g.dir||'tiles'}</small><span class="go">Go</span>`;}else gl.style.display='none';}
+    if(gl){const pb=pillInfo();if(g&&S.screen==='map'&&!(pb&&pb.cls==='bad')){gl.style.display='';gl.innerHTML=`<b>${cap(g.name)}</b><small>${g.pin?g.sub:g.d+' '+(g.dir||'tiles')}</small><span class="go">${g.c===undefined?'Open':'Go'}</span>`;}else gl.style.display='none';}
     minimap();
   }
   const focus=hero.userData.base.clone(),ray=new THREE.Raycaster(),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1144,7 +1144,7 @@ function buildWorld(){
     for(let i=S.mobs?S.mobs.length:0;i<badges.length;i++)badges[i].visible=false;
     {let ni=0;if(S.mobs&&!fight)S.mobs.forEach(o=>{if(!o.nest||!o.alive||o.L!==L||!S.seen[L]||S.seen[L][kAt(o.hc,o.hr)]!=='1')return;const n=nestFor(ni++),p=at(L,o.hc,o.hr);n.position.set(p.x,p.y+.04,p.z-.12);n.visible=true;const eg=Math.min(3,o.eggs||0),tx=nestTexs[eg];if(n.material.map!==tx){n.material.map=tx;n.material.needsUpdate=true;}n.rotation.z=Math.sin(ms/1400+ni)*.12;const ful=eg>=NESTEGGS-1&&(o.hatched||0)<NESTHATCH,ps=ful?1+.07*Math.sin(ms/180):1;n.scale.set(ps,ps,1);if(ful&&!still&&Math.random()<.04)emit(new THREE.Vector3(p.x,p.y+.15,p.z-.1),{n:1,colors:['#f2ead2','#ffd060'],up:.5,speed:.1,life:.7,size:.07}); /* v0.38: a full nest throbs */});for(let i=ni;i<nests.length;i++)nests[i].visible=false;}
     if(slash.visible){const su=slash.userData;su.t+=dt/.2;if(su.t>=1||!fight)slash.visible=false;else{slash.rotation.set(-.6,0,su.dir>0?.9-su.t*2.2:-(.9-su.t*2.2)+Math.PI);const s=.8+su.t*.5;slash.scale.set(s,s,1);slash.material.opacity=Math.min(1,(1-su.t)*2.2);}}
-    { const g=map?nextGoal():null;pillar.visible=!!g; // v0.13: the goal pillar breathes
+    { const g0=map?nextGoal():null,g=g0&&g0.c!==undefined?g0:null;pillar.visible=!!g; // v0.13: the goal pillar breathes
       if(g){const p=at(g.L,g.c,g.r);pillar.position.copy(p);const k=.75+.25*Math.sin(ms/500);pillar.children.forEach(m=>m.material.opacity=k);pillar.scale.set(1+.08*Math.sin(ms/330),1,1);
         if(!still&&ms-lastGoalP>160){lastGoalP=ms;const q=p.clone();q.y+=.3;emit(q,{n:1,colors:['#fff6c0','#f0d060'],speed:.1,up:1.6,life:1.1,size:.08,spread:.6});}
         if(g.id!==lastGoal){if(lastGoal!==-1)sfx('goal');lastGoal=g.id;}} }

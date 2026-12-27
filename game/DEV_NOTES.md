@@ -409,3 +409,8 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - sim.js: `opts.keep` (the walk to a glinting one), NOKEEP=1 (control: ksFor returns nothing), the summary line "keepsakes found a game". smoke.py has a v0.76 step; cap76.py and clip76.py take the pictures (`python3 cap76.py <folder> <out> [still] [ranger|mage]`).
 - Lesson: loot that takes a gear slot competes with the best pieces (the Gravedigger's lamp saves a life a fight); test new gear with the bot's own dressing order, and count the class's falls against a control.
 
+## v0.77: pin a quest (ideas board, topic 001, G-3)
+- pins.js (new, built before journal.js): `S.qpin` = the pinned quest's id, saved with the game. Not `pin`: that is the Ranger's shot (`act('pin')`, `pinBtn` in classes.js). `pinSpot(id)` = the next step's place or null; `pinGoal()` = the same object `nextGoal()` returns, plus `pin` and `sub` (the small text). WITHOUT `c`/`r` when a step has no single place: whoever reads nextGoal() must check `g.c!==undefined`.
+- logic.js: nextGoal() asks pinGoal() first; `pinKey()` is part of its cache key. act('goal') opens the quest when there is no place; act('qpin',id) pins and unpins. world.js (goal line, minimap, pillar) and px.js (beam) follow nextGoal.
+- A new quest with a place needs a line in pinSpot, and a short name in PINNAME when its name is longer than about 20 letters. Never return a secret's place.
+- menus.py taps the pin in and out. The bot does not use it.

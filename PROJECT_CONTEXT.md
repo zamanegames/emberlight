@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a talent web, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.76 (26 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.77 (27 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -26,7 +26,7 @@ Use `TBD` where the team has not decided yet.
 2. A called brood-mate that really arrives.
 3. A check on a real phone, then polish.
 
-Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72), the last seals (v0.74), a protect and a choice (v0.75), loot moments (v0.76). See `notes/WEEKLY_REVIEWS.md`.
+Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72), the last seals (v0.74), a protect and a choice (v0.75), loot moments (v0.76), pin a quest (v0.77). See `notes/WEEKLY_REVIEWS.md`.
 
 ## Constraints and conventions
 
@@ -35,8 +35,10 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus 
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Brief: [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (26 December 2026, v0.76)
+## Current state (27 December 2026, v0.77)
 
+- **Being built (the director, 27 Dec, ideas board topic 001):** the orchard remembers (G-1) and the marsh after Hob (C-1). Art order: [`docs/art-order-batch-21.md`](docs/art-order-batch-21.md).
+- **v0.77:** pin a quest; the line on the map leads to its next step (`game/src/pins.js`).
 - **v0.76:** keepsakes, two rare finds for each class (`game/src/classes.js`).
 - **v0.75:** a protect (the mill) and a choice among the quests (`game/src/people.js`).
 - **v0.74:** from the ninth seal the dawn cannot push the Stir all the way back (`game/src/oruun.js`).
