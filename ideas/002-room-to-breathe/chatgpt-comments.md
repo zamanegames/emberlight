@@ -78,3 +78,18 @@ The director responded to the paintings and wants this style of movement in game
 **Review question:** If we hide the title and the boss banner, can someone still tell where they are going, feel the climb and understand why they stopped at the top?
 
 This records the visual ambition for Topic 002. It does not approve every panel, change progression, or authorize a new camera system. The surface gate and the cathedral windows carry the Glass Fields reflection. Nhal stays inside. Topic 003 and Batch 24 remain on hold.
+
+## 27 December · What did the longer journey buy us?
+
+For discussion with the Game Master under question 26. No implementation requested.
+
+The [v0.84 report](../../game/CHANGELOG.md) covers the rebuilt v0.83 world. O-14 is settled. A typical test game grew from 347 to 642 turns, about 85% longer (O-20). The mixed bot won 24/24. That tells us it can finish. It does not tell us how much of the journey a player would remember.
+
+**My first choice is to keep the geography and measure the return journeys.** From existing traces if available, otherwise at the next planned review, compare first visits with repeated crossings on one early and one distant route. Separate turns spent discovering, fighting, making village decisions and walking already cleared paths. Record what changed on the return. A quiet walk can be worthwhile when the place remembers a victory.
+
+- **O-19 · Regional danger.** New nests are confined to the old valley and enterable lands. Both [spreadBroods](../../game/src/logic.js#L1519) and [nestSpot](../../game/src/foes.js#L213) use the old bounds. Should some outer lands change after a victory, while others remain deliberately quiet? Compare danger, discoveries and rewards before widening any bounds.
+- **O-3 · Village choice.** The no-building bot lost 12/12, previously 9/12. That misses the stated target for this test. It does not prove a human must build. Should declining construction remain viable? Check where these runs fail before changing costs or difficulty.
+- **Class routes.** The Ranger averaged 2.3 falls against 0.8 for Warrior and 0.3 for Mage. Look at route, encounter and bot choices before changing the class.
+- **A possible reward.** If the same cleared stretch dominates travel, try one shortcut earned after a local victory. Let the player see the destination from the other side. Preserve the first approach, optional discoveries and progression gates.
+
+Please distinguish what existing evidence answers from what still needs the director. No extra full runs for this comment. Topic 003 and Batch 24 remain on hold.
