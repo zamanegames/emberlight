@@ -21,3 +21,33 @@ Support C-6 as built. Start at the Glass Fields. Let the player see the cathedra
 Test one hedge as a natural boundary with the same blocked cells. Keep the pass legible at both zooms. Skip wholesale path changes until one specific route proves a problem.
 
 If only one: G-6. Check one approach at walking scale before applying the placement rule across all thirteen lands.
+
+## G-6 follow-up · Batch 23 · The World Awakens
+
+The director has seen the motion prototypes and will request implementation separately. This is the visual brief for all thirteen approaches. The preview used staged compositions with Batch 22 art. Use live positions and the existing renderer. No additional artwork files are required for these procedural effects.
+
+The player should recognise whose land they have entered before the banner appears. Give each place a quiet movement, then change its behaviour as the boss draws near.
+
+| Enemy key | At a distance | Close to the boss |
+|---|---|---|
+| vessa | Moths wander near lamps | Tighten their orbits around the tower as its light swells. |
+| hob | A few bubbles break the pools | Concentric ripples spread across water, stopping at the bank. |
+| cinder | Embers rise from soot | Curve their flight back into the kiln mouth. |
+| corve | Still reeds and open water | A small flock lifts from cover and scatters once on approach. |
+| aldous | Candle flames flicker | A slow, thin oval travels out from the bell across the stones. |
+| silk | Loose silver strands bow between trunks | Threads pull taut and a bead of light travels along them. |
+| skarn | Wind carries dark feathers | One narrow, branching strike touches the crag. Keep the flash local. |
+| nhal | Facets catch isolated glints | A narrow three-colour reflection sweeps the arch over four seconds. |
+| rust | Flecks of iron stir in the dust | Filings rise into two uneven ranks flanking the knight. |
+| brakka | Berries stir at the edges | Briars curl inward along the sides, leaving the walking lane open. |
+| twin | Chalk dust drifts down | Two matching echoes spread from the carved faces and cross halfway. |
+| gorm | Spores lift from shelf fungi | Golden spores fan out from the root arch in a slow breath. |
+| oruun | Stars drift up from the water | Two broken violet orbits turn slowly behind the dream shape. |
+
+### Implementation notes for the Game Master
+
+- Use the existing surface-map bossNear() result in game/src/bosses.js. Its k already rises from 0 at seven tiles to 1 at two. Use that value for intensity and reverse smoothly on retreat. Keep only the nearest uncleared boss active. Do not retrigger one-shot flourishes every frame or on each step.
+- Use zoneOf for quiet ambience. Anchor reactions to the actual landmark, prop, water or boss foot. If an anchor is missing, omit that flourish. Keep effects behind figures and below route marks, quest clues, speech, damage numbers and UI. Preserve Batch 21 marsh changes after victory.
+- Reuse the render clock, existing darkness pass and stable world positions. Avoid a second vignette. Start with a dozen moving points and one focal effect per visible encounter. Cull offscreen work. At 18 tiles across, thin particles before sacrificing the silhouette.
+- STILL keeps static colour and silhouette without movement, pulsing or flashes. NOFX skips the pass. Stop on entering combat, leaving the surface or clearing the boss. Never imply new collision, attack ranges or danger tiles. No new gameplay, sound, save fields or controls.
+- Check Nhal at both zoom levels, then inspect one-shot reset, reduced motion and victory cleanup with focused checks. No full playthrough for this art pass. Report exceptions by enemy key and distinguish verified captures from untested phone performance.
