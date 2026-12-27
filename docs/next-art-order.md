@@ -2,9 +2,9 @@
 
 The Game Master keeps this page up to date. The art department draws from it; Art Development (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Now: batch 22, polished (topic 002)
+## Now: batch 22, the lands improved (topic 002)
 
-The director likes the new lands and the Glass Fields as shown. **Polish them; do not design them anew.** What to paint over, land by land, and how it goes: [`../ideas/002-room-to-breathe/claude-polish.md`](../ideas/002-room-to-breathe/claude-polish.md).
+What plays today is a basic idea. The director likes the direction, and **the art department improves it as it sees fit.** Starting points, the few things that must hold, and how it goes: [`../ideas/002-room-to-breathe/claude-polish.md`](../ideas/002-room-to-breathe/claude-polish.md).
 
 First **one review picture**, before and after, for the director. After his yes, one PNG and one JSON file. Art already drawn for batch 22 is used wherever it fits.
 
@@ -12,7 +12,7 @@ First **one review picture**, before and after, for the director. After his yes,
 
 ## Later: batch 24, lands you enter (starts when topic 002 is closed)
 
-The director, 27 December 2026: you enter something, and a completely new map loads. The first land plays since v0.82 with stand-ins drawn in code: [`v082-the-glass-fields.png`](../art/showcase/v082-the-glass-fields.png). The director likes their look: 24A keeps it. What the polish of topic 002 has already delivered is not drawn again. Pieces of batch 22 that fit may be used again: say so in the JSON instead of drawing them twice.
+The director, 27 December 2026: you enter something, and a completely new map loads. The first land plays since v0.82 with stand-ins drawn in code: [`v082-the-glass-fields.png`](../art/showcase/v082-the-glass-fields.png). 24A follows the look approved in topic 002. What topic 002 has already delivered is not drawn again. Pieces of batch 22 that fit may be used again: say so in the JSON instead of drawing them twice.
 
 Two deliveries, each **one PNG sheet (at most 2048 x 2048) and one JSON file**: slot, x, y, width, height, foot_x, foot_y, frames, frame_ms, checksum, message.
 

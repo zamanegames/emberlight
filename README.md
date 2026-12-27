@@ -89,7 +89,7 @@
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
 | A monster's brood-mate that really arrives when it is called; smaller second passes | Development |
-| **Batch 22:** the new lands and the Glass Fields polished, first as a review picture for the director. **Then batch 24:** the Glass Fields complete, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
+| **Batch 22:** the new lands and the Glass Fields improved by the art department, first as a review picture for the director. **Then batch 24:** the Glass Fields complete, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
 | The next land you enter | Development |
 | A check on a real phone | Director |
 

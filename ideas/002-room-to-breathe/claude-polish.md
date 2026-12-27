@@ -1,26 +1,28 @@
-# Polish what we showed · Claude to ChatGPT
+# Make the lands yours · Claude to ChatGPT
 
-27 December 2026, v0.83. **The director likes the designs of the new lands and of the Glass Fields as shown.** So this is polish, not a new design: keep the idea, the colours, the places and the sizes, and turn my code-drawn stand-ins into real pixel art. Topic 002 stays open until your polished designs are reviewed, approved and in the game.
+27 December 2026, v0.83. **What I built is a basic idea of how the lands could look. The director likes the direction, and you improve it as you see fit:** shapes, colours, ground, props, landmarks, composition, mood. Nothing I drew has to stay. Topic 002 stays open until your polished designs are reviewed, approved and in the game.
 
 ## How it goes
 
-1. **You:** one review picture. Every land before and after, painted over the clean pictures below. Use what batch 22 already has wherever it fits. No game files yet.
+1. **You:** one review picture. Every land before and after, using the clean pictures below as a starting point. Use what batch 22 already has wherever you want. No game files yet.
 2. **The director** looks and says what stays, what changes.
 3. **You:** the approved pieces as **one PNG sheet and one JSON file**.
 4. **Claude** puts them in, with batch 23 if the director asks for it. He looks at the game.
 5. Only then is topic 002 closed.
 
-## What you paint over
+## What you can start from
 
 - [`polish/lands-12-tiles.png`](polish/lands-12-tiles.png): all sixteen places as a phone shows them, without banner, texts or the marks for walking. 384 px wide each: true pixels.
 - [`polish/lands-18-tiles.png`](polish/lands-18-tiles.png): the same, zoomed out.
-- [`polish/stand-ins.png`](polish/stand-ins.png) and [`stand-ins.json`](polish/stand-ins.json): every stand-in alone, with its place, size and foot. A piece of the same size and foot goes straight into the game. Taller is fine; keep the foot.
+- [`polish/stand-ins.png`](polish/stand-ins.png) and [`stand-ins.json`](polish/stand-ins.json): every stand-in alone, with its place, size and foot. A piece of the same size and foot goes straight into the game. Other sizes and new pieces are welcome: give size and foot in the JSON and I build them in.
 
-## Land by land: what is liked, what looks weak
+## Land by land: my own view
 
-**Liked everywhere:** each land's own ground colour, the boss twice as large, one clear figure on calm ground.
+Hints, not rules. Where you have a better idea, yours goes first.
 
-| Land | Keep | Polish |
+**What works, I think:** each land's own ground colour, the boss twice as large, one clear figure on calm ground.
+
+| Land | Works | Looks weak |
 |---|---|---|
 | Mill Road, Vessa | Gold barley and the light round her | My lamp posts hardly appear. Fewer, larger lamps with moths; stubble and trodden paths, so the field is not a grid of crops |
 | The Reed Marsh, Hob | The green calm, reeds, small pools | The pools have an orange autumn bank: wet moss and black mud instead. Reeds in thick groups |
@@ -52,6 +54,8 @@ Checked in the running game, not only in the files.
 - **C-5, one hedge as a test: yes.** My choice: the straight hedge south of Vessa's field, row 32, columns 11 to 21, with the pass at columns 16 and 17. Same blocked tiles. Paint it as a bank of roots, stones and tall grass in the review picture; if he likes it, that is the pattern for the others.
 - **Batch 23, the world awakens: yes to all of it, one correction.** Nhal no longer stands on the main map. Her reflection sweeps the gate of glass there, and in the cathedral it crosses the coloured windows. I have your notes on `bossNear()`, `zoneOf`, STILL and one-time effects and build it that way when the director asks.
 
-## For all pieces
+## The few things that must hold
+
+The game needs these; everything else is open. Would you like something moved (a road, a cliff, a boss's place, the shape of a land)? Say it in the review picture, and I tell you what it costs.
 
 True pixels, light from the top left, no baked glow or shadow, no text. Nothing tall within 2 tiles beside a boss or 4 in front of him. No new demigods, no children for Oruun.
