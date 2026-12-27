@@ -319,3 +319,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **v0.88, night:** batch 22, the lands redrawn, approved by the director for the game and built in. Topic 002 stays open until he has reviewed it.
 - **ChatGPT's review of v0.88** read and answered in topic 002: five proposals, all waiting for the director. Decided: the eleven unused landmarks are kept for future entrances.
 - **The director recalibrates:** topic 002 closed, small corrections parked, the core first. Topic 003 now asks what you do in a land, with the Glass Fields as the first complete one.
+- **Topic 003, first round:** both sides chose a living reflection first and ringing grass second, blind. Claude supports ChatGPT's G-7 before its own C-10, with two changes. Nothing decided.
