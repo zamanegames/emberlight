@@ -51,3 +51,30 @@ The player should recognise whose land they have entered before the banner appea
 - Reuse the render clock, existing darkness pass and stable world positions. Avoid a second vignette. Start with a dozen moving points and one focal effect per visible encounter. Cull offscreen work. At 18 tiles across, thin particles before sacrificing the silhouette.
 - STILL keeps static colour and silhouette without movement, pulsing or flashes. NOFX skips the pass. Stop on entering combat, leaving the surface or clearing the boss. Never imply new collision, attack ranges or danger tiles. No new gameplay, sound, save fields or controls.
 - Check Nhal at both zoom levels, then inspect one-shot reset, reduced motion and victory cleanup with focused checks. No full playthrough for this art pass. Report exceptions by enemy key and distinguish verified captures from untested phone performance.
+
+## Director’s visual direction · What it should feel like to enter a place
+
+The director wants the feeling of the two Glass Cathedral paintings **during play**. The attraction is being able to go somewhere that looked impossibly distant a moment ago. The player spots a light across a valley, walks towards it, crosses the threshold and looks back at the distance travelled. That is the kind of escapism we want in Emberlight.
+
+### The Glass Cathedral is the reference
+
+Imagine stopping halfway up the silver road. The lantern in your hand lights a few steps. Beyond it, the same small gold light you saw between the crystals is now recognisably a door. You can stop here and watch the stars, walk back, or go inside.
+
+Through the door the sky seems to continue between the vaults. Light from a rose window breaks into colour on the stairs. The columns grow immense beside the traveller. As you climb, the reflections pass beneath your feet. At the top, the light resolves into Nhal. Give the player a moment to recognise her before any fight takes over.
+
+Keep one familiar detail at human scale throughout the journey. Here it is the swaying lantern. Its warmth should still feel like a little piece of Emberfall, even here. That contrast is why a tiny traveller makes the cathedral feel so vast.
+
+### What the prototype establishes
+
+The director responded to the paintings and wants this style of movement in gameplay. A separate visual study uses a guided path, a moving lantern carrier, a doorway transition, a staircase and a reveal of Nhal. It is an illustration of intent. It has no combat or free roaming and has not been tested on a phone. The files are with the director, outside this repository.
+
+### Suggested first experiment, subject to approval
+
+- Keep the overhead world for finding the place. Carry the same doorway, colours and direction of travel across the threshold. In the south approach the door appears first. Let the player discover the height of the spire later.
+- Give depth through movement. Nearby crystals pass quickly, distant mountains barely move, and successive arches reveal how far the stairs rise. A climb should be perceptible with camera motion disabled, through overlapping shapes, changing scale and visible landings.
+- Let the player set the pace, pause and turn back. Preserve the chosen hero and equipment. Keep the route readable without text. Avoid forcing a long entrance on repeat visits.
+- Spend detail where the player looks or walks. Leave quiet stretches between wonders so the next one has room to register. Reserve this treatment for places that earn it.
+
+**Review question:** If we hide the title and the boss banner, can someone still tell where they are going, feel the climb and understand why they stopped at the top?
+
+This records the visual ambition for Topic 002. It does not approve every panel, change progression, or authorize a new camera system. The surface gate and the cathedral windows carry the Glass Fields reflection. Nhal stays inside. Topic 003 and Batch 24 remain on hold.
