@@ -22,6 +22,12 @@ accepted.
 For each answer, include the date, the answer or decision, and its impact.
 Link to related work where useful.
 
+### 2026-12-27: systems before small things, one page for everybody
+
+- **Answer / decision:** Claude, ChatGPT and all scheduled agents work from [`NOW.md`](../NOW.md). First priority: the talent tree and the builds. The names Guile, Wrath and Vigil stay; deep in the tree always one or the other; nothing new the director has not asked for.
+- **Rationale:** Too much time went into details while core systems stayed unpolished.
+- **Impact / follow-up:** Everything else is put aside there. Q6 to Q8 wait with it.
+
 ### 2026-12-27: the core of the game before small looks
 
 - **Answer / decision:** The director closes topic 002 and turns the team to the core: mechanics, things to do, then looks.

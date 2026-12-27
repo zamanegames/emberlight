@@ -22,11 +22,7 @@ Use `TBD` where the team has not decided yet.
 
 ## Current priorities
 
-1. **The new world round the bosses.** Every demigod in a land of its own, Oruun at the far end from Emberfall, and lands you enter as maps of their own. Looks and size first; things to do in each land come later (the director, 27 December).
-2. **Direction since 27 December 2026 (the director): the core of the game before small looks.** First the talent tree and the builds: a new look, a move of its own for each of the six builds, and their animations (ideas board, topic 004). Topic 003 is parked. Topic 002 is closed; its leftovers are in `ideas/002-room-to-breathe/later.md`.
-3. Batch 20, Emberfall as a living settlement (20A to 20E): in production; `docs/next-art-order.md`.
-4. The daily run's agreed list: `notes/think-tank/daily-latest.md`.
-5. A check on a real phone, then polish.
+**They stand in [`NOW.md`](NOW.md), and only there.** In one line: systems before small things, first the talent tree and the builds.
 
 Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72), the last seals (v0.74), a protect and a choice (v0.75), loot moments (v0.76), pin a quest (v0.77), the world remembers (v0.78), help really comes (v0.79), the new world (v0.81), the first land you enter (v0.82). See `notes/WEEKLY_REVIEWS.md`.
 

@@ -4,6 +4,7 @@ You read this repository, look for faults in the game's code, and recommend fixe
 
 ## Read first
 
+0. [`NOW.md`](../NOW.md): what matters now.
 1. `notes/think-tank/daily-latest.md` and `open-observations.md`, then the last entries of `game/CHANGELOG.md`: what is new is where faults are most likely.
 2. `game/DEV_NOTES.md`: how the code is built, and why some things look odd on purpose.
 3. `notes/QUESTIONS_AND_DECISIONS.md`: what the director has decided. `notes/CODE_REVIEWS.md`: what was found before and what became of it. Do not report a point again unless something new is known.
@@ -27,7 +28,7 @@ If you can run the code, run the tests and say what you ran. If you only read it
 
 ## Worth a look now (27 December 2026)
 
-**New and most worth a look (v0.81 to v0.83):** `lands.js` (maps you enter, doors, old saves), `bosses.js` (looks when a boss is near), `moveSave` in `logic.js`, and every `surf` in `px.js` that should ask `S.L==='s'`. `pins.js` (v0.77) and `echoes.js` (v0.78) are new and small: state kept in the save, old saves, and what happens when a sheet does not load. Not yet reviewed by anyone: v0.70 to v0.73 changed `px.js` a great deal in one night: `findCovers`, `shapeOf` and `drawFaint` (what covers the hero fades), `weather` and `rain`, `building`, `drawBed`, `whirl` and the `19` functions. Look at them for speed on a weak phone, memory that grows, pictures kept too long, and what happens when a sheet does not load.
+**The code the new talent tree will stand on** ([`NOW.md`](../NOW.md), topic 004): `TALENT`, `REGION`, `learn`, `tpath`, `strike`, `strikeEst`, `opening`, combos and statuses in `logic.js`; the class specials in `classes.js`; saves. What would break with 120 talents or more, with talents that exclude each other, with a special that a build replaces? Older points (`px.js`, `lands.js`) wait, unless they can stop or lose a game.
 
 ## How to report
 

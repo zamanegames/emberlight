@@ -47,9 +47,7 @@
 - **Fact:** the first-play test never reaches Bram or Hild from where its first fight ends; it walks too little. A test fault.
 
 ## Next on the agreed list
-1. One trick per monster per fight.
-2. Second passes for the Hulking, Frenzied and Shelled tempers.
-3. Something worth spending gold on once gear is bought.
+See [`NOW.md`](../../NOW.md): one full test of v0.88, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
 
 ## Waiting for the director
-Question 26 (the longer game: ways back are kept for later) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 004, the talent tree and the builds.
+Topic 004; and whether what grew without him is taken out.

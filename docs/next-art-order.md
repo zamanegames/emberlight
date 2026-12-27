@@ -4,7 +4,10 @@ The Game Master keeps this page up to date. The art department draws from it; Ar
 
 ## Now: two concept pictures for topic 004
 
-The talent screen on a phone, and the three mixed builds (Rogue, Battlemage, Sentinel) standing and in their move: [`../ideas/004-talents-and-builds/topic.md`](../ideas/004-talents-and-builds/topic.md). Concepts for the director's review, no final sheets. Small corrections to the lands stay parked. What follows is kept for reference.
+1. **The talent tree on a phone,** one side close up and the whole wheel.
+2. **Rogue, Battlemage and Sentinel,** standing and in their move.
+
+Details: [`../ideas/004-talents-and-builds/topic.md`](../ideas/004-talents-and-builds/topic.md). Concepts for the director's review, no final sheets. **Everything below is put aside** ([`../NOW.md`](../NOW.md)): do not draw from it until this page says so.
 
 ### Batch 22, the lands improved (topic 002)
 

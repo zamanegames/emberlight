@@ -1,0 +1,46 @@
+# Now: the one page everybody starts from
+
+**27 December 2026, set by the director.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+
+## Where we go
+
+**Systems before small things.** The world is large and looks good. Now the core must become as good: first of all **the talent tree and the builds** ([topic 004](ideas/004-talents-and-builds/topic.md)). A "mini Path of Exile" in looks and in talents, true to our fights and to what each class is.
+
+**The question to ask before any idea, note or finding:** does it make a core system better, and is it about the talents and builds? If not, it waits on the list below. One line there is enough.
+
+## Decided
+
+- Six sides: **Might** (Warrior), **Craft** (Ranger), **Arcana** (Mage), and between them **Guile** (Rogue), **Wrath** (Battlemage), **Vigil** (Sentinel).
+- One great tree, greatly expanded, in the shape of the prototype. The director likes the direction and the look.
+- **Deep in the tree always one or the other:** two great talents that exclude each other, for every class.
+- The mixed classes get their own development and their own animations.
+- The village's buildings stay. Later each may become a quest, with a lesser boss that is near or fits.
+- No Lamplighter build. **Nothing new that the director has not asked for:** no new system, resource, set, title or character.
+
+## Open, in topic 004
+
+How early the first great choice comes; what the small talents do; the six moves; how a build shows on the hero; how loot serves a build. Claude's notes: [`claude.md`](ideas/004-talents-and-builds/claude.md).
+
+## Who does what now
+
+| Who | Now |
+|---|---|
+| Director | Decides |
+| Game Master (Claude) | The design and the building of topic 004 |
+| Art department (ChatGPT) | Its view of the system; two concept pictures: the tree on a phone, the three mixed classes in their move |
+| Daily run (Claude) | Keeps the newest version sound; builds the measuring bench for builds. No new content |
+| Weekly review (Claude) | Judges the core systems from outside, builds first |
+| Art Development (ChatGPT) | Looks only at what topic 004 needs |
+| Game Audit (ChatGPT) | Reviews the code that talents, class specials and fights stand on |
+
+## Put aside (nobody works on these, nobody brings them up)
+
+- Lands: ChatGPT's five improvements, the ways back, movement near a boss, basket trail, natural hedges ([list](ideas/002-room-to-breathe/later.md)). Topic 003, what you do in a land; the living reflection is turned down.
+- Batch 20, Emberfall as a living settlement; batch 24, the other lands you enter; the watermill.
+- One trick per monster, second passes for three tempers, new uses for gold.
+- The Mage's balance and the last seals as single questions: the new builds change both.
+- The lullaby, a friend's playtest.
+
+## Waits for the director's clear yes
+
+Taking out what grew without him: brewing, forge marks, weapon wear-in, landmark bonuses, bounties, and what is left of the Lamplighter outside the village's building.

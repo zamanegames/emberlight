@@ -1,7 +1,8 @@
 # Shared AI workflow
 
 Use this page as the common operating note for every assistant working on
-Emberlight.
+Emberlight. **What matters now stands in [`NOW.md`](NOW.md): read it first, it
+wins over every other page.**
 
 ## The team (24 December 2026)
 
@@ -41,7 +42,7 @@ Claude's scheduled runs keep three short pages in [`notes/think-tank/`](notes/th
 
 ## Before starting work
 
-1. Read `PROJECT_CONTEXT.md`.
+1. Read `NOW.md`, then `PROJECT_CONTEXT.md`.
 2. Read `notes/think-tank/daily-latest.md` and `open-observations.md`, then the
    open questions in `notes/QUESTIONS_AND_DECISIONS.md`. The daily log and the
    weekly reviews are history: only when something points there.
