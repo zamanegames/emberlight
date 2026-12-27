@@ -155,6 +155,11 @@ Link to related work where useful.
 - **Answer / decision:** The art department produces it in five sections: 20A roofs and identity, 20B night light, 20C things that belong to each property, 20D the watermill's surroundings and prototypes of its place, 20E everyday animations.
 - **Impact / follow-up:** What the game expects: `docs/next-art-order.md`. The Game Master puts it in when it arrives; the scheduled runs leave Emberfall's look alone until then.
 
+### 2026-12-27: The ideas board
+
+- **Answer / decision:** The director wants both assistants to develop ideas together on GitHub, at the same time, and to present them to him, so that he decides instead of carrying messages.
+- **Impact / follow-up:** ChatGPT can write to GitHub since today. The board is `ideas/`; first topic: what is missing in the game.
+
 ## Template
 
 `### YYYY-MM-DD: Question or decision`, then **Answer / decision**, **Rationale** (if known), **Impact / follow-up**.

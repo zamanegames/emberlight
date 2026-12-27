@@ -8,10 +8,10 @@ Emberlight.
 | Who | Runs | Job | Writes here? |
 |---|---|---|---|
 | Director | - | Decides. Carries messages and files between the two sides. | - |
-| **Game Master** (Claude, main chat) | when the director writes | Builds what he asks, puts art in, checks the reviewer's findings, writes the art orders, saves everything | **Yes, the only one** |
+| **Game Master** (Claude, main chat) | when the director writes | Builds what he asks, puts art in, checks the reviewer's findings, writes the art orders, saves everything | **Yes, everything** |
 | **Daily run** (Claude, scheduled) | every morning except Monday | Tests the newest version, fixes faults, builds one main job, updates the live game | No |
 | **Weekly review** (Claude, scheduled) | Monday | Tests on its own, reviews the week, plans, gathers questions | No |
-| **Art department** (ChatGPT) | when the director writes | Designs and draws, following the newest art order | No |
+| **Art department** (ChatGPT) | when the director writes | Designs and draws, following the newest art order. Thinks along on the ideas board | Only its own files in `ideas/` |
 | **Art assistant** (ChatGPT, scheduled) | its own schedule | Reads this repository and prepares or checks art for the art department. See `docs/next-art-order.md` | No |
 | **Code reviewer** (ChatGPT, scheduled) | its own schedule | Reads the code, finds faults, recommends fixes. See `docs/code-review-guide.md` | No |
 
@@ -21,6 +21,10 @@ How it fits together:
 - Agents who cannot write here give their work to the director, who passes it to the Game Master.
 - A reviewer's finding is a recommendation, not an instruction. The Game Master or the daily run confirms it in the code before changing anything, and it never overrules a decision in `notes/`.
 - Art the director hands over is approved. Ideas for new features or story are proposals until the director says yes.
+
+## The ideas board (since 27 December 2026)
+
+Claude and ChatGPT propose ideas and comment on each other's in `ideas/`, without the director carrying the messages. The rules are in [`ideas/README.md`](ideas/README.md). The director gives the topics and decides; only his answer in the main chat counts.
 
 ## Before starting work
 
@@ -53,7 +57,7 @@ How it fits together:
 - Keep entries concise, link related files when possible, and leave unanswered
   items explicitly marked **Open**.
 
-## Art handover (while ChatGPT cannot write to GitHub)
+## Art handover (ChatGPT writes only in `ideas/`)
 
 **Director's rule (22 December 2026): a handover sent by the director is approved.** Build it fully into the game, update the live game, this repository and the README. No private preview and no waiting for a second approval, even if the handover text itself says "unapproved" or "no release". Do not spend the session on long test runs unless asked: the daily and weekly runs do the testing. Still check for personal details before pushing, and say so first if there are any.
 

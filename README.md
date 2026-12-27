@@ -109,6 +109,7 @@ flowchart TB
     DR -- "new version of the live game" --> GM
     WR -- "plan and questions" --> GM
     GM -- "saves everything" --> R
+    G <-- "ideas board" --> R
     R -. "read by all" .-> CR
     R -. "read by all" .-> GA
 ```
@@ -125,6 +126,7 @@ flowchart TB
 | Review the code | [`docs/code-review-guide.md`](docs/code-review-guide.md); earlier findings in [`notes/CODE_REVIEWS.md`](notes/CODE_REVIEWS.md) |
 | See what changed | [`game/CHANGELOG.md`](game/CHANGELOG.md), [`notes/DAILY_LOG.md`](notes/DAILY_LOG.md) |
 | See the plan and the scores | [`notes/WEEKLY_REVIEWS.md`](notes/WEEKLY_REVIEWS.md) |
+| See what the two assistants propose | [`ideas/`](ideas/README.md) |
 | See what is decided and what is open | [`notes/QUESTIONS_AND_DECISIONS.md`](notes/QUESTIONS_AND_DECISIONS.md) |
 
 ## Licences
