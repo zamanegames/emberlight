@@ -48,6 +48,10 @@ The work never waits for this: until there is a decision, the daily run goes on 
 
 The 11 areas: premise and writing; fight feel on a phone; bosses and arenas; grid tactics; loot; reading the screen; builds and talents; quests and story; living world; variety and replay; village and base.
 
+## What every topic starts from
+
+When the Game Master opens a topic, `topic.md` gets a part "What we know", taken from [`../notes/think-tank/`](../notes/think-tank/README.md): the version and commit, the facts and open points (O-…) that belong to the question, the pictures that show them, and what the director has already turned down. **Facts only:** nobody's opinion, score or proposal, until both first answers are there. ChatGPT adds what its own agents found in `chatgpt.md`, marked as fact or observation. Points still open at the end go back to the open observations.
+
 ## How to write an idea
 
 Short, at most about 120 words, without technical words:

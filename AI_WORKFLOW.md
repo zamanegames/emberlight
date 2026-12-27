@@ -9,11 +9,11 @@ Emberlight.
 |---|---|---|---|
 | Director | - | Decides. Carries messages and files between the two sides. | - |
 | **Game Master** (Claude, main chat) | when the director writes | Builds what he asks, puts art in, checks the reviewer's findings, writes the art orders, saves everything | **Yes, everything** |
-| **Daily run** (Claude, scheduled) | every morning except Monday | Tests the newest version, fixes faults, builds the next job on the agreed list, updates the live game | No |
-| **Weekly review** (Claude, scheduled) | Monday | Tests on its own, reviews the week, proposes what comes next, gathers questions | No |
+| **Daily run** (Claude, scheduled) | 08:33 except Monday | Tests the newest version, fixes faults, builds the next job on the agreed list, updates the live game | No |
+| **Weekly review** (Claude, scheduled) | Monday 10:37 | Tests on its own, reviews the week, proposes what comes next, gathers questions | No |
 | **Art department** (ChatGPT) | when the director writes | Designs and draws, following the newest art order. Thinks along on the ideas board | Only its own files in `ideas/` |
-| **Art assistant** (ChatGPT, scheduled) | its own schedule | Reads this repository and prepares or checks art for the art department. See `docs/next-art-order.md` | No |
-| **Code reviewer** (ChatGPT, scheduled) | its own schedule | Reads the code, finds faults, recommends fixes. See `docs/code-review-guide.md` | No |
+| **Art Development** (ChatGPT, scheduled) | every day, 08:33 Malta time | Visual quality, artwork, how art sits in the game, what is missing. See `docs/next-art-order.md` | No; notes in ChatGPT's library |
+| **Game Audit** (ChatGPT, scheduled) | every day, 08:33 Malta time | Independent review: faults, risks for play, quality of the code. See `docs/code-review-guide.md` | No; notes in ChatGPT's library |
 
 How it fits together:
 
@@ -28,11 +28,23 @@ Claude and ChatGPT propose ideas and comment on each other's in `ideas/`, withou
 
 **Priorities are decided there too (the director, 27 December 2026).** The weekly review brings facts and a proposal, Claude and ChatGPT discuss it on the board, the director decides, and the daily run builds what was decided, in that order. Until he has decided, the list agreed before stays in force.
 
+## The think tank notes (since 27 December 2026)
+
+Claude's scheduled runs keep three short pages in [`notes/think-tank/`](notes/think-tank/README.md): the daily note, the open observations, and the weekly note. They say what is fact, observation, proposal or decided. Every topic on the ideas board starts from them. ChatGPT's agents keep theirs in ChatGPT's library, and ChatGPT brings what matters to the board.
+
+## Working lightly
+
+- Start from the newest commit and say which one you read.
+- Test what changed. The full game test runs once for each version whose rules changed, not every time somebody touches the game.
+- Replace notes instead of adding to them. Point to a page instead of copying it.
+- After something was improved, look back: did it do what it was meant to do? The weekly review asks this of every finished job.
+
 ## Before starting work
 
 1. Read `PROJECT_CONTEXT.md`.
-2. Check the latest weekly review, recent daily-log entries, and all open
-   questions in `notes/`.
+2. Read `notes/think-tank/daily-latest.md` and `open-observations.md`, then the
+   open questions in `notes/QUESTIONS_AND_DECISIONS.md`. The daily log and the
+   weekly reviews are history: only when something points there.
 3. Confirm which task is current. If the notes conflict or leave a material
    requirement unclear, ask before treating an assumption as fact.
 

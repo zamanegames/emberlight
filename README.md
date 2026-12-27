@@ -130,6 +130,7 @@ flowchart TB
 | Draw for it | [`docs/next-art-order.md`](docs/next-art-order.md), [`docs/art-technical-spec.md`](docs/art-technical-spec.md), and the latest report in [`art/`](art/) |
 | Review the code | [`docs/code-review-guide.md`](docs/code-review-guide.md); earlier findings in [`notes/CODE_REVIEWS.md`](notes/CODE_REVIEWS.md) |
 | See what changed | [`game/CHANGELOG.md`](game/CHANGELOG.md), [`notes/DAILY_LOG.md`](notes/DAILY_LOG.md) |
+| See where things stand today | [`notes/think-tank/`](notes/think-tank/README.md) |
 | See the plan and the scores | [`notes/WEEKLY_REVIEWS.md`](notes/WEEKLY_REVIEWS.md) |
 | See what the two assistants propose | [`ideas/`](ideas/README.md) |
 | See what is decided and what is open | [`notes/QUESTIONS_AND_DECISIONS.md`](notes/QUESTIONS_AND_DECISIONS.md) |

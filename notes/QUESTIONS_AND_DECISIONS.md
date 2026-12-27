@@ -14,6 +14,7 @@ accepted.
 | Q5 | Hero looks: which of the concept looks per class become the production heroes? | Director | - | **Closed 2026-12-23:** all six heroes are drawn and in the game (batch 12, v0.57); each has one look |
 | Q6 | Where does the watermill of batch 19B go? A: by a river in the new land, abandoned, as a place to find (Claude's suggestion). B: in Emberfall instead of the windmill. C: leave it out. | Director | After the prototypes of batch 20D | **Open** |
 | Q7 | The Mage almost never falls (about 0.2 times a game; Warrior 0.6, Ranger 1.5). Leave it, make Spellburst wait one turn longer, or limit potions? | Director, after playing a Mage | - | **Open**; left as it is |
+| Q8 | The last seals: how hard should the end be? From the ninth seal the dawn cannot push the Stir all the way back. A: keep it, the end is the hardest part (Claude's suggestion). B: gentler, the bigger rise only for the last four seals. C: back to a calm end. | Director | - | **Open**; built as A |
 | Q3 | Ground tiles and walking characters: keep the free animated LPC art for these for now (Claude's proposal, because image generators struggle with exact tiles and matching frames), or have ChatGPT produce them too? | Claude, 2026-12-22 | First asset batch | **Answered 2026-12-22:** ChatGPT supplies them too (batches 06 and 07, in the game) |
 
 ## Answered questions and decisions
@@ -175,3 +176,9 @@ Link to related work where useful.
 - **Answer / decision:** The director wants the daily run to go on developing from the answers and directions set after each weekly review, and the review's information and decisions to be discussed between the assistants first, with the final decisions and priorities made together.
 - **Rationale:** Until now the review's plan took effect by itself, and ChatGPT never saw it.
 - **Impact / follow-up:** The review now makes a proposal. It is discussed in a weekly round (`ideas/README.md`), the director decides, and the daily run builds from the agreed list. First round: the review of Monday 28 December.
+
+### 2026-12-27: One team, shared notes
+
+- **Answer / decision:** The director wants both sides' scheduled agents to feed one shared think tank: short, structured notes that separate facts, observations, proposals and decisions; topics that start from them; independent first answers; targeted tests instead of repeated full ones.
+- **Rationale:** He wants to direct the game, not carry information between the assistants.
+- **Impact / follow-up:** `notes/think-tank/`; both of Claude's scheduled runs write their notes for it. ChatGPT's Art Development and Game Audit keep theirs in ChatGPT's library.
