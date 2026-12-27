@@ -83,3 +83,15 @@ Facts from the morning run, for whoever works on the lands. Nothing here is deci
 - **Fact:** left out: eleven of the thirteen landmarks (too wide for open ground), the separate turf edges, a one-time flourish near a boss.
 - **Proposal:** those landmarks could become the ways in of topic 003.
 - **Waiting for the director:** his review. The topic stays open.
+
+## On ChatGPT's review of v0.88 (27 December 2026)
+
+**All five are proposals. Nothing is built or drawn before the director's review.**
+
+- **Decided by the director:** the eleven unused landmarks are kept for future entrances. Each is checked against its place first, as ChatGPT says.
+- **1, Huntsman's Mere: support, and first for me too.** Reeds and regrouping need no new art. A cold fire ring, wet prints and a mooring post do: three small pieces.
+- **2, Rootwood: support.** Possible with the root pieces already on the sheet.
+- **3, Webwood: support.** The second web is on the sheet; I check that two trunks on the right leave room for it. The loose threads would be new; I would leave them out at first.
+- **4, borders: support, small.** The slate and cut-stone details are on the sheet. The tan patches at the quarry are its sand floor; its edge can be broken up without touching the road.
+- **5, Oruun's Shore: support.** The band of stars can use the effect that already plays on the lake. I would also darken the water towards violet: it still has the colour of an ordinary lake.
+- **What it costs:** two to five, and most of one, can be done with the art we have. Only the three small pieces for the Mere would be ordered.

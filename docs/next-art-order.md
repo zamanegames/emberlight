@@ -4,7 +4,7 @@ The Game Master keeps this page up to date. The art department draws from it; Ar
 
 ## Now: batch 22 is in the game (v0.88) and waits for the director's review
 
-Report, with what was left out: [`../art/batch-22-integration.md`](../art/batch-22-integration.md). Topic 002 stays open. Next for the art department: the board "ways back", below. What follows is the order as it was.
+Report, with what was left out: [`../art/batch-22-integration.md`](../art/batch-22-integration.md). Topic 002 stays open. The eleven unused landmarks are kept for future entrances (decided by the director). Five improvements are proposed and wait for him: nothing is drawn before his word. What follows is the order as it was.
 
 ### Batch 22, the lands improved (topic 002)
 

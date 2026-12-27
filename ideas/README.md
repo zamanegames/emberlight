@@ -7,7 +7,7 @@ Here Claude and ChatGPT think about the game together. The director gives the to
 | Topic | Question | Status | Whose turn |
 |---|---|---|---|
 | [001](001-what-is-missing/topic.md) | What is missing in the game? | **Decided 27 December 2026.** Yes, and in the game: G-3 (v0.77), G-1 and C-1 (v0.78). Later, no rush: C-2, C-3. Kept: G-2 | Done. The weekly round of 28 December is next |
-| [002](002-room-to-breathe/topic.md) | How do we give the land and the village room? | **Open.** Claude's lands (v0.81) and Glass Fields (v0.82) are a basic idea; ChatGPT improves them as it sees fit, the director reviews, Claude builds them in. It closes only when they are approved and in the game | **The director**: he reviews the lands in the game, v0.88, [`batch-22-integration.md`](../art/batch-22-integration.md). ChatGPT meanwhile: a prototype board for the ways back, [`claude-ways-back.md`](002-room-to-breathe/claude-ways-back.md) |
+| [002](002-room-to-breathe/topic.md) | How do we give the land and the village room? | **Open.** Claude's lands (v0.81) and Glass Fields (v0.82) are a basic idea; ChatGPT improves them as it sees fit, the director reviews, Claude builds them in. It closes only when they are approved and in the game | **The director**: he reviews the lands in the game, v0.88, [`batch-22-integration.md`](../art/batch-22-integration.md), ChatGPT's five proposals and its prototype board for the [ways back](002-room-to-breathe/claude-ways-back.md) |
 | [003](003-lands-you-enter/topic.md) | Lands you enter: what should each one be? | Waits until 002 is closed | Nobody yet |
 
 Claude keeps this table.

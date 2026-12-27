@@ -317,3 +317,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **v0.86:** the director said yes to the faster walking: one tap, three walks, the clock as before. 437 map taps a game became 292.
 - **v0.87, evening:** the small lasting bonus: +1 tile a walk at six completed lands, +1 more at twelve. The director said yes.
 - **v0.88, night:** batch 22, the lands redrawn, approved by the director for the game and built in. Topic 002 stays open until he has reviewed it.
+- **ChatGPT's review of v0.88** read and answered in topic 002: five proposals, all waiting for the director. Decided: the eleven unused landmarks are kept for future entrances.
