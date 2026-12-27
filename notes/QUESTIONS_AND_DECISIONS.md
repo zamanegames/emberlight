@@ -26,7 +26,7 @@ Link to related work where useful.
 
 - **Answer / decision:** The director closes topic 002 and turns the team to the core: mechanics, things to do, then looks.
 - **Rationale:** The world is large and beautiful, but there is too little to do in it; too much time went into details.
-- **Impact / follow-up:** The Glass Fields become the first complete land (topic 003). Small improvements to the lands and the shortcuts are kept for later.
+- **Impact / follow-up:** First job: the talent tree and the builds (topic 004). The Glass Fields as a complete land (topic 003) was looked at the same evening and parked. Small improvements to the lands and the shortcuts are kept for later.
 
 ### 2026-12-27: lands you enter, instead of one larger map
 

@@ -23,7 +23,7 @@ Use `TBD` where the team has not decided yet.
 ## Current priorities
 
 1. **The new world round the bosses.** Every demigod in a land of its own, Oruun at the far end from Emberfall, and lands you enter as maps of their own. Looks and size first; things to do in each land come later (the director, 27 December).
-2. **Direction since 27 December 2026 (the director): the core of the game before small looks.** First, one land complete in every way, the Glass Fields: a rule of its own, a real quest with a choice, something to find, a change after its boss (ideas board, topic 003). Then builds that play differently, then a reason to play again. Topic 002 is closed; its leftovers are in `ideas/002-room-to-breathe/later.md`.
+2. **Direction since 27 December 2026 (the director): the core of the game before small looks.** First the talent tree and the builds: a new look, a move of its own for each of the seven builds, and their animations (ideas board, topic 004). Topic 003 is parked. Topic 002 is closed; its leftovers are in `ideas/002-room-to-breathe/later.md`.
 3. Batch 20, Emberfall as a living settlement (20A to 20E): in production; `docs/next-art-order.md`.
 4. The daily run's agreed list: `notes/think-tank/daily-latest.md`.
 5. A check on a real phone, then polish.

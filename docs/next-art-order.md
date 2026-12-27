@@ -2,9 +2,9 @@
 
 The Game Master keeps this page up to date. The art department draws from it; Art Development (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Now: nothing to draw
+## Now: two concept pictures for topic 004
 
-Batch 22 is in the game (v0.88, [`../art/batch-22-integration.md`](../art/batch-22-integration.md)) and topic 002 is closed. The team now works on **what you do in a land** ([topic 003](../ideas/003-lands-you-enter/topic.md)). Art is ordered when the director has picked an idea there, and only what it needs. No small corrections to the lands in the meantime; they are kept in [`later.md`](../ideas/002-room-to-breathe/later.md). What follows is kept for reference.
+The talent screen on a phone, and the four mixed builds (Rogue, Battlemage, Sentinel, Lamplighter) standing and in their move: [`../ideas/004-talents-and-builds/topic.md`](../ideas/004-talents-and-builds/topic.md). Concepts for the director's review, no final sheets. Small corrections to the lands stay parked. What follows is kept for reference.
 
 ### Batch 22, the lands improved (topic 002)
 

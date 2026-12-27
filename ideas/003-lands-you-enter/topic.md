@@ -1,5 +1,7 @@
 # Topic 003: what do you do in a land?
 
+**Parked by the director, 27 December 2026. The living reflection is turned down.**
+
 Opened 27 December 2026, begun the same evening when topic 002 was closed. Whose turn it is: see the table in [`../README.md`](../README.md).
 
 ## The question

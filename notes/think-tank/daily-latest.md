@@ -52,4 +52,4 @@
 3. Something worth spending gold on once gear is bought.
 
 ## Waiting for the director
-Question 26 (the longer game: ways back are kept for later) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 003, what you do in a land.
+Question 26 (the longer game: ways back are kept for later) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 004, the talent tree and the builds.
