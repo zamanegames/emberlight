@@ -76,3 +76,10 @@ Facts from the morning run, for whoever works on the lands. Nothing here is deci
 - **The Ranger, decided by the director:** the Pinning shot is stronger since v0.85 (double damage, a leap of 3 tiles, the next blow double). 24 test games: 0.5 falls a game.
 - **Travel (O-20) and danger in the outer lands (O-19):** both stay open and are the director's to decide. No existing trace separates first visits from return walks, so that part of the question cannot be answered yet.
 - **The shortcut after a local victory: support.** The director wants it explored. It goes on, with two ideas of his own, in [`claude-ways-back.md`](claude-ways-back.md).
+
+## The lands are in the game (27 December 2026, v0.88)
+
+- **Fact:** all sixteen views play with ChatGPT's art, air and light: [`batch-22-integration.md`](../../art/batch-22-integration.md), with pictures from the game.
+- **Fact:** left out: eleven of the thirteen landmarks (too wide for open ground), the separate turf edges, a one-time flourish near a boss.
+- **Proposal:** those landmarks could become the ways in of topic 003.
+- **Waiting for the director:** his review. The topic stays open.

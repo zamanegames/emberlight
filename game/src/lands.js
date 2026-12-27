@@ -105,7 +105,7 @@ function enterDoor(D){{const z=typeof document!=='undefined'&&document.getElemen
   setTimeout(()=>{e.className='';worldTurn();},LANDLOAD);}
 let LANDLOAD=2300;
 function landCard(name,line,L){let e=document.getElementById('landload');if(!e){e=document.createElement('div');e.id='landload';document.getElementById('view').appendChild(e);}
-  e.innerHTML='<canvas width="216" height="360"></canvas><div><b></b><span></span></div>';e.querySelector('b').textContent=name;e.querySelector('span').textContent=line;landPaint(e.firstChild.getContext('2d'),L);return e;}
+  const two=ART2&&LANDS[L],q=two?2:1;e.innerHTML='<canvas width="'+216*q+'" height="'+360*q+'"></canvas><div'+(two?' style="bottom:0;padding:9px 20px 11px"':'')+'><b'+(two?' style="font-size:23px;letter-spacing:2px"':'')+'></b><span></span></div>';e.querySelector('b').textContent=name;e.querySelector('span').textContent=line;{const x=e.firstChild.getContext('2d');if(two)ART2.spr(x,LANDS[L].hall?'paint/glass-cathedral':'paint/glass-fields',0,0,0,true);else landPaint(x,L);}return e;}
 /* ---------- drawing, in code until the art department's pieces come ---------- */
 const GL=['#123440','#2a7488','#5cc4d8','#b4f2fa','#f4ffff'];
 /* one spire of glass: foot at (x,y), w wide, h tall, leaning; lit from the left */
@@ -132,6 +132,7 @@ function cathedralArt(){return landCached('cath',384,352,g=>{const X=192,Y=346,W
 function gateArt(){return landCached('gate',128,144,g=>{for(const s of [-1,1]){spire(g,64+s*50,140,14,58,s*7);spire(g,64+s*36,142,22,122,-s*24);spire(g,64+s*26,142,10,36,s*3);}});}
 /* things as tall as houses. (x,y): the middle of the foot */
 function landThing(g,p,x,y,t){const k=p.k,pu=.5+.5*Math.sin(t*1.6+p.h*20);
+  if(ART2&&land2(g,p,x,y,pu))return; // topic 002: drawn pieces
   if(k==='crystal'){const n=Math.floor(p.h*4),V=CRYS[n];g.fillStyle='rgba(6,20,28,.4)';g.beginPath();g.ellipse(x,y+2,24,6,0,0,7);g.fill();g.drawImage(landCached('cr'+n,80,136,q=>V.slice().sort((a,b)=>b[2]-a[2]).forEach(([a,w,h,l])=>spire(q,40+a,132-(h>60?4:0),w,h,l))),x-40,y-128);
     if(pu>.9){const h=V[0][2]*.7;g.fillStyle='#fff';g.fillRect(x-1,Math.round(y-h)-3,1,7);g.fillRect(x-4,Math.round(y-h),7,1);}return;}
   if(k==='glassgate'){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const q=(t*.35+i/4)%1;g.fillStyle='rgba(120,226,255,'+(.3*(1-q)).toFixed(3)+')';g.beginPath();g.ellipse(x,y-44,6+q*24,10+q*38,0,0,7);g.fill();}g.restore();g.drawImage(gateArt(),x-64,y-138);
@@ -150,14 +151,14 @@ function landGround(x,T,h){const TS=32,A=LANDS[Object.keys(LANDS).find(L=>landIs
     if(t==='y'){R('#0c2a38',X,Y,TS,TS);R('rgba(120,214,236,.55)',X,Y,TS,TS);R('rgba(232,255,255,.75)',X,Y+3,TS,2);R('rgba(20,70,90,.6)',X,Y+28,TS,4);R('rgba(255,255,255,.35)',X+5+(r&3)*3,Y+8,2,16);if(T(c-1,r)!=='y')R('#e8ffff',X,Y,3,TS);if(T(c+1,r)!=='y')R('#e8ffff',X+29,Y,3,TS);continue;}
     if(t==='~'){R('#16305c',X,Y,TS,TS);R('#1d3e72',X,Y,TS,14);for(let i=0;i<3;i++){const w=6+Math.floor(h(c,r,230+i)*16);R(['rgba(150,220,255,.30)','rgba(220,190,255,.22)','rgba(240,255,255,.35)'][i],X+Math.floor(h(c,r,240+i)*(TS-w)),Y+4+i*10+Math.floor(h(c,r,250+i)*4),w,1);}
       if(T(c,r-1)!=='~'){R('#e4ffff',X,Y,TS,2);R('#4aa8c0',X,Y+2,TS,5);R('#0e2248',X,Y+7,TS,2);}if(T(c-1,r)!=='~')R('#a8ecf6',X,Y,3,TS);if(T(c+1,r)!=='~')R('#a8ecf6',X+29,Y,3,TS);if(T(c,r+1)!=='~')R('#e4ffff',X,Y+29,TS,3);continue;}
-    const k=Math.max(0,Math.min(1,1-(r+4)/40));x.save();x.globalCompositeOperation='color';R('rgba('+[Math.round(96+k*70),Math.round(176+k*30),Math.round(168+k*70)].join(',')+',.92)',X,Y,TS,TS);x.restore();
+    const k=Math.max(0,Math.min(1,1-(r+4)/40));if(ART2&&t!==':'){const w=Math.max(0,Math.min(1,(7-r)/5));ART2.ground(x,[['fields',1]],c,r,X,Y);R('rgba(20,40,92,'+(.12+.22*k).toFixed(2)+')',X,Y,TS,TS);if(h(c,r,304)<.14)ART2.spr(x,'detail/'+(h(c,r,305)<w?'front':'fields')+'/'+Math.floor(h(c,r,306)*3),X,Y,0,true);}else{x.save();x.globalCompositeOperation='color';R('rgba('+[Math.round((ART2?130:96)+k*(ART2?36:70)),Math.round((ART2?196:176)+k*(ART2?10:30)),Math.round((ART2?216:168)+k*(ART2?22:70))].join(',')+',.92)',X,Y,TS,TS);x.restore();}
     if(t===':'){x.save();x.globalCompositeOperation='screen';R('rgba(110,200,226,'+(.22+.22*k).toFixed(2)+')',X,Y,TS,TS);x.restore();R('rgba(240,255,255,.35)',X+Math.floor(q*24),Y+Math.floor(h(c,r,141)*24),5,1);}
-    else{x.save();x.globalCompositeOperation='screen';R('rgba(150,220,240,'+(.05+.2*k).toFixed(2)+')',X,Y,TS,TS);x.restore();
-      for(let i=0;i<4;i++)if(h(c,r,180+i)<.35+k*.4){const a=X+Math.floor(h(c,r,190+i)*28),b=Y+6+Math.floor(h(c,r,200+i)*22),q2=3+Math.floor(h(c,r,210+i)*5);R('#1c5866',a,b-q2,2,q2+1);R(i&1?'#a8f0fa':'#66ccdc',a,b-q2,1,q2);}}
+    else{if(!ART2){x.save();x.globalCompositeOperation='screen';R('rgba(150,220,240,'+(.05+.2*k).toFixed(2)+')',X,Y,TS,TS);x.restore();}
+      for(let i=0;i<4;i++)if(h(c,r,180+i)<(ART2?.12+k*.14:.35+k*.4)){const a=X+Math.floor(h(c,r,190+i)*28),b=Y+6+Math.floor(h(c,r,200+i)*22),q2=3+Math.floor(h(c,r,210+i)*5);R('#1c5866',a,b-q2,2,q2+1);R(i&1?'#a8f0fa':'#66ccdc',a,b-q2,1,q2);}}
     if(q>.9-.12*k){x.strokeStyle='rgba(216,250,255,.6)';x.lineWidth=1;x.beginPath();x.moveTo(X+2,Y+9);x.lineTo(X+11,Y+14);x.lineTo(X+9,Y+25);x.moveTo(X+11,Y+14);x.lineTo(X+22,Y+11);x.lineTo(X+30,Y+19);x.stroke();}}
   // the edges: a lit rim, and a face of broken glass falling into the dark
   for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++){const t=T(c,r),X=c*TS,Y=r*TS;if(A.hall&&t==='#'){const face=open(T(c,r+1))&&T(c,r+1)!=='#';R('#0a1822',X,Y,TS,TS);R('#173444',X+1,Y+1,TS-2,face?12:TS-2);
-        if(face){R('#20485a',X,Y+13,TS,19);R('#0a1822',X+9,Y+14,14,18);const q=['#8a6ae0','#e07ab8','#5cc4d8','#e8c060'][((c%4)+4)%4];R(q,X+10,Y+15,12,17);R('rgba(255,255,255,.35)',X+11,Y+16,2,15);R('#0a1822',X+15,Y+15,2,17);R('#0a1822',X+10,Y+22,12,2);}continue;}
+        if(face){R('#20485a',X,Y+13,TS,19);if(ART2&&r===2){R('#2f6478',X,Y+13,TS,2);continue;}R('#0a1822',X+9,Y+14,14,18);const q=['#8a6ae0','#e07ab8','#5cc4d8','#e8c060'][((c%4)+4)%4];R(q,X+10,Y+15,12,17);R('rgba(255,255,255,.35)',X+11,Y+16,2,15);R('#0a1822',X+15,Y+15,2,17);R('#0a1822',X+10,Y+22,12,2);}continue;}
     if(!open(t)||t==='y'||t==='#')continue;
     if(!open(T(c,r-1)))R('rgba(226,255,255,.8)',X,Y,TS,2);if(!open(T(c-1,r)))R('rgba(226,255,255,.65)',X,Y,2,TS);if(!open(T(c+1,r)))R('rgba(20,70,86,.8)',X+30,Y,2,TS);
     if(!open(T(c,r+1))&&T(c,r+1)!=='X'){R('rgba(226,255,255,.7)',X,Y+30,TS,2);for(let i=0;i<8;i++){const q=20+Math.floor(h(c*8+i,r,220)*42);R(A.hall?['#1c3848','#2b5468','#122634'][i%3]:['#3f98ac','#7fd6e6','#1e5666','#5cb8cc'][(i+Math.floor(h(c,r,221)*4))%4],X+i*4,Y+32,4,q);R('#0c2a38',X+i*4+3,Y+32,1,q);R('rgba(6,18,26,.45)',X+i*4,Y+32+Math.floor(q*.55),4,Math.ceil(q*.45));}}}
@@ -165,7 +166,7 @@ function landGround(x,T,h){const TS=32,A=LANDS[Object.keys(LANDS).find(L=>landIs
 const landIs=(L,T)=>{for(let r=LO;r<HI;r+=5)for(let c=LO;c<HI;c+=5)if(T(c,r)!==mapAt(L,c,r))return false;return true;};
 /* light from the glass itself: it wakes as the day goes */
 function landLight(lg,glow,props,camX,camY,BW,BH,t,nk){const A=LANDS[S.L];if(!A)return;if(A.hall){lg.globalCompositeOperation='source-over';lg.fillStyle='rgb(104,122,158)';lg.fillRect(0,0,BW,BH);lg.globalCompositeOperation='lighter';glow(S.px*32+16-camX,S.pz*32-camY,130,'255,214,170',.7);
-    const n=NODES.find(n=>n.enemy==='nhal');glow(n.c*32+16-camX,n.r*32-30-camY,230,'190,240,255',.75);glow(16*32+16-camX,29*32-camY,150,'255,244,210',.8);
+    const n=NODES.find(n=>n.enemy==='nhal');glow(n.c*32+16-camX,n.r*32-30-camY,230,'190,240,255',.75);glow(16*32+16-camX,29*32-camY,150,'255,244,210',.8);if(ART2){glow(16*32+16-camX,-30-camY,210,'214,170,255',.6);glow(16*32+16-camX,-30-camY,110,'255,226,180',.5);}
     for(let r=9;r<27;r+=3)for(const [c,q] of [[8,'150,110,235'],[24,'235,130,190']]){const x=c*32+16-camX,y=r*32-camY;if(x>-90&&x<BW+90&&y>-90&&y<BH+90)glow(x,y,76,q,.5);}return;}
   for(const p of props)if(p.f==='land'){const x=p.c*32+16-camX,y=p.y-camY;if(x<-200||x>BW+200||y<-40||y>BH+300)continue;if(p.k==='crystal')glow(x,y-40,70,'120,220,245',.18+.55*Math.min(1,nk));else if(p.k==='cathedral')glow(x,y-120,240,'230,240,255',.35+.6*Math.min(1,nk));else if(p.k==='glassgate')glow(x,y-50,90,'150,235,255',.4);}}
 /* what hangs in the air: slow glints, and in the cathedral, shafts of coloured light */

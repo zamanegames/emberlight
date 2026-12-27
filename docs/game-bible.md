@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.87 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.88 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -649,6 +649,7 @@ A secret in the deep's long west walk ([12,9]): A door in the corridor wall. An 
 Each class has its own special whatever weapon it holds, on a cooldown like the demigod skills, with no new bar. Built one class a run, Warrior first.
 - Warrior: Heavy. A longer wind-up (a gold "heavy" tag and a rising growl), then a strike with the weapon in hand at x1.6, in that weapon's damage type (answer 101). It goes straight through bracing and makes the foe reel (1 tile less on its next move). The price: you are off balance, and the foe's next blow on you lands x1.25 (tag "off balance!"). Ready again 3 turns later. Tag "heavy!", a deep crack; on the pixel map a gold glow while it winds up and a shock ring where it lands.
 - Walking outside fights (v0.86): one tap goes on for up to 3 ordinary walks; an hour passes and the world moves after each. It stops before a monster would notice you, when you lose health, when anything opens, and on a second tap. Fights are unchanged.
+- The lands redrawn (v0.88, looks only): ChatGPT's art for all sixteen views, px/lands002.png. No rule, tile or save changed.
 - Lasting bonuses (v0.87): a land is completed when its demigod has fallen. At 6 and 12 completed lands every walk outside fights is 1 tile longer. Badges in the Kit, under You.
 - Ranger: Pinning shot (v0.50; Binding bolt with a magic weapon, Hamstring with a melee one). A short draw (a green "pin" tag and a creaking string), then a blow at x2 in the held weapon's damage type. The foe is pinned: on its next move it cannot take a single step. v0.85: you spring back up to 3 tiles (never out of your own range), so a close blow finds nobody; your next blow on it is an Opening of x2; an arrow that pins is not halved by stone; a mirror (Nhal, Prism) gives back only what an ordinary shot would have done. Openings (Aim, Deadeye) add to it as to any shot. Ready again 3 turns later. Tag "pinned!", a thunk; on the pixel map an arrow and a green ring at its feet through its turn.
 - Mage (area spells, the target and every foe on the tiles around it): to come.

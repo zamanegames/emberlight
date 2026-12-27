@@ -470,3 +470,9 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 ## v0.87: lasting bonuses (end of stride.js)
 - `walkN()` = S.move + landWalk(): use it for walking on the map, never S.move alone. LANDWALK [6,12] counts sealsDone(); nothing new is saved. Fights use cMove and are not touched.
 - `landCardK()` draws the badges (Kit, You). They are the demigods' small pictures until ChatGPT's 32 x 32 badges come; css `.mlands` in menus.css.
+
+## v0.88: the lands' art (lands-art.js, px/lands002.png)
+- `ART2` is null until the sheet is decoded; every new drawing asks for it and falls back to the older one. When it arrives, ground and props are built again.
+- `zoneArt(L,c,r)` says whose art a tile takes. `F2` holds the large pieces by hand ('c,r' -> piece); `thing2()` in px.js decides the rest. `nearBoss2()` keeps the ground round a boss free of tall things.
+- `landTurf()` paints the ground once; `bankOf()` keeps one tinted water sheet for each land that has water. `pickAir()` chooses at most six pieces a frame (three when slow) that carry light and air.
+- Anything drawn in `airOn()` must stay out while `noSmoke` is set: shapes for the fade are read there.

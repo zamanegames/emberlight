@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/v083-game.png" alt="The title screen, Emberfall by night, the cathedral of glass, a loading painting, and Nhal in her hall" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.87</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.88</b> · 27 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -42,11 +42,10 @@
 **The demigods**, each in an arena of its own, with a trick you can turn against it.
 <p align="center"><img src="art/showcase/v073-demigods.png" alt="Hob Mire, Brakka Thornhide, Skarn Stormcrow, Mother Silk and Nhal in their arenas" width="100%"></p>
 
-**Lands you enter: the first one, the Glass Fields.**
-<p align="center"><img src="art/showcase/v082-the-glass-fields.png" alt="The gate of glass, the loading painting, the Glass Fields, the cathedral and Nhal" width="100%"></p>
-
-**A land for each boss.** The drawings that make them different are a first idea; the art department is improving them now.
-<p align="center"><img src="art/showcase/v081-the-new-lands.png" alt="The twelve demigods and Oruun, each in a land of its own" width="100%"></p>
+**A land for each boss, redrawn in v0.88.**
+<p align="center"><img src="art/showcase/v088-lands-1.png" alt="Mill Road, the Reed Marsh, the Ashlands, Huntsman's Mere, the Sunken Chapel, the Webwood, Stormcrow's Perch, the Rustfield" width="100%"></p>
+<p align="center"><img src="art/showcase/v088-lands-2.png" alt="The Thornwood, Echo Quarry, the Rootwood, Oruun's Shore, the gate of glass, the Glass Fields, the cathedral" width="100%"></p>
+<p align="center"><img src="art/showcase/v088-lands-night.png" alt="The lands by night and the two loading paintings" width="100%"></p>
 
 **Four quiet places.** No quest leads here and nothing marks them; you find them by walking.
 <p align="center"><img src="art/showcase/v069-quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court with nine lights, Orchard Spring after dark" width="100%"></p>
@@ -87,11 +86,11 @@
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
 | A full test of the new world; then one trick per monster and second looks at three tempers | Daily run |
-| **Batch 22:** the new lands and the Glass Fields improved by the art department, first as a review picture for the director. **Then batch 24:** the Glass Fields complete, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
+| **Batch 22**, the lands redrawn, is in the game (v0.88) and waits for the director's review. **Then batch 24:** the Glass Fields complete, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
 | The next land you enter | Development |
 | A check on a real phone | Director |
 
-**Tested:** every version with bots that play whole games and in a phone-sized browser. The new world passed the full test on 27 December (24 of 24 games won), v0.85 (a stronger Pinning shot for the Ranger), v0.86 (longer walks with one tap) and v0.87 (a small bonus for completed lands) the quick one and 24 games each. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** every version with bots that play whole games and in a phone-sized browser. The new world passed the full test on 27 December (24 of 24 games won), v0.85 (a stronger Pinning shot for the Ranger), v0.86 (longer walks with one tap), v0.87 (a small bonus for completed lands) and v0.88 (the lands redrawn) the quick one and 24 games each. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 

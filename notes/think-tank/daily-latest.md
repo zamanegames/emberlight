@@ -17,6 +17,11 @@
 - **Decided and built:** a land is completed when its demigod has fallen; +1 tile a walk at six lands, +1 more at twelve; badges in the Kit.
 - **Fact (24 games):** all won, 0.3 falls, 488 hours, 267 map taps a game. Quick check PASS. The full test that is due covers v0.85 to v0.87.
 
+## Added by the Game Master, 27 December, night: v0.88
+- **Decided and built:** ChatGPT's art for all sixteen views of the lands (batch 22). Looks only: map, rules and saves unchanged.
+- **Fact:** quick check PASS; 16 to 17 ms a frame on the test machine; not measured on a phone (O-11).
+- **Fact:** settles O-16 and most of O-18 (Maudie's cliff). Topic 002 waits for the director's review.
+
 ## Done since the last run
 - **Fact:** the first full test of the new world (v0.81 to v0.83), run on v0.83. Settles O-14.
 - **Fact:** v0.84 plays as v0.83. Only the test bot and the browser tests changed (agreed list, job 1).

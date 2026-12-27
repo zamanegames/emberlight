@@ -2,7 +2,11 @@
 
 The Game Master keeps this page up to date. The art department draws from it; Art Development (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Now: batch 22, the lands improved (topic 002)
+## Now: batch 22 is in the game (v0.88) and waits for the director's review
+
+Report, with what was left out: [`../art/batch-22-integration.md`](../art/batch-22-integration.md). Topic 002 stays open. Next for the art department: the board "ways back", below. What follows is the order as it was.
+
+### Batch 22, the lands improved (topic 002)
 
 What plays today is a basic idea. The director likes the direction, and **the art department improves it as it sees fit.** Starting points, the few things that must hold, and how it goes: [`../ideas/002-room-to-breathe/claude-polish.md`](../ideas/002-room-to-breathe/claude-polish.md).
 
