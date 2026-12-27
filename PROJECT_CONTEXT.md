@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a talent web, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.78 (27 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.79 (27 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -23,10 +23,10 @@ Use `TBD` where the team has not decided yet.
 ## Current priorities
 
 1. Batch 20, Emberfall as a living settlement (20A to 20E): the art department is producing it; what the game expects is in `docs/next-art-order.md`.
-2. A called brood-mate that really arrives.
+2. The agreed list: `notes/think-tank/daily-latest.md`.
 3. A check on a real phone, then polish.
 
-Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72), the last seals (v0.74), a protect and a choice (v0.75), loot moments (v0.76), pin a quest (v0.77), the world remembers (v0.78). See `notes/WEEKLY_REVIEWS.md`.
+Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus (v0.63), the causes of the class gap (v0.64), the larger map (v0.67), the four quiet places (v0.69), Oruun's own art and arena (v0.71, v0.73), Emberfall's houses (v0.72), the last seals (v0.74), a protect and a choice (v0.75), loot moments (v0.76), pin a quest (v0.77), the world remembers (v0.78), help really comes (v0.79). See `notes/WEEKLY_REVIEWS.md`.
 
 ## Constraints and conventions
 
@@ -35,8 +35,9 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus 
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Brief: [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (27 December 2026, v0.78)
+## Current state (27 December 2026, v0.79)
 
+- **v0.79:** a monster that calls for help really gets it (`game/src/foes.js`).
 - **v0.78:** the world remembers (ideas board topic 001, batch 21): boots outside the inn after the Old Orchard, and Hob's marsh sinks and shows an old boat (`game/src/echoes.js`).
 - **v0.77:** pin a quest; the line on the map leads to its next step (`game/src/pins.js`).
 - **v0.76:** keepsakes, two rare finds for each class (`game/src/classes.js`).
@@ -57,7 +58,7 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus 
 - **v0.60:** four boss moves (the fifth, lake children for Oruun, was replaced in v0.61) that turn the arena on you, each warned a turn before, and batch 14 (nine repainted arenas, eight changing features). See `art/batch-14-integration.md`.
 - **Since v0.49:** the Ranger's Pinning shot (v0.50) and the Dark Walnut and Antique Brass interface (v0.51, `art/batch-11-integration.md`), the painted Warrior woman and Ranger woman (v0.52 to v0.55, `art/batch-12-integration.md`), and the Mage's Spellburst with the walnut character, path and talent screens (v0.56).
 - **Before v0.49:** the title screen, the art list, and our own art for the surface, the Deep, villagers, monsters and weapons. Batch by batch: `art/README.md`.
-- **Not verified:** nothing since v0.43 has been checked on a real phone. The full test passed on v0.76.
+- **Not verified:** nothing since v0.43 has been checked on a real phone. The full test passed on v0.79.
 - **Blocked:** none.
 
 ## Canon and uncertainty

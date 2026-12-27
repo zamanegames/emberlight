@@ -2922,7 +2922,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.78.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.79.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3500,8 +3500,13 @@ const DRINK=6;
    A hurt brood monster (80% health or less since v0.56, 60% before: it almost always fell before help came; still above the runner's 30%) with another of its own kind within CALLR tiles spends its
    turn calling instead of striking, once a fight, never in your first fight. You see the other one get up and walk in across the tiles
    (a red count over its head); it is beside you after CALLT of the caller's turns. Kill the caller before then and the other one turns
-   back for its brood. If it got to you, it fights you the moment the caller falls, no rest between, and it charges. */
-const CALLR=7,CALLAT=.8,CALLT=2;
+   back for its brood. If it got to you, it fights you the moment the caller falls, no rest between, and it charges.
+   v0.79 (agreed list, job 1): help really comes. Before, 5.8 calls a game brought 0.2 helpers: the caller fell to the next blow and the
+   other one went home from two steps away. Now one that is near needs ONE turn, and one already beside you when the caller falls stays
+   and fights, but without its charge: being quick still pays. Measured: about 1.4 helpers in 5.3 calls, falls unchanged. */
+const CALLR=7,CALLAT=.8,CALLT=2,CALLNEAR=4,CALLSTAY=1; // CALLSTAY: this close to you when the caller falls, it does not turn back
+// v0.79: a helper within CALLNEAR tiles is there after ONE of the caller's turns, one further off after CALLT
+const callTurns=i=>{const c=S.c,m=S.mobs[i];return mdist(m.c,m.r,c.fx,c.fz)<=CALLNEAR?1:CALLT;};
 function helperFor(){const c=S.c,e=c&&EN[c.key];if(!e||c.mob<0||!e.mob||e.champ||e.qb||c.key==='nightmare'||S.kills<1)return -1;
   let best=-1,bd=1e9;S.mobs.forEach((m,i)=>{if(i===c.mob||!m.alive||m.L!==S.L||m.k!==c.key)return;const d=mdist(m.c,m.r,c.fx,c.fz);if(d<=CALLR&&d<bd){bd=d;best=i;}});return best;}
 const canCall=()=>{const c=S.c;return !!c&&c.called===undefined&&c.hp>c.maxHp*FLEE&&c.hp<=c.maxHp*CALLAT&&!c.fled&&!(c.rooted>0)&&helperFor()>=0;};
@@ -3519,19 +3524,20 @@ function callTurn(){ // from enemyAct after fleeTurn: true if its turn is spent 
     if(c.help===0&&m&&m.alive&&mdist(m.c,m.r,c.hx,c.hz)===1){c.helpIn=true;S.flags.helpin=(S.flags.helpin||0)+1;fx('mark','foe','arrives');fxT+=260;c.log.push('<span class="bad">The other '+EN[m.k].name+' is beside you.</span> It fights you the moment this one falls.');}
     else if(c.help===0){c.called=-1;c.log.push('The one it called cannot find a way to you.');}}
   if(!canCall())return false;
-  const i=helperFor();c.called=i;c.help=CALLT;S.flags.calls=(S.flags.calls||0)+1;
+  const i=helperFor();c.called=i;c.help=callTurns(i);S.flags.calls=(S.flags.calls||0)+1;
   fx('mark','foe','calls');fxT+=380;helpStep(false);
-  c.log.push('<span class="bad">It throws back its head and calls.</span> Another '+EN[S.mobs[i].k].name+' gets up and comes: finish this one in '+CALLT+' turns, or fight both.');
+  c.log.push('<span class="bad">It throws back its head and calls.</span> Another '+EN[S.mobs[i].k].name+' gets up '+(c.help===1?'close by: finish this one NOW, or fight both.':'and comes: finish this one in '+c.help+' turns, or fight both.'));
   endTurn();return true;}
-const callChip=()=>{const c=S.c;return c&&c.called>=0?(c.helpIn?['Its brood-mate is here','b']:['Help in '+c.help+': finish it','b']):null;};
+const callChip=()=>{const c=S.c;return c&&c.called>=0?(c.helpIn||S.mobs[c.called]&&mdist(S.mobs[c.called].c,S.mobs[c.called].r,c.hx,c.hz)<=CALLSTAY?['Its brood-mate is here','b']:['Help in '+c.help+': finish it','b']):null;};
 function helpWin(c,lines){ // the caller falls: the one it called turns back, or, if it got to you, fights you now
   if(!(c.called>=0))return;const m=S.mobs[c.called];if(!m||!m.alive)return;
   if(c.helpIn){S.flags.helpFight=c.called;lines.push('<span class="bad">Its brood-mate is on you before it hits the ground.</span>');}
+  else if(mdist(m.c,m.r,c.hx,c.hz)<=CALLSTAY){S.flags.helpFight=c.called;S.flags.helpSoon=1;S.flags.helpin=(S.flags.helpin||0)+1;S.flags.helpnear=(S.flags.helpnear||0)+1;lines.push('<span class="bad">The one it called is already beside you.</span> You were quick, though: it has no run-up.');}
   else{m.c=m.hc;m.r=m.hr;S.flags.turned=(S.flags.turned||0)+1;lines.push('<span class="gold">The one it called sees it fall</span>, and turns back for its brood.');}}
 function helpFight(){ // after the spoils: the second one charges
-  const i=S.flags.helpFight;if(i===undefined)return false;delete S.flags.helpFight;const m=S.mobs[i];
+  const i=S.flags.helpFight;if(i===undefined)return false;delete S.flags.helpFight;const m=S.mobs[i],soon=S.flags.helpSoon;delete S.flags.helpSoon;
   if(!m||!m.alive||m.L!==S.L||S.c||mdist(m.c,m.r,S.px,S.pz)>2)return false;
-  S.prev=[S.px,S.pz];startFight(m.k,-1,i,'foe');S.c.called=-1;S.c.log.push('<span class="bad">The one it called is on you.</span> No time to catch your breath.');return true;}
+  S.prev=[S.px,S.pz];startFight(m.k,-1,i,soon?'':'foe');S.c.called=-1;S.c.log.push('<span class="bad">The one it called is on you.</span> '+(soon?'You had time to turn and face it.':'No time to catch your breath.'));return true;}
 
 /* ---------- v0.36 (weekly review 3, plan item 1, behaviour 3): it stands in front of a hurt friend ----------
    When a brood monster drops to 40% health or less and another of its own kind stands within SHIELDR tiles of you (or the one it called
@@ -4739,7 +4745,7 @@ function buildWorld(){
     if(!m||!o||!o.alive||o.L!==S.L){if(callEl)callEl.style.display='none';return;}
     m.visible=true;if(!callEl){callEl=document.createElement('span');callEl.className='callb';$('fxl').appendChild(callEl);}
     const v=m.userData.base.clone();v.y+=m.userData.size*1.1;v.project(cam);const vw=$('view').clientWidth,vh=$('view').clientHeight;
-    callEl.textContent=c.helpIn?'!':'! '+c.help;callEl.className='callb'+(c.helpIn?' in':'');callEl.style.display='';callEl.style.left=Math.max(20,Math.min(vw-20,(v.x+1)/2*vw))+'px';callEl.style.top=Math.max(86,(1-v.y)/2*vh)+'px';
+    callEl.textContent=c.helpIn?'!':'! '+c.help;callEl.className='callb'+(c.helpIn?' in':'');callEl.style.display='';{const fl=PX.on?PX.spot(m.userData.base):null,x=fl?fl[0]*vw:(v.x+1)/2*vw,y=fl?fl[1]*vh-50*vw/390:(1-v.y)/2*vh;callEl.style.left=Math.max(20,Math.min(vw-20,x))+'px';callEl.style.top=Math.max(fl?34:86,y)+'px';} // v0.79: in the flat view the count goes over its head, not on it
     if(!still&&!c.helpIn&&Math.random()<.35){const P=(c.helpPath||[]);if(P.length){const [x,z]=P[Math.floor(Math.random()*P.length)],p=at(S.L,x,z);emit(new THREE.Vector3(x+.5,p.y+.08,z+.5),{n:1,colors:['#ff6a5a','#c8382c'],up:.15,speed:.05,life:.8,size:.09});}}}
   function placeBark(){if(!bark)return;const m=vCards[bark.i];if(!m||!m.visible||S.screen!=='map'){bark.el.style.display='none';return;}const v=m.userData.base.clone();v.y+=m.userData.size*1.05;v.project(cam);const vw=$('view').clientWidth,vh=$('view').clientHeight;
     let x=(v.x+1)/2*vw,y=(1-v.y)/2*vh;{const h=hero.userData.base.clone();h.y+=hero.userData.size*.5;h.project(cam);const hx=(h.x+1)/2*vw,hy=(1-h.y)/2*vh,bh=bark.el.offsetHeight||50; // never cover the hero: step the bubble sideways
@@ -6112,7 +6118,7 @@ function buildWorld(){
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
       if(surf)findCovers(L,t,dt,hu);else{FD.clear();ghostHero=true;}
-      for(let i=0;i<L.length;i++){const e=L[i];if(e[1]===9)heroDraw(t,dt,hu);else if(FD.size&&(e[1]!==8||e[3])&&FD.has(itemKey(e)))i=drawFaint(L,i,t);else{const o=e[1]===1&&fight&&F&&e[2]!==F&&near(e[2],F);if(o)g.globalAlpha=.28;drawItem(e,t);if(o)g.globalAlpha=1;}}
+      for(let i=0;i<L.length;i++){const e=L[i];if(e[1]===9)heroDraw(t,dt,hu);else if(FD.size&&(e[1]!==8||e[3])&&FD.has(itemKey(e)))i=drawFaint(L,i,t);else{const o=e[1]===1&&fight&&F&&e[2]!==F&&near(e[2],F)&&!(S.c&&S.c.called>=0&&mobs[S.c.called]===e[2]);if(o)g.globalAlpha=.28;drawItem(e,t);if(o)g.globalAlpha=1;}}
       if(fight&&F&&S.L==='A_oruun'&&S.c&&S.c.omen&&ov.visible&&ovGeo.attributes.position){ // he is tall: the danger behind him shows faintly through him
         if(!fb||fb.width!==BW||fb.height!==BH)[fb,fbg]=mk(BW,BH);inBuffer(fbg,0,0,()=>drawMarks());const f=fpos(),h=foeTall();g.save();g.beginPath();g.rect(f[0]-camX-h*.45,f[1]-camY-h,h*.9,h-30);g.clip();g.globalAlpha=.5;g.drawImage(fb,0,0);g.restore();}
       if(fight&&S.L==='A_oruun'){if(F)drawWake(dt);drawBolts(dt);}
@@ -6208,7 +6214,7 @@ function buildWorld(){
       cam.projectionMatrix.set(ax,0,0,-2*camX/BW-1, 0,ay,-ay,1+2*camY/BH-ay*.1-ay*yRef, 0,0,0,0, 0,0,0,1);
     }
     function glow(x,cx,cy,r,col,a){if(a<=0||r<=0)return;const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(cx-r,cy-r,r*2,r*2);}
-    return {draw,ev,can,get houses(){return on&&!!P19;},set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
+    return {draw,ev,can,spot:v=>[(v.x*TS-camX)/BW,(v.z*TS-camY)/BH],/* where a figure's feet are in the picture, 0 to 1 */get houses(){return on&&!!P19;},set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
   })();
   function frame(ms){
     requestAnimationFrame(frame);

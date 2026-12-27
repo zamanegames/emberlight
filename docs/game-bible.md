@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.78 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.79 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -629,7 +629,7 @@ One line per quest (icon, name, next step); tap to open the giver's words and ev
 ## The lamp-miners' side room (v0.36)
 A secret in the deep's long east corridor ([25,15]): A loose stone. You take the Epic piece made for your class: warrior Lamp-miner's harness, ranger Lamp-miner's sling-bag, mage Lamp-miner's candle.
 ## Calls its brood (v0.35)
-A brood monster (not a champion, a story boss or a Nightmare, never in your first fight) at 80% health or less, still above 30%, with another of its own kind within 7 tiles, spends its turn calling, once a fight ("it calls its brood!", a call sound, chip "Help in N: finish it"). The other one walks in across the tiles with a red count over its head and is beside you after 2 of the caller's turns ("its brood-mate is here!"). Kill the caller first and the other turns back for home; if it got to you, it fights you as soon as the caller falls, charging.
+A brood monster (not a champion, a story boss or a Nightmare, never in your first fight) at 80% health or less, still above 30%, with another of its own kind within 7 tiles, spends its turn calling, once a fight ("it calls its brood!", a call sound, chip "Help in N: finish it"). The other one walks in across the tiles with a red count over its head and is beside you after 2 of the caller's turns, or after one if it stood within 4 tiles ("its brood-mate is here!"). Kill the caller first and the other turns back for home, unless it is already beside you: then it fights you next, without its charge (v0.79); if it got to you, it fights you as soon as the caller falls, charging.
 ## Class pills (v0.35)
 Every weapon, skill and piece of gear in the Kit and at the smith names the class it suits: melee Warrior, ranged Ranger, magic Mage; bridge gear names its bridge (Rogue, Battlemage, Sentinel); the Huntsman's set is the Ranger's; gear for no one style says Any class. A star marks your own.
 ## Smarter monsters (v0.34)

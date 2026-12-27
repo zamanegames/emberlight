@@ -100,8 +100,13 @@ const DRINK=6;
    A hurt brood monster (80% health or less since v0.56, 60% before: it almost always fell before help came; still above the runner's 30%) with another of its own kind within CALLR tiles spends its
    turn calling instead of striking, once a fight, never in your first fight. You see the other one get up and walk in across the tiles
    (a red count over its head); it is beside you after CALLT of the caller's turns. Kill the caller before then and the other one turns
-   back for its brood. If it got to you, it fights you the moment the caller falls, no rest between, and it charges. */
-const CALLR=7,CALLAT=.8,CALLT=2;
+   back for its brood. If it got to you, it fights you the moment the caller falls, no rest between, and it charges.
+   v0.79 (agreed list, job 1): help really comes. Before, 5.8 calls a game brought 0.2 helpers: the caller fell to the next blow and the
+   other one went home from two steps away. Now one that is near needs ONE turn, and one already beside you when the caller falls stays
+   and fights, but without its charge: being quick still pays. Measured: about 1.4 helpers in 5.3 calls, falls unchanged. */
+const CALLR=7,CALLAT=.8,CALLT=2,CALLNEAR=4,CALLSTAY=1; // CALLSTAY: this close to you when the caller falls, it does not turn back
+// v0.79: a helper within CALLNEAR tiles is there after ONE of the caller's turns, one further off after CALLT
+const callTurns=i=>{const c=S.c,m=S.mobs[i];return mdist(m.c,m.r,c.fx,c.fz)<=CALLNEAR?1:CALLT;};
 function helperFor(){const c=S.c,e=c&&EN[c.key];if(!e||c.mob<0||!e.mob||e.champ||e.qb||c.key==='nightmare'||S.kills<1)return -1;
   let best=-1,bd=1e9;S.mobs.forEach((m,i)=>{if(i===c.mob||!m.alive||m.L!==S.L||m.k!==c.key)return;const d=mdist(m.c,m.r,c.fx,c.fz);if(d<=CALLR&&d<bd){bd=d;best=i;}});return best;}
 const canCall=()=>{const c=S.c;return !!c&&c.called===undefined&&c.hp>c.maxHp*FLEE&&c.hp<=c.maxHp*CALLAT&&!c.fled&&!(c.rooted>0)&&helperFor()>=0;};
@@ -119,19 +124,20 @@ function callTurn(){ // from enemyAct after fleeTurn: true if its turn is spent 
     if(c.help===0&&m&&m.alive&&mdist(m.c,m.r,c.hx,c.hz)===1){c.helpIn=true;S.flags.helpin=(S.flags.helpin||0)+1;fx('mark','foe','arrives');fxT+=260;c.log.push('<span class="bad">The other '+EN[m.k].name+' is beside you.</span> It fights you the moment this one falls.');}
     else if(c.help===0){c.called=-1;c.log.push('The one it called cannot find a way to you.');}}
   if(!canCall())return false;
-  const i=helperFor();c.called=i;c.help=CALLT;S.flags.calls=(S.flags.calls||0)+1;
+  const i=helperFor();c.called=i;c.help=callTurns(i);S.flags.calls=(S.flags.calls||0)+1;
   fx('mark','foe','calls');fxT+=380;helpStep(false);
-  c.log.push('<span class="bad">It throws back its head and calls.</span> Another '+EN[S.mobs[i].k].name+' gets up and comes: finish this one in '+CALLT+' turns, or fight both.');
+  c.log.push('<span class="bad">It throws back its head and calls.</span> Another '+EN[S.mobs[i].k].name+' gets up '+(c.help===1?'close by: finish this one NOW, or fight both.':'and comes: finish this one in '+c.help+' turns, or fight both.'));
   endTurn();return true;}
-const callChip=()=>{const c=S.c;return c&&c.called>=0?(c.helpIn?['Its brood-mate is here','b']:['Help in '+c.help+': finish it','b']):null;};
+const callChip=()=>{const c=S.c;return c&&c.called>=0?(c.helpIn||S.mobs[c.called]&&mdist(S.mobs[c.called].c,S.mobs[c.called].r,c.hx,c.hz)<=CALLSTAY?['Its brood-mate is here','b']:['Help in '+c.help+': finish it','b']):null;};
 function helpWin(c,lines){ // the caller falls: the one it called turns back, or, if it got to you, fights you now
   if(!(c.called>=0))return;const m=S.mobs[c.called];if(!m||!m.alive)return;
   if(c.helpIn){S.flags.helpFight=c.called;lines.push('<span class="bad">Its brood-mate is on you before it hits the ground.</span>');}
+  else if(mdist(m.c,m.r,c.hx,c.hz)<=CALLSTAY){S.flags.helpFight=c.called;S.flags.helpSoon=1;S.flags.helpin=(S.flags.helpin||0)+1;S.flags.helpnear=(S.flags.helpnear||0)+1;lines.push('<span class="bad">The one it called is already beside you.</span> You were quick, though: it has no run-up.');}
   else{m.c=m.hc;m.r=m.hr;S.flags.turned=(S.flags.turned||0)+1;lines.push('<span class="gold">The one it called sees it fall</span>, and turns back for its brood.');}}
 function helpFight(){ // after the spoils: the second one charges
-  const i=S.flags.helpFight;if(i===undefined)return false;delete S.flags.helpFight;const m=S.mobs[i];
+  const i=S.flags.helpFight;if(i===undefined)return false;delete S.flags.helpFight;const m=S.mobs[i],soon=S.flags.helpSoon;delete S.flags.helpSoon;
   if(!m||!m.alive||m.L!==S.L||S.c||mdist(m.c,m.r,S.px,S.pz)>2)return false;
-  S.prev=[S.px,S.pz];startFight(m.k,-1,i,'foe');S.c.called=-1;S.c.log.push('<span class="bad">The one it called is on you.</span> No time to catch your breath.');return true;}
+  S.prev=[S.px,S.pz];startFight(m.k,-1,i,soon?'':'foe');S.c.called=-1;S.c.log.push('<span class="bad">The one it called is on you.</span> '+(soon?'You had time to turn and face it.':'No time to catch your breath.'));return true;}
 
 /* ---------- v0.36 (weekly review 3, plan item 1, behaviour 3): it stands in front of a hurt friend ----------
    When a brood monster drops to 40% health or less and another of its own kind stands within SHIELDR tiles of you (or the one it called

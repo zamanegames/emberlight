@@ -458,7 +458,7 @@ function buildWorld(){
     if(!m||!o||!o.alive||o.L!==S.L){if(callEl)callEl.style.display='none';return;}
     m.visible=true;if(!callEl){callEl=document.createElement('span');callEl.className='callb';$('fxl').appendChild(callEl);}
     const v=m.userData.base.clone();v.y+=m.userData.size*1.1;v.project(cam);const vw=$('view').clientWidth,vh=$('view').clientHeight;
-    callEl.textContent=c.helpIn?'!':'! '+c.help;callEl.className='callb'+(c.helpIn?' in':'');callEl.style.display='';callEl.style.left=Math.max(20,Math.min(vw-20,(v.x+1)/2*vw))+'px';callEl.style.top=Math.max(86,(1-v.y)/2*vh)+'px';
+    callEl.textContent=c.helpIn?'!':'! '+c.help;callEl.className='callb'+(c.helpIn?' in':'');callEl.style.display='';{const fl=PX.on?PX.spot(m.userData.base):null,x=fl?fl[0]*vw:(v.x+1)/2*vw,y=fl?fl[1]*vh-50*vw/390:(1-v.y)/2*vh;callEl.style.left=Math.max(20,Math.min(vw-20,x))+'px';callEl.style.top=Math.max(fl?34:86,y)+'px';} // v0.79: in the flat view the count goes over its head, not on it
     if(!still&&!c.helpIn&&Math.random()<.35){const P=(c.helpPath||[]);if(P.length){const [x,z]=P[Math.floor(Math.random()*P.length)],p=at(S.L,x,z);emit(new THREE.Vector3(x+.5,p.y+.08,z+.5),{n:1,colors:['#ff6a5a','#c8382c'],up:.15,speed:.05,life:.8,size:.09});}}}
   function placeBark(){if(!bark)return;const m=vCards[bark.i];if(!m||!m.visible||S.screen!=='map'){bark.el.style.display='none';return;}const v=m.userData.base.clone();v.y+=m.userData.size*1.05;v.project(cam);const vw=$('view').clientWidth,vh=$('view').clientHeight;
     let x=(v.x+1)/2*vw,y=(1-v.y)/2*vh;{const h=hero.userData.base.clone();h.y+=hero.userData.size*.5;h.project(cam);const hx=(h.x+1)/2*vw,hy=(1-h.y)/2*vh,bh=bark.el.offsetHeight||50; // never cover the hero: step the bubble sideways

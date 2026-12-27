@@ -286,3 +286,9 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **Progress / outcome:** all 18 pictures in the game; both ways in the orchard and the marsh played by rule; quick check passes. Report: `art/batch-21-integration.md`.
 - **Questions / blockers:** a real phone check.
 - **Next:** batch 20 when it arrives; the weekly review on Monday, then the first weekly round.
+
+## 2026-12-27, night (3)
+
+- **Focus / task:** agreed list, job 1: v0.79, help really comes.
+- **Progress / outcome:** measured first (0.2 helpers a game), four variants compared, one kept (1.3). Full test passes.
+- **Next:** the test bot finds secrets and uses the bell ropes; batch 20 when it arrives.

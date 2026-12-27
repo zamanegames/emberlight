@@ -781,7 +781,7 @@
       L.push([H.y,9]);
       L.sort((a,b)=>a[0]-b[0]);
       if(surf)findCovers(L,t,dt,hu);else{FD.clear();ghostHero=true;}
-      for(let i=0;i<L.length;i++){const e=L[i];if(e[1]===9)heroDraw(t,dt,hu);else if(FD.size&&(e[1]!==8||e[3])&&FD.has(itemKey(e)))i=drawFaint(L,i,t);else{const o=e[1]===1&&fight&&F&&e[2]!==F&&near(e[2],F);if(o)g.globalAlpha=.28;drawItem(e,t);if(o)g.globalAlpha=1;}}
+      for(let i=0;i<L.length;i++){const e=L[i];if(e[1]===9)heroDraw(t,dt,hu);else if(FD.size&&(e[1]!==8||e[3])&&FD.has(itemKey(e)))i=drawFaint(L,i,t);else{const o=e[1]===1&&fight&&F&&e[2]!==F&&near(e[2],F)&&!(S.c&&S.c.called>=0&&mobs[S.c.called]===e[2]);if(o)g.globalAlpha=.28;drawItem(e,t);if(o)g.globalAlpha=1;}}
       if(fight&&F&&S.L==='A_oruun'&&S.c&&S.c.omen&&ov.visible&&ovGeo.attributes.position){ // he is tall: the danger behind him shows faintly through him
         if(!fb||fb.width!==BW||fb.height!==BH)[fb,fbg]=mk(BW,BH);inBuffer(fbg,0,0,()=>drawMarks());const f=fpos(),h=foeTall();g.save();g.beginPath();g.rect(f[0]-camX-h*.45,f[1]-camY-h,h*.9,h-30);g.clip();g.globalAlpha=.5;g.drawImage(fb,0,0);g.restore();}
       if(fight&&S.L==='A_oruun'){if(F)drawWake(dt);drawBolts(dt);}
@@ -877,5 +877,5 @@
       cam.projectionMatrix.set(ax,0,0,-2*camX/BW-1, 0,ay,-ay,1+2*camY/BH-ay*.1-ay*yRef, 0,0,0,0, 0,0,0,1);
     }
     function glow(x,cx,cy,r,col,a){if(a<=0||r<=0)return;const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(cx-r,cy-r,r*2,r*2);}
-    return {draw,ev,can,get houses(){return on&&!!P19;},set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
+    return {draw,ev,can,spot:v=>[(v.x*TS-camX)/BW,(v.z*TS-camY)/BH],/* where a figure's feet are in the picture, 0 to 1 */get houses(){return on&&!!P19;},set(v){v=v&&ready;if(v===on)return;on=v;cv.style.display=v?'block':'none';camOk=false;lastHX=null;if(!v)cam.updateProjectionMatrix();},get on(){return on;},get ready(){return ready;}};
   })();
