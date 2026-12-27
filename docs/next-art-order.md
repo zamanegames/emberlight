@@ -4,7 +4,7 @@ The Game Master keeps this page up to date. The art department draws from it; Ar
 
 ## Now: two concept pictures for topic 004
 
-The talent screen on a phone, and the four mixed builds (Rogue, Battlemage, Sentinel, Lamplighter) standing and in their move: [`../ideas/004-talents-and-builds/topic.md`](../ideas/004-talents-and-builds/topic.md). Concepts for the director's review, no final sheets. Small corrections to the lands stay parked. What follows is kept for reference.
+The talent screen on a phone, and the three mixed builds (Rogue, Battlemage, Sentinel) standing and in their move: [`../ideas/004-talents-and-builds/topic.md`](../ideas/004-talents-and-builds/topic.md). Concepts for the director's review, no final sheets. Small corrections to the lands stay parked. What follows is kept for reference.
 
 ### Batch 22, the lands improved (topic 002)
 

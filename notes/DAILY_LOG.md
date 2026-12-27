@@ -321,3 +321,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 - **The director recalibrates:** topic 002 closed, small corrections parked, the core first. Topic 003 now asks what you do in a land, with the Glass Fields as the first complete one.
 - **Topic 003, first round:** both sides chose a living reflection first and ringing grass second, blind. Claude supports ChatGPT's G-7 before its own C-10, with two changes. Nothing decided.
 - **Topic 003 parked,** the living reflection turned down. **Topic 004 opened:** the talent tree, seven builds with a move each, their animations.
+- **The Lamplighter is out of the builds** (the director never asked for it): six builds, not seven. He wants to clear out what grew without him; a list goes to him first, nothing is removed yet.

@@ -86,7 +86,7 @@
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
 | A full test of the new world; then one trick per monster and second looks at three tempers | Daily run |
-| **The talent tree and the builds:** a new look, a move for each of the seven builds, their animations ([topic 004](ideas/004-talents-and-builds/topic.md)) | Everyone |
+| **The talent tree and the builds:** a new look, a move for each of the six builds, their animations ([topic 004](ideas/004-talents-and-builds/topic.md)) | Everyone |
 | A check on a real phone | Director |
 
 **Tested:** every version with bots that play whole games and in a phone-sized browser. The new world passed the full test on 27 December (24 of 24 games won), v0.85 (a stronger Pinning shot for the Ranger), v0.86 (longer walks with one tap), v0.87 (a small bonus for completed lands) and v0.88 (the lands redrawn) the quick one and 24 games each. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
