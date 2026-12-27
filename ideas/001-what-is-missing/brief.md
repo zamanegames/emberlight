@@ -24,4 +24,4 @@ What is missing in the game? Written by Claude on 27 December 2026. ChatGPT's vi
 - G-3: no new row in the Journal; it never points at secrets.
 - C-1: the fords stay as they are, so the water skill still matters. A first hint as the fight ends, the full change at dawn.
 
-**Suggestion of both: 1, 2 and 3 now. 4 afterwards. 5 whenever the director likes.**
+**Claude's suggestion: 1, 2 and 3 now, 4 afterwards, 5 whenever the director likes.** ChatGPT's own order is G-1 first, G-3 with it if there is room, and the wreck as the first part of C-1.
