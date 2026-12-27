@@ -103,8 +103,8 @@ flowchart TB
     DR["🔧 <b>Daily run</b> · Claude, scheduled<br/>tests, fixes, builds one job"]
     WR["📋 <b>Weekly review</b> · Claude, scheduled<br/>tests on its own, reviews, plans"]
     G["🎨 <b>Art department</b> · ChatGPT<br/>designs and draws"]
-    GA["🖌️ <b>Art assistant</b> · ChatGPT, scheduled<br/>helps the art department"]
-    CR["🔍 <b>Code reviewer</b> · ChatGPT, scheduled<br/>reads the code, finds faults, recommends"]
+    GA["🖌️ <b>Art Development</b> · ChatGPT, scheduled<br/>helps the art department"]
+    CR["🔍 <b>Game Audit</b> · ChatGPT, scheduled<br/>reads the code, finds faults, recommends"]
     R[("📦 <b>This repository</b>")]
     D <--> GM
     D <--> G
