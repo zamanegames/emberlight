@@ -2922,7 +2922,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.79.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.80.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -6062,7 +6062,7 @@ function buildWorld(){
       if(den&&!(dkey&&can(dkey)))return;
       if(S.L!==lastLayer){lastLayer=S.L;camOk=false;denY=null;denW=0;lastHX=null;ps=[];projs=[];arcs=[];rings=[];strips=[];charge=0;tapFx=null;FD.clear();wxSnap=true;godDie=0;godHurt=0;godPh=S.c&&S.c.phase||1;od=null;wake19=-1;roared=false;}
       const fr_=den&&fight&&F?frameDen(vw,vh,F,hu):null;
-      const nw=fr_?fr_.nw:den?Math.max(480,Math.ceil(352*vw/vh)):384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
+      const nw=fr_?fr_.nw:den?Math.max(480,Math.ceil(352*vw/vh)):zoomed&&!fight&&S.screen==='map'?576:384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){if(nw!==BW&&!den)camOk=false;H.bw=nw; /* v0.80: the magnifying glass shows 18 tiles across instead of 12; close up again in a fight */BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
       // where things are
       const tx_=hu.base.x*TS,ty_=(hu.base.z+.1)*TS;if(lastHX===null||Math.hypot(tx_-H.x,ty_-H.y)>200){H.x=tx_;H.y=ty_;}

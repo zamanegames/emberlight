@@ -426,3 +426,5 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 - Tried and measured on 24 games each: shorter turns alone gave 0.3 to 0.8 helpers, staying within 2 tiles 2.0 to 2.4 (Ranger falls up), within 1 tile 1.4. The caller usually dies to the very next blow, so only the staying makes the difference.
 - world.js placeCall uses the new `PX.spot(v)` (where feet are in the flat picture, 0 to 1). Use it for any mark over a figure in the flat view: projecting with the 3D camera puts marks on the body. px.js no longer fades the called one near the foe.
 - smoke.py has a v0.79 step (near and stays, far and turns back).
+## v0.80: the magnifying glass
+- px.js draw(): the picture is 576 px wide instead of 384 while `zoomed` and no fight. `__PXH.bw` is the width in use; menus.py checks it, not only the variable (that is how the dead button went unnoticed). Anything drawn on the map must use BW and BH, never 384.

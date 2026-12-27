@@ -21,3 +21,4 @@ One line each. A point keeps its number for ever. Settled points move to the low
 | No. | What | How |
 |---|---|---|
 | O-5 | A monster that called for help got it 0.2 times a game (this list first said about once: that was wrong) | v0.79: 1.3 times a game |
+| - | The magnifying glass did nothing in the flat view | v0.80 |

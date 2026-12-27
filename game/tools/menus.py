@@ -14,7 +14,7 @@ WALK=[ # what to tap, what must be true afterwards
 (".mtabs [data-v='kit:bag']","mtab('kit')==='bag'"),(".mtabs [data-v='kit:you']","!!document.querySelector('.bcard')"),(".mtabs [data-v='kit:wpn']","mtab('kit')==='wpn'"),
 ("#mnav [data-a=talents]","S.screen==='talents'"),("#mnav [data-a=quests]","S.screen==='quests'"),(".mtabs [data-v=stir]","!!document.getElementById('stirp')"),(".mtabs [data-v=beasts]","S.jsec==='beasts'"),(".mtabs [data-v=champs]","S.jsec==='champs'"),(".mtabs [data-v=shards]","S.jsec==='shards'"),(".mtabs button >> nth=0","S.jsec===''"),
 ("#mnav [data-a=seals]","S.screen==='seals'&&document.querySelectorAll('.mseals>div').length===12"),("#mnav [data-a=gifts]","S.screen==='gifts'"),("#mnav [data-a=back]","S.screen==='map'"),
-("#hud [data-a=zoom]","zoomed===true"),("#hud [data-a=zoom]","zoomed===false"),("#snd","$('snd').classList.contains('muted')"),("#snd","!$('snd').classList.contains('muted')"),
+("#hud [data-a=zoom]","zoomed===true"),("!0","new Promise(r=>setTimeout(()=>r(window.__PXH.bw===576),700))"),("#hud [data-a=zoom]","zoomed===false"),("!0","new Promise(r=>setTimeout(()=>r(window.__PXH.bw===384),700))"),("#snd","$('snd').classList.contains('muted')"),("#snd","!$('snd').classList.contains('muted')"),
 ("#hud [data-a=quests]","S.screen==='quests'"),("#mnav [data-a=back]","S.screen==='map'"),("!enter(0);render()","S.screen==='village'"),
 (".mq[data-a=buy]","S.potions===window.t0.p+1&&S.gold===window.t0.g-12"),("#mnav [data-a=smith]","S.screen==='smith'"),(".mtabs [data-v='shop:gear']","mtab('shop')==='gear'"),(".mr:not(.own) .mrow >> nth=0","!!S.mo"),(".mr.open [data-a=forge]","S.items.length===window.t0.n+1"),
 (".mtabs [data-v='shop:forge']","mtab('shop')==='forge'"),("#mnav [data-a=still]","S.screen==='still'"),(".mr:not(.off) .mrow >> nth=0","!!S.mo"),(".mr.open [data-a=brewmake]","S.brews.grit===1"),
@@ -31,7 +31,7 @@ async def walk(pg):
             if sel[0]=='!':await pg.evaluate("busy=false;"+sel[1:])
             else:await pg.locator(sel).first.tap(timeout=4000)
             await pg.wait_for_timeout(180)
-            if not await pg.evaluate("!!("+ok+")"):BAD.append(f'{sel}: expected {ok}, on '+await pg.evaluate("S.screen"))
+            if not await pg.evaluate("Promise.resolve("+ok+").then(x=>!!x)"):BAD.append(f'{sel}: expected {ok}, on '+await pg.evaluate("S.screen"))
         except Exception as e:BAD.append(f'{sel}: '+str(e).split('\n')[0][:120])
     print('walk:',len(WALK),'steps')
 async def main():

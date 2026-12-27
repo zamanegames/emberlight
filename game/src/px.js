@@ -725,7 +725,7 @@
       if(den&&!(dkey&&can(dkey)))return;
       if(S.L!==lastLayer){lastLayer=S.L;camOk=false;denY=null;denW=0;lastHX=null;ps=[];projs=[];arcs=[];rings=[];strips=[];charge=0;tapFx=null;FD.clear();wxSnap=true;godDie=0;godHurt=0;godPh=S.c&&S.c.phase||1;od=null;wake19=-1;roared=false;}
       const fr_=den&&fight&&F?frameDen(vw,vh,F,hu):null;
-      const nw=fr_?fr_.nw:den?Math.max(480,Math.ceil(352*vw/vh)):384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
+      const nw=fr_?fr_.nw:den?Math.max(480,Math.ceil(352*vw/vh)):zoomed&&!fight&&S.screen==='map'?576:384,nh=Math.round(nw*vh/vw);if(nh!==BH||nw!==BW){if(nw!==BW&&!den)camOk=false;H.bw=nw; /* v0.80: the magnifying glass shows 18 tiles across instead of 12; close up again in a fight */BW=nw;BH=nh;[lo,g]=mk(BW,BH);[lmc,lg]=mk(BW,BH);}
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
       // where things are
       const tx_=hu.base.x*TS,ty_=(hu.base.z+.1)*TS;if(lastHX===null||Math.hypot(tx_-H.x,ty_-H.y)>200){H.x=tx_;H.y=ty_;}

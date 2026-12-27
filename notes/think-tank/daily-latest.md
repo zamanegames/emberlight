@@ -1,17 +1,19 @@
 # Daily note
 
-**27 December 2026, 03:30 · game v0.79** · written by the Game Master, before the morning run · commit: the one that carries this note
+**27 December 2026, 03:50 · game v0.80** · written by the Game Master, before the morning run · commit: the one that carries this note
 
 ## Done since the last run (26 December, v0.76)
 
 - v0.77: pin a quest; the line on the map leads to its next step.
 - v0.78: the world remembers (batch 21). Pictures: `art/showcase/v078-the-world-remembers.png`.
 - v0.79: a monster that calls for help really gets it. Picture: `art/showcase/v079-help-comes.png`.
+- v0.80: the magnifying glass works again; it shows 18 tiles across instead of 12.
 
 ## Tests
 
 - **Fact:** v0.79 passed the full test. 24 of 24 mixed games won, 0.8 falls a game; alone on 24 games each: Warrior 0.5, Ranger 1.9, Mage 0.3. Oruun leaves the test hero 49% health and needs 15 tries for 10 wins. A village that never builds wins 3 of 12.
 - **Fact:** help reaches the hero 1.3 times a game (Warrior 0.7, Ranger 1.0, Mage 1.9), before 0.2.
+- **Fact:** v0.80 passed the quick test; only the picture changed.
 
 ## Faults
 
@@ -37,6 +39,10 @@ No confirmed fault in the game. One in the test bot: O-2.
 2. A monster uses one trick in a fight.
 3. Second look at three monster tempers: Hulking, Frenzied, Shelled.
 4. Something worth spending gold on once gear is bought.
+
+## Open on the ideas board
+
+Topic 002, room to breathe: ChatGPT's first answer.
 
 ## Waiting for the director
 
