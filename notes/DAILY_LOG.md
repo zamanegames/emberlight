@@ -283,6 +283,6 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 ## 2026-12-27, night (2)
 
 - **Focus / task:** batch 21 (ChatGPT) handed over by the director: v0.78, the world remembers. The weekly round set up.
-- **Progress / outcome:** all 17 pictures in the game; both ways in the orchard and the marsh played by rule; quick check passes. Report: `art/batch-21-integration.md`.
+- **Progress / outcome:** all 18 pictures in the game; both ways in the orchard and the marsh played by rule; quick check passes. Report: `art/batch-21-integration.md`.
 - **Questions / blockers:** a real phone check.
 - **Next:** batch 20 when it arrives; the weekly review on Monday, then the first weekly round.

@@ -4,7 +4,7 @@ Art by ChatGPT, integration by Claude. Order: [`../docs/archive/batch-21-order.m
 
 ![The boots outside the inn, the apple tree, the marsh as Hob falls, and the morning after](showcase/v078-the-world-remembers.png)
 
-**All 17 pictures are in the game.** The sheet matched its checksum, and every picture sat where the list said.
+**All 18 pictures are in the game.** The sheet matched its checksum, and every picture sat where the list said.
 
 | What | Where (column, row) | When |
 |---|---|---|
