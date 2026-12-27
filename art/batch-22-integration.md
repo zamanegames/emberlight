@@ -16,7 +16,7 @@ Zoomed out, 18 tiles across: [`v088-lands-zoomed-out.png`](showcase/v088-lands-z
 | Banks | The earth of river, lake and marsh banks takes the shade of the land beside it; water, foam and the drained marsh are untouched |
 | Trees | Both trees of each land, in place of tinted autumn trees |
 | Small things | All thirteen families and the accessory props, at the places the old stand-ins had |
-| Large features | All twelve families,  places set by hand (`F2` in `lands-art.js`) |
+| Large features | All twelve families, 32 places set by hand (`F2` in `lands-art.js`) |
 | Landmarks | Two: the moth lighthouse above the Mill Road, and the root arch over the southern stair of the Rootwood |
 | Glass | Gate, four crystals, cathedral front, pillars, the five windows behind Nhal, both paintings |
 | Air | All sixteen effects: at most six on screen, three on a slow phone, none in fights, still with reduced motion. Rings and stars only on water. The light sweeps the five windows one after the other |
