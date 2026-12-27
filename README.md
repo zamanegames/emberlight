@@ -86,8 +86,8 @@
 |---|---|
 | **Batch 20, Emberfall, a living settlement:** roofs and character for each house, night light, things that belong to each home, the watermill, everyday life ([what the game expects](docs/next-art-order.md)) | Art department, in production |
 | A full test of the new world; then one trick per monster and second looks at three tempers | Daily run |
-| **Batch 22**, the lands redrawn, is in the game (v0.88) and waits for the director's review. **Then batch 24:** the Glass Fields complete, then a way in and a loading painting for every other land ([order](docs/next-art-order.md)) | Art department |
-| The next land you enter | Development |
+| **What you do in a land:** the Glass Fields become the first complete one, with a rule and a quest of their own ([topic 003](ideas/003-lands-you-enter/topic.md)) | Everyone |
+| Then builds that play differently, and a reason to play again; the other lands after that | Development |
 | A check on a real phone | Director |
 
 **Tested:** every version with bots that play whole games and in a phone-sized browser. The new world passed the full test on 27 December (24 of 24 games won), v0.85 (a stronger Pinning shot for the Ranger), v0.86 (longer walks with one tap), v0.87 (a small bonus for completed lands) and v0.88 (the lands redrawn) the quick one and 24 games each. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.

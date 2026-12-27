@@ -22,6 +22,12 @@ accepted.
 For each answer, include the date, the answer or decision, and its impact.
 Link to related work where useful.
 
+### 2026-12-27: the core of the game before small looks
+
+- **Answer / decision:** The director closes topic 002 and turns the team to the core: mechanics, things to do, then looks.
+- **Rationale:** The world is large and beautiful, but there is too little to do in it; too much time went into details.
+- **Impact / follow-up:** The Glass Fields become the first complete land (topic 003). Small improvements to the lands and the shortcuts are kept for later.
+
 ### 2026-12-27: lands you enter, instead of one larger map
 
 - **Answer / decision:** The director wants elements of adventure games where you enter something and a completely new map loads. This replaces the thought of one 128 x 128 map.

@@ -20,7 +20,7 @@
 ## Added by the Game Master, 27 December, night: v0.88
 - **Decided and built:** ChatGPT's art for all sixteen views of the lands (batch 22). Looks only: map, rules and saves unchanged.
 - **Fact:** quick check PASS; 16 to 17 ms a frame on the test machine; not measured on a phone (O-11).
-- **Fact:** settles O-16 and most of O-18 (Maudie's cliff). Topic 002 waits for the director's review.
+- **Fact:** settles O-16 and most of O-18 (Maudie's cliff). Topic 002 is closed (the director, 27 December).
 
 ## Done since the last run
 - **Fact:** the first full test of the new world (v0.81 to v0.83), run on v0.83. Settles O-14.
@@ -52,4 +52,4 @@
 3. Something worth spending gold on once gear is bought.
 
 ## Waiting for the director
-Question 26 (the longer game: ways back are being explored in topic 002, nothing decided) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 002.
+Question 26 (the longer game: ways back are kept for later) · Q19 the Mage · Q24 the watermill · Q25 the last seals · topic 003, what you do in a land.

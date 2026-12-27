@@ -2,9 +2,9 @@
 
 The Game Master keeps this page up to date. The art department draws from it; Art Development (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Now: batch 22 is in the game (v0.88) and waits for the director's review
+## Now: nothing to draw
 
-Report, with what was left out: [`../art/batch-22-integration.md`](../art/batch-22-integration.md). Topic 002 stays open. The eleven unused landmarks are kept for future entrances (decided by the director). Five improvements are proposed and wait for him: nothing is drawn before his word. What follows is the order as it was.
+Batch 22 is in the game (v0.88, [`../art/batch-22-integration.md`](../art/batch-22-integration.md)) and topic 002 is closed. The team now works on **what you do in a land** ([topic 003](../ideas/003-lands-you-enter/topic.md)). Art is ordered when the director has picked an idea there, and only what it needs. No small corrections to the lands in the meantime; they are kept in [`later.md`](../ideas/002-room-to-breathe/later.md). What follows is kept for reference.
 
 ### Batch 22, the lands improved (topic 002)
 
@@ -16,7 +16,7 @@ Then **one prototype board, "ways back"**: shortcuts that open after a land's bo
 
 **Batch 23, the world awakens** (movement when a boss is near), needs no pictures and is built when the director asks for it.
 
-## Later: batch 24, lands you enter (starts when topic 002 is closed)
+## Later: batch 24, lands you enter (waits until the Glass Fields are complete to play)
 
 The director, 27 December 2026: you enter something, and a completely new map loads. The first land plays since v0.82 with stand-ins drawn in code: [`v082-the-glass-fields.png`](../art/showcase/v082-the-glass-fields.png). 24A follows the look approved in topic 002. What topic 002 has already delivered is not drawn again. Pieces of batch 22 that fit may be used again: say so in the JSON instead of drawing them twice.
 
