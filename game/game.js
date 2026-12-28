@@ -2541,7 +2541,7 @@ function win(){
   if(e.champ){const mk=MATOF(e.champ);S.mats[mk]=(S.mats[mk]||0)+3;lines.push('<span class="gold">A crowned champion is gone for good.</span> <span class="calm">You take 3 pieces of '+MAT[mk].name.toLowerCase()+'</span> ('+S.mats[mk]+' carried).<br>');if(e.loot&&!ownItem(e.loot)){gainItem(e.loot);const I=ITEM[e.loot],r=rarOf(e.loot);card(I.icon,rarTag(r)+'Trophy · '+GSLOT[slotFor(e.loot)].name,I.name,I.desc,worn(e.loot)?'You put it on.':'In your Kit.','r-'+r);}} // v0.24: a champion's trophy is an Epic card
   if(e.mob&&!e.champ){const mk=MATOF(c.key);if(mk){const n=c.key==='nightmare'?1:(Math.random()<.35?2:1)+(c.tr==='grizzled'||c.tr==='hulking'?1:0);S.mats[mk]=(S.mats[mk]||0)+n;chips.push([MAT[mk].icon,MAT[mk].name+' ×'+n,S.mats[mk]+' carried']);if(!S.flags.mathint){S.flags.mathint=true;lines.push('<span class="calm">Every monster leaves something.</span> Wenna in Emberfall brews it into flasks, nets and potions.');}}}
   if(e.mob){const dk=Object.keys(ITEM).find(k=>ITEM[k].drop===c.key&&!ownItem(k));if(dk&&Math.random()<(c.tr==='grizzled'?.6:c.tr?.35:.25))lines.push(gainItem(dk));}
-  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);thWin(c,card);
+  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);thWin(c,chips);
   chips.unshift(['i_coin','+'+gold+' gold',S.gold+gold+' in your purse'],['i_xp','+'+xpG+' experience','']);
   if(!e.mob)haul(20,40,chips);else if(e.champ)haul(10,16,chips);else if(c.key!=='nightmare'){const m0=S.mobs[c.mob];haul(hasMark('corve')?1:0,rnd(1,3)+(m0&&m0.nest?3:0),chips);} /* v0.31: the Huntsman's stone */ // v0.20: beating things pays the village
   if(c.tr==='grizzled')lines.push('<span class="calm">Emberfall will be telling this one for a week: the old '+EN[c.key].name+' is gone.</span>');
@@ -2885,7 +2885,7 @@ function act(a,v){
   else if(a==='talents'){S.screen='talents';}
   else if(a==='learn'){if(!learn(v))return;sfx('learn');}
   else if(a==='tsel'){S.tsel=v;}
-  else if(a==='pchoose'||a==='plend'||a==='pbounty'||a==='pworn'||a==='thtake'||a==='thgive'||a==='unpgo'||a==='unpall'){if(!personAct(a,v))return;} // v0.27 (v0.30: Hild pays bounties)
+  else if(a==='plend'||a==='pbounty'||a==='pworn'||a==='thtake'||a==='thgive'||a==='unpgo'||a==='unpall'){if(!personAct(a,v))return;} // v0.27 (v0.30: Hild pays bounties)
   else if(a==='vsel'){if(S.screen!=='village')return;S.vsel=S.vsel===v?'-':v;}
   else if(a==='jsec'){if(S.screen!=='quests')return;S.jsec=S.jsec===v?'':v;sfx('ui');} // v0.37: open one Journal line
   else if(a==='smith'){S.screen='smith';}
@@ -2996,23 +2996,23 @@ function buildCard(){
 
 /* v0.16: the living valley talks. Emberfall reacts to what you last did, and posts a bounty on a monster that has grown out there.
    S.flags.deed {k,name,day} is set by win, defeat and lightBeacon; S.flags.bounty {i,k,tr,gold,by} is a live mob with a temper. */
-const DEEDTXT={
- seal:[n=>`Pell has put a ${n} shaped out of bread in her window. "So the others know we saw it fall," she says.`,n=>`The children are playing at ${n} in the square. Nobody wants to be the one who loses.`,n=>`Old Bram raises his cup to you across the square. "${n}. I would not have believed it."`],
- champ:[n=>`Old Teodor has nailed a notch into the notice board for ${n}. "Crowned ones do not come back," he says. "That one is done."`,n=>`The smith wants to see what was left of ${n}. "Bring me a piece next time. I'll make something of it."`],
- grizzled:[n=>`They are still talking about the old ${n} you brought down. It gets bigger with every telling.`],
- ring:[()=>`Greta is washing on the marsh road again, with her mother's ring on. She sings while she does it, badly, and very loud, so the reeds know she is there.`,()=>`Greta tells anyone at the well that ${S.name||'somebody'} went into the reeds for her ring and came out with it, "and all their fingers".`], // v0.30
- bounty:[n=>`Hild has crossed ${n} out of Aske's book with a coal from the fire. The children want to see the page.`,n=>`Old Teodor says ${n} was his, really, and he was only letting ${S.name||'you'} have it. Nobody argues. It is Teodor.`], // v0.30
- fell:[n=>`Wenna checks your eyes without asking. "${n} put you down. Look at how it fought, love, then go back."`,n=>`Hild says she carried you in herself. "${n} is still out there. So are you. That is the important part."`],
- light:[n=>`You can see the Emberlight at ${n} from the square tonight. People keep stopping to look.`],
- build:[n=>`The new ${n.charAt(0).toLowerCase()+n.slice(1)} went up overnight. "${S.name||'You'} hauled the timber; we only had to stand it up," says the smith.`,n=>`Children keep climbing the new ${n.charAt(0).toLowerCase()+n.slice(1)}. Nobody has the heart to stop them. "Ask ${S.name||'the one who brought the salvage'}," they say.`],
- home:[n=>`${n} are back in Emberfall. Their youngest keeps asking if ${S.name||'the one with the lantern'} is real.`,n=>`${n} came home with a cart of pots and one goat. The goat has already been in the granary.`,n=>`Smoke from ${n.replace(/^The /,'the ')}'s chimney this morning. People stop to look at it, the way they look at the Emberlights.`],
- tam:[()=>`Tam has told the whole square how he held the Thornwood for three days with a hatchet. By tonight it will be four days and two hatchets.`,()=>`The woodcutter has started back into the Thornwood, with Tam carrying the lantern. "Not too far," says Tam, very loudly.`], // v0.29
- watch:[n=>`${n} speared a Nightmare at the fences last night and has not stopped talking about it. "Tell ${S.name||'our hero'} it was a clean one."`,n=>`"It came right up to the stakes," says ${n}. "Then it didn't." ${n} has told it nine times today.`,n=>`There is a new notch on ${n}'s spear. The children count it every morning.`],
- mark:[k=>`The ${MARK[k].name.replace(/^The /,'').toLowerCase()} stands in the square now. ${markLore(k)}`,k=>`People keep stopping by the ${MARK[k].name.replace(/^The /,'').toLowerCase()}. ${markLore(k)}`],
- snuff:[n=>`Nobody can see the Emberlight at ${n} from the square tonight. People keep looking anyway. "${S.name||'Someone'} will light it again," says Pell.`,n=>`Ysolde heard about ${n}. "A light nobody watches is a light the dark can reach," she says, and looks at the Lamp hall.`],
- post:[n=>`One of Ysolde's lamplighters walked out to ${n} at dusk with a pole and a bag of coal. "Tell ${S.name||'them'} it will not go out on my watch."`,n=>`The lamplighter at ${n} sent a boy back with a message: "Quiet out here. Too quiet. Send bread."`],
- guardfell:[n=>`Nobody walks ${n}'s stretch of fence tonight. ${n}'s lantern hangs on its hook in the square, lit, and nobody will put it out.`,n=>`They buried ${n} under the big oak with the spear. "Tell ${S.name||'our hero'} we held," Wenna says. "Tell them ${n} held."`],
- recruit:[n=>`${n} has taken up the spear. It is too long for them, and they will not hear a word about it.`,n=>`${n} walks the fence for the first time tonight, very straight, very slowly. "${S.name||'Our hero'} can sleep," ${n} says, to nobody.`],
+const DEEDTXT={ // v0.96: shorter and harder (the director: "cooler phrases")
+ seal:[n=>`Old Bram lifts his cup at you across the square. "${n}. Dead. By one of ours."`,n=>`"${n} bled like anything else," says the smith. The square drinks to that.`,n=>`Nobody says the name ${n} in a whisper any more.`],
+ champ:[n=>`Old Teodor cuts a notch in the board for ${n}. "Crowned ones do not come back. That one is done."`,n=>`The smith wants the bones of ${n}. "Something that hard should not go to waste."`],
+ grizzled:[n=>`The old ${n} is finished. Men who ran from it now say they chased it.`],
+ ring:[()=>`Greta wears her mother's ring again. She washes on the marsh road alone, and dares the marsh to try.`],
+ bounty:[n=>`Hild strikes ${n} out of the book. "Next."`,n=>`Old Teodor swears ${n} was his. Nobody even looks up.`],
+ fell:[n=>`"${n} put you down," says Wenna, tying the last knot. "Now you know how it fights."`,n=>`Hild carried you in. "${n} is still out there. So are you."`],
+ light:[n=>`The Emberlight at ${n} burns. The dark there has somewhere else to be.`],
+ build:[n=>`The new ${n.charAt(0).toLowerCase()+n.slice(1)} stands. Emberfall looks less like prey.`],
+ home:[n=>`${n} came back to Emberfall. They brought tools, and no questions.`,n=>`${n} are home. One more window lit, one more door with a bar on it.`],
+ tam:[()=>`Three days alone in the Thornwood with a hatchet. Nobody calls Tam a boy now.`],
+ watch:[n=>`${n} put a Nightmare on the stakes last night and finished the shift.`,n=>`"It came up to the stakes," says ${n}. "It did not go back."`],
+ mark:[k=>`The ${MARK[k].name.replace(/^The /,'').toLowerCase()} stands in the square now. ${markLore(k)}`],
+ snuff:[n=>`The Emberlight at ${n} is out. Something is standing where the light was.`],
+ post:[n=>`A lamplighter walks out to ${n} with a pole and a knife. "It stays lit."`],
+ guardfell:[n=>`${n} fell on the fence line, facing out. The lantern stays lit.`,n=>`They buried ${n} with the spear. "We held," says Wenna.`],
+ recruit:[n=>`${n} has taken up the spear. No speech. Just the spear.`]
 };
 function deed(k,name){if(S.flags)S.flags.deed={k,name,day:dayNum()};}
 function bountyMob(){const b=S.flags.bounty;if(!b||b.done)return null;const m=S.mobs[b.i];return m&&m.alive&&m.k===b.k&&m.tr===b.tr?m:null;}
@@ -3052,8 +3052,8 @@ function talkHtml(){
   postBounty();const out=[],d=S.flags.deed;
   if(d&&DEEDTXT[d.k]&&dayNum()-d.day<=2){const L=DEEDTXT[d.k];out.push('<p class="say">'+L[(d.day+d.name.length)%L.length](d.name)+'</p>');}
   else if(onWatch().length&&dayNum()%3===1){const g=onWatch()[dayNum()%onWatch().length];out.push('<p class="say">'+g.nm+', '+GUARDW[g.nm]+', walks the fields with the lantern tonight'+(g.kills?' ('+g.kills+' Nightmare'+(g.kills>1?'s':'')+' so far)':'')+'. '+(S.name?'"Sleep, '+S.name+'. We have the fences."':'"Sleep. We have the fences."')+'</p>');}
-  else if(dayNum()%2===0&&Object.keys(S.folk||{}).length){const fk=Object.keys(S.folk),id=fk[dayNum()%fk.length];out.push('<p class="say">'+PEOPLE[id].name+': '+herName(PEOPLE[id].after[S.folk[id]])+'</p>');} // v0.27: the square remembers what you told them
-  else{const mood=[['Pell is trying a new loaf. It has raisins in it, which people have opinions about.','Old Bram is sharpening something he will never use again.'],['Somebody tied bells to the well rope so nobody sleeps by it.','Master Orrin is counting the lamps again.'],['People talk quietly, as if the lake could hear.','Wenna has moved her bed into the stillroom.']][band()];out.push('<p class="say">'+mood[dayNum()%2]+'</p>');}
+  else if(dayNum()%2===0){const fk=['bram','hild','pell','orrin'],id=fk[(dayNum()>>1)%4];out.push('<p class="say">'+PEOPLE[id].name+': '+herName(PEOPLE[id].say[dayNum()%4?1:0])+'</p>');}
+  else{const mood=[['Old Bram is sharpening every blade in the village. Nobody asked him to.','The gate is open. Everyone keeps one eye on it.'],['Nobody sleeps near the well any more.','Master Orrin counts the lamps. Then he counts them again.'],['People talk low, as if the lake could hear. It can.','Wenna has barred the stillroom door from the inside.']][band()];out.push('<p class="say">'+mood[dayNum()%2]+'</p>');}
   const b=S.flags.bounty,m=bountyMob();
   if(b&&b.done)out.push(`<button class="bounty" data-a="hildpay" data-v=""><img alt="" src="${portrait('p_hild')}"><div><small>Bounty · paid by Hild</small><b>${b.name||'The bounty'} is down</b><span>Hild has your money: <span class="gold">+${b.gold} gold</span> and more. <u>Tap to walk to her.</u></span></div></button>`); // v0.30
   if(m){const e=EN[m.k],far=mdist(m.c,m.r,NODES[0].c,NODES[0].r);out.push(`<button class="bounty" data-a="bounty" data-v=""><img alt="" src="${portrait(e.spr)}"><div><small>Bounty · ${b.by}</small><b>${mobName(m)}</b><span>${m.tr==='grizzled'?'Grown old and grizzled':TEMPER[m.tr].name} out by ${regionName('s',m.c,m.r)}, ${far} tiles ${dirFrom(m.c,m.r)||'away'}. Bring it down: <span class="gold">+${b.gold} gold</span>. <u>Tap to head out.</u></span></div></button>`);}
@@ -3061,7 +3061,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.95.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.96.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3222,7 +3222,7 @@ const r=rarOf(k);
   const E=S.end==='fallen'?['Emberfall sleeps','The dream came over the fences in the night. Nobody screamed; they were already asleep. Every lamp in Emberfall is still lit, and everyone in the village is dreaming the same dream, and it is his.']:S.end==='collapse'
    ?['Oruun wakes','He opened his eye and found you, and you were not enough. The valley is simply what he happens to be looking at now. Emberfall is gone before he finishes his first breath.']
    :['You take Dream','Oruun folds back into the lake and does not get up. '+how+' His gift is yours now: <span class="gold">Dream</span>. Put a foe to sleep and act twice.'];
-  const fe=S.end==='win'?Object.keys(PEOPLE).filter(k=>(S.folk||{})[k]).map(k=>'<p>'+PEOPLE[k].end[S.folk[k]]+'</p>').join('')+(SCARFEND[plGet().scarf]?'<p>'+SCARFEND[plGet().scarf]+'</p>':''):'';
+  const fe=S.end==='win'?(SCARFEND[plGet().scarf]?'<p>'+SCARFEND[plGet().scarf]+'</p>':''):'';
   const qd=Object.values(S.quests||{}).filter(q=>q.st===9).length;
   return `<div class="panel"><h2>${E[0]}</h2><p>${E[1]}</p>${fe}</div>
   <div class="panel"><h3>Your run</h3><p class="num">Level ${S.lvl}. Day ${dayNum()}, turn ${S.turn}. Stir ${S.stir}/100. ${sealsDone()} of 12 seals. ${S.wins} fights won, ${S.kills||0} of them monsters. ${qd} of ${Object.keys(QUESTS).length} quests done. ${fragsFound()} of 6 dream shards. ${Object.keys(S.loot||{}).length} of ${CHESTS.length} chests. ${Object.keys(S.lit||{}).length} of ${BEACONS.length} Emberlights. Emberfall's stores: ${S.prov||0} Provisions, ${S.salv||0} Salvage.</p><p class="stir">Skills: ${list(S.powers.map(p=>POW[p].name))}. Weapons: ${list((S.weapons||[]).map(w=>WPN[w].name))}. Gear found: ${(S.items||[]).length} of ${Object.keys(ITEM).length}.</p>
@@ -3641,52 +3641,32 @@ function gearWin(c,e,m,lines,card){
   const t=c.tr&&SLOT55.find(k=>ITEM[k].temper===c.tr&&!ownItem(k));if(t&&Math.random()<.35)give(t);}
 
 /* ---------- v0.27 (weekly review 2, plan items 1 and 9; answers 34, 44): the people of Emberfall, on the map.
-   Tap one and you walk up to them. Each uses the hero's name, asks ONE thing, and remembers what you said (S.folk[id]): it changes what
-   they say afterwards, the talk of the square and the ending. They also keep the two weapons you did not start with: the first is lent
+   Tap one and you walk up to them. Each says a short line that follows the valley. v0.96 (the director, 28 Dec, answer 140): no question and no
+   reward any more; not everybody needs a job. They also keep the two weapons you did not start with: the first is lent
    after LENDKILLS monsters, the second after the first seal. '#' is the hero's name. No pill, no building, no resource. */
 const LENDKILLS=3,SLINGSAY='Hild takes it off the nail by the door. "Aske\'s. Arrows skip off stone, #. A stone does not."';
 const PEOPLE={
  bram:{name:'Old Bram',spr:'p_bram',at:[6,44],wpn:'axe',lend:'Ask for his spare axe',
   lendSay:'Old Bram takes it down off two nails. "Let the weight do it, #. You are only there to aim."',
-  ask:'"One question, #, and I will not ask it twice. Twelve of them out there, and their father under the lake. Who are you doing it for?"',
-  opts:[{k:'them',label:'"For Emberfall."',sub:'+12 Salvage for the village',run(){haul(0,12);return 'He nods, walks home, and starts taking down his own fence. "Then they will want the timber more than I do."';}},
-   {k:'self',label:'"For me."',sub:'+25 gold',run(){S.gold+=25;return 'He laughs until he has to sit. Then he counts out the money he had put by for a headstone. "Honest. Buy something with an edge."';}}],
-  after:{them:'"I have a very small garden now. You can see right into it. I do not mind."',self:'"Still doing it for yourself? Good. The ones who go for other people never come home."'},
-  seal:{them:'"They ask me what you are like, #. I say you answered the question."',self:'"One of them down, and you did not even do it for us. Imagine if we were paying."'},
-  fell:'"You went down. So did every tree I ever cut, #, and half of them grew back."',
-  rise:'"I hear it at night now. Like a saw, a long way off, in wet wood."',late:'"I told them it would be you. I did not, but I tell them I did."',
-  end:{them:'Old Bram never put his fence back up. He says he likes the company.',self:'Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer.'}},
+  say:['"Twelve of them. One of you. I have seen worse odds, #. Not often."','"Keep the edge clean and something solid at your back."'],
+  seal:'"So they bleed. Good. Go and bleed the next one."',fell:'"You got up again. That is the only part that counts."',
+  rise:'"Sharpen everything, #. Tonight it comes to us."',late:'"Finish them, #. Then go and finish their father."'},
  hild:{name:'Hild',spr:'p_hild',at:[-3,43],wpn:'bow',lend:'Ask for the hunting bow',
   lendSay:'Hild has already strung it. "It pulls left, #. So did he."',
-  ask:'"Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?"',
-  opts:[{k:'lit',label:'"Keep it lit. I need to find the door too."',sub:'The Stir falls by 4. Her lamp burns every night',run(){addStir(-4,null,'folk');return 'She does not say anything. She trims the wick, and then trims it again, and it did not need it the first time.';}},
-   {k:'dark',label:'"Let it rest, Hild."',sub:'+2 potions',run(){S.potions+=2;return 'She takes the lamp down and the bag behind it: what he had packed for the trip after that one. "Somebody should use it."';}}],
-  after:{lit:'"I saw you from a long way off. That is what it is for."',dark:'"I slept. I had forgotten that you can just do that."'},
-  seal:{lit:'"You came back by the light, # . I watched you do it."',dark:'"I do not listen for the door any more. I still heard you."'},
-  fell:'"I carried you in. You talk in your sleep, #. Nothing useful."',
-  rise:'"The moths have gone quiet. I do not like a thing that eats light and is not hungry."',late:'"He would have walked with you. Slowly. He looked at everything."',
-  end:{lit:'Hild still lights the lamp on the east road. People use it to find the door.',dark:'There is a bare hook on the east road where a lamp hung. Hild sleeps until noon.'}},
+  say:['"Tracks on the east road. Too many legs. Stay sharp, #."','"Shoot first, #. Apologise to nobody."'],
+  seal:'"I heard it die from here. Clean work."',fell:'"I dragged you back in. Next time, move your feet."',
+  rise:'"Nothing sings out there tonight. Something is hunting."',late:'"Save one arrow for the lake, #."'},
  pell:{name:'Pell the baker',spr:'p_pell',at:[5,42],wpn:'wand',lend:'Ask for the oven rod',
   lendSay:'Pell pulls it out of the oven by the wrong end, swears, and hands you the right one. "It lights first time, #. It lights when you do not want it to, as well."',
-  ask:'"One sack of flour the moths have not been in. I can bake it for the square, or I can bake it for your road. I cannot do both, #, so do not be polite."',
-  opts:[{k:'square',label:'"Bake it for the square."',sub:'+12 Provisions for the village',run(){haul(12,0);return 'It is gone in the time it takes to say so. A child you have never met gives you the crust, because somebody told her to.';}},
-   {k:'road',label:'"Bake it for the road."',sub:'Full health, and +1 potion',run(){S.hp=S.maxHp;S.potions++;return 'You eat half of it standing up. There is a bottle of Wenna\'s baked into the other half. "So it does not roll," says Pell.';}}],
-  after:{square:'"They have named the loaf after you. It is mostly air, but it stands up very straight."',road:'"You have got some colour in you now. Do not let anyone see the crumbs."'},
-  seal:{square:'"I made the demigod out of bread, so the little ones could eat it. They started with the head."',road:'"See? Bread. They all think it is the sword arm."'},
-  fell:'"Sit. Eat. You can be ashamed afterwards, #, it keeps."',
-  rise:'"I have stopped making anything with a face on it. It kept turning round in the oven."',late:'"I am saving the good flour. You know what for. Do not say it out loud."',
-  end:{square:'Pell bakes one loaf a year with your name on it. It is mostly air, and it stands up very straight.',road:'Pell tells people it was the bread. Nobody can prove that it was not.'}},
+  say:['"Eat first. Nobody kills a god on an empty stomach."','"The bread is hot and the road is not. Take some, #."'],
+  seal:'"A big one down? Then tonight we eat like it."',fell:'"You look like something I burned. Sit."',
+  rise:'"I bake with a knife on the table now."',late:'"Come back alive, #, and you never pay for bread again."'},
  /* v0.37 (answer 70, plan item 11): Master Orrin, on the map at his kiln west of the reeds. He lends nothing (Pell keeps the oven rod);
     he gives the Mage's story quest himself and talks a Mage through its steps. Everyone can walk up to him and answer his one question. */
  orrin:{name:'Master Orrin',spr:'p_orrin',at:[1,17],wpn:null,kiln:[1,16],
-  ask:'"The marsh drowned my kiln, #, but I kept one coal alive, in a jar. It will fire one more load of bricks for Emberfall in the little side oven, or it will go with you. Which?"',
-  opts:[{k:'kiln',label:'"Fire the bricks, Master."',sub:'+10 Salvage for the village',run(){haul(0,10);return 'He feeds it with his bare hand, which you have told him a hundred times not to do. By night there are bricks cooling in rows, and every one has his thumbprint in it.';}},
-   {k:'coal',label:'"I will carry it."',sub:'+20 gold',run(){S.gold+=20;return 'He tips the coal into your palm. It does not burn you, and he nods as if that settles something. "Sell the jar. It is a good jar."';}}],
-  after:{kiln:'"Bricks, #. Rows of them. Emberfall will still be standing when the rest of us are not."',coal:'"Is it still warm? Do not show me. I will want it back."'},
-  seal:{kiln:'"I fired a brick with your name in it. It came out a little crooked. So did you."',coal:'"I feel it when you come home, #. Like a stove somebody left on."'},
-  fell:'"You came back cold. Sit by the kiln. Nobody argues with a kiln, #."',
-  rise:'"The fire leans toward the lake now. Thirty years, and it never leaned."',late:'"Nearly done. I have kept the last firing for you, #."',
-  end:{kiln:'Master Orrin\'s kiln never goes out again. Every brick in the new Emberfall has his thumbprint in it.',coal:'Somewhere in your pack is a coal that never goes out. Master Orrin asks after it every winter.'}}
+  say:['"Fire does not care who you are, #. That is why I trust it."','"Power is easy. Stopping is the hard part."'],
+  seal:'"I felt it go out. One less thing burning in the dark."',fell:'"You burned too fast. Learn to smoulder."',
+  rise:'"The flames lean toward the lake. He is turning over."',late:'"When he wakes, give him everything, #. Keep nothing."'}
 };
 const herName=t=>t.replace(/\s?#\s?([.,:!?])/g,(S.name?' '+S.name:' friend')+'$1').replace(/#/g,S.name||'friend').replace(/^"\s/,'"');
 const personAt=(L,c,r)=>L==='s'?Object.keys(PEOPLE).find(k=>PEOPLE[k].at[0]===c&&PEOPLE[k].at[1]===r)||'':'';
@@ -3697,7 +3677,7 @@ const stylesOwned=()=>['melee','ranged','magic'].filter(s=>S.wield&&S.wield[s]);
 const lendWpn=id=>id==='hild'&&S.cls==='ranger'?'sling':PEOPLE[id].wpn,slingLend=id=>!!lendWpn(id)&&lendWpn(id)!==PEOPLE[id].wpn; // v0.37: Orrin lends nothing (wpn null)
 const canLend=id=>{const k=lendWpn(id),w=WPN[k];if(!S.wield||!w)return false;if(slingLend(id))return !S.weapons.includes(k)&&S.kills>=1;if(S.wield[w.style])return false;const n=stylesOwned().length;return n<2?S.kills>=LENDKILLS:sealsDone()>=1;};
 const lenders=()=>Object.keys(PEOPLE).filter(id=>!lendWpn(id)?false:slingLend(id)?!S.weapons.includes('sling'):!S.wield[WPN[PEOPLE[id].wpn].style]);
-const folkNews=id=>id==='tobit'?tobNews():!(S.folk&&S.folk[id])||canLend(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
+const folkNews=id=>id==='tobit'?tobNews():canLend(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
 function lendHint(){const all=lenders().filter(canLend);if(all.some(slingLend)&&!S.flags.lendsl){S.flags.lendsl=1;return '<span class="gold">First blood. Hild in Emberfall has a sling for you:</span> arrows skip off stone, and a stone does not. Walk up to her.';} /* v0.36 (answer 68) */const l=all.filter(id=>!slingLend(id));if(!l.length)return '';const key='lend'+stylesOwned().length;if(S.flags[key])return '';S.flags[key]=1;
   return '<span class="gold">'+(S.flags.lend2?'A seal is broken. ':'Three down, and Emberfall saw it. ')+l.map(id=>PEOPLE[id].name).join(' or ')+' will lend you a weapon:</span> walk up to them in Emberfall.';}
 // v0.39 (interface): the build card's style tiles say where the next weapon comes from (who lends it, and how close you are).
@@ -3707,24 +3687,23 @@ function styleNote(st){const k=S.wield&&S.wield[st];
     return '<i class="bsn">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
   return '';}
 function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.unpask=0;S.screen='person';sfx('talk_'+id);}
-function personLine(id){const P=PEOPLE[id],m=(S.folk||{})[id],d=S.flags.deed;
+function personLine(id){const P=PEOPLE[id],d=S.flags.deed;
   {const cl=chainLine(id);if(cl)return cl;} // v0.28: your class quest comes first
   if(d&&d.k==='fell'&&dayNum()-d.day<=1)return P.fell;
   if(stepOf()>=3)return P.rise;
   if(sealsDone()>=8)return P.late;
-  return (sealsDone()>=1&&dayNum()%2?P.seal:P.after)[m];}
+  return sealsDone()>=1&&dayNum()%2?P.seal:P.say[dayNum()%P.say.length];}
 function personAct(a,v){const id=S.person,P=PEOPLE[id];if(S.screen!=='person'||!P)return false;if(id==='tobit')return tobAct(a,v);
-  if(a==='pchoose'){const o=P.opts[+v];if(!o||(S.folk||{})[id])return false;(S.folk=S.folk||{})[id]=o.k;S.ptalk='<p>'+herName(o.run())+'</p><p class="gold">'+o.sub+'.</p>';sfx('goal');return true;}
   if(a==='pbounty'&&id==='hild'){const t=payBounty();if(!t)return false;S.ptalk=t;return true;} // v0.30
   if(a==='plend'){if(!canLend(id))return false;const sl=slingLend(id);S.ptalk=gainWeapon(lendWpn(id),herName(sl?SLINGSAY:P.lendSay));if(sl)S.wield.ranged='sling';sfx('chest');return true;}
   return false;}
-V.person=()=>{if(S.person==='tobit')return tobitView();const id=S.person,P=PEOPLE[id],m=(S.folk||{})[id],lend=canLend(id),own=!S.ptalk&&m?personLine(id):'',qk={bram:'bram',hild:'hild',orrin:'orrin'}[id],Q=QUESTS[qk],q=Q&&Q.cls===S.cls&&S.quests[qk];
-  const body=S.ptalk?S.ptalk+(m?'':'<p class="pline" style="clear:both">'+herName(P.ask)+'</p>'):'<p class="pline">'+herName(m?own:P.ask)+'</p>';
+V.person=()=>{if(S.person==='tobit')return tobitView();const id=S.person,P=PEOPLE[id],lend=canLend(id),qk={bram:'bram',hild:'hild',orrin:'orrin'}[id],Q=QUESTS[qk],q=Q&&Q.cls===S.cls&&S.quests[qk];
+  const body=S.ptalk||'<p class="pline">'+herName(personLine(id))+'</p>';
   const w=WPN[lendWpn(id)],later=w&&!slingLend(id)&&!S.wield[w.style]&&!lend?`<p class="dim sm"><img class="ic" alt="" style="width:24px;height:24px;vertical-align:middle" src="${url(w.icon)}"> ${w.name}: ${stylesOwned().length<2?'lent once you have beaten '+LENDKILLS+' monsters ('+Math.min(LENDKILLS,S.kills)+' of '+LENDKILLS+')':'lent once you have broken a seal'}.</p>`:'';
   return `<div class="person"><img class="pface" alt="" src="${portrait(P.spr)}"><h2>${P.name}</h2></div><div class="panel psay">${body}${q&&q.st===1?`<p class="calm sm">${Q.name}: ${q.n} of ${Q.need}.</p>`:q&&(q.st===2||q.st===3)?`<p class="calm sm">${Q.name}, step ${q.st} of 3: ${CHAIN[qk].steps[q.st-1]}${q.st===2?' ('+CHAIN[qk].find.where+')':''}.</p>`:''}${later}</div>
   ${id==='hild'?bountyPanel():''}
   <div class="stack">${id==='hild'&&S.flags.bounty&&S.flags.bounty.done?btn('pbounty','','Collect the bounty','She counts it out of the chimney tin','go',false,'i_coin'):''}${lend?btn('plend','',slingLend(id)?"Ask for the fowler's sling":P.lend,w.name+': '+STYLE[w.style].name.toLowerCase()+', reach '+RANGE[w.style][1]+'. Yours to keep.','go',false,w.icon):''}
-  ${!m?P.opts.map((o,i)=>btn('pchoose',i,o.label,o.sub,i?'k':'w')).join(''):''}${btn('map','',m||lend?'Walk on':'Not now','',m&&!lend?'go':'')}</div>`;};
+  ${btn('map','','Walk on','',lend?'':'go')}</div>`;};
 
 /* ---------- v0.28 (weekly review 2, plan items 2 and 11; answer 16): each class quest grows to three steps, ending in a small boss.
    Step 1 is the old "kill three" (it still pays the class weapon). Step 2: walk to a place and find out something about who you were before
@@ -3824,19 +3803,11 @@ function searchSpot(i){const q=findQ();if(!q||q.st!==1)return;(q.s=q.s||[]).push
    within 3 tiles, at most one every few turns. What they say follows the valley: what you last did, the Stir's step, the hour, your class,
    what the village has built. '#' is the hero's name, n the name of what you last did. Shown by world.js (sayBark) with a soft sound. */
 const BARK={
- deed:{seal:['We saw the cart come in. #, you did that.','They say {n} went quiet. Thank you, #.','Pell made a {n} out of bread. It is not a good likeness.'],
-  champ:['Teodor says {n} is done. Is it, #?','Bring the smith a piece of {n}. He keeps asking.'],light:['You can see {n} from here tonight, #.','The light at {n}! My gran cried.'],
-  build:['The new {n} looks like it means it.','We all helped. Well. Some of us watched.'],home:['{n} are home. Their goat is not welcome.','More smoke from the chimneys, #. Good smoke.'],
-  guardfell:['We lit a lamp for {n}.','Nobody walks {n}\'s stretch yet.'],fell:['You look terrible, #. Eat something.','Wenna says you\'ll mend. Wenna is always right.']},
- step:[['Morning, #.','Mind the geese, #.','Bread\'s late. Pell overslept again.','Hild says you walk like a hunter. She meant it kindly.'],
-  ['Did you sleep, #? Nobody slept.','The well tastes of rain today.','My dog won\'t go past the lake road.'],
-  ['Did you dream it too, #?','Lock your door tonight. Or don\'t. I don\'t know any more.','The moths are thick tonight, #.'],
-  ['Is it nearly done, #?','We sleep in turns now.','Don\'t look at the lake, #. It looks back.'],
-  ['#. Please hurry.','I can hear him breathing, #.']],
- cls:{warrior:['Bram says you swing like his brother did.','Mind that axe in the square, #.'],ranger:['Bring us a hare sometime, #.','You walk so quiet, #. Make some noise.'],
-  mage:['Don\'t stare at the lamps like that, #. It worries people.','Master Orrin asked after you. Twice.']},
- eve:['Get home before dark, #.','Lamps on soon.'],
- bld:{wall:['The wall\'s good. Benna says it\'ll hold.'],tower:['The watch saw nothing last night. Nothing is good.'],granary:['Full granary, quiet village.'],hall:['Ysolde\'s lamplighters are out already.']}
+ deed:{seal:['{n} is dead. #, you maniac.','{n} went down? Tell me everything.','One seal less. He felt that one.'],champ:['You took the crown off {n}? Respect, #.','{n} is down. That road is ours again.'],light:['Light at {n}. The dark can back off.','{n} is burning again. Good.'],build:['The {n} is up. Let them come.','New {n}. We are done just waiting to die.'],home:['{n} are back. We are growing.','More people. More spears.'],guardfell:['{n} held the line. Remember it.','We lost {n}. Make them pay, #.'],fell:['You should be dead, #.','Down is not dead. Go again.']},
+ step:[['Out early, #. Good hunting.','The road is clear up to the trees. After that, good luck.','Bring back something with teeth, #.','Quiet today. I hate quiet.'],['Nobody slept. He was loud.','The dogs will not go near the lake.','Something moved under the water, #.'],['I saw my face in the lake. It blinked first.','Doors shut at dusk now. All of them.','Moths on every window, #. Watching.'],['We sleep in shifts. In our boots.','The ground moved, #. He is turning over.','Do not look at the lake. It looks back.'],['He is awake, #. End this.','If you have been saving something, use it now.']],
+ cls:{warrior:['Hit it until it stops, #. Works every time.','Nobody stands next to you in a fight, #. Smart people.'],ranger:['I never hear you coming, #. Keep it that way.','One arrow, one problem less.'],mage:['Your hands are smoking, #.','Sneeze away from my roof, #.']},
+ eve:['Sun is going. So should you.','Lamps up. There are teeth out there.'],
+ bld:{wall:['Let them bite the wall for a change.'],tower:['The watch sees everything. Almost everything.'],granary:['Full stores. We can outlast anything.'],hall:['Every lamp we light is one way in we close.']}
 };
 function barkLine(last){
   const d=S.flags&&S.flags.deed,o=[];
@@ -3896,8 +3867,8 @@ EVENTS.widow={title:'The third one',face:'ghoul',hint:'the third one stops fight
   {label:'Bring her down to sit with him',sub:'The Stir falls by 8. +1 potion. No ring',cls:'k',run(){const q=S.quests.ghoul;q.st=9;q.paid='She sat with him until he lay down himself. No ring; the dream went quiet';deed('widow','the sexton\'s widow');addStir(-8,null,'folk');S.potions++;gainXp(6);audio.hush(1.6);
    return 'She sits on the bottom step and tells him the price of candles and who has married whom, until the lamp burns low. Before dawn he lies down by himself and stays down, with the ring on.<br><br>On the way up she presses one of Wenna\'s bottles into your hand. "For the walk." The crypt is quiet. So, for a while, is the dream.';}}]};
 function questEv(){for(const id in QUESTS){const Q=QUESTS[id],q=S.quests&&S.quests[id];if(Q.choice&&q&&q.st===2&&questOn(id)){S.ev={key:Q.choice};S.screen='event';sfx('tell');return true;}}return false;}
-DEEDTXT.mill=[n=>`There is new bread in the square. Pell says it tastes of moth-dust. Pell says that about everything.`,n=>`The miller has chalked a moth on his door and crossed it out. "So they know," he says.`];
-DEEDTXT.widow=[n=>`The sexton's widow has stopped listening at the chapel floor. She sweeps the steps now instead.`,n=>`Somebody has put fresh candles in the crypt. Nobody will say who.`];
+DEEDTXT.mill=[n=>`The flour is safe. The miller has nailed a moth to his door as a warning.`];
+DEEDTXT.widow=[n=>`Nothing knocks under the chapel any more. The sexton's widow sleeps again.`];
 
 /* ---------- v0.34 (weekly review 3, plan items 1, 3 and 10): smarter monsters, one behaviour at a time, and Aldous's falling bell ----------
    Loaded after people.js. logic.js calls these from foeMove, enemyAct and combat(); they live here so logic.js does not grow (review 3 Fix).
@@ -4237,7 +4208,7 @@ function findSecret(id){const X=SECRETS[id];(S.flags.finds=S.flags.finds||{})[id
 const GAP={s:[[28,16],[28,15]]};
 function gapOpen(L,c,r){return !!(S&&S.flags&&S.flags.finds&&S.flags.finds.burners)&&!!GAP[L]&&GAP[L].some(([x,z])=>x===c&&z===r);}
 const burnersLit=()=>!!(S.flags&&S.flags.finds&&S.flags.finds.burners)&&(hour()>=19||hour()<6); // the burners' fire, at night
-BARK.finds={burners:['Someone\'s burning charcoal in the Thornwood, #. At night. Who would?','There\'s charcoal on the gatepost again. Nobody knows who leaves it.','Bram says the burners never left. He says it like it\'s nothing.']};
+BARK.finds={burners:['Smoke in the Thornwood at night. Not ours.','Somebody still burns charcoal out there. Brave, or dead.']};
 // v0.36: the lamp-miners' kit, one piece per class, found in their side room (SECRETS.miners). Epic: a loot moment worth the walk.
 Object.assign(ITEM,{
  minerharness:{slot:'back',name:"Lamp-miner's harness",icon:'i_cloak',hp:8,bonus:{melee:1},rar:'epic',from:"The lamp-miners' side room (a secret, Warrior)",desc:'+8 max health, melee strikes +1. Leather and iron rings, made to carry a pick all day.'},
@@ -4256,7 +4227,7 @@ function honeyTake(){S.flags.honey=dayNum();S.flags.combs=(S.flags.combs||0)+1;c
   const [c,r]=SECRETS.bees.at;(S.gfx=S.gfx||[]).push({k:'honey',c,r,tc:c,tr:r,gi:-1,h});
   return '<span class="good">A comb from the old skeps'+(h?': +'+h+' health':'')+'.</span> <span class="calm">They make more by tomorrow.</span>';}
 function honeyAt(){if(S.L!=='s'||!honeyReady())return '';const [c,r]=SECRETS.bees.at;return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?honeyTake():'';}
-BARK.finds.bees=['The old skeps are humming again, #. Wenna cried, then she put the kettle on.','Honey on the bread today. Nobody asks where from.','Bees in the apple trees. In this valley. Imagine.'];
+BARK.finds.bees=['Bees in the old orchard. So something survived.','Honey again. First sweet thing in years.'];
 // v0.39 (builds and loot, plan item 4: the deep's west walks): the Gate-warden's cell. A door in the wall of the long west corridor of the
 // deep, rusted shut; inside, the cell of the warden who kept the Gate's road when it still opened, and his three rings, one for each way a
 // hero guards (answer 64). You take your own class's: it makes your own way stronger and never lends you another's (answer 76).
@@ -4273,28 +4244,28 @@ const wardOn=cls=>S.cls===cls&&worn(WARDKIT[cls]);
 const wardStand=()=>wardOn('warrior')?3:0; // standDmg adds it
 function wardAim(){const c=S.c;if(!wardOn('ranger')||c.slow>0)return;c.slow=1;c.log.push('<span class="gold">Warden\'s ring:</span> the aimed shot knocks it off its stride. It moves 1 tile less.');fx('stagger','foe');fx('mark','hero','warden');S.flags.warden=(S.flags.warden||0)+1;}
 function wardBlock(t){if(!wardOn('mage')||!BIGNEXT.includes(t))return 1;const c=S.c;c.log.push('<span class="gold">Warden\'s ring:</span> you heard it coming, and you were ready.');fx('mark','hero','warden');S.flags.warden=(S.flags.warden||0)+1;return .5;}
-BARK.finds.warden=['Someone opened the warden\'s door, #. My gran said it was never to be opened. She said a lot of things.','There was a warden on the Gate road once. He waited. That was the whole job.'];
+BARK.finds.warden=['You opened the warden\'s door? And came back?','He guarded that road until he was bones.'];
 // v0.40 (story and lore, weekly review 4 plan item 6: a story find in the deep): the children's wall. Halfway along the deep's long south
 // walk, the lamp-miners' children drew in chalk what their parents told them about the lake: the god asleep, and the twelve who sang him
 // down, hand in hand, before the dream got into them. Finding it, you hum the song under your breath: the Stir drops a little, once.
 SECRETS.chalk={L:'d',at:[17,25],name:"The children's wall",kind:'story',title:'Chalk on the wall',
  text:'Low down on the wall, at the height a child would reach: chalk. A big face asleep in a lake, drawn round and round until the chalk ran out. Twelve small people round it holding hands, each with a mouth drawn open, singing. Under them, in careful letters: <i>THE TWELVE SING HIM DOWN.</i><br><br>Someone has rubbed out three of the twelve and drawn them again, crooked and with teeth. At the very edge, smaller, a thirteenth with a lamp and no face. Under that, in a grown-up\'s hand: <i>whoever comes.</i><br><br>You find you know the tune they were singing, #. You hum it on the way out.',
  run(){addStir(-3,null,'folk');return '<span class="calm">Somewhere under the lake, he sleeps a little deeper: Stir −3.</span>';}};
-BARK.finds.chalk=['Do you know what the miners\' children used to sing, #? I didn\'t think I remembered it.','Somebody was humming the old lamp song in the square last night. Nobody owns up.','My gran said the twelve sang him to sleep once. Then they stopped singing.'];
+BARK.finds.chalk=['The miners\' children knew. Nobody listened.','Twelve sang him to sleep. Then twelve stopped.'];
 // v0.68: the new land round the valley (answer 109): one secret at each of its four quiet places. No foes, no new menus, art we already have.
 SECRETS.ledge={L:'s',at:[14,-4],name:'The dry ledge',kind:'loot',title:'Behind the water',
  text:'There is a mark on the big rock, #, an arrow someone cut and someone else tried to rub out. It points at the waterfall. You put your arm through the water, then the rest of you.<br><br>A dry ledge, just wide enough to sleep on. A pack hangs from a root. In it, a purse, a stoppered potion, and a note: <i>"Lake is louder tonight. Going down to tell it to be quiet. Back by supper."</i><br><br>The bread beside it is older than you are. The ledge goes on, back into the dark.',
  run(){S.gold+=30;S.potions+=1;return '<span class="calm">+30 gold, +1 potion.</span>';}};
-BARK.finds.ledge=['My great-uncle went up to Pinefall once to have a word with the lake. We still set him a plate, #.','They say you can stand behind the water at Pinefall and hear yourself think. I would not risk it.'];
+BARK.finds.ledge=['There is a way in behind the falls. Not everybody comes out.'];
 SECRETS.landing={L:'s',at:[-15,13],name:'The landing lamp',kind:'living',title:'A lamp nobody lights',
  text:'The ferry tied up here. There is still a groove in the post where the rope ran, and a lamp on a pole with its glass wiped clean. No oil, no wick, no boat. But no dust either, #. Somebody comes and wipes the glass.<br><br>You fill it from your own flask and strike a light. It takes at once, as if it had only been waiting to be asked.',
  run(){return (S.flags.finds.ferry?'You think of the ferryman\'s tally, and forty years of notches. ':'')+'<span class="calm">The landing lamp burns every night from now on.</span>';}};
 const landingLit=()=>!!(S.flags&&S.flags.finds&&S.flags.finds.landing);
-BARK.finds.landing=['There\'s a light on the west water, #. There hasn\'t been a light on the west water since my mother was small.','Bram stood at the fence last night, looking at the landing lamp. He said it was the wind in his eyes.','If the lamp\'s lit, the ferry\'s running. That\'s what we used to say. Nobody\'s said it out loud yet.'];
+BARK.finds.landing=['Light on the west water. The ferry is calling.','Nobody has crossed there in years. Tonight there is a light.'];
 SECRETS.court={L:'s',at:[45,7],name:'The broken court',kind:'story',title:'Words on the stone',
  text:'The figure has no face left, but someone cut words round its feet, and moss has kept them. You clear it with your thumb. <i>"We were twelve and he was tired. We sang until he slept. None of us thought to ask what he would dream."</i><br><br>Below, twelve small cups are worn into the stone, in a ring, as if a great many people had stood here and touched each one in turn. You find you have done it too, #.',
  run(){addStir(-3,null,'folk');return '<span class="calm">Far off, under the lake, something turns over and settles: Stir −3.</span>';}};
-BARK.finds.court=['Twelve cups in a ring, up at the old court. You touch every one, or none. My gran was firm about it, #.','They sang him to sleep, you know. You\'d think somebody would have written down the tune.'];
+BARK.finds.court=['Twelve cups, twelve seats. Do not sit down.'];
 SECRETS.spring={L:'s',at:[14,37],name:'Orchard Spring',kind:'living',title:'Cold water, sweet water',
  text:'Below the little fall the pool goes still, and you can see right down to the stones. Apples from the old trees have rolled in and lie there, red as the day they dropped. A tin cup hangs from a nail in the bark. Somebody has scratched on it: <i>FOR ANYONE.</i><br><br>You are anyone, #. You drink.',
  run(){return springTake();}};
@@ -4303,7 +4274,7 @@ function springTake(){S.flags.spring=dayNum();const h=Math.min(SPRINGWATER,S.max
   (S.gfx=S.gfx||[]).push({k:'honey',water:1,c,r,tc:c,tr:r,gi:-1,h});
   return '<span class="good">A cup from Orchard Spring'+(h?': +'+h+' health':'')+'.</span> <span class="calm">It is as good again tomorrow.</span>';}
 function springAt(){if(S.L!=='s'||!(S.flags&&S.flags.finds&&S.flags.finds.spring)||S.flags.spring===dayNum())return '';const [c,r]=SECRETS.spring.at;if(night())return '';/* v0.69: after dark you are asked: drink or look (places.js) */return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?springTake():'';}
-BARK.finds.spring=['Is the cup still on its nail, down at the spring? Good. Good.','Orchard Spring never froze, #, not even the year the well did.'];
+BARK.finds.spring=['Drink at the spring before a hard fight. I do.','That spring never froze. Nobody knows why.'];
 
 /* written by placeart.py from ChatGPT's delivery: the sheet px/b17.png and where each picture is on it. px.js (batch 17) draws them. */
 const PLACEART={"w":768,"h":384,"s":{"place/pinefall/mark":{"x":256,"y":288,"w":64,"h":64},"place/pinefall/part":{"x":0,"y":288,"w":32,"h":32,"f":8,"ms":85,"still":3},"place/pinefall/room":{"x":0,"y":192,"w":176,"h":96},"place/landing/lamp":{"x":464,"y":192,"w":32,"h":64,"f":2,"ms":150,"still":0},"place/landing/post":{"x":176,"y":192,"w":32,"h":64,"f":9,"ms":160,"still":1},"place/landing/steps":{"x":656,"y":192,"w":96,"h":64},"place/landing/things":{"x":544,"y":288,"w":32,"h":32},"place/court/statue":{"x":528,"y":192,"w":64,"h":96,"f":2,"ms":150,"still":0},"place/court/cups":{"x":320,"y":288,"w":96,"h":64},"place/court/light":{"x":416,"y":288,"w":16,"h":16,"f":8,"ms":150,"still":2},"place/spring/cup":{"x":576,"y":288,"w":16,"h":16},"place/spring/night":{"x":0,"y":0,"w":96,"h":64,"f":8,"ms":180,"still":2}},"cups":[[48,8],[68,11],[82,20],[87,32],[82,44],[68,53],[48,56],[29,53],[14,44],[9,32],[14,20],[28,11],[48,32]]};
@@ -4340,7 +4311,7 @@ EVENTS.listen={title:'Behind the water',bare:1,text:'The water comes down in fro
    audio.hush(2.6);
    return ROOMPIC()+'You put your lamp where the soot is. You keep your mouth shut. You wait.<br><br>The water is loud, and then it is even, and then you stop hearing it. And under it, where there has been something every hour of every day since the dream began, there is nothing.<br><br>You had not known how loud he was, #. The miners knew. They cut a whole room so that one person at a time could sit in it and not hear him.<br><br>When you look up, it is getting light. <span class="calm">That night the Stir did not rise: −'+n+'.</span>';}},
  {label:'Not now',sub:'',cls:'k',run(){pl().stay=S.turn+1;return 'You stay on your feet. It would be easy to sit down here and not get up for a while.';}}]};
-BARK.finds.quiet=['You look rested, #. Nobody looks rested. Where did you go?','My gran used to say the miners had a room for not listening. I thought it was a thing she said to make us be quiet.'];
+BARK.finds.quiet=['You found the silent room, #. It shows.'];
 
 /* -- The Empty Landing: the scarf -- p.got: you carry it. p.scarf: 'bram' he keeps it, 'tie' you said you would take it back, 'post' it is back */
 const scarfOut=()=>{const p=plGet();return foundIt('landing')&&(p.scarf==='post'||!p.got&&!p.scarf&&S.turn>=S.flags.finds.landing+10);};
@@ -4357,8 +4328,8 @@ function postCard(){const p=plGet();
   if(p.scarf==='post')return placeCard('The mooring post',wetSteps()===1?'The scarf is wet again. The prints on the boards go up to the lamp and stop there, close together, like someone warming their hands.':'The scarf is dry. The knot is not quite the one you tied.');
   if(p.scarf==='bram'||p.got||!scarfOut())return placeCard('The mooring post','A groove runs round the post where a rope went through it for forty years. You can fit two fingers in it.');
   S.ev={key:'scarf'};S.screen='event';sfx('hint');}
-BARK.finds.scarfbram=['Bram slept past sunrise, #. Bram. We went and checked.','Old Bram has a red scarf on. He dares you to mention it.'];
-BARK.finds.scarfpost=['Bram was down at the west fence again last evening. He takes two cups with him.','There is something red on the old ferry post. You can see it from the west fence if you know where to look.'];
+BARK.finds.scarfbram=['Bram wears a red scarf now. Do not ask him about it.'];
+BARK.finds.scarfpost=['Red scarf on the ferry post. Somebody remembers.'];
 const SCARFEND={bram:'Old Bram is never seen without a red scarf. In the hard winter he lends it to nobody.',post:'The ferry lamp still burns on the west water. Every spring the scarf on the post is a new one, and Bram says he has no idea who knits them.'};
 const scarfTalk=id=>id==='bram'&&!!plGet().got&&!plGet().scarf; // people.js talkTo: he sees it before he says anything else
 
@@ -4388,7 +4359,7 @@ function courtCard(){const p=pl(),H=p.heard=p.heard||{},nw=cupsNew(),lit=cupsLit
   else b+='Nothing answers. Not yet.';
   if(lit===12&&!nw.length&&!foundIt('twelve'))S.flags.finds.twelve=S.turn;
   placeCard('The ring of cups',b);}
-BARK.finds.twelve=['They say all twelve cups are lit at the old court. My gran would have cried, #, and then said she had something in her eye.'];
+BARK.finds.twelve=['All twelve cups lit. I saw the glow from here, #.'];
 
 /* -- Orchard Spring after dark: it shows, it takes nothing and gives nothing -- */
 const springMood=()=>stepOf()>=4?2:stepOf()>=2?1:0; // which row of the picture: stars, violet, awake
@@ -4448,7 +4419,7 @@ function sceneCard(){const e=echo();if(e.got!==undefined)return;e.got=S.turn;(S.
   placeCard(e.way===0?'Under the apple tree':'By the door',(e.way===0?
    'The missing boots. They are full to the top with apples, and the laces are still tied.<br><br>Beside them the grass is pressed flat, the length of one tall person. Nobody dropped here, #, and nobody was led. Somebody walked back to the place they were most afraid of, lay down on purpose, and slept until morning. And stayed put.<br><br>There is a bottle in with the apples, and a bit of slate: <i>"For whoever turned us round."</i>':
    'The missing boots. They are full to the top with lake sand, and the laces are still tied.<br><br>You follow the prints with your eyes, back up to the water. Somebody woke down there in the dark, #, up to the knees, with nobody to fetch them. They stopped. They turned round. They walked all the way home, by themselves, awake. Nobody has ever done that before.<br><br>On the sand lies one of the old offerings, the kind you know. There is a bottle in the other boot, and a bit of slate: <i>"Found the way back. Yours."</i>')+'<br><br>'+ECHOPAY());}
-BARK.finds.boots=['Six pairs outside the inn again, #. All six. I counted twice.','I slept. All night. In my own bed. Do not tell the others, they will want to know how.','We tie our laces together at night now. It is Bram\'s knot. Nobody asks where Bram learned it.'];
+BARK.finds.boots=['Nobody walked in their sleep last night. Your doing, #?'];
 /* -- the marsh -- */
 const HOBN=NODES.find(n=>n.enemy==='hob').id,WRECK=[8,19],BOATAT=[8,17]; // WRECK: the foot of the picture, in tiles. One row lower and the orchard's crowns hide it
 const marshStage=()=>!S||!S.cleared||!S.cleared[HOBN]?0:S.flags&&S.flags.hobt!==undefined&&S.turn<nextDawn(S.flags.hobt)?1:2; // 0 as ever, 1 the first tips, 2 sunk
@@ -4459,7 +4430,7 @@ function marshDawn(){if(marshStage()!==2||S.flags.hobt===undefined||S.flags.hobn
 function boatCard(){if(S.flags.boat!==undefined)return placeCard('The old boat','The shape of it is still there in the mud, no longer than your hand. The water has not come back for it.');
   S.flags.boat=S.turn;(S.flags.finds=S.flags.finds||{}).boat=S.turn;sfx('secret');gainXp(6);addStir(-3,null,'folk');
   placeCard('The old boat','She must have gone down before anyone in Emberfall was born. A tree has grown up through her since. A coat still hangs on its nail.<br><br>Between the ribs sits another boat, no longer than your hand, cut from a single piece of root. It has been held so much that the wood has gone round. On one side there is a groove, where a thumb went. It is a very small thumb, #.<br><br>All that water. You had thought he was keeping people out of it.<br><br>You take the little boat with you. It should be somewhere dry.<br><br><span class="calm">Somewhere under the lake, something is a little easier in its sleep: Stir −3.</span>');}
-BARK.finds.boat=['The marsh has gone down, #. My washing dries now. I do not know why that makes me want to cry.','There was always a boat in that story. I thought they put it in to make it longer.'];
+BARK.finds.boat=['The marsh dropped. There is a boat down there.'];
 /* -- touching and walking up to them: places.js asks here first -- */
 const near2=([c,r],x,y)=>Math.max(Math.abs(c-x),Math.abs(r-y))<=1;
 function echoTap(c,r){const w=trailOut();if(w>=0){if(c===BOOTAT[0]&&r===BOOTAT[1])return 'boots';if(SCENEAT[w].some(([x,y])=>x===c&&y===r))return 'scene';}
@@ -4673,23 +4644,21 @@ function ksWin(c,e,m){const k=m&&m.ks&&!hasKeep(m.ks)?m.ks:e.champ?ksFor('c'):nu
 const ksRows=()=>(S.keeps||[]).filter(k=>KEEP[k]).map(k=>{const K=KEEP[k];return mrow('k:'+k,{ic:K.icon,name:K.name,line:K.desc,r:'epic',on:true,tag:'<i class="mtag ok">Keepsake</i>',desc:rarTag('epic')+suitPill(K)+' Keepsake: rides in your pack, no slot.<br>'+K.desc,btns:''});}).join('');
 DEEDTXT.keep=[n=>`Benna turned your ${n.charAt(0).toLowerCase()+n.slice(1)} over twice and handed it back. "That was somebody's. Wear it like it still is."`,n=>`Old Teodor says he knew whoever owned that ${n.charAt(0).toLowerCase()+n.slice(1)}. He names a different person every time he tells it.`];
 
-/* ---------- v0.94, made simple in v0.95 (the director, 28 Dec 2026, answers 137 and 138): TOBIT, and taking talents back ----------
-   He stands before the blue cottage in Emberfall. His quest: bring him three trophies. Every crowned champion always drops one, any three will do.
+/* ---------- v0.94, v0.95, v0.96 (the director, 28 Dec 2026, answers 137, 138, 140): TOBIT, and taking talents back ----------
+   He stands before the blue cottage in Emberfall. His quest: bring him one item each from three ordinary monsters. They drop it every time.
    When it is done he takes talents out for gold and you get the points back. Your class's own start and the great talents stay for good.
-   A trophy does nothing else; what you have left over the smith buys for a little gold. S.thr[k]: 1 in your pack, 2 given to him, 3 sold. */
-const UNP={small:10,strong:25,need:3,sell:8,at:[-4,45]};
-const THREAD={greywing:{name:"Greywing's feeler",icon:'i_veil'},bloated:{name:"The Bloated One's tooth",icon:'i_wave'},cairn:{name:"Old Cairn's stone",icon:'rubble'},bramblejack:{name:"Bramblejack's thorn",icon:'i_thorn'},gravedigger:{name:"The Gravedigger's candle",icon:'i_candle'},weaver:{name:"The Weaver's fang",icon:'i_snare'}};
+   The items do nothing else; what you have left over the smith buys for a little gold. S.trin[monster]: how many you carry. */
+const UNP={small:10,strong:25,sell:2,at:[-4,45]};
+const THREAD={mothling:{name:'Moth wing',icon:'i_veil'},bogspawn:{name:'Bog tooth',icon:'i_wave'},stonekin:{name:'Stone heart',icon:'rubble'}};
 const THK=Object.keys(THREAD);
-PEOPLE.tobit={name:'Tobit the unpicker',spr:'villager2',at:UNP.at,wpn:null,ask:'"I can make you forget what you have learned, #, so you can learn something else. But first I need a favour."',opts:[],after:{},seal:{},end:{}};
-QUESTS.tobit={name:'Three trophies',giver:'Tobit the unpicker',text:'"Bring me three trophies from the crowned champions out there. Any three. Then I will reset your talents whenever you like, for gold."',mob:'thread',need:UNP.need,pay:'he resets your talents for gold',
- line:q=>{const h=thMine().length;return h>=UNP.need?'Bring Tobit the three trophies':'Beat crowned champions: '+h+' of '+UNP.need+' trophies';}};
-/* an older game in which a champion has already fallen: you have its trophy */
-const thState=k=>{const t=(S.thr||{})[k];if(t)return t;const m=S.mobs&&S.mobs.find(m=>m.k===k);return m&&!m.alive&&m.dead!==undefined?1:0;};
-const thMine=()=>THK.filter(k=>thState(k)===1||thState(k)===2),thCarry=()=>THK.filter(k=>thState(k)===1),unpDone=()=>!!(S.quests&&S.quests.tobit&&S.quests.tobit.st===9),thReady=()=>!unpDone()&&thMine().length>=UNP.need;
-function thWin(c,card){if(!THREAD[c.key]||(S.thr||{})[c.key])return;(S.thr=S.thr||{})[c.key]=1;goalKey='';const T=THREAD[c.key];card(T.icon,'Trophy',T.name,unpDone()?'The smith gives you '+UNP.sell+' gold for it.':'Tobit in Emberfall wants three of these.','In your pack.','');}
+PEOPLE.tobit={name:'Tobit the unpicker',spr:'villager2',at:UNP.at,wpn:null,ask:'"I can make you forget, #. A blow, a trick, a whole way of fighting. Then you learn a better one."'};
+QUESTS.tobit={name:'Wing, tooth and stone',giver:'Tobit the unpicker',text:'"Bring me a moth wing, a bog tooth and a stone heart. Mothlings, Bog-spawn, Stone-kin. Kill one of each. After that I reset your talents whenever you like, for gold."',mob:'thread',need:3,pay:'he resets your talents for gold',
+ line:q=>thReady()?'Bring Tobit the three items':'Still missing: '+THK.filter(k=>!thN(k)).map(k=>THREAD[k].name.toLowerCase()+' ('+EN[k].name+')').join(', ')};
+const thN=k=>(S.trin||{})[k]||0,thCarry=()=>THK.filter(thN),unpDone=()=>!!(S.quests&&S.quests.tobit&&S.quests.tobit.st===9),thReady=()=>!unpDone()&&THK.every(thN);
+function thWin(c,chips){const T=THREAD[c.key];if(!T)return;(S.trin=S.trin||{})[c.key]=thN(c.key)+1;goalKey='';chips.push([T.icon,T.name,thN(c.key)+' carried']);}
 /* the smith buys what is left over once Tobit has his three */
-function thSell(k){if(!unpDone()||!THREAD[k]||thState(k)!==1)return false;(S.thr=S.thr||{})[k]=3;S.gold+=UNP.sell;return true;}
-const thShop=()=>unpDone()&&thCarry().length?`<h3 class="sm">To sell</h3>`+thCarry().map(k=>mrow('t:'+k,{ic:THREAD[k].icon,name:THREAD[k].name,line:'A trophy',tag:mprice(UNP.sell),desc:'It has no other use.',btns:btn('thsell',k,'Sell for '+UNP.sell+' gold','','go')})).join(''):'';
+function thSell(k){const n=thN(k);if(!unpDone()||!THREAD[k]||!n)return false;S.trin[k]=0;S.gold+=n*UNP.sell;return true;}
+const thShop=()=>unpDone()&&thCarry().length?`<h3 class="sm">To sell</h3>`+thCarry().map(k=>{const n=thN(k),g=n*UNP.sell;return mrow('t:'+k,{ic:THREAD[k].icon,name:THREAD[k].name+(n>1?' ×'+n:''),line:'From '+EN[k].name,tag:mprice(g),desc:'It has no other use.',btns:btn('thsell',k,'Sell '+(n>1?'all ':'')+'for '+g+' gold','','go')});}).join(''):'';
 /* ---- taking a talent out ---- */
 const unpHere=()=>!!S&&unpDone()&&!S.c&&S.L==='s'&&mdist(S.px,S.pz,UNP.at[0],UNP.at[1])<=1;
 const unpCost=k=>TALENT[k].size==='notable'?UNP.strong:UNP.small;
@@ -4708,17 +4677,17 @@ function unpBtn(k){const why=unpWhy(k),p=unpCost(k);return why?`<button disabled
 /* ---- the talk ---- */
 const tobNews=()=>!S.quests||!S.quests.tobit||S.quests.tobit.st===0||thReady();
 function tobAct(a,v){const q=S.quests.tobit;
-  if(a==='thtake'&&q.st===0){q.st=1;S.ptalk='"Good. Any three will do, #."';sfx('goal');return true;}
-  if(a==='thgive'&&thReady()){const n=UNP.need-THK.filter(k=>thState(k)===2).length;thCarry().slice(0,n).forEach(k=>{(S.thr=S.thr||{})[k]=2;});q.st=9;q.n=UNP.need;q.paid='Tobit resets your talents for gold';goalKey='';S.ptalk='"That is three. Now, #, what would you like to forget?"';sfx('learn');return true;}
+  if(a==='thtake'&&q.st===0){q.st=1;S.ptalk='"Good. Mind the big moths, #."';sfx('goal');return true;}
+  if(a==='thgive'&&thReady()){THK.forEach(k=>S.trin[k]--);q.st=9;q.n=3;q.paid='Tobit resets your talents for gold';goalKey='';S.ptalk='"Wing, tooth, stone. Good. Now, #: what do you want to forget?"';sfx('learn');return true;}
   if(a==='unpgo'&&unpDone()){S.back='map';S.screen='talents';TV.sel=null;return true;}
   if(a==='unpall'){if(S.unpask!==1){S.unpask=1;return true;}S.unpask=0;if(!unpickAll())return false;S.ptalk='"Done. Spend them better this time, #."';sfx('learn');return true;}
   return false;}
-function tobitView(){const q=S.quests.tobit,P=PEOPLE.tobit,on=unpDone(),[L,g]=on?unpAll():[[],0],h=Math.min(UNP.need,thMine().length);
-  const say=S.ptalk||(on?'"What would you like to forget, #?"':q.st===1?(thReady()?'"You have three. Let me see."':'"Not three yet. Come back when you have them, #."'):P.ask);
+function tobitView(){const q=S.quests.tobit,P=PEOPLE.tobit,on=unpDone(),[L,g]=on?unpAll():[[],0];
+  const say=S.ptalk||(on?'"What do you want to forget, #?"':q.st===1?(thReady()?'"You have all three. Show me."':'"Not yet, #. All three."'):P.ask);
   return `<div class="person"><img class="pface" alt="" src="${portrait(P.spr)}"><h2>${P.name}</h2></div><div class="panel psay"><p class="pline">${herName(say)}</p>
-   ${on?`<p class="calm sm">Reset talents and get the points back: ${UNP.small} gold for a small one, ${UNP.strong} for a strong one. Your great choice stays for good. You have ${S.gold} gold.</p>`:q.st===0?`<p class="pline">${herName(QUESTS.tobit.text)}</p>`:`<p class="calm sm">Trophies: ${h} of ${UNP.need}. Every crowned champion drops one.</p>`}</div>
-   <div class="stack">${q.st===0?btn('thtake','','"I will bring you three."','Quest: '+QUESTS.tobit.name,thReady()?'':'go',false,'i_scroll'):''}
-   ${thReady()?btn('thgive','','Give him the three trophies','','go',false,'i_scroll'):''}
+   ${on?`<p class="calm sm">Reset talents and get the points back: ${UNP.small} gold for a small one, ${UNP.strong} for a strong one. Your great choice stays for good. You have ${S.gold} gold.</p>`:q.st===0?`<p class="pline">${herName(QUESTS.tobit.text)}</p>`:`<p class="calm sm">${THK.map(k=>THREAD[k].name+' '+(thN(k)?'✓':'('+EN[k].name+')')).join(' · ')}</p>`}</div>
+   <div class="stack">${q.st===0?btn('thtake','','"I will get them."','Quest: '+QUESTS.tobit.name,thReady()?'':'go',false,'i_scroll'):''}
+   ${thReady()?btn('thgive','','Give him all three','','go',false,'i_scroll'):''}
    ${on?btn('unpgo','','Reset one talent','Open your talents and tap the one to take out','go',S.tal.length<2,'i_xp')+btn('unpall','',S.unpask?'Sure? Reset all '+L.length:'Reset all talents',L.length?L.length+' talents, '+g+' gold'+(S.gold<g?'. You have '+S.gold:''):'Nothing can come out',S.unpask?'go':'',!L.length||S.gold<g,'i_scroll'):''}
    ${btn('map','','Walk on','')}</div>`;}
 
@@ -4731,7 +4700,7 @@ let pinFar={};
 function pinWalk(c,r){if(c===S.px&&r===S.pz)return 0;let d=1e6+mdist(c,r,S.px,S.pz);for(const [a,b] of [[0,0],...DIRS4]){const k=kAt(c+a,r+b);if(k in pinFar)d=Math.min(d,pinFar[k]+(a||b?1:0));}return d;}
 /* the next step's place: {L,c,r}, or null when there is no single one; t: what the line says when there is none */
 function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk(p[0],p[1]),p]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])[0],s=(p,L)=>p&&{L:L||'s',c:p[0],r:p[1]},home=()=>s([NODES[0].c,NODES[0].r]);
-  if(id==='tobit'){if(thReady())return s(UNP.at);const o=THK.filter(k=>!thState(k)).map(k=>S.mobs.find(m=>m.k===k)).filter(m=>m&&m.L==='s');return s(near(o.map(m=>[m.c,m.r])));}
+  if(id==='tobit'){if(thReady())return s(UNP.at);const w=THK.filter(k=>!thN(k)),o=S.mobs.filter(m=>w.includes(m.k)&&m.L==='s'),u=o.filter(m=>m.alive);return s(near((u.length?u.map(m=>[m.c,m.r]):o.map(m=>[m.hc,m.hr]))));}
   if(CHAIN[id]&&q.st===2)return s(CHAIN[id].find.at);
   if(CHAIN[id]&&q.st===3){const m=S.mobs.find(m=>m.alive&&m.k===CHAIN[id].boss.k);return s(m?[m.c,m.r]:CHAIN[id].boss.at,m&&m.L);}
   if(Q.home)return q.st===1?s(Q.home.at):home();
@@ -4742,7 +4711,7 @@ function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk
   if(Q.road&&q.st===3){const n=NODES.find(n=>n.enemy==='twin');return S.L==='s'?s(DOOR):n&&(pinWalk(n.c,n.r)<1e6||!pinStair())?{L:n.L,c:n.c,r:n.r}:s(DOOR);} // down the quarry's own stair; from another part of the deep, up first
   return null;}
 function pinStair(to){const D=doorTo(S.L,to||'s');if(D)return [D.c,D.r];let b=null,bd=1e9;for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++)if('v^'.includes(mapAt(S.L,c,r)||'-')&&!doorAt(S.L,c,r)){const d=pinWalk(c,r);if(d<bd){bd=d;b=[c,r];}}return b;}
-const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter',tobit:'Three trophies'}; // the line on the map is short
+const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter',tobit:'Wing, tooth and stone'}; // the line on the map is short
 function pinGoal(){const id=pinQ();if(!id)return null;pinFar=bfs(999).d;const Q=QUESTS[id],q=S.quests[id];let p=pinSpot(id),stair=false;
   const G={id:'pin',pin:id,L:S.L,name:PINNAME[id]||Q.name,where:''};
   if(!p){G.sub=q.n!==undefined&&Q.need>1&&q.n<Q.need?q.n+' of '+Q.need:'';return G;}

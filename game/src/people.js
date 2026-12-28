@@ -1,50 +1,30 @@
 /* ---------- v0.27 (weekly review 2, plan items 1 and 9; answers 34, 44): the people of Emberfall, on the map.
-   Tap one and you walk up to them. Each uses the hero's name, asks ONE thing, and remembers what you said (S.folk[id]): it changes what
-   they say afterwards, the talk of the square and the ending. They also keep the two weapons you did not start with: the first is lent
+   Tap one and you walk up to them. Each says a short line that follows the valley. v0.96 (the director, 28 Dec, answer 140): no question and no
+   reward any more; not everybody needs a job. They also keep the two weapons you did not start with: the first is lent
    after LENDKILLS monsters, the second after the first seal. '#' is the hero's name. No pill, no building, no resource. */
 const LENDKILLS=3,SLINGSAY='Hild takes it off the nail by the door. "Aske\'s. Arrows skip off stone, #. A stone does not."';
 const PEOPLE={
  bram:{name:'Old Bram',spr:'p_bram',at:[6,44],wpn:'axe',lend:'Ask for his spare axe',
   lendSay:'Old Bram takes it down off two nails. "Let the weight do it, #. You are only there to aim."',
-  ask:'"One question, #, and I will not ask it twice. Twelve of them out there, and their father under the lake. Who are you doing it for?"',
-  opts:[{k:'them',label:'"For Emberfall."',sub:'+12 Salvage for the village',run(){haul(0,12);return 'He nods, walks home, and starts taking down his own fence. "Then they will want the timber more than I do."';}},
-   {k:'self',label:'"For me."',sub:'+25 gold',run(){S.gold+=25;return 'He laughs until he has to sit. Then he counts out the money he had put by for a headstone. "Honest. Buy something with an edge."';}}],
-  after:{them:'"I have a very small garden now. You can see right into it. I do not mind."',self:'"Still doing it for yourself? Good. The ones who go for other people never come home."'},
-  seal:{them:'"They ask me what you are like, #. I say you answered the question."',self:'"One of them down, and you did not even do it for us. Imagine if we were paying."'},
-  fell:'"You went down. So did every tree I ever cut, #, and half of them grew back."',
-  rise:'"I hear it at night now. Like a saw, a long way off, in wet wood."',late:'"I told them it would be you. I did not, but I tell them I did."',
-  end:{them:'Old Bram never put his fence back up. He says he likes the company.',self:'Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer.'}},
+  say:['"Twelve of them. One of you. I have seen worse odds, #. Not often."','"Keep the edge clean and something solid at your back."'],
+  seal:'"So they bleed. Good. Go and bleed the next one."',fell:'"You got up again. That is the only part that counts."',
+  rise:'"Sharpen everything, #. Tonight it comes to us."',late:'"Finish them, #. Then go and finish their father."'},
  hild:{name:'Hild',spr:'p_hild',at:[-3,43],wpn:'bow',lend:'Ask for the hunting bow',
   lendSay:'Hild has already strung it. "It pulls left, #. So did he."',
-  ask:'"Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?"',
-  opts:[{k:'lit',label:'"Keep it lit. I need to find the door too."',sub:'The Stir falls by 4. Her lamp burns every night',run(){addStir(-4,null,'folk');return 'She does not say anything. She trims the wick, and then trims it again, and it did not need it the first time.';}},
-   {k:'dark',label:'"Let it rest, Hild."',sub:'+2 potions',run(){S.potions+=2;return 'She takes the lamp down and the bag behind it: what he had packed for the trip after that one. "Somebody should use it."';}}],
-  after:{lit:'"I saw you from a long way off. That is what it is for."',dark:'"I slept. I had forgotten that you can just do that."'},
-  seal:{lit:'"You came back by the light, # . I watched you do it."',dark:'"I do not listen for the door any more. I still heard you."'},
-  fell:'"I carried you in. You talk in your sleep, #. Nothing useful."',
-  rise:'"The moths have gone quiet. I do not like a thing that eats light and is not hungry."',late:'"He would have walked with you. Slowly. He looked at everything."',
-  end:{lit:'Hild still lights the lamp on the east road. People use it to find the door.',dark:'There is a bare hook on the east road where a lamp hung. Hild sleeps until noon.'}},
+  say:['"Tracks on the east road. Too many legs. Stay sharp, #."','"Shoot first, #. Apologise to nobody."'],
+  seal:'"I heard it die from here. Clean work."',fell:'"I dragged you back in. Next time, move your feet."',
+  rise:'"Nothing sings out there tonight. Something is hunting."',late:'"Save one arrow for the lake, #."'},
  pell:{name:'Pell the baker',spr:'p_pell',at:[5,42],wpn:'wand',lend:'Ask for the oven rod',
   lendSay:'Pell pulls it out of the oven by the wrong end, swears, and hands you the right one. "It lights first time, #. It lights when you do not want it to, as well."',
-  ask:'"One sack of flour the moths have not been in. I can bake it for the square, or I can bake it for your road. I cannot do both, #, so do not be polite."',
-  opts:[{k:'square',label:'"Bake it for the square."',sub:'+12 Provisions for the village',run(){haul(12,0);return 'It is gone in the time it takes to say so. A child you have never met gives you the crust, because somebody told her to.';}},
-   {k:'road',label:'"Bake it for the road."',sub:'Full health, and +1 potion',run(){S.hp=S.maxHp;S.potions++;return 'You eat half of it standing up. There is a bottle of Wenna\'s baked into the other half. "So it does not roll," says Pell.';}}],
-  after:{square:'"They have named the loaf after you. It is mostly air, but it stands up very straight."',road:'"You have got some colour in you now. Do not let anyone see the crumbs."'},
-  seal:{square:'"I made the demigod out of bread, so the little ones could eat it. They started with the head."',road:'"See? Bread. They all think it is the sword arm."'},
-  fell:'"Sit. Eat. You can be ashamed afterwards, #, it keeps."',
-  rise:'"I have stopped making anything with a face on it. It kept turning round in the oven."',late:'"I am saving the good flour. You know what for. Do not say it out loud."',
-  end:{square:'Pell bakes one loaf a year with your name on it. It is mostly air, and it stands up very straight.',road:'Pell tells people it was the bread. Nobody can prove that it was not.'}},
+  say:['"Eat first. Nobody kills a god on an empty stomach."','"The bread is hot and the road is not. Take some, #."'],
+  seal:'"A big one down? Then tonight we eat like it."',fell:'"You look like something I burned. Sit."',
+  rise:'"I bake with a knife on the table now."',late:'"Come back alive, #, and you never pay for bread again."'},
  /* v0.37 (answer 70, plan item 11): Master Orrin, on the map at his kiln west of the reeds. He lends nothing (Pell keeps the oven rod);
     he gives the Mage's story quest himself and talks a Mage through its steps. Everyone can walk up to him and answer his one question. */
  orrin:{name:'Master Orrin',spr:'p_orrin',at:[1,17],wpn:null,kiln:[1,16],
-  ask:'"The marsh drowned my kiln, #, but I kept one coal alive, in a jar. It will fire one more load of bricks for Emberfall in the little side oven, or it will go with you. Which?"',
-  opts:[{k:'kiln',label:'"Fire the bricks, Master."',sub:'+10 Salvage for the village',run(){haul(0,10);return 'He feeds it with his bare hand, which you have told him a hundred times not to do. By night there are bricks cooling in rows, and every one has his thumbprint in it.';}},
-   {k:'coal',label:'"I will carry it."',sub:'+20 gold',run(){S.gold+=20;return 'He tips the coal into your palm. It does not burn you, and he nods as if that settles something. "Sell the jar. It is a good jar."';}}],
-  after:{kiln:'"Bricks, #. Rows of them. Emberfall will still be standing when the rest of us are not."',coal:'"Is it still warm? Do not show me. I will want it back."'},
-  seal:{kiln:'"I fired a brick with your name in it. It came out a little crooked. So did you."',coal:'"I feel it when you come home, #. Like a stove somebody left on."'},
-  fell:'"You came back cold. Sit by the kiln. Nobody argues with a kiln, #."',
-  rise:'"The fire leans toward the lake now. Thirty years, and it never leaned."',late:'"Nearly done. I have kept the last firing for you, #."',
-  end:{kiln:'Master Orrin\'s kiln never goes out again. Every brick in the new Emberfall has his thumbprint in it.',coal:'Somewhere in your pack is a coal that never goes out. Master Orrin asks after it every winter.'}}
+  say:['"Fire does not care who you are, #. That is why I trust it."','"Power is easy. Stopping is the hard part."'],
+  seal:'"I felt it go out. One less thing burning in the dark."',fell:'"You burned too fast. Learn to smoulder."',
+  rise:'"The flames lean toward the lake. He is turning over."',late:'"When he wakes, give him everything, #. Keep nothing."'}
 };
 const herName=t=>t.replace(/\s?#\s?([.,:!?])/g,(S.name?' '+S.name:' friend')+'$1').replace(/#/g,S.name||'friend').replace(/^"\s/,'"');
 const personAt=(L,c,r)=>L==='s'?Object.keys(PEOPLE).find(k=>PEOPLE[k].at[0]===c&&PEOPLE[k].at[1]===r)||'':'';
@@ -55,7 +35,7 @@ const stylesOwned=()=>['melee','ranged','magic'].filter(s=>S.wield&&S.wield[s]);
 const lendWpn=id=>id==='hild'&&S.cls==='ranger'?'sling':PEOPLE[id].wpn,slingLend=id=>!!lendWpn(id)&&lendWpn(id)!==PEOPLE[id].wpn; // v0.37: Orrin lends nothing (wpn null)
 const canLend=id=>{const k=lendWpn(id),w=WPN[k];if(!S.wield||!w)return false;if(slingLend(id))return !S.weapons.includes(k)&&S.kills>=1;if(S.wield[w.style])return false;const n=stylesOwned().length;return n<2?S.kills>=LENDKILLS:sealsDone()>=1;};
 const lenders=()=>Object.keys(PEOPLE).filter(id=>!lendWpn(id)?false:slingLend(id)?!S.weapons.includes('sling'):!S.wield[WPN[PEOPLE[id].wpn].style]);
-const folkNews=id=>id==='tobit'?tobNews():!(S.folk&&S.folk[id])||canLend(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
+const folkNews=id=>id==='tobit'?tobNews():canLend(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
 function lendHint(){const all=lenders().filter(canLend);if(all.some(slingLend)&&!S.flags.lendsl){S.flags.lendsl=1;return '<span class="gold">First blood. Hild in Emberfall has a sling for you:</span> arrows skip off stone, and a stone does not. Walk up to her.';} /* v0.36 (answer 68) */const l=all.filter(id=>!slingLend(id));if(!l.length)return '';const key='lend'+stylesOwned().length;if(S.flags[key])return '';S.flags[key]=1;
   return '<span class="gold">'+(S.flags.lend2?'A seal is broken. ':'Three down, and Emberfall saw it. ')+l.map(id=>PEOPLE[id].name).join(' or ')+' will lend you a weapon:</span> walk up to them in Emberfall.';}
 // v0.39 (interface): the build card's style tiles say where the next weapon comes from (who lends it, and how close you are).
@@ -65,24 +45,23 @@ function styleNote(st){const k=S.wield&&S.wield[st];
     return '<i class="bsn">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
   return '';}
 function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.unpask=0;S.screen='person';sfx('talk_'+id);}
-function personLine(id){const P=PEOPLE[id],m=(S.folk||{})[id],d=S.flags.deed;
+function personLine(id){const P=PEOPLE[id],d=S.flags.deed;
   {const cl=chainLine(id);if(cl)return cl;} // v0.28: your class quest comes first
   if(d&&d.k==='fell'&&dayNum()-d.day<=1)return P.fell;
   if(stepOf()>=3)return P.rise;
   if(sealsDone()>=8)return P.late;
-  return (sealsDone()>=1&&dayNum()%2?P.seal:P.after)[m];}
+  return sealsDone()>=1&&dayNum()%2?P.seal:P.say[dayNum()%P.say.length];}
 function personAct(a,v){const id=S.person,P=PEOPLE[id];if(S.screen!=='person'||!P)return false;if(id==='tobit')return tobAct(a,v);
-  if(a==='pchoose'){const o=P.opts[+v];if(!o||(S.folk||{})[id])return false;(S.folk=S.folk||{})[id]=o.k;S.ptalk='<p>'+herName(o.run())+'</p><p class="gold">'+o.sub+'.</p>';sfx('goal');return true;}
   if(a==='pbounty'&&id==='hild'){const t=payBounty();if(!t)return false;S.ptalk=t;return true;} // v0.30
   if(a==='plend'){if(!canLend(id))return false;const sl=slingLend(id);S.ptalk=gainWeapon(lendWpn(id),herName(sl?SLINGSAY:P.lendSay));if(sl)S.wield.ranged='sling';sfx('chest');return true;}
   return false;}
-V.person=()=>{if(S.person==='tobit')return tobitView();const id=S.person,P=PEOPLE[id],m=(S.folk||{})[id],lend=canLend(id),own=!S.ptalk&&m?personLine(id):'',qk={bram:'bram',hild:'hild',orrin:'orrin'}[id],Q=QUESTS[qk],q=Q&&Q.cls===S.cls&&S.quests[qk];
-  const body=S.ptalk?S.ptalk+(m?'':'<p class="pline" style="clear:both">'+herName(P.ask)+'</p>'):'<p class="pline">'+herName(m?own:P.ask)+'</p>';
+V.person=()=>{if(S.person==='tobit')return tobitView();const id=S.person,P=PEOPLE[id],lend=canLend(id),qk={bram:'bram',hild:'hild',orrin:'orrin'}[id],Q=QUESTS[qk],q=Q&&Q.cls===S.cls&&S.quests[qk];
+  const body=S.ptalk||'<p class="pline">'+herName(personLine(id))+'</p>';
   const w=WPN[lendWpn(id)],later=w&&!slingLend(id)&&!S.wield[w.style]&&!lend?`<p class="dim sm"><img class="ic" alt="" style="width:24px;height:24px;vertical-align:middle" src="${url(w.icon)}"> ${w.name}: ${stylesOwned().length<2?'lent once you have beaten '+LENDKILLS+' monsters ('+Math.min(LENDKILLS,S.kills)+' of '+LENDKILLS+')':'lent once you have broken a seal'}.</p>`:'';
   return `<div class="person"><img class="pface" alt="" src="${portrait(P.spr)}"><h2>${P.name}</h2></div><div class="panel psay">${body}${q&&q.st===1?`<p class="calm sm">${Q.name}: ${q.n} of ${Q.need}.</p>`:q&&(q.st===2||q.st===3)?`<p class="calm sm">${Q.name}, step ${q.st} of 3: ${CHAIN[qk].steps[q.st-1]}${q.st===2?' ('+CHAIN[qk].find.where+')':''}.</p>`:''}${later}</div>
   ${id==='hild'?bountyPanel():''}
   <div class="stack">${id==='hild'&&S.flags.bounty&&S.flags.bounty.done?btn('pbounty','','Collect the bounty','She counts it out of the chimney tin','go',false,'i_coin'):''}${lend?btn('plend','',slingLend(id)?"Ask for the fowler's sling":P.lend,w.name+': '+STYLE[w.style].name.toLowerCase()+', reach '+RANGE[w.style][1]+'. Yours to keep.','go',false,w.icon):''}
-  ${!m?P.opts.map((o,i)=>btn('pchoose',i,o.label,o.sub,i?'k':'w')).join(''):''}${btn('map','',m||lend?'Walk on':'Not now','',m&&!lend?'go':'')}</div>`;};
+  ${btn('map','','Walk on','',lend?'':'go')}</div>`;};
 
 /* ---------- v0.28 (weekly review 2, plan items 2 and 11; answer 16): each class quest grows to three steps, ending in a small boss.
    Step 1 is the old "kill three" (it still pays the class weapon). Step 2: walk to a place and find out something about who you were before
@@ -182,19 +161,11 @@ function searchSpot(i){const q=findQ();if(!q||q.st!==1)return;(q.s=q.s||[]).push
    within 3 tiles, at most one every few turns. What they say follows the valley: what you last did, the Stir's step, the hour, your class,
    what the village has built. '#' is the hero's name, n the name of what you last did. Shown by world.js (sayBark) with a soft sound. */
 const BARK={
- deed:{seal:['We saw the cart come in. #, you did that.','They say {n} went quiet. Thank you, #.','Pell made a {n} out of bread. It is not a good likeness.'],
-  champ:['Teodor says {n} is done. Is it, #?','Bring the smith a piece of {n}. He keeps asking.'],light:['You can see {n} from here tonight, #.','The light at {n}! My gran cried.'],
-  build:['The new {n} looks like it means it.','We all helped. Well. Some of us watched.'],home:['{n} are home. Their goat is not welcome.','More smoke from the chimneys, #. Good smoke.'],
-  guardfell:['We lit a lamp for {n}.','Nobody walks {n}\'s stretch yet.'],fell:['You look terrible, #. Eat something.','Wenna says you\'ll mend. Wenna is always right.']},
- step:[['Morning, #.','Mind the geese, #.','Bread\'s late. Pell overslept again.','Hild says you walk like a hunter. She meant it kindly.'],
-  ['Did you sleep, #? Nobody slept.','The well tastes of rain today.','My dog won\'t go past the lake road.'],
-  ['Did you dream it too, #?','Lock your door tonight. Or don\'t. I don\'t know any more.','The moths are thick tonight, #.'],
-  ['Is it nearly done, #?','We sleep in turns now.','Don\'t look at the lake, #. It looks back.'],
-  ['#. Please hurry.','I can hear him breathing, #.']],
- cls:{warrior:['Bram says you swing like his brother did.','Mind that axe in the square, #.'],ranger:['Bring us a hare sometime, #.','You walk so quiet, #. Make some noise.'],
-  mage:['Don\'t stare at the lamps like that, #. It worries people.','Master Orrin asked after you. Twice.']},
- eve:['Get home before dark, #.','Lamps on soon.'],
- bld:{wall:['The wall\'s good. Benna says it\'ll hold.'],tower:['The watch saw nothing last night. Nothing is good.'],granary:['Full granary, quiet village.'],hall:['Ysolde\'s lamplighters are out already.']}
+ deed:{seal:['{n} is dead. #, you maniac.','{n} went down? Tell me everything.','One seal less. He felt that one.'],champ:['You took the crown off {n}? Respect, #.','{n} is down. That road is ours again.'],light:['Light at {n}. The dark can back off.','{n} is burning again. Good.'],build:['The {n} is up. Let them come.','New {n}. We are done just waiting to die.'],home:['{n} are back. We are growing.','More people. More spears.'],guardfell:['{n} held the line. Remember it.','We lost {n}. Make them pay, #.'],fell:['You should be dead, #.','Down is not dead. Go again.']},
+ step:[['Out early, #. Good hunting.','The road is clear up to the trees. After that, good luck.','Bring back something with teeth, #.','Quiet today. I hate quiet.'],['Nobody slept. He was loud.','The dogs will not go near the lake.','Something moved under the water, #.'],['I saw my face in the lake. It blinked first.','Doors shut at dusk now. All of them.','Moths on every window, #. Watching.'],['We sleep in shifts. In our boots.','The ground moved, #. He is turning over.','Do not look at the lake. It looks back.'],['He is awake, #. End this.','If you have been saving something, use it now.']],
+ cls:{warrior:['Hit it until it stops, #. Works every time.','Nobody stands next to you in a fight, #. Smart people.'],ranger:['I never hear you coming, #. Keep it that way.','One arrow, one problem less.'],mage:['Your hands are smoking, #.','Sneeze away from my roof, #.']},
+ eve:['Sun is going. So should you.','Lamps up. There are teeth out there.'],
+ bld:{wall:['Let them bite the wall for a change.'],tower:['The watch sees everything. Almost everything.'],granary:['Full stores. We can outlast anything.'],hall:['Every lamp we light is one way in we close.']}
 };
 function barkLine(last){
   const d=S.flags&&S.flags.deed,o=[];
@@ -254,5 +225,5 @@ EVENTS.widow={title:'The third one',face:'ghoul',hint:'the third one stops fight
   {label:'Bring her down to sit with him',sub:'The Stir falls by 8. +1 potion. No ring',cls:'k',run(){const q=S.quests.ghoul;q.st=9;q.paid='She sat with him until he lay down himself. No ring; the dream went quiet';deed('widow','the sexton\'s widow');addStir(-8,null,'folk');S.potions++;gainXp(6);audio.hush(1.6);
    return 'She sits on the bottom step and tells him the price of candles and who has married whom, until the lamp burns low. Before dawn he lies down by himself and stays down, with the ring on.<br><br>On the way up she presses one of Wenna\'s bottles into your hand. "For the walk." The crypt is quiet. So, for a while, is the dream.';}}]};
 function questEv(){for(const id in QUESTS){const Q=QUESTS[id],q=S.quests&&S.quests[id];if(Q.choice&&q&&q.st===2&&questOn(id)){S.ev={key:Q.choice};S.screen='event';sfx('tell');return true;}}return false;}
-DEEDTXT.mill=[n=>`There is new bread in the square. Pell says it tastes of moth-dust. Pell says that about everything.`,n=>`The miller has chalked a moth on his door and crossed it out. "So they know," he says.`];
-DEEDTXT.widow=[n=>`The sexton's widow has stopped listening at the chapel floor. She sweeps the steps now instead.`,n=>`Somebody has put fresh candles in the crypt. Nobody will say who.`];
+DEEDTXT.mill=[n=>`The flour is safe. The miller has nailed a moth to his door as a warning.`];
+DEEDTXT.widow=[n=>`Nothing knocks under the chapel any more. The sexton's widow sleeps again.`];

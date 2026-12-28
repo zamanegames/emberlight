@@ -30,7 +30,7 @@ EVENTS.listen={title:'Behind the water',bare:1,text:'The water comes down in fro
    audio.hush(2.6);
    return ROOMPIC()+'You put your lamp where the soot is. You keep your mouth shut. You wait.<br><br>The water is loud, and then it is even, and then you stop hearing it. And under it, where there has been something every hour of every day since the dream began, there is nothing.<br><br>You had not known how loud he was, #. The miners knew. They cut a whole room so that one person at a time could sit in it and not hear him.<br><br>When you look up, it is getting light. <span class="calm">That night the Stir did not rise: −'+n+'.</span>';}},
  {label:'Not now',sub:'',cls:'k',run(){pl().stay=S.turn+1;return 'You stay on your feet. It would be easy to sit down here and not get up for a while.';}}]};
-BARK.finds.quiet=['You look rested, #. Nobody looks rested. Where did you go?','My gran used to say the miners had a room for not listening. I thought it was a thing she said to make us be quiet.'];
+BARK.finds.quiet=['You found the silent room, #. It shows.'];
 
 /* -- The Empty Landing: the scarf -- p.got: you carry it. p.scarf: 'bram' he keeps it, 'tie' you said you would take it back, 'post' it is back */
 const scarfOut=()=>{const p=plGet();return foundIt('landing')&&(p.scarf==='post'||!p.got&&!p.scarf&&S.turn>=S.flags.finds.landing+10);};
@@ -47,8 +47,8 @@ function postCard(){const p=plGet();
   if(p.scarf==='post')return placeCard('The mooring post',wetSteps()===1?'The scarf is wet again. The prints on the boards go up to the lamp and stop there, close together, like someone warming their hands.':'The scarf is dry. The knot is not quite the one you tied.');
   if(p.scarf==='bram'||p.got||!scarfOut())return placeCard('The mooring post','A groove runs round the post where a rope went through it for forty years. You can fit two fingers in it.');
   S.ev={key:'scarf'};S.screen='event';sfx('hint');}
-BARK.finds.scarfbram=['Bram slept past sunrise, #. Bram. We went and checked.','Old Bram has a red scarf on. He dares you to mention it.'];
-BARK.finds.scarfpost=['Bram was down at the west fence again last evening. He takes two cups with him.','There is something red on the old ferry post. You can see it from the west fence if you know where to look.'];
+BARK.finds.scarfbram=['Bram wears a red scarf now. Do not ask him about it.'];
+BARK.finds.scarfpost=['Red scarf on the ferry post. Somebody remembers.'];
 const SCARFEND={bram:'Old Bram is never seen without a red scarf. In the hard winter he lends it to nobody.',post:'The ferry lamp still burns on the west water. Every spring the scarf on the post is a new one, and Bram says he has no idea who knits them.'};
 const scarfTalk=id=>id==='bram'&&!!plGet().got&&!plGet().scarf; // people.js talkTo: he sees it before he says anything else
 
@@ -78,7 +78,7 @@ function courtCard(){const p=pl(),H=p.heard=p.heard||{},nw=cupsNew(),lit=cupsLit
   else b+='Nothing answers. Not yet.';
   if(lit===12&&!nw.length&&!foundIt('twelve'))S.flags.finds.twelve=S.turn;
   placeCard('The ring of cups',b);}
-BARK.finds.twelve=['They say all twelve cups are lit at the old court. My gran would have cried, #, and then said she had something in her eye.'];
+BARK.finds.twelve=['All twelve cups lit. I saw the glow from here, #.'];
 
 /* -- Orchard Spring after dark: it shows, it takes nothing and gives nothing -- */
 const springMood=()=>stepOf()>=4?2:stepOf()>=2?1:0; // which row of the picture: stars, violet, awake

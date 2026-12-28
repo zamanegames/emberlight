@@ -1236,7 +1236,7 @@ function win(){
   if(e.champ){const mk=MATOF(e.champ);S.mats[mk]=(S.mats[mk]||0)+3;lines.push('<span class="gold">A crowned champion is gone for good.</span> <span class="calm">You take 3 pieces of '+MAT[mk].name.toLowerCase()+'</span> ('+S.mats[mk]+' carried).<br>');if(e.loot&&!ownItem(e.loot)){gainItem(e.loot);const I=ITEM[e.loot],r=rarOf(e.loot);card(I.icon,rarTag(r)+'Trophy · '+GSLOT[slotFor(e.loot)].name,I.name,I.desc,worn(e.loot)?'You put it on.':'In your Kit.','r-'+r);}} // v0.24: a champion's trophy is an Epic card
   if(e.mob&&!e.champ){const mk=MATOF(c.key);if(mk){const n=c.key==='nightmare'?1:(Math.random()<.35?2:1)+(c.tr==='grizzled'||c.tr==='hulking'?1:0);S.mats[mk]=(S.mats[mk]||0)+n;chips.push([MAT[mk].icon,MAT[mk].name+' ×'+n,S.mats[mk]+' carried']);if(!S.flags.mathint){S.flags.mathint=true;lines.push('<span class="calm">Every monster leaves something.</span> Wenna in Emberfall brews it into flasks, nets and potions.');}}}
   if(e.mob){const dk=Object.keys(ITEM).find(k=>ITEM[k].drop===c.key&&!ownItem(k));if(dk&&Math.random()<(c.tr==='grizzled'?.6:c.tr?.35:.25))lines.push(gainItem(dk));}
-  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);thWin(c,card);
+  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);thWin(c,chips);
   chips.unshift(['i_coin','+'+gold+' gold',S.gold+gold+' in your purse'],['i_xp','+'+xpG+' experience','']);
   if(!e.mob)haul(20,40,chips);else if(e.champ)haul(10,16,chips);else if(c.key!=='nightmare'){const m0=S.mobs[c.mob];haul(hasMark('corve')?1:0,rnd(1,3)+(m0&&m0.nest?3:0),chips);} /* v0.31: the Huntsman's stone */ // v0.20: beating things pays the village
   if(c.tr==='grizzled')lines.push('<span class="calm">Emberfall will be telling this one for a week: the old '+EN[c.key].name+' is gone.</span>');
@@ -1580,7 +1580,7 @@ function act(a,v){
   else if(a==='talents'){S.screen='talents';}
   else if(a==='learn'){if(!learn(v))return;sfx('learn');}
   else if(a==='tsel'){S.tsel=v;}
-  else if(a==='pchoose'||a==='plend'||a==='pbounty'||a==='pworn'||a==='thtake'||a==='thgive'||a==='unpgo'||a==='unpall'){if(!personAct(a,v))return;} // v0.27 (v0.30: Hild pays bounties)
+  else if(a==='plend'||a==='pbounty'||a==='pworn'||a==='thtake'||a==='thgive'||a==='unpgo'||a==='unpall'){if(!personAct(a,v))return;} // v0.27 (v0.30: Hild pays bounties)
   else if(a==='vsel'){if(S.screen!=='village')return;S.vsel=S.vsel===v?'-':v;}
   else if(a==='jsec'){if(S.screen!=='quests')return;S.jsec=S.jsec===v?'':v;sfx('ui');} // v0.37: open one Journal line
   else if(a==='smith'){S.screen='smith';}
@@ -1691,23 +1691,23 @@ function buildCard(){
 
 /* v0.16: the living valley talks. Emberfall reacts to what you last did, and posts a bounty on a monster that has grown out there.
    S.flags.deed {k,name,day} is set by win, defeat and lightBeacon; S.flags.bounty {i,k,tr,gold,by} is a live mob with a temper. */
-const DEEDTXT={
- seal:[n=>`Pell has put a ${n} shaped out of bread in her window. "So the others know we saw it fall," she says.`,n=>`The children are playing at ${n} in the square. Nobody wants to be the one who loses.`,n=>`Old Bram raises his cup to you across the square. "${n}. I would not have believed it."`],
- champ:[n=>`Old Teodor has nailed a notch into the notice board for ${n}. "Crowned ones do not come back," he says. "That one is done."`,n=>`The smith wants to see what was left of ${n}. "Bring me a piece next time. I'll make something of it."`],
- grizzled:[n=>`They are still talking about the old ${n} you brought down. It gets bigger with every telling.`],
- ring:[()=>`Greta is washing on the marsh road again, with her mother's ring on. She sings while she does it, badly, and very loud, so the reeds know she is there.`,()=>`Greta tells anyone at the well that ${S.name||'somebody'} went into the reeds for her ring and came out with it, "and all their fingers".`], // v0.30
- bounty:[n=>`Hild has crossed ${n} out of Aske's book with a coal from the fire. The children want to see the page.`,n=>`Old Teodor says ${n} was his, really, and he was only letting ${S.name||'you'} have it. Nobody argues. It is Teodor.`], // v0.30
- fell:[n=>`Wenna checks your eyes without asking. "${n} put you down. Look at how it fought, love, then go back."`,n=>`Hild says she carried you in herself. "${n} is still out there. So are you. That is the important part."`],
- light:[n=>`You can see the Emberlight at ${n} from the square tonight. People keep stopping to look.`],
- build:[n=>`The new ${n.charAt(0).toLowerCase()+n.slice(1)} went up overnight. "${S.name||'You'} hauled the timber; we only had to stand it up," says the smith.`,n=>`Children keep climbing the new ${n.charAt(0).toLowerCase()+n.slice(1)}. Nobody has the heart to stop them. "Ask ${S.name||'the one who brought the salvage'}," they say.`],
- home:[n=>`${n} are back in Emberfall. Their youngest keeps asking if ${S.name||'the one with the lantern'} is real.`,n=>`${n} came home with a cart of pots and one goat. The goat has already been in the granary.`,n=>`Smoke from ${n.replace(/^The /,'the ')}'s chimney this morning. People stop to look at it, the way they look at the Emberlights.`],
- tam:[()=>`Tam has told the whole square how he held the Thornwood for three days with a hatchet. By tonight it will be four days and two hatchets.`,()=>`The woodcutter has started back into the Thornwood, with Tam carrying the lantern. "Not too far," says Tam, very loudly.`], // v0.29
- watch:[n=>`${n} speared a Nightmare at the fences last night and has not stopped talking about it. "Tell ${S.name||'our hero'} it was a clean one."`,n=>`"It came right up to the stakes," says ${n}. "Then it didn't." ${n} has told it nine times today.`,n=>`There is a new notch on ${n}'s spear. The children count it every morning.`],
- mark:[k=>`The ${MARK[k].name.replace(/^The /,'').toLowerCase()} stands in the square now. ${markLore(k)}`,k=>`People keep stopping by the ${MARK[k].name.replace(/^The /,'').toLowerCase()}. ${markLore(k)}`],
- snuff:[n=>`Nobody can see the Emberlight at ${n} from the square tonight. People keep looking anyway. "${S.name||'Someone'} will light it again," says Pell.`,n=>`Ysolde heard about ${n}. "A light nobody watches is a light the dark can reach," she says, and looks at the Lamp hall.`],
- post:[n=>`One of Ysolde's lamplighters walked out to ${n} at dusk with a pole and a bag of coal. "Tell ${S.name||'them'} it will not go out on my watch."`,n=>`The lamplighter at ${n} sent a boy back with a message: "Quiet out here. Too quiet. Send bread."`],
- guardfell:[n=>`Nobody walks ${n}'s stretch of fence tonight. ${n}'s lantern hangs on its hook in the square, lit, and nobody will put it out.`,n=>`They buried ${n} under the big oak with the spear. "Tell ${S.name||'our hero'} we held," Wenna says. "Tell them ${n} held."`],
- recruit:[n=>`${n} has taken up the spear. It is too long for them, and they will not hear a word about it.`,n=>`${n} walks the fence for the first time tonight, very straight, very slowly. "${S.name||'Our hero'} can sleep," ${n} says, to nobody.`],
+const DEEDTXT={ // v0.96: shorter and harder (the director: "cooler phrases")
+ seal:[n=>`Old Bram lifts his cup at you across the square. "${n}. Dead. By one of ours."`,n=>`"${n} bled like anything else," says the smith. The square drinks to that.`,n=>`Nobody says the name ${n} in a whisper any more.`],
+ champ:[n=>`Old Teodor cuts a notch in the board for ${n}. "Crowned ones do not come back. That one is done."`,n=>`The smith wants the bones of ${n}. "Something that hard should not go to waste."`],
+ grizzled:[n=>`The old ${n} is finished. Men who ran from it now say they chased it.`],
+ ring:[()=>`Greta wears her mother's ring again. She washes on the marsh road alone, and dares the marsh to try.`],
+ bounty:[n=>`Hild strikes ${n} out of the book. "Next."`,n=>`Old Teodor swears ${n} was his. Nobody even looks up.`],
+ fell:[n=>`"${n} put you down," says Wenna, tying the last knot. "Now you know how it fights."`,n=>`Hild carried you in. "${n} is still out there. So are you."`],
+ light:[n=>`The Emberlight at ${n} burns. The dark there has somewhere else to be.`],
+ build:[n=>`The new ${n.charAt(0).toLowerCase()+n.slice(1)} stands. Emberfall looks less like prey.`],
+ home:[n=>`${n} came back to Emberfall. They brought tools, and no questions.`,n=>`${n} are home. One more window lit, one more door with a bar on it.`],
+ tam:[()=>`Three days alone in the Thornwood with a hatchet. Nobody calls Tam a boy now.`],
+ watch:[n=>`${n} put a Nightmare on the stakes last night and finished the shift.`,n=>`"It came up to the stakes," says ${n}. "It did not go back."`],
+ mark:[k=>`The ${MARK[k].name.replace(/^The /,'').toLowerCase()} stands in the square now. ${markLore(k)}`],
+ snuff:[n=>`The Emberlight at ${n} is out. Something is standing where the light was.`],
+ post:[n=>`A lamplighter walks out to ${n} with a pole and a knife. "It stays lit."`],
+ guardfell:[n=>`${n} fell on the fence line, facing out. The lantern stays lit.`,n=>`They buried ${n} with the spear. "We held," says Wenna.`],
+ recruit:[n=>`${n} has taken up the spear. No speech. Just the spear.`]
 };
 function deed(k,name){if(S.flags)S.flags.deed={k,name,day:dayNum()};}
 function bountyMob(){const b=S.flags.bounty;if(!b||b.done)return null;const m=S.mobs[b.i];return m&&m.alive&&m.k===b.k&&m.tr===b.tr?m:null;}
@@ -1747,8 +1747,8 @@ function talkHtml(){
   postBounty();const out=[],d=S.flags.deed;
   if(d&&DEEDTXT[d.k]&&dayNum()-d.day<=2){const L=DEEDTXT[d.k];out.push('<p class="say">'+L[(d.day+d.name.length)%L.length](d.name)+'</p>');}
   else if(onWatch().length&&dayNum()%3===1){const g=onWatch()[dayNum()%onWatch().length];out.push('<p class="say">'+g.nm+', '+GUARDW[g.nm]+', walks the fields with the lantern tonight'+(g.kills?' ('+g.kills+' Nightmare'+(g.kills>1?'s':'')+' so far)':'')+'. '+(S.name?'"Sleep, '+S.name+'. We have the fences."':'"Sleep. We have the fences."')+'</p>');}
-  else if(dayNum()%2===0&&Object.keys(S.folk||{}).length){const fk=Object.keys(S.folk),id=fk[dayNum()%fk.length];out.push('<p class="say">'+PEOPLE[id].name+': '+herName(PEOPLE[id].after[S.folk[id]])+'</p>');} // v0.27: the square remembers what you told them
-  else{const mood=[['Pell is trying a new loaf. It has raisins in it, which people have opinions about.','Old Bram is sharpening something he will never use again.'],['Somebody tied bells to the well rope so nobody sleeps by it.','Master Orrin is counting the lamps again.'],['People talk quietly, as if the lake could hear.','Wenna has moved her bed into the stillroom.']][band()];out.push('<p class="say">'+mood[dayNum()%2]+'</p>');}
+  else if(dayNum()%2===0){const fk=['bram','hild','pell','orrin'],id=fk[(dayNum()>>1)%4];out.push('<p class="say">'+PEOPLE[id].name+': '+herName(PEOPLE[id].say[dayNum()%4?1:0])+'</p>');}
+  else{const mood=[['Old Bram is sharpening every blade in the village. Nobody asked him to.','The gate is open. Everyone keeps one eye on it.'],['Nobody sleeps near the well any more.','Master Orrin counts the lamps. Then he counts them again.'],['People talk low, as if the lake could hear. It can.','Wenna has barred the stillroom door from the inside.']][band()];out.push('<p class="say">'+mood[dayNum()%2]+'</p>');}
   const b=S.flags.bounty,m=bountyMob();
   if(b&&b.done)out.push(`<button class="bounty" data-a="hildpay" data-v=""><img alt="" src="${portrait('p_hild')}"><div><small>Bounty · paid by Hild</small><b>${b.name||'The bounty'} is down</b><span>Hild has your money: <span class="gold">+${b.gold} gold</span> and more. <u>Tap to walk to her.</u></span></div></button>`); // v0.30
   if(m){const e=EN[m.k],far=mdist(m.c,m.r,NODES[0].c,NODES[0].r);out.push(`<button class="bounty" data-a="bounty" data-v=""><img alt="" src="${portrait(e.spr)}"><div><small>Bounty · ${b.by}</small><b>${mobName(m)}</b><span>${m.tr==='grizzled'?'Grown old and grizzled':TEMPER[m.tr].name} out by ${regionName('s',m.c,m.r)}, ${far} tiles ${dirFrom(m.c,m.r)||'away'}. Bring it down: <span class="gold">+${b.gold} gold</span>. <u>Tap to head out.</u></span></div></button>`);}
@@ -1756,7 +1756,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.95.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.96.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1917,7 +1917,7 @@ const r=rarOf(k);
   const E=S.end==='fallen'?['Emberfall sleeps','The dream came over the fences in the night. Nobody screamed; they were already asleep. Every lamp in Emberfall is still lit, and everyone in the village is dreaming the same dream, and it is his.']:S.end==='collapse'
    ?['Oruun wakes','He opened his eye and found you, and you were not enough. The valley is simply what he happens to be looking at now. Emberfall is gone before he finishes his first breath.']
    :['You take Dream','Oruun folds back into the lake and does not get up. '+how+' His gift is yours now: <span class="gold">Dream</span>. Put a foe to sleep and act twice.'];
-  const fe=S.end==='win'?Object.keys(PEOPLE).filter(k=>(S.folk||{})[k]).map(k=>'<p>'+PEOPLE[k].end[S.folk[k]]+'</p>').join('')+(SCARFEND[plGet().scarf]?'<p>'+SCARFEND[plGet().scarf]+'</p>':''):'';
+  const fe=S.end==='win'?(SCARFEND[plGet().scarf]?'<p>'+SCARFEND[plGet().scarf]+'</p>':''):'';
   const qd=Object.values(S.quests||{}).filter(q=>q.st===9).length;
   return `<div class="panel"><h2>${E[0]}</h2><p>${E[1]}</p>${fe}</div>
   <div class="panel"><h3>Your run</h3><p class="num">Level ${S.lvl}. Day ${dayNum()}, turn ${S.turn}. Stir ${S.stir}/100. ${sealsDone()} of 12 seals. ${S.wins} fights won, ${S.kills||0} of them monsters. ${qd} of ${Object.keys(QUESTS).length} quests done. ${fragsFound()} of 6 dream shards. ${Object.keys(S.loot||{}).length} of ${CHESTS.length} chests. ${Object.keys(S.lit||{}).length} of ${BEACONS.length} Emberlights. Emberfall's stores: ${S.prov||0} Provisions, ${S.salv||0} Salvage.</p><p class="stir">Skills: ${list(S.powers.map(p=>POW[p].name))}. Weapons: ${list((S.weapons||[]).map(w=>WPN[w].name))}. Gear found: ${(S.items||[]).length} of ${Object.keys(ITEM).length}.</p>

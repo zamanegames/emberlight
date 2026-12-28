@@ -22,7 +22,7 @@ function sceneCard(){const e=echo();if(e.got!==undefined)return;e.got=S.turn;(S.
   placeCard(e.way===0?'Under the apple tree':'By the door',(e.way===0?
    'The missing boots. They are full to the top with apples, and the laces are still tied.<br><br>Beside them the grass is pressed flat, the length of one tall person. Nobody dropped here, #, and nobody was led. Somebody walked back to the place they were most afraid of, lay down on purpose, and slept until morning. And stayed put.<br><br>There is a bottle in with the apples, and a bit of slate: <i>"For whoever turned us round."</i>':
    'The missing boots. They are full to the top with lake sand, and the laces are still tied.<br><br>You follow the prints with your eyes, back up to the water. Somebody woke down there in the dark, #, up to the knees, with nobody to fetch them. They stopped. They turned round. They walked all the way home, by themselves, awake. Nobody has ever done that before.<br><br>On the sand lies one of the old offerings, the kind you know. There is a bottle in the other boot, and a bit of slate: <i>"Found the way back. Yours."</i>')+'<br><br>'+ECHOPAY());}
-BARK.finds.boots=['Six pairs outside the inn again, #. All six. I counted twice.','I slept. All night. In my own bed. Do not tell the others, they will want to know how.','We tie our laces together at night now. It is Bram\'s knot. Nobody asks where Bram learned it.'];
+BARK.finds.boots=['Nobody walked in their sleep last night. Your doing, #?'];
 /* -- the marsh -- */
 const HOBN=NODES.find(n=>n.enemy==='hob').id,WRECK=[8,19],BOATAT=[8,17]; // WRECK: the foot of the picture, in tiles. One row lower and the orchard's crowns hide it
 const marshStage=()=>!S||!S.cleared||!S.cleared[HOBN]?0:S.flags&&S.flags.hobt!==undefined&&S.turn<nextDawn(S.flags.hobt)?1:2; // 0 as ever, 1 the first tips, 2 sunk
@@ -33,7 +33,7 @@ function marshDawn(){if(marshStage()!==2||S.flags.hobt===undefined||S.flags.hobn
 function boatCard(){if(S.flags.boat!==undefined)return placeCard('The old boat','The shape of it is still there in the mud, no longer than your hand. The water has not come back for it.');
   S.flags.boat=S.turn;(S.flags.finds=S.flags.finds||{}).boat=S.turn;sfx('secret');gainXp(6);addStir(-3,null,'folk');
   placeCard('The old boat','She must have gone down before anyone in Emberfall was born. A tree has grown up through her since. A coat still hangs on its nail.<br><br>Between the ribs sits another boat, no longer than your hand, cut from a single piece of root. It has been held so much that the wood has gone round. On one side there is a groove, where a thumb went. It is a very small thumb, #.<br><br>All that water. You had thought he was keeping people out of it.<br><br>You take the little boat with you. It should be somewhere dry.<br><br><span class="calm">Somewhere under the lake, something is a little easier in its sleep: Stir −3.</span>');}
-BARK.finds.boat=['The marsh has gone down, #. My washing dries now. I do not know why that makes me want to cry.','There was always a boat in that story. I thought they put it in to make it longer.'];
+BARK.finds.boat=['The marsh dropped. There is a boat down there.'];
 /* -- touching and walking up to them: places.js asks here first -- */
 const near2=([c,r],x,y)=>Math.max(Math.abs(c-x),Math.abs(r-y))<=1;
 function echoTap(c,r){const w=trailOut();if(w>=0){if(c===BOOTAT[0]&&r===BOOTAT[1])return 'boots';if(SCENEAT[w].some(([x,y])=>x===c&&y===r))return 'scene';}

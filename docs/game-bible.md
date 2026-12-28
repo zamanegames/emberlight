@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.95 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.96 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -118,19 +118,18 @@ Standard (v0.27): the +3 foe attack starts at 0 and rises by 1 with each of the 
 | Mage | magic | 40 | 7 | 0 | 5 | 3 | none | Mage | A kiln-keeper's apprentice who hears the dream. Hits hardest, guards worst. |
 
 Each class uses its kit its own way (v0.32, answer 64): Warrior, Stand fast: Guard with the axe up close: a blow that lands gets an answer. Ranger, Aim: Guard with the bow, out of arm's reach: your next shot is an Opening. Mage, Hears the dream: You hear what a foe will do after its next move. Warrior answer: 35% of (attack + axe power), at least 2. Aim is one more way into the one Opening (×1.5), never stacked.
-Villagers speak as you pass (v0.32): one line from a villager within 3 tiles, at most one every 4 turns. Lines by what you last did (that day), the Stir step, your class, the evening, what Emberfall has built: "We saw the cart come in. #, you did that." "They say {n} went quiet. Thank you, #." "Pell made a {n} out of bread. It is not a good likeness." "Teodor says {n} is done. Is it, #?" "Bring the smith a piece of {n}. He keeps asking." "You can see {n} from here tonight, #." "The light at {n}! My gran cried." "The new {n} looks like it means it." "We all helped. Well. Some of us watched." "{n} are home. Their goat is not welcome." "More smoke from the chimneys, #. Good smoke." "We lit a lamp for {n}." "Nobody walks {n}'s stretch yet." "You look terrible, #. Eat something." "Wenna says you'll mend. Wenna is always right." "Morning, #." "Mind the geese, #." "Bread's late. Pell overslept again." "Hild says you walk like a hunter. She meant it kindly." "Did you sleep, #? Nobody slept." "The well tastes of rain today." "My dog won't go past the lake road." "Did you dream it too, #?" "Lock your door tonight. Or don't. I don't know any more." "The moths are thick tonight, #." "Is it nearly done, #?" "We sleep in turns now." "Don't look at the lake, #. It looks back." "#. Please hurry." "I can hear him breathing, #." "Bram says you swing like his brother did." "Mind that axe in the square, #." "Bring us a hare sometime, #." "You walk so quiet, #. Make some noise." "Don't stare at the lamps like that, #. It worries people." "Master Orrin asked after you. Twice." "Get home before dark, #." "Lamps on soon." "The wall's good. Benna says it'll hold." "The watch saw nothing last night. Nothing is good." "Full granary, quiet village." "Ysolde's lamplighters are out already."
+Villagers speak as you pass (v0.32): one line from a villager within 3 tiles, at most one every 4 turns. Lines by what you last did (that day), the Stir step, your class, the evening, what Emberfall has built: "{n} is dead. #, you maniac." "{n} went down? Tell me everything." "One seal less. He felt that one." "You took the crown off {n}? Respect, #." "{n} is down. That road is ours again." "Light at {n}. The dark can back off." "{n} is burning again. Good." "The {n} is up. Let them come." "New {n}. We are done just waiting to die." "{n} are back. We are growing." "More people. More spears." "{n} held the line. Remember it." "We lost {n}. Make them pay, #." "You should be dead, #." "Down is not dead. Go again." "Out early, #. Good hunting." "The road is clear up to the trees. After that, good luck." "Bring back something with teeth, #." "Quiet today. I hate quiet." "Nobody slept. He was loud." "The dogs will not go near the lake." "Something moved under the water, #." "I saw my face in the lake. It blinked first." "Doors shut at dusk now. All of them." "Moths on every window, #. Watching." "We sleep in shifts. In our boots." "The ground moved, #. He is turning over." "Do not look at the lake. It looks back." "He is awake, #. End this." "If you have been saving something, use it now." "Hit it until it stops, #. Works every time." "Nobody stands next to you in a fight, #. Smart people." "I never hear you coming, #. Keep it that way." "One arrow, one problem less." "Your hands are smoking, #." "Sneeze away from my roof, #." "Sun is going. So should you." "Lamps up. There are teeth out there." "Let them bite the wall for a change." "The watch sees everything. Almost everything." "Full stores. We can outlast anything." "Every lamp we light is one way in we close."
 Start kit (v0.27, answer 44): one weapon in total, by style: melee Woodcutter's axe, ranged Hunting bow, magic Kiln-ember rod. A style with no weapon is locked in a fight. Emberfall lends the second after 3 monsters and the third after the first broken seal (or the smith sells one).
 
 ## The people of Emberfall (v0.27; Master Orrin v0.37)
 Three villagers stand in Emberfall and Master Orrin at his kiln west of the reeds (his kiln is solid; he lends nothing, answer 70). Tap one to walk up. Each asks one thing; the answer is kept, changes what they say, the talk of the square and the ending, and cannot be changed. # is the hero's name. A gold mark shows when someone has a question or a weapon to lend.
-| Who | Map tile | Lends | Asks | Answers and what they give | Afterwards | In the ending |
-|---|---|---|---|---|---|---|
-| Old Bram | 6,44 | Woodcutter's axe | "One question, #, and I will not ask it twice. Twelve of them out there, and their father under the lake. Who are you doing it for?" | "For Emberfall." (+12 Salvage for the village) / "For me." (+25 gold) | "I have a very small garden now. You can see right into it. I do not mind." "Still doing it for yourself? Good. The ones who go for other people never come home." "They ask me what you are like, #. I say you answered the question." "One of them down, and you did not even do it for us. Imagine if we were paying." "You went down. So did every tree I ever cut, #, and half of them grew back." "I hear it at night now. Like a saw, a long way off, in wet wood." "I told them it would be you. I did not, but I tell them I did." | Old Bram never put his fence back up. He says he likes the company. / Old Bram tells everyone you did it for yourself. He says it the way other people say a prayer. |
-| Hild | -3,43 | Hunting bow | "Aske hung a lamp on this post so he could find the door. I light it every night, for nobody. Tell me, #: should I stop?" | "Keep it lit. I need to find the door too." (The Stir falls by 4. Her lamp burns every night) / "Let it rest, Hild." (+2 potions) | "I saw you from a long way off. That is what it is for." "I slept. I had forgotten that you can just do that." "You came back by the light, # . I watched you do it." "I do not listen for the door any more. I still heard you." "I carried you in. You talk in your sleep, #. Nothing useful." "The moths have gone quiet. I do not like a thing that eats light and is not hungry." "He would have walked with you. Slowly. He looked at everything." | Hild still lights the lamp on the east road. People use it to find the door. / There is a bare hook on the east road where a lamp hung. Hild sleeps until noon. |
-| Pell the baker | 5,42 | Kiln-ember rod | "One sack of flour the moths have not been in. I can bake it for the square, or I can bake it for your road. I cannot do both, #, so do not be polite." | "Bake it for the square." (+12 Provisions for the village) / "Bake it for the road." (Full health, and +1 potion) | "They have named the loaf after you. It is mostly air, but it stands up very straight." "You have got some colour in you now. Do not let anyone see the crumbs." "I made the demigod out of bread, so the little ones could eat it. They started with the head." "See? Bread. They all think it is the sword arm." "Sit. Eat. You can be ashamed afterwards, #, it keeps." "I have stopped making anything with a face on it. It kept turning round in the oven." "I am saving the good flour. You know what for. Do not say it out loud." | Pell bakes one loaf a year with your name on it. It is mostly air, and it stands up very straight. / Pell tells people it was the bread. Nobody can prove that it was not. |
-| Master Orrin | 1,17 | nothing | "The marsh drowned my kiln, #, but I kept one coal alive, in a jar. It will fire one more load of bricks for Emberfall in the little side oven, or it will go with you. Which?" | "Fire the bricks, Master." (+10 Salvage for the village) / "I will carry it." (+20 gold) | "Bricks, #. Rows of them. Emberfall will still be standing when the rest of us are not." "Is it still warm? Do not show me. I will want it back." "I fired a brick with your name in it. It came out a little crooked. So did you." "I feel it when you come home, #. Like a stove somebody left on." "You came back cold. Sit by the kiln. Nobody argues with a kiln, #." "The fire leans toward the lake now. Thirty years, and it never leaned." "Nearly done. I have kept the last firing for you, #." | Master Orrin's kiln never goes out again. Every brick in the new Emberfall has his thumbprint in it. / Somewhere in your pack is a coal that never goes out. Master Orrin asks after it every winter. |
-| Tobit the unpicker | -4,45 | nothing | "I can make you forget what you have learned, #, so you can learn something else. But first I need a favour." |  |    |  |
-
+| Who | Map tile | Lends | Says |
+|---|---|---|---|
+| Old Bram | 6,44 | Woodcutter's axe | "Twelve of them. One of you. I have seen worse odds, #. Not often." / "Keep the edge clean and something solid at your back." / "So they bleed. Good. Go and bleed the next one." / "You got up again. That is the only part that counts." / "Sharpen everything, #. Tonight it comes to us." / "Finish them, #. Then go and finish their father." |
+| Hild | -3,43 | Hunting bow | "Tracks on the east road. Too many legs. Stay sharp, #." / "Shoot first, #. Apologise to nobody." / "I heard it die from here. Clean work." / "I dragged you back in. Next time, move your feet." / "Nothing sings out there tonight. Something is hunting." / "Save one arrow for the lake, #." |
+| Pell the baker | 5,42 | Kiln-ember rod | "Eat first. Nobody kills a god on an empty stomach." / "The bread is hot and the road is not. Take some, #." / "A big one down? Then tonight we eat like it." / "You look like something I burned. Sit." / "I bake with a knife on the table now." / "Come back alive, #, and you never pay for bread again." |
+| Master Orrin | 1,17 | nothing | "Fire does not care who you are, #. That is why I trust it." / "Power is easy. Stopping is the hard part." / "I felt it go out. One less thing burning in the dark." / "You burned too fast. Learn to smoulder." / "The flames lean toward the lake. He is turning over." / "When he wakes, give him everything, #. Keep nothing." |
+| Tobit the unpicker | -4,45 | nothing | "I can make you forget, #. A blow, a trick, a whole way of fighting. Then you learn a better one." |
 
 ## Class quests in three steps (v0.28, answer 16)
 Step 1 is the old "kill three" and still pays the class weapon. Step 2: walk to a marked place (a gold mark and a pillar of light on the map) and read who the hero was before the dream: why you, why now. Step 3: a small boss waits nearby, fought on the map tiles with its own full intro ("Your own story"); the class's own weapon style beats its style. It pays 30 gold and a potion. The villager who gave the quest (Bram, Hild, or Master Orrin at his kiln since v0.37) talks you through steps 2 and 3; Orrin also gives the Mage the quest itself. # is the hero's name.
@@ -248,8 +247,8 @@ Step behind the foe and stab.
 ## Arena features (v0.15)
 Brood monster and champion fights (not demigods) place: one coals tile between you and the foe (a second in wide arenas), a high rock (70%) 1 to 3 tiles from you, an ember shard (50%) 2 to 4 tiles from you. Water and marsh are features too.
 
-## Tobit the unpicker (v0.95)
-In Emberfall, before the blue cottage. His quest: bring him 3 trophies. Every crowned champion always drops one: Greywing's feeler, The Bloated One's tooth, Old Cairn's stone, Bramblejack's thorn, The Gravedigger's candle, The Weaver's fang. Any three will do. When it is done he resets talents for gold: 10 for a small one, 25 for a strong one, one by one or all together. Your class's start and the great choice stay for good. Trophies left over are sold at the smith for 8 gold each.
+## Tobit the unpicker (v0.96)
+In Emberfall, before the blue cottage. His quest: one item each from three ordinary monsters, which drop it every time: Moth wing (Mothling), Bog tooth (Bog-spawn), Stone heart (Stone-kin). When it is done he resets talents for gold: 10 for a small one, 25 for a strong one, one by one or all together. Your class's start and the great choice stay for good. Items left over are sold at the smith for 2 gold each.
 
 ## Boss arenas (v0.19)
 A fight with a demigod, a crowned champion or Oruun loads that boss's own arena: a separate small place with its own layout, ground, props and light, not the map tiles around the boss. Hero and boss start 4 tiles apart. When the fight ends (won, lost or left) the closing notice puts you back on the map where you stood (a fall: Emberfall). Ordinary brood monsters and Nightmares still fight on the map tiles. Raised ledges (=) are high ground: ranged and magic +20% from them. Bosses without an arena of their own yet use the one for their kind (surface demigods: the Standing Stones; deep demigods: the Deep Hall; champions: a champion's den).
@@ -325,43 +324,32 @@ At dawn, a brood with 3 or more alive that has not lost a member to you for 48 t
 
 ## Talk of the square and bounties (v0.16)
 Emberfall shows one line reacting to your last deed (within 2 days) or a mood line by Oruun's band, and a bounty: the nearest monster with a temper on the surface (Grizzled ones count 4 tiles nearer), posted by Hild from Aske's bounty book and paid by her in Emberfall once it is down (v0.30). Bounty = monster gold x2.5 (Grizzled) or x1.8, + 4 per broken seal. Tap it to head out.
-- seal: Pell has put a <name> shaped out of bread in her window. "So the others know we saw it fall," she says.
-- seal: The children are playing at <name> in the square. Nobody wants to be the one who loses.
-- seal: Old Bram raises his cup to you across the square. "<name>. I would not have believed it."
-- champ: Old Teodor has nailed a notch into the notice board for <name>. "Crowned ones do not come back," he says. "That one is done."
-- champ: The smith wants to see what was left of <name>. "Bring me a piece next time. I'll make something of it."
-- grizzled: They are still talking about the old <name> you brought down. It gets bigger with every telling.
-- ring: Greta is washing on the marsh road again, with her mother's ring on. She sings while she does it, badly, and very loud, so the reeds know she is there.
-- ring: Greta tells anyone at the well that somebody went into the reeds for her ring and came out with it, "and all their fingers".
-- bounty: Hild has crossed <name> out of Aske's book with a coal from the fire. The children want to see the page.
-- bounty: Old Teodor says <name> was his, really, and he was only letting you have it. Nobody argues. It is Teodor.
-- fell: Wenna checks your eyes without asking. "<name> put you down. Look at how it fought, love, then go back."
-- fell: Hild says she carried you in herself. "<name> is still out there. So are you. That is the important part."
-- light: You can see the Emberlight at <name> from the square tonight. People keep stopping to look.
-- build: The new <name> went up overnight. "You hauled the timber; we only had to stand it up," says the smith.
-- build: Children keep climbing the new <name>. Nobody has the heart to stop them. "Ask the one who brought the salvage," they say.
-- home: <name> are back in Emberfall. Their youngest keeps asking if the one with the lantern is real.
-- home: <name> came home with a cart of pots and one goat. The goat has already been in the granary.
-- home: Smoke from <name>'s chimney this morning. People stop to look at it, the way they look at the Emberlights.
-- tam: Tam has told the whole square how he held the Thornwood for three days with a hatchet. By tonight it will be four days and two hatchets.
-- tam: The woodcutter has started back into the Thornwood, with Tam carrying the lantern. "Not too far," says Tam, very loudly.
-- watch: <name> speared a Nightmare at the fences last night and has not stopped talking about it. "Tell our hero it was a clean one."
-- watch: "It came right up to the stakes," says <name>. "Then it didn't." <name> has told it nine times today.
-- watch: There is a new notch on <name>'s spear. The children count it every morning.
+- seal: Old Bram lifts his cup at you across the square. "<name>. Dead. By one of ours."
+- seal: "<name> bled like anything else," says the smith. The square drinks to that.
+- seal: Nobody says the name <name> in a whisper any more.
+- champ: Old Teodor cuts a notch in the board for <name>. "Crowned ones do not come back. That one is done."
+- champ: The smith wants the bones of <name>. "Something that hard should not go to waste."
+- grizzled: The old <name> is finished. Men who ran from it now say they chased it.
+- ring: Greta wears her mother's ring again. She washes on the marsh road alone, and dares the marsh to try.
+- bounty: Hild strikes <name> out of the book. "Next."
+- bounty: Old Teodor swears <name> was his. Nobody even looks up.
+- fell: "<name> put you down," says Wenna, tying the last knot. "Now you know how it fights."
+- fell: Hild carried you in. "<name> is still out there. So are you."
+- light: The Emberlight at <name> burns. The dark there has somewhere else to be.
+- build: The new <name> stands. Emberfall looks less like prey.
+- home: <name> came back to Emberfall. They brought tools, and no questions.
+- home: <name> are home. One more window lit, one more door with a bar on it.
+- tam: Three days alone in the Thornwood with a hatchet. Nobody calls Tam a boy now.
+- watch: <name> put a Nightmare on the stakes last night and finished the shift.
+- watch: "It came up to the stakes," says <name>. "It did not go back."
 - mark: The moth lantern stands in the square now. Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance.
-- mark: People keep stopping by the moth lantern. Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance.
-- snuff: Nobody can see the Emberlight at <name> from the square tonight. People keep looking anyway. "Someone will light it again," says Pell.
-- snuff: Ysolde heard about <name>. "A light nobody watches is a light the dark can reach," she says, and looks at the Lamp hall.
-- post: One of Ysolde's lamplighters walked out to <name> at dusk with a pole and a bag of coal. "Tell them it will not go out on my watch."
-- post: The lamplighter at <name> sent a boy back with a message: "Quiet out here. Too quiet. Send bread."
-- guardfell: Nobody walks <name>'s stretch of fence tonight. <name>'s lantern hangs on its hook in the square, lit, and nobody will put it out.
-- guardfell: They buried <name> under the big oak with the spear. "Tell our hero we held," Wenna says. "Tell them <name> held."
-- recruit: <name> has taken up the spear. It is too long for them, and they will not hear a word about it.
-- recruit: <name> walks the fence for the first time tonight, very straight, very slowly. "Our hero can sleep," <name> says, to nobody.
-- mill: There is new bread in the square. Pell says it tastes of moth-dust. Pell says that about everything.
-- mill: The miller has chalked a moth on his door and crossed it out. "So they know," he says.
-- widow: The sexton's widow has stopped listening at the chapel floor. She sweeps the steps now instead.
-- widow: Somebody has put fresh candles in the crypt. Nobody will say who.
+- snuff: The Emberlight at <name> is out. Something is standing where the light was.
+- post: A lamplighter walks out to <name> with a pole and a knife. "It stays lit."
+- guardfell: <name> fell on the fence line, facing out. The lantern stays lit.
+- guardfell: They buried <name> with the spear. "We held," says Wenna.
+- recruit: <name> has taken up the spear. No speech. Just the spear.
+- mill: The flour is safe. The miller has nailed a moth to his door as a warning.
+- widow: Nothing knocks under the chapel any more. The sexton's widow sleeps again.
 - keep: Benna turned your <name> over twice and handed it back. "That was somebody's. Wear it like it still is."
 - keep: Old Teodor says he knew whoever owned that <name>. He names a different person every time he tells it.
 
@@ -682,7 +670,7 @@ Quests marked with a class are that class's own: taken from the start, shown fir
 | The cold kiln | Mage | Master Orrin at the kiln | "Marsh water came up the drain the night the dream started and put my kiln out. Thirty years it never went out. Something in the reeds east of here is pushing the water. Kill three and I will fire you a proper rod." | 3 Bog-spawn | the Kiln-heart rod (+2 magic) |
 | The last lamplighter |  | Ysolde, the last of the lamplighters | "Forty years I lit those braziers, every dusk, lake shore to quarry. We were the Moth-Mother's once, before she turned: she gave us the coals. The night the god lay down they all went cold at once, and the guild went with them. I am too old for the hills. Light them again. Bring the first one back and you carry my lantern. Three, and its old flame is yours as well. It knows the way." | 3 Emberlights | Ysolde's lantern, then the flame in it |
 | The quarrymen stopped coming home |  | A quarryman's daughter | "Six of them went up to the old quarry. We hear them some nights, all saying the same thing a moment apart." | 4 Stone-kin | (story) |
-| Three trophies |  | Tobit the unpicker | "Bring me three trophies from the crowned champions out there. Any three. Then I will reset your talents whenever you like, for gold." | three trophies; every crowned champion always drops one | he resets your talents for gold |
+| Wing, tooth and stone |  | Tobit the unpicker | "Bring me a moth wing, a bog tooth and a stone heart. Mothlings, Bog-spawn, Stone-kin. Kill one of each. After that I reset your talents whenever you like, for gold." | one item each from a Mothling, a Bog-spawn and a Stone-kin; they always drop it | he resets your talents for gold |
 
 Find (v0.30): the washerwoman's quest: three glints in the reeds at 4,12 / 7,17 / 3,20; walk onto one to search it; the ring is always in the second searched; pays 2 potions and 15 gold. Bounties (v0.30, answer 17): Hild keeps Aske's bounty book, names a grown monster (a temper or grizzled), and pays in Emberfall when it is down: its gold, 6 + 2 per broken seal Salvage, 2 of its material, and every second bounty a ring for your style (flint, feather, coal) or a potion. Mother Silk's well-bottom (v0.30): four shafts of daylight; her web on a hero in a shaft lands at 60% and binds nothing, then that shaft is spun shut. First-time fight tips show for two turns; a boss arena's own key line shows all fight.
 Protect (v0.75): the miller's moths. Once the job is taken, at 18:00 on the surface a flight of up to 3 Mothlings (3 minus those already stopped) appears 9 to 12 steps by land from Emberfall and flies 2 tiles a turn for the village (no leash), a dashed ember line from each to Emberfall on the map. They turn on you like any monster once you are in sight. One within 3 tiles of Emberfall spoils a sack (3 sacks). Stop 3: 10 gold + 5 a sack and 4 Provisions a sack; lose all 3 sacks: 10 gold. Choice (v0.75): the third Crypt ghoul of the widow's quest is her husband; after the fight you choose: his ring (Sexton's ring) or she sits with him (the Stir -8, +1 potion, no ring).

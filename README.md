@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/game.png" alt="The title screen, Emberfall, the cathedral of glass, the talent tree and a fight with Brakka Thornhide" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.95</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.96</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -57,8 +57,8 @@
 **Loot that makes a build.** 105 pieces: a chest and a carrier in every land, trophies, the smith.
 <p align="center"><img src="art/showcase/gear.png" alt="A chest, the gear you wear, one slot opened, and the smith" width="100%"></p>
 
-**Change your mind.** Bring Tobit three trophies from crowned champions and he resets your talents for gold. The great choice stays.
-<p align="center"><img src="art/showcase/tobit.png" alt="Tobit's quest, the reset menu, a talent coming out, and a spare trophy sold at the smith" width="100%"></p>
+**Change your mind.** Bring Tobit a moth wing, a bog tooth and a stone heart and he resets your talents for gold. The great choice stays.
+<p align="center"><img src="art/showcase/tobit.png" alt="Tobit's quest, a Mothling's moth wing, the reset menu, and spare items sold at the smith" width="100%"></p>
 
 **The menus.**
 <p align="center"><img src="art/showcase/menus.png" alt="The village, the smith, your build, the Journal and the twelve seals" width="100%"></p>
@@ -69,7 +69,7 @@
 
 | Lately | Version |
 |---|---|
-| Talents can be reset for gold, after a quest for three trophies | v0.95 |
+| Talents can be reset for gold, after a short quest; the village has new lines | v0.96 |
 | Fifty-five new pieces of gear | v0.93 |
 | The talent tree painted; Rogue, Battlemage and Sentinel with their own look and moves | v0.92 |
 | Guard can block spells; fire burns a web off you | v0.91 |
