@@ -1,6 +1,6 @@
 # Daily note
 
-**28 December 2026, 16:00 · game v0.98** · Game Master
+**28 December 2026, 14:00 · game v0.98** · Game Master
 
 ## Decided by the director
 - **No test games.** No bot plays whole games or fights unless he asks. This cancels the full test that was owed and the measuring bench for builds. The quick check stays (it plays no games since v0.95).
