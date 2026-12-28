@@ -123,3 +123,10 @@
 #app[data-ui11=fight] #main .grid.many button small{display:block;font-size:13px;line-height:14px}
 #app[data-ui11] #tcard section .wn{color:#b9a88c}
 #app[data-ui11] #main .mslots button{position:relative}#app[data-ui11] #main .mslots button i{position:absolute;top:2px;right:3px;left:auto;margin:0;padding:0 3px;font:700 13px/15px EF11,sans-serif;background:#17110dcc;color:#ffd27a;z-index:1}
+/* v1.00 (the director): no box over the fight picture. Only what is happening to you or the foe floats there */
+#app[data-ui11=fight] #fmove{border:0!important;border-image:none!important;background:none!important;padding:0!important;bottom:4px;left:4px;right:4px}
+#app[data-ui11=fight] #fmove:empty{display:none!important}
+/* no holes: a last button that stands alone takes the row, two of three share it */
+#app[data-ui11=fight] #main .grid.fg:is(.r1) button:has(+[data-a=bag]){grid-column:1/-1!important;min-height:52px}
+#app[data-ui11=fight] #main .grid.many.r2 button:is(:has(+[data-a=bag]),:has(+button+[data-a=bag])){grid-column:span 3}
+#app[data-ui11=fight] #main .log:empty{display:none}

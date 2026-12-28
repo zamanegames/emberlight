@@ -2129,6 +2129,7 @@ function groundTurn(){ // v0.15: what the ground does at the end of a round
 /* v0.15: first-time tips. Each shows once, the first time you meet the thing it explains: in a fight as a line in the panel, on the map as a toast. */
 const dreamNear=()=>{for(let r=S.pz-3;r<=S.pz+3;r++)for(let c=S.px-3;c<=S.px+3;c++)if(inMap(c,r)&&dreamAt(c,r))return true;return false;};
 const TIPS={
+ step:{on:'combat',when:()=>true,text:()=>'Tap a <b>blue tile</b> to step. If you step away from a melee foe, it hits you once for free.'}, // v1.00: once, instead of a line on the picture all the time
  read:{on:'combat',when:()=>EN[S.c.key].mob&&!EN[S.c.key].champ,text:()=>'<b>Read it:</b> what hurts it goes in your <b>Bestiary</b>.'},
  swap:{on:'combat',when:()=>S.weapons.length>1,text:()=>'The weapon in your hand decides what you can do. Change it in your <b>Kit</b>, before a fight.'}, // v0.99
  arena:{on:'combat',when:()=>S.c.feat&&S.c.feat.length,text:()=>FEATKEY[S.c.key]?FEATKEY[S.c.key].all:'The ground fights: '+[...new Set(S.c.feat.map(f=>f.k))].map(k=>FEAT[k].tip).join(' ')},
@@ -3029,7 +3030,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.99.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 1.00.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3159,7 +3160,7 @@ const r=rarOf(k);
     const why=canHit(p);return btn(p,'',P.name,(silkHolds(p)?'Bound by silk. ':cd?'Ready in '+c.cd[p]+'. ':why?why+'. ':'')+what+'.','k',cd||up||noecho||silkHolds(p)||!!why,P.icon);}).join('');
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
   const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],
-    c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],thenMove()&&!c.stun&&['Then: '+(THENN[thenMove()]||thenMove()),'m'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
+    c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
     c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),callChip(),shieldChip(),...spChips(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
   const reachTxt=needsRange(it.t)&&!c.stun?(foeCanHit(it.style,c.fx,c.fz)||it.t==='toll'&&tollFar()&&dist()<=2?' <span class="bad">It can reach you.</span>':' <span class="dim">It must move to reach you.</span>'):'';
@@ -3172,12 +3173,11 @@ const r=rarOf(k);
    ${pw}
    ${btn('bag','','Satchel',S.potions+' potion'+(S.potions===1?'':'s')+(nb?', '+nb+' brew'+(nb===1?'':'s'):''),'',S.potions<1&&!nb,'i_potion')}
    ${e.boss?'':btn('retreat','','Retreat',foeCanHit(it.style,c.fx,c.fz)&&it.dmg?'One free hit':'You get clear','',false,'i_back')}`;
-  return `<div class="fi"><p class="intent ${it.sig?'sig':''}"><span class="${it.sig?'gold':'dim'}">${c.stun?'Stunned':it.sig?'Signature':'Next'}${c.stun?'':' ('+STYLE[fs].name.toLowerCase()+')'}:</span> ${c.stun?'it will lose this move':it.label}.${reachTxt}${it.sig&&(e.gift||e.weapon)&&!e.boss&&!c.stun?' <span class="dim">Win: it is yours.</span>':''}${e.boss?' <span class="dim">Stage '+c.phase+' of 4.</span>':''}</p>
+  return `<div class="fi"><p class="intent ${it.sig?'sig':''}"><span class="${it.sig?'gold':'dim'}">${c.stun?'Stunned':it.sig?'Signature':'Next'}${c.stun?'':' ('+STYLE[fs].name.toLowerCase()+')'}:</span> ${c.stun?'it will lose this move':it.label+(thenMove()?'. <span class="dim">Then '+(THENN[thenMove()]||thenMove())+'</span>':'')}.${reachTxt}${it.sig&&(e.gift||e.weapon)&&!e.boss&&!c.stun?' <span class="dim">Win: it is yours.</span>':''}${e.boss?' <span class="dim">Stage '+c.phase+' of 4.</span>':''}</p>
    ${(c.rounds||0)<1?`<p class="dim sm">${bodyLine(c.key,'-')}</p>`:''}</div>${chips.length?`<p class="fchips">${chips.map(([t,k])=>`<i class="fc ${k}">${t}</i>`).join('')}</p>`:''}
   <div class="log" aria-live="polite">${c.log.filter(Boolean).slice(tip?-1:-2).map(l=>`<p>${l}</p>`).join('')}</div>
-  <p class="movebar"><b>${c.ap}</b>/${cMove()} moves · ${dist()} tile${dist()===1?'':'s'} apart · your reach ${RANGE[S.style][1]}${highGround(S.style)?' · <span class="good">high ground</span>':''}.${S.kills>=1||c.tip?'':' <span class="dim">Tap a blue tile to step.</span>'}${dist()===1&&it.style==='melee'&&!c.opp&&!c.stun?' <span class="bad">Stepping away gives it a free strike.</span>':''}</p>
   ${c.bag?'':tip}
-  <div class="grid${c.bag?'':acts.split('<button').length>(e.boss?8:9)?' fg many':' fg'}">${acts}</div>`;},
+  <div class="grid${(()=>{if(c.bag)return '';const n=(acts.match(/<button data-a="(?!bag|retreat|name)/g)||[]).length,k=n>6?3:2;return ' fg'+(k>2?' many':'')+' r'+n%k;})()}">${acts}</div>`;},
  ending(){
   const how=S.stir<=30?'He was barely awake when you reached him. The valley will never know how close it came.':S.stir>=70?'He was almost awake when you reached him. The valley felt every blow.':'He was half awake when you reached him. Emberfall slept badly that night and did not know why.';
   const E=S.end==='fallen'?['Emberfall sleeps','The dream came over the fences in the night. Nobody screamed; they were already asleep. Every lamp in Emberfall is still lit, and everyone in the village is dreaming the same dream, and it is his.']:S.end==='collapse'
@@ -4560,11 +4560,12 @@ function fitFight(){const v=document.getElementById('view'),m=document.getElemen
   if(S.screen!=='combat'||v.className!=='arena'||!S.c){v.style.flexBasis='';v.style.minHeight='';return;}
   const c=S.c;if(c.fitH){v.style.flexBasis=v.style.minHeight=c.fitH+'px';}
   const bs=[...m.querySelectorAll('.grid button')];if(!bs.length)return;
-  const over=Math.max(...bs.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6;
+  const low=L=>Math.max(...L.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6,hard=low(bs),over=low([...bs,...m.querySelectorAll(':scope>.tip,:scope>.log p')]); // v1.00: the lines under the buttons count too, so nothing is cut off at the bottom
   if(over<-20&&!c.fitH&&S.L==='A_oruun'&&(window.ART_LIST||[]).some(e=>e.slot==='arena/oruun/den')){const h=Math.round(v.getBoundingClientRect().height+Math.min(90,-over-10));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // the last fight has no Retreat: its picture takes the room
-  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(110,-over-54));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
+  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(110,-over-24));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
   if(over<=0)return;
-  const n=Math.max(150,Math.round(v.getBoundingClientRect().height-over));c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}
+  const h0=v.getBoundingClientRect().height,n=Math.round(Math.max(150,Math.min(h0-Math.max(0,hard),Math.max(225,h0-over)))); // the buttons must fit; the lines may take the picture down to 225 px
+  if(n>=h0-1)return;c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}
 
 /* ---------- v0.94, v0.95, v0.96 (the director, 28 Dec 2026, answers 137, 138, 140): TOBIT, and taking talents back ----------
    He stands before the blue cottage in Emberfall and brews. His quest: bring him one item each from three ordinary monsters. They drop it every
@@ -4960,7 +4961,7 @@ function render(){
     else html=`<div class="panel row"><img class="portrait" alt="" src="${portrait(e.spr)}"><div><h2>${c.name}</h2><span class="dim num">${e.kind}. <span id="fht">${c.hp}/${c.maxHp}</span></span><div class="bar e"><i id="fhb" style="width:${c.hp/c.maxHp*100}%"></i></div></div></div>`+html;
   }else $('foebar').innerHTML='';
   const keepTop=$('main').scrollTop;$('main').innerHTML=html;$('main').classList.toggle('fight',S.screen==='combat');
-  {const mb=fight?$('main').querySelector('.movebar'):null,ch=fight?$('main').querySelector('.fchips'):null,fm=$('fmove');if(fm){fm.innerHTML='';if(ch)fm.appendChild(ch);if(mb)fm.appendChild(mb);}} // v0.31: and the state chips above them // v0.29 (review 2 cleanup 3): moves and distance sit on the fight picture, so Strike and Guard move up
+  {const ch=fight?$('main').querySelector('.fchips'):null,fm=$('fmove');if(fm){fm.innerHTML='';if(ch)fm.appendChild(ch);}} // the states on the fight picture; since v1.00 without a box, and only when there are any
   {const k=menuKey();if(k!==lastMenu)$('main').scrollTop=0;else $('main').scrollTop=keepTop;lastMenu=k;}if(jumpTo){const el=document.getElementById(jumpTo);jumpTo='';if(el)el.scrollIntoView({block:'start'});} // v0.28: the Stir card
   $('snd').firstElementChild.textContent=audio.isOn()?'Sound':'Muted';if($('snd').classList)$('snd').classList.toggle('muted',!audio.isOn());{const hk=$('hkit');if(hk&&hk.classList)hk.classList.toggle('has',S.tp>0);}
   if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings

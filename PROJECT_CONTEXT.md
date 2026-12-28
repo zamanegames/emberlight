@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a great talent tree, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.99 (28 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v1.00 (28 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -32,7 +32,7 @@ Use `TBD` where the team has not decided yet.
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Story and world: [`docs/art-brief.md`](docs/art-brief.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (28 December 2026, v0.99)
+## Current state (28 December 2026, v1.00)
 
 - **v0.99:** the weapon in your hand decides which moves, spells and skills you have; it is changed in the Kit, not in a fight. Batch 26 is in: spells, Tobit, 55 gear icons (`art/batch-26-integration.md`).
 - **v0.98:** great choices at 5, 10 and 15 points on every side, twelve new spells (`game/src/spells.js`); Tobit takes back every talent, the great ones for more gold; keepsakes, nest eggs, guarded lights and the daily honey are out.

@@ -89,8 +89,9 @@ function fitFight(){const v=document.getElementById('view'),m=document.getElemen
   if(S.screen!=='combat'||v.className!=='arena'||!S.c){v.style.flexBasis='';v.style.minHeight='';return;}
   const c=S.c;if(c.fitH){v.style.flexBasis=v.style.minHeight=c.fitH+'px';}
   const bs=[...m.querySelectorAll('.grid button')];if(!bs.length)return;
-  const over=Math.max(...bs.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6;
+  const low=L=>Math.max(...L.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6,hard=low(bs),over=low([...bs,...m.querySelectorAll(':scope>.tip,:scope>.log p')]); // v1.00: the lines under the buttons count too, so nothing is cut off at the bottom
   if(over<-20&&!c.fitH&&S.L==='A_oruun'&&(window.ART_LIST||[]).some(e=>e.slot==='arena/oruun/den')){const h=Math.round(v.getBoundingClientRect().height+Math.min(90,-over-10));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // the last fight has no Retreat: its picture takes the room
-  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(110,-over-54));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
+  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(110,-over-24));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
   if(over<=0)return;
-  const n=Math.max(150,Math.round(v.getBoundingClientRect().height-over));c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}
+  const h0=v.getBoundingClientRect().height,n=Math.round(Math.max(150,Math.min(h0-Math.max(0,hard),Math.max(225,h0-over)))); // the buttons must fit; the lines may take the picture down to 225 px
+  if(n>=h0-1)return;c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}

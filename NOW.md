@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**Set by the director; brought up to date on 28 December 2026, v0.99.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 28 December 2026, v1.00.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 

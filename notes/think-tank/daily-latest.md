@@ -1,6 +1,6 @@
 # Daily note
 
-**28 December 2026, 15:00 · game v0.99** · Game Master
+**28 December 2026, 15:00 · game v1.00** · Game Master
 
 ## Decided by the director
 - **No test games.** No bot plays whole games or fights unless he asks. This cancels the full test that was owed and the measuring bench for builds. The quick check stays (it plays no games since v0.95).
@@ -12,6 +12,7 @@
 - The daily run sends a message only when the game changed or a fault was found.
 
 ## Done since the last run (27 and 28 December)
+- **v1.00:** the fight screen tidied: no text box over the picture, no holes between buttons, nothing cut off at the bottom. No rule changed.
 - **v0.99:** the weapon rule; the weapon tabs are gone from the fight. Batch 26 (spells, effects, Tobit), the 55 gear icons and the Sentinel patch are in: [report](../../art/batch-26-integration.md).
 - **v0.98:** three great choices on every side (a passive at 5, a spell at 10, the great talent at 15), twelve new spells, bigger small talents; Tobit's brew takes back everything. Out: keepsakes, nest eggs, lights that go out and their lamplighters, the daily honey. Older games get all talent points back.
 - **v0.96:** Tobit wants one item each from a Mothling, a Bog-spawn and a Stone-kin (they always drop it; spare ones sell for 2 gold). The villagers' question and reward are out; all village lines are new.
@@ -20,7 +21,7 @@
 - **v0.89:** cleared out what had grown without being asked for. **v0.88:** the lands redrawn. **v0.85 to v0.87:** the Ranger's stronger pin, longer walks, a bonus for completed lands.
 
 ## Checked
-- **Fact:** quick check, check-tree.py, check-unpick.js and check-gear.js PASS on v0.99. No games played: how strong the spells are is not known.
+- **Fact:** quick check, check-tree.py, check-unpick.js and check-gear.js PASS on v1.00. No games played: how strong the spells are is not known.
 - **Fact:** not tried on a real phone.
 
 ## From the weekly review (28 December, on v0.95)

@@ -7,6 +7,7 @@ The last days, newest on top, one line for each thing that matters. Every versio
 - **v0.90:** the great talent tree is in the game: 150 talents, three new moves. ChatGPT's look approved.
 - **v0.91:** Spell shield and fire burns silk, both approved by the director; the test bot learned to cast and guard against Skarn.
 - **v0.92:** ChatGPT's final art (batch 25): the painted tree, the three mixed classes, their moves and portraits ([report](../art/batch-25-integration.md)).
+- **v1.00:** the fight screen tidied: no text box over the picture, no holes, nothing cut off at the bottom.
 - **v0.99:** the weapon in your hand decides what you can do in a fight; batch 26, the 55 gear icons and the Sentinel patch are in ([report](../art/batch-26-integration.md)).
 - **v0.98:** great choices at 5, 10 and 15 with twelve new spells; Tobit's brew takes back every talent; keepsakes, nest eggs, guarded lights and the daily honey are out.
 - **v0.97:** villagers have names, no titles. Prepared: great choices at 5, 10 and 15, and the art order for twelve spells.
