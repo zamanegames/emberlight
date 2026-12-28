@@ -22,7 +22,7 @@ function menuBars(){const top=$('mtop'),nav=$('mnav'),app=$('app');if(!top||!nav
   const b11=n=>'px/b11/icon-'+n+'.png',num=(ic,t,c)=>`<span class="num${c?' '+c:''}"><img alt="" src="${ic}">${t}</span>`,hp=()=>num(b11('heart'),Math.max(0,S.hp)+'/'+S.maxHp),au=()=>num(b11('coin'),S.gold),po=()=>num(b11('pot'),S.potions),
     sc=S.screen,n=(S.items||[]).length;
   const T={gifts:['Kit','Level '+S.lvl,hp()+au()],talents:['Talents',(S.tp||0)+' point'+(S.tp===1?'':'s')+' to spend',''],quests:[g==='town'?'Notice board':'Journal','Day '+dayNum()+', '+dayPart().toLowerCase(),''],seals:['The Gate',sealsDone()+' of 12 seals broken',''],
-    village:['Emberfall','Day '+dayNum()+', '+dayPart().toLowerCase(),hp()+au()+po()],smith:['The smith','Old Benna',au()],bforge:['The smith','Old Benna',au()],still:['Stillroom','Wenna',po()]}[sc];
+    village:['Emberfall','Day '+dayNum()+', '+dayPart().toLowerCase(),hp()+au()+po()],smith:['The smith','Benna',au()],bforge:['The smith','Benna',au()],still:['Stillroom','Wenna',po()]}[sc];
   top.innerHTML=`<div><b>${T[0]}</b><small>${T[1]}</small></div><div class="mnums">${T[2]}</div>`;
   const bk=S.back||'map',it=(a,ic,t,on,dot)=>`<button data-a="${a}" class="${on?'on':''}"${on?' aria-current="page"':''}><img alt="" src="${ic}"><b>${t}</b>${dot?'<i class="mdot"></i>':''}</button>`;
   nav.innerHTML=g==='yours'?it('back',b11('back'),{map:'Map',village:'Village',scene:'Fight'}[bk]||'Back')+it('gifts',b11('kit'),'Kit',sc==='gifts')+it('talents',url('i_xp'),'Talents',sc==='talents',S.tp>0)+it('quests',b11('book'),'Journal',sc==='quests')+it('seals',b11('seal'),'Seals',sc==='seals')

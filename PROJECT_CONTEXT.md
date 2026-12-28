@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a great talent tree, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.96 (28 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.97 (28 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 

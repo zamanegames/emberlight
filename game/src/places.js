@@ -1,5 +1,5 @@
 /* ---------- v0.69 (batch 17, approved by the director on 23 Dec): what waits at the four quiet places, on top of the finds of v0.68 ----------
-   Pinefall: behind the water nobody can hear him; wait there at night. The Empty Landing: a red scarf, and Old Bram's brother. The Broken Court:
+   Pinefall: behind the water nobody can hear him; wait there at night. The Empty Landing: a red scarf, and Bram's brother. The Broken Court:
    a cup lights for every broken seal, and you hear the demigod from before it turned. Orchard Spring: the water shows something else after dark.
    No quests, no markers. What the save remembers: S.flags.pl = {quiet, scarf, got, seen, heard:{}, cups, night}. The pictures come from px/b17.png
    (place-art.js, written by placeart.py); px.js draws them. One thread through all four is never explained: the lamp-girl. Keep it that way. */
@@ -39,7 +39,7 @@ Object.assign(EVENTS,{
  scarf:{title:'A red scarf',bare:1,text:'There is a red scarf on the mooring post. It was not here when you lit the lamp.<br><br>It is wet through, though it has not rained, and it is tied on with care: a double knot, the way you tie one on somebody else.',opts:[
   {label:'Take it with you',sub:'',cls:'w',run(){pl().got=S.turn;return 'It comes undone at once, as if it had been waiting for that. It smells of the river and, very faintly, of bread. Somebody in Emberfall made this, #.';}},
   {label:'Leave it where it is',sub:'',cls:'k',run(){pl().seen=S.turn;return 'It is not yours. You leave it moving in the wind.';}}]},
- bramscarf:{title:'Old Bram',face:'p_bram',get text(){const w=S.cls==='warrior'&&S.quests&&S.quests.bram&&S.quests.bram.st>=3;return '"The thing about oak, #, is that you never want to cut it in the—" He stops. He is looking at the scarf.<br><br>It is a while before he says anything. "My mother made two. Same wool. He was always cold on the water."<br><br>'+(w?'You know that red. There is a rag of it on the haft of the axe he kept for you.<br><br>':'')+'"Forty years he ran that ferry. Last night he ran it, he took a girl over, with a lamp, and the boat came back. Just the boat." He puts out a hand and does not touch it. "I can keep it. Or you can tie it back where he left it. I cannot choose, #. You do it."';},opts:[
+ bramscarf:{title:'Bram',face:'p_bram',get text(){const w=S.cls==='warrior'&&S.quests&&S.quests.bram&&S.quests.bram.st>=3;return '"The thing about oak, #, is that you never want to cut it in the—" He stops. He is looking at the scarf.<br><br>It is a while before he says anything. "My mother made two. Same wool. He was always cold on the water."<br><br>'+(w?'You know that red. There is a rag of it on the haft of the axe he kept for you.<br><br>':'')+'"Forty years he ran that ferry. Last night he ran it, he took a girl over, with a lamp, and the boat came back. Just the boat." He puts out a hand and does not touch it. "I can keep it. Or you can tie it back where he left it. I cannot choose, #. You do it."';},opts:[
   {label:'"Keep it, Bram."',sub:'',cls:'w',run(){pl().scarf='bram';S.flags.finds.scarfbram=S.turn;return 'He folds it very small and puts it inside his shirt. "He will be cold," he says. And then, after a time: "No. No, he won\'t, will he."';}},
   {label:'"I will tie it back."',sub:'',cls:'k',run(){pl().scarf='tie';return 'He nods, for too long. "Double knot," he says. "He never could do it himself."';}}]}});
 function postCard(){const p=plGet();
@@ -49,7 +49,7 @@ function postCard(){const p=plGet();
   S.ev={key:'scarf'};S.screen='event';sfx('hint');}
 BARK.finds.scarfbram=['Bram wears a red scarf now. Do not ask him about it.'];
 BARK.finds.scarfpost=['Red scarf on the ferry post. Somebody remembers.'];
-const SCARFEND={bram:'Old Bram is never seen without a red scarf. In the hard winter he lends it to nobody.',post:'The ferry lamp still burns on the west water. Every spring the scarf on the post is a new one, and Bram says he has no idea who knits them.'};
+const SCARFEND={bram:'Bram is never seen without a red scarf. In the hard winter he lends it to nobody.',post:'The ferry lamp still burns on the west water. Every spring the scarf on the post is a new one, and Bram says he has no idea who knits them.'};
 const scarfTalk=id=>id==='bram'&&!!plGet().got&&!plGet().scarf; // people.js talkTo: he sees it before he says anything else
 
 /* -- The Broken Court: the cups. One sentence from each of the twelve, from before it turned. Order: SEALS, so cup 1 is Vessa's -- */

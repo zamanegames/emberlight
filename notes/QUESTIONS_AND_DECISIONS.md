@@ -31,6 +31,7 @@ What holds today. A proposal is not a decision; only the director's answer to Cl
 - **No Lamplighter build, no weapon wear-in.** Setting foes on fire is one item for every class now; later each class may get its own way (27 Dec).
 
 - **Talents can be reset** for gold, small and strong ones; the great choice stays for good. First a simple quest: one item each from a Mothling, a Bog-spawn and a Stone-kin, dropped every time. They have no other use; spare ones sell for a little gold (28 Dec, v0.96).
+- **Villagers have names, not titles** (28 Dec, v0.97).
 - **Villagers may simply be there.** Not everybody needs a quest or a reward yet. What they say about your deeds stays, short and with some edge, no quaint chatter (28 Dec, v0.96).
 - **Great choices at 5, 10 and 15 points; strong passives or strong spells for each class** (28 Dec; the details are not decided).
 - **No test games** unless the director asks. Quick check only (28 Dec).

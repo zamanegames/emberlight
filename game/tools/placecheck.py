@@ -17,7 +17,7 @@ T={
 'before':"""(()=>{%s const o=[];S.px=44;S.pz=9;o.push(placeTap('s',45,7),placeTap('s',-11,15),placeTap('s',13,-4));return o;})()"""}
 W_={'pinefall':lambda r:r==[False,'Behind the water','listen',7,True,True,'Behind the water',False,True],
 'landing':lambda r:r==[False,True,'scarf',True,False,'bramscarf','person','A double knot','post',True,1,0,0.5] or r[:11]==[False,True,'scarf',True,False,'bramscarf','person','A double knot','post',True,1],
-'landing2':lambda r:r==['bram',False,0,'Old Bram',True],'court':lambda r:r[1:]==[True,3,'map',2,0,0,True],
+'landing2':lambda r:r==['bram',False,0,'Bram',True],'court':lambda r:r[1:]==[True,3,'map',2,0,0,True],
 'spring':lambda r:r==[True,'','springnight','Leave it be',True,20,5,'There is something','Orchard Spring'],'before':lambda r:r==['','',''],
 'orchard0':lambda r:r==[False,False,0,'A row of boots','map','Under the apple tree',1,27,-1,False,True,True,False],'orchard1':lambda r:r==[1,'By the door',1,27,'',True],'marsh':lambda r:r==[0,1,1,'','',2,True,'','The old boat',27,True,27,2,'~']}
 ECH=[('boots',"S.flags.orch={way:0,t:2};S.turn=28;S.px=16;S.pz=27;render();step(15,27,true)"),('apples',"S.flags.orch={way:0,t:2};S.turn=28;S.px=6;S.pz=26;render();step(5,26,true)"),('sand',"S.flags.orch={way:1,t:2};S.turn=28;S.px=18;S.pz=27;render();step(18,26,true)"),('trail',"S.flags.orch={way:0,t:2};S.turn=28;S.px=7;S.pz=26"),('boat',"S.cleared[HOBN]=true;S.turn=28;S.px=6;S.pz=16;render();step(7,16,true)"),('tips',"S.cleared[HOBN]=true;S.flags.hobt=26;S.turn=30;S.px=5;S.pz=16"),('wreck',"S.cleared[HOBN]=true;S.turn=28;S.px=5;S.pz=16"),('wreck_n',"S.cleared[HOBN]=true;S.turn=40;S.px=6;S.pz=16")]

@@ -571,7 +571,7 @@
     const HROW={blacksmith:0,inn:1,herbalist:2,carpenter:3,bakery:4,chapel:5,watermill:6,rose:7,thatch:8,blue:9};
     const CHIM={blacksmith:[73,6],inn:[24,9],carpenter:[23,13],bakery:[74,11],watermill:[66,15],rose:[77,3],thatch:[76,12],blue:[21,12]};
     const LAMP={blacksmith:51,inn:53,herbalist:58,carpenter:57,bakery:59,chapel:57,watermill:47,rose:58,thatch:58,blue:57};
-    const HOLD={'-3,37':'chapel','-4,40':'herbalist','6,41':'bakery','-7,45':'blue','8,46':'carpenter'},HFAM=['rose','thatch','thatch','rose','blue','rose','rose','thatch']; // the village chapel, Wenna, Pell, a dwelling, Old Bram; then the families in the order they come home. The house on the square itself, where you rest, is the inn
+    const HOLD={'-3,37':'chapel','-4,40':'herbalist','6,41':'bakery','-7,45':'blue','8,46':'carpenter'},HFAM=['rose','thatch','thatch','rose','blue','rose','rose','thatch']; // the village chapel, Wenna, Pell, a dwelling, Bram; then the families in the order they come home. The house on the square itself, where you rest, is the inn
     const hStage=i=>i<homes()?2:i<homeCap()?1:0;
     const homeOf=m=>m.userData.bk==='forge'?['blacksmith',bld('forge')?2:0]:m.userData.hi===undefined?['inn',2]:[HFAM[m.userData.hi]||'blue',hStage(m.userData.hi)];
     function building(id,st,cx,by,seed){const x=Math.round(cx-48),y=Math.round(by-96),sy=HROW[id]*96,put=k=>g.drawImage(P19,(st+k)*96,sy,96,96,x,y,96,96);put(0);

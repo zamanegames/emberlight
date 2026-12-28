@@ -4,8 +4,8 @@
    after LENDKILLS monsters, the second after the first seal. '#' is the hero's name. No pill, no building, no resource. */
 const LENDKILLS=3,SLINGSAY='Hild takes it off the nail by the door. "Aske\'s. Arrows skip off stone, #. A stone does not."';
 const PEOPLE={
- bram:{name:'Old Bram',spr:'p_bram',at:[6,44],wpn:'axe',lend:'Ask for his spare axe',
-  lendSay:'Old Bram takes it down off two nails. "Let the weight do it, #. You are only there to aim."',
+ bram:{name:'Bram',spr:'p_bram',at:[6,44],wpn:'axe',lend:'Ask for his spare axe',
+  lendSay:'Bram takes it down off two nails. "Let the weight do it, #. You are only there to aim."',
   say:['"Twelve of them. One of you. I have seen worse odds, #. Not often."','"Keep the edge clean and something solid at your back."'],
   seal:'"So they bleed. Good. Go and bleed the next one."',fell:'"You got up again. That is the only part that counts."',
   rise:'"Sharpen everything, #. Tonight it comes to us."',late:'"Finish them, #. Then go and finish their father."'},
@@ -14,14 +14,14 @@ const PEOPLE={
   say:['"Tracks on the east road. Too many legs. Stay sharp, #."','"Shoot first, #. Apologise to nobody."'],
   seal:'"I heard it die from here. Clean work."',fell:'"I dragged you back in. Next time, move your feet."',
   rise:'"Nothing sings out there tonight. Something is hunting."',late:'"Save one arrow for the lake, #."'},
- pell:{name:'Pell the baker',spr:'p_pell',at:[5,42],wpn:'wand',lend:'Ask for the oven rod',
+ pell:{name:'Pell',spr:'p_pell',at:[5,42],wpn:'wand',lend:'Ask for the oven rod',
   lendSay:'Pell pulls it out of the oven by the wrong end, swears, and hands you the right one. "It lights first time, #. It lights when you do not want it to, as well."',
   say:['"Eat first. Nobody kills a god on an empty stomach."','"The bread is hot and the road is not. Take some, #."'],
   seal:'"A big one down? Then tonight we eat like it."',fell:'"You look like something I burned. Sit."',
   rise:'"I bake with a knife on the table now."',late:'"Come back alive, #, and you never pay for bread again."'},
- /* v0.37 (answer 70, plan item 11): Master Orrin, on the map at his kiln west of the reeds. He lends nothing (Pell keeps the oven rod);
+ /* v0.37 (answer 70, plan item 11): Orrin, on the map at his kiln west of the reeds. He lends nothing (Pell keeps the oven rod);
     he gives the Mage's story quest himself and talks a Mage through its steps. Everyone can walk up to him and answer his one question. */
- orrin:{name:'Master Orrin',spr:'p_orrin',at:[1,17],wpn:null,kiln:[1,16],
+ orrin:{name:'Orrin',spr:'p_orrin',at:[1,17],wpn:null,kiln:[1,16],
   say:['"Fire does not care who you are, #. That is why I trust it."','"Power is easy. Stopping is the hard part."'],
   seal:'"I felt it go out. One less thing burning in the dark."',fell:'"You burned too fast. Learn to smoulder."',
   rise:'"The flames lean toward the lake. He is turning over."',late:'"When he wakes, give him everything, #. Keep nothing."'}
@@ -41,8 +41,8 @@ function lendHint(){const all=lenders().filter(canLend);if(all.some(slingLend)&&
 // v0.39 (interface): the build card's style tiles say where the next weapon comes from (who lends it, and how close you are).
 function styleNote(st){const k=S.wield&&S.wield[st];
   if(!k){const id=['bram','hild','pell'].find(i=>!slingLend(i)&&WPN[lendWpn(i)]&&WPN[lendWpn(i)].style===st);if(!id)return '';const P=PEOPLE[id];
-    if(canLend(id))return '<i class="bsn go">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' has one: ask</i>';
-    return '<i class="bsn">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
+    if(canLend(id))return '<i class="bsn go">'+P.name+' has one: ask</i>';
+    return '<i class="bsn">'+P.name+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
   return '';}
 function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.unpask=0;S.screen='person';sfx('talk_'+id);}
 function personLine(id){const P=PEOPLE[id],d=S.flags.deed;
@@ -66,7 +66,7 @@ V.person=()=>{if(S.person==='tobit')return tobitView();const id=S.person,P=PEOPL
 /* ---------- v0.28 (weekly review 2, plan items 2 and 11; answer 16): each class quest grows to three steps, ending in a small boss.
    Step 1 is the old "kill three" (it still pays the class weapon). Step 2: walk to a place and find out something about who you were before
    the dream came (the hero's story: why you, why now). Step 3: a small boss waits nearby, one the class's own weapon answers.
-   The villager who gave it (Bram, Hild, or, since v0.37, Master Orrin at his kiln) talks you through it. q.st: 1 kill, 2 find, 3 boss, 9 done. '#' = the hero's name. */
+   The villager who gave it (Bram, Hild, or, since v0.37, Orrin at his kiln) talks you through it. q.st: 1 kill, 2 find, 3 boss, 9 done. '#' = the hero's name. */
 Object.assign(EN,{
  stumpfather:{name:'The Stump-father',kind:'What grew out of the tree Bram spared',spr:(typeof window!=='undefined'&&window.ART&&ART.img['stump-father'])?'art_stump':'thornling',style:'ranged',body:'plant',hp:46,atk:6,def:1,pat:['hit','heavy','hit','heavy'],xp:20,gold:20,mob:true,qb:'bram',spd:2,sense:3,leash:1,
   tell:'A walking stump as tall as a door, rooted where it stands. It flings thorns from a distance and hates anything that comes close.'},
@@ -77,13 +77,13 @@ Object.assign(EN,{
 });
 const CHAIN={
  bram:{giver:'bram',steps:['Kill three Thornlings','Find Bram\'s old hut in the Thornwood','Put down the Stump-father'],
-  next:'Old Bram, when you bring the axe home: "There is a hut in the Thornwood that was mine. I left something there for you, #, the winter you were born. Go and get it before the hedge does."',
+  next:'Bram, when you bring the axe home: "There is a hut in the Thornwood that was mine. I left something there for you, #, the winter you were born. Go and get it before the hedge does."',
   find:{at:[25,18],name:'Bram\'s old hut',where:'in the Thornwood',title:'Bram\'s old hut',
    text:'Four walls and no roof. On the lintel, thirty notches, and under the last one a name: #. Inside, wrapped in oilcloth, a child\'s axe with a red rag on the haft.<br><br>A note, in Bram\'s square hand: <i>"The night you were born the lake breathed out, and every dog in Emberfall lay down at once. Your mother said you did not cry. You listened. I cut no tree that winter. I kept one for you to grow into."</i><br><br>Behind the hut, the tree he kept has gone wrong. It is walking.'},
   boss:{k:'stumpfather',at:[29,15]},
   say2:'"The hut, #. North-east, past the hedge-things. It will be smaller than you remember. You were smaller."',
   say3:'"That tree. I should have cut it. Go on, #. It always liked you better too."',
-  done:'The stump comes down the way a good tree should, all at once. Old Bram walks out to see it on his own two feet, which he has not done in a year. "There," he says. "Now you know why it is you, #. You were listening before you could talk."'},
+  done:'The stump comes down the way a good tree should, all at once. Bram walks out to see it on his own two feet, which he has not done in a year. "There," he says. "Now you know why it is you, #. You were listening before you could talk."'},
  hild:{giver:'hild',steps:['Kill three Mothlings','Find Aske\'s last camp, south of the mill','Put down the Lamp-eater'],
   next:'Hild, when you string the bow: "He never came home, #, but his camp is still out there, south of the mill. He wrote everything down. Read what he wrote."',
   find:{at:[8,28],name:'Aske\'s last camp',where:'south of the mill',title:'Aske\'s last camp',
@@ -93,7 +93,7 @@ const CHAIN={
   say3:'"That is his light in it. I would know it anywhere. Put it out, #. Gently, if you can."',
   done:'The Lamp-eater folds up like a lantern somebody has blown out, and a small, ordinary light goes up out of it and away. Hild reads the book on her doorstep all night. In the morning she says: "He said you would hear them. That is why you, #. Nobody else was listening."'},
  orrin:{giver:'orrin',steps:['Kill three Bog-spawn','Find the flooded drain behind the reeds','Put down the Drain-mouth'],
-  next:'Master Orrin, at the kiln door, not looking at you: "The rod is yours. It always was. Now: the water came up the old drain east of here, in the reeds, #. Go and read what is written on the stones. Then come back and tell me I was wrong."',
+  next:'Orrin, at the kiln door, not looking at you: "The rod is yours. It always was. Now: the water came up the old drain east of here, in the reeds, #. Go and read what is written on the stones. Then come back and tell me I was wrong."',
   find:{at:[6,15],name:'The flooded drain',where:'in the reeds east of Orrin\'s kiln',title:'Written on the drain',
    text:'Under the water, the drain stones are cut with kiln-marks, one for every firing for a hundred years. The newest ones are Orrin\'s. The very last is not a kiln-mark at all. It is your name, cut the day you came to him, and under it: <i>"Hears the dream. Keep near the fire."</i><br><br>He knew. He has always known what you are. The water bulges, and opens a mouth.'},
   boss:{k:'drainmouth',at:[9,12]},

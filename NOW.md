@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**Set by the director; brought up to date on 28 December 2026, v0.96.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 28 December 2026, v0.97.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 
@@ -20,15 +20,15 @@
 
 ## Open, in topic 004
 
-**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** The final art (batch 25) is in since v0.92. Now: the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Loot for the builds is in since v0.93: 55 new pieces of gear, asked for by the director. Talents can be reset for gold after a short quest (v0.96). **Decided 28 December:** great choices should come at 5, 10 and 15 points instead of one at 12 to 14, and talents should be strong passives or strong spells that fit the class, not plain numbers. How exactly is with the director; nobody builds or draws it before he agrees. Six new weapons are proposed, not decided.
+**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** The final art (batch 25) is in since v0.92. Now: the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Loot for the builds is in since v0.93: 55 new pieces of gear, asked for by the director. Talents can be reset for gold after a short quest (v0.96). **Decided 28 December:** great choices at 5, 10 and 15 points: a strong passive, a new spell, then today's great talents. The plan: [`great-choices.md`](ideas/004-talents-and-builds/great-choices.md). The Game Master builds it; ChatGPT draws the twelve spells ([order](docs/next-art-order.md)). Six new weapons are proposed, not decided.
 
 ## Who does what now
 
 | Who | Now |
 |---|---|
 | Director | Decides |
-| Game Master (Claude) | Works out the great choices at 5, 10 and 15 with the director |
-| Art department (ChatGPT) | Tobit's figure (standing and idle) is the one open order. The 55 gear icons and the Sentinel patch have NOT reached the Game Master yet, so neither is in the game |
+| Game Master (Claude) | Builds the great choices at 5, 10 and 15 |
+| Art department (ChatGPT) | **Batch 26:** the twelve new spells, their effects, and Tobit. The 55 gear icons and the Sentinel patch have NOT reached the Game Master yet, so neither is in the game |
 | Daily run (Claude) | Keeps the newest version sound: quick check, fixes. No test games, no new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks at the tree and the three classes in play |

@@ -366,7 +366,7 @@ DETAIL.p_hild=villagerArt(['#3a5a3a','#28402a'],'#3a5a3a',p=>{p(K,9,2,14,3);p(K,
  p(K,3,6,2,20);p('#8a5a2a',3,8,1,16);p('#8a5a2a',4,6,2,2);p('#8a5a2a',4,24,2,2);p('#e8e0d0',6,8,1,16);}); // an unstrung bow
 DETAIL.p_pell=villagerArt(['#d8d0c0','#b0a890'],'#8a4a22',p=>{p(K,10,0,12,5);p('#f4f0e6',11,0,10,4);p('#d8d0c0',11,3,10,1); // a baker's cap
  p(K,20,18,11,7);p('#c88a42',21,19,9,5);p('#e8b870',22,19,7,2);p('#8a5a2a',23,21,1,2);p('#8a5a2a',26,21,1,2);p('#f4f0e6',12,12,2,1);}); // a loaf, flour on her chin
-// v0.37 (answer 70): Master Orrin at his kiln: grey hair, a scorched leather apron, long tongs
+// v0.37 (answer 70): Orrin at his kiln: grey hair, a scorched leather apron, long tongs
 SPR.p_orrin={rows:[]};DETAIL.p_orrin=villagerArt(['#6a4a32','#4a3222'],'#b8b4ac',p=>{p('#8a5a3a',13,16,6,8);p('#3a2418',14,18,1,1);p('#3a2418',17,21,1,1);p('#b8b4ac',11,6,2,5);p('#b8b4ac',19,6,2,5); // apron, scorch marks, grey hair to the ears
  p(K,24,4,2,22);p('#8a8e96',24,5,1,20);p(K,27,4,2,22);p('#8a8e96',28,5,1,20);p(K,23,2,7,3);p('#ff9a3a',25,2,3,2);p('#ffe070',26,2,1,1);}); // tongs holding a coal
 DETAIL.thornwall=p=>{ // a thick wall of thorn, taller than a man

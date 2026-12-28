@@ -5,8 +5,8 @@
 const UNP={small:10,strong:25,sell:2,at:[-4,45]};
 const THREAD={mothling:{name:'Moth wing',icon:'i_veil'},bogspawn:{name:'Bog tooth',icon:'i_wave'},stonekin:{name:'Stone heart',icon:'rubble'}};
 const THK=Object.keys(THREAD);
-PEOPLE.tobit={name:'Tobit the unpicker',spr:'villager2',at:UNP.at,wpn:null,ask:'"I can make you forget, #. A blow, a trick, a whole way of fighting. Then you learn a better one."'};
-QUESTS.tobit={name:'Wing, tooth and stone',giver:'Tobit the unpicker',text:'"Bring me a moth wing, a bog tooth and a stone heart. Mothlings, Bog-spawn, Stone-kin. Kill one of each. After that I reset your talents whenever you like, for gold."',mob:'thread',need:3,pay:'he resets your talents for gold',
+PEOPLE.tobit={name:'Tobit',spr:'villager2',at:UNP.at,wpn:null,ask:'"I can make you forget, #. A blow, a trick, a whole way of fighting. Then you learn a better one."'};
+QUESTS.tobit={name:'Wing, tooth and stone',giver:'Tobit',text:'"Bring me a moth wing, a bog tooth and a stone heart. Mothlings, Bog-spawn, Stone-kin. Kill one of each. After that I reset your talents whenever you like, for gold."',mob:'thread',need:3,pay:'he resets your talents for gold',
  line:q=>thReady()?'Bring Tobit the three items':'Still missing: '+THK.filter(k=>!thN(k)).map(k=>THREAD[k].name.toLowerCase()+' ('+EN[k].name+')').join(', ')};
 const thN=k=>(S.trin||{})[k]||0,thCarry=()=>THK.filter(thN),unpDone=()=>!!(S.quests&&S.quests.tobit&&S.quests.tobit.st===9),thReady=()=>!unpDone()&&THK.every(thN);
 function thWin(c,chips){const T=THREAD[c.key];if(!T)return;(S.trin=S.trin||{})[c.key]=thN(c.key)+1;goalKey='';chips.push([T.icon,T.name,thN(c.key)+' carried']);}

@@ -38,7 +38,7 @@ A 65 × 65 tile map, with further lands you enter. Emberfall lies in the south-w
 The talent tree leads to three more: **Rogue** (Vanish: smoke and a stab from behind; plum hood), **Battlemage** (Flame cut: a burning blade; dark coat, ember scarf) and **Sentinel** (Three seals: three arrows of three elements; white and gold).
 
 ### Villagers
-Old Bram (woodcutter, grumpy-kind), Hild (keeps a lamp lit for a lost husband), Pell the baker (cheerful), Master Orrin (old potter at a kiln in the marsh), Benna the smith, village guards ("the watch") with lanterns.
+Bram (woodcutter, grumpy-kind), Hild (keeps a lamp lit for a lost husband), Pell (cheerful), Orrin (old potter at a kiln in the marsh), Benna the smith, village guards ("the watch") with lanterns.
 
 ### Monsters ("broods", one per demigod)
 | Monster | Body | Look idea |

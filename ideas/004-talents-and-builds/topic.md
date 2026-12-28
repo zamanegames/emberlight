@@ -6,12 +6,10 @@
 
 ## What comes next
 
-1. **The director tries the builds** and says what feels weak, strong or boring.
-2. **The numbers** are set with him, from what he felt and from the measuring bench (the daily run builds it).
+Great choices at 5, 10 and 15 points: a strong passive, a new spell, then today's great talents: [`great-choices.md`](great-choices.md). The Game Master builds it, ChatGPT draws the spells ([order](../../docs/next-art-order.md)). Then the director plays it and the numbers are set with him.
 
 ## Still open
 
-- Blood magic looked weak in the test bot's hands: measure again before changing it.
 - Loot for the builds came with v0.93 (55 new pieces). Six new weapons, one for each class, are proposed; the director has not decided.
 - A way to set foes on fire for each class (the director's idea).
 

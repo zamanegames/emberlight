@@ -1,13 +1,13 @@
 # Daily note
 
-**28 December 2026, 13:45 · game v0.96** · Game Master
+**28 December 2026, 14:00 · game v0.97** · Game Master
 
 ## Decided by the director
 - **No test games.** No bot plays whole games or fights unless he asks. This cancels the full test that was owed and the measuring bench for builds. The quick check stays (it plays no games since v0.95).
 - **Simple before clever.** Build what he describes and nothing on top: no extra effects, items or rules.
 - Talents can be reset for gold once Tobit's quest is done. The great choice stays for good.
-- **Great choices at 5, 10 and 15 points** instead of one at 12 to 14, and strong passives or strong spells for each class instead of plain numbers. The details are with him; not to be built or drawn yet.
-- Villagers may simply be there: no question, no reward. Their lines: short, with some edge.
+- **Great choices at 5, 10 and 15 points** instead of one at 12 to 14, and strong passives or strong spells for each class instead of plain numbers. The plan: [`great-choices.md`](../../ideas/004-talents-and-builds/great-choices.md). The Game Master builds it, ChatGPT draws the spells.
+- Villagers have names, no titles. They may simply be there: no question, no reward. Their lines: short, with some edge.
 - The daily run sends a message only when the game changed or a fault was found.
 
 ## Done since the last run (27 and 28 December)
@@ -17,7 +17,7 @@
 - **v0.89:** cleared out what had grown without being asked for. **v0.88:** the lands redrawn. **v0.85 to v0.87:** the Ranger's stronger pin, longer walks, a bonus for completed lands.
 
 ## Checked
-- **Fact:** quick check PASS on v0.96. check-unpick.js PASS: every class, prices, quest, selling, older games.
+- **Fact:** quick check PASS on v0.97. check-unpick.js PASS: every class, prices, quest, selling, older games.
 - **Fact:** not tried on a real phone.
 
 ## From the weekly review (28 December, on v0.95)
@@ -30,10 +30,10 @@
 - None confirmed in the game. O-21 is open.
 
 ## Art wanted
-- Tobit's figure ([`docs/next-art-order.md`](../../docs/next-art-order.md)). The three thread icons are cancelled. The 55 gear icons are drawn and wait to be handed over.
+- Batch 26: twelve spells, their effects, and Tobit ([`docs/next-art-order.md`](../../docs/next-art-order.md)). The 55 gear icons and the Three seals patch are drawn but have not reached the Game Master.
 
 ## Next on the agreed list
-See [`NOW.md`](../../NOW.md): the talent tree's great choices with the director.
+See [`NOW.md`](../../NOW.md): great choices at 5, 10 and 15.
 
 ## Waiting for the director
-Topic 004; the open lines in `notes/ADDITIONS.md`.
+Whether keepsakes, nest eggs, guarded braziers and orchard honey go out; the open lines in `notes/ADDITIONS.md`.

@@ -26,7 +26,7 @@ function jLine(id,inVillage){const Q=QUESTS[id],q=S.quests[id],open=S.jsec==='q:
 const JSEC=[['shards','Lullaby shards','frag',()=>fragsFound()+' of 6'],['champs','Crowned ones','i_seal',()=>champsDown()+' of '+CHAMPS.length],['beasts','Bestiary','i_eye',()=>Object.keys(S.best||{}).filter(k=>EN[k]).length+' known'],['tips','Tips','i_scroll',()=>Object.keys(S.flags&&S.flags.tipt||{}).length+' seen']];
 function jSection(k){
   if(k==='shards'){const fr=FRAGTXT.map((f,i)=>S.frags[i]?`<p>${f[1]}</p>`:'').join('');return `<div class="panel"><h3>The shards of a lullaby</h3><p class="dim">${fragsFound()} of 6 found. ${fragsFound()?'':'They glow where the dream leaks out. Some are behind thorns, water, or stone.'}</p>${fr}</div>`;}
-  if(k==='champs')return `<div class="panel"><h3>The crowned champions</h3><p class="dim">Each guards a far corner and never comes back once it falls. Old Teodor says:</p>${champRows()}</div>`;
+  if(k==='champs')return `<div class="panel"><h3>The crowned champions</h3><p class="dim">Each guards a far corner and never comes back once it falls. Teodor says:</p>${champRows()}</div>`;
   if(k==='beasts')return bestiary();
   if(k==='tips')return tipsPanel()||'<div class="panel"><p class="dim">No tips yet. Every tip you see is kept here.</p></div>';return '';}
 function journalView(){const inVillage=S.back==='village',ids=Object.keys(QUESTS).filter(id=>questOn(id)),mq=myQuest();

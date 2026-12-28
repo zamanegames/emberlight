@@ -7,6 +7,7 @@ The last days, newest on top, one line for each thing that matters. Every versio
 - **v0.90:** the great talent tree is in the game: 150 talents, three new moves. ChatGPT's look approved.
 - **v0.91:** Spell shield and fire burns silk, both approved by the director; the test bot learned to cast and guard against Skarn.
 - **v0.92:** ChatGPT's final art (batch 25): the painted tree, the three mixed classes, their moves and portraits ([report](../art/batch-25-integration.md)).
+- **v0.97:** villagers have names, no titles. Prepared: great choices at 5, 10 and 15, and the art order for twelve spells.
 - **v0.96:** Tobit wants three items from ordinary monsters; the villagers ask for nothing any more and have new lines.
 - **v0.95:** Tobit made simple: three trophies from any crowned champions, then the reset menu; spare trophies sell for 8 gold. No more test games unless the director asks.
 - **v0.94:** Tobit the unpicker: talents can be taken back for gold; a quest for three champions' threads.

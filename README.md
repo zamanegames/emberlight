@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/game.png" alt="The title screen, Emberfall, the cathedral of glass, the talent tree and a fight with Brakka Thornhide" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.96</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.97</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -81,7 +81,7 @@
 
 | Next | Who |
 |---|---|
-| The director tries the builds, then the numbers are set with him ([what matters now](NOW.md)) | Director, Game Master |
+| Great choices at 5, 10 and 15 points, with twelve new spells ([plan](ideas/004-talents-and-builds/great-choices.md)) | Game Master, ChatGPT |
 | A check on a real phone | Director |
 
 **Tested:** the last full test, on v0.83 (27 December), won 24 of 24 games; every version since has passed the quick check and tests of what changed. Games played by a test bot run only when the director asks for them. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
