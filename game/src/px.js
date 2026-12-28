@@ -630,6 +630,7 @@
       if(!ghost){if(H.hurt>0){tint(im,R[0]+f*128,R[1]+H.dir*128,128,'#ff3a2a');g.globalAlpha=Math.min(1,H.hurt*2);g.drawImage(tc,0,0,128,128,x,y,z,z);g.globalAlpha=1;}H.hurt=Math.max(0,H.hurt-dt);H.tip=null;}return true;}
     function heroDraw(t,dt,hu,ghost){const st=S.style||'melee';let sx=H.x-camX,sy=H.y-camY;if(ghost)dt=0;
       if(!ghost){g.fillStyle='rgba(16,8,12,.4)';g.beginPath();g.ellipse(sx,sy,11,4,0,0,7);g.fill();}
+      if(smoked()&&!(hu.die>0))return; // batch 26: the smoke covers him
       if(sigDraw(sx,sy,dt,hu,ghost))return;
       const cls=['warrior','ranger','mage'].includes(S.cls)?S.cls:CLS[st],sex=S.look&&S.look.sex==='f'?'f':'m';
       let anim='walk',fr=0,p=0,row=H.dir;
@@ -709,6 +710,20 @@
         const i=Math.floor(e.t*1000/A[5]);if(i>=A[4]){e.done=true;continue;}
         g.drawImage(fx13,A[0]+i*A[2],A[1],A[2],A[3],Math.round(e.x-camX-A[6]),Math.round(e.y-camY-A[7]),A[2],A[3]);}
       if(!under)strips=strips.filter(e=>!e.done);}
+    /* ---- v0.99, batch 26 (ChatGPT): the twelve spells. B26 (art26.js) names each strip and its anchor. Anchor 64,90 stands on the ground of the
+       tile. What stays on the ground (meteor's mark, circle, arrows, trap) is read from the fight itself, so it goes when the rule goes. ---- */
+    let sp26=[],mk26=null;const SP26={whirl:'whirlwind',boltarrow:'stormarrow'},SND26={whirl:'w_melee',warcry:'calls',firewave:'reedfire',burnblade:'kindle',meteor:'coalhiss',chain:'storm',boltarrow:'storm',arrowrain:'darts',beartrap:'pillarcrack',knives:'darts',smoke:'dust',circle:'shimmer'},LOW26=['circle','warcry','beartrap'];
+    function sp26Add(v){const [n,c,r,c2,r2]=v;if(n==='mark'){mk26={c,r,t:0};sfx('burstup');return;}sfx(SND26[n]);sp26.push({n,t:0,c,r,x:(c+.5)*TS,y:(r+.6)*TS,to:c2===undefined?null:[(c2+.5)*TS,(r2+.6)*TS]});}
+    const at26=(slot,f,x,y)=>{const im=sheet26(),R=B26[slot];if(im&&R)g.drawImage(im,R[0]+f*R[2],R[1],R[2],R[3],Math.round(x-camX-R[6]),Math.round(y-camY-R[7]),R[2],R[3]);};
+    const fr26=e=>Math.floor(e.t/.08);
+    function ground26(t){const c=S.c;if(!c||!sheet26())return;const lp=(slot,q)=>at26(slot,STILL?0:Math.floor(t*1000/B26[slot][5])%4,(q.c+.5)*TS,(q.r+.5)*TS),run=n=>sp26.some(e=>e.n===n);
+      if(mk26){if(sp26.some(e=>e.n==='meteor'&&fr26(e)>=4)||(mk26.t+=1/60)>6)mk26=null;else lp('ground/meteor-mark',mk26);} // from the call until it strikes
+      if(c.circ&&!run('circle'))lp('ground/circle',c.circ);if(c.rain&&!run('arrowrain'))at26('ground/arrows',0,(c.rain.c+.5)*TS,(c.rain.r+.5)*TS);if(c.trap)at26('ground/beartrap',0,(c.trap.c+.5)*TS,(c.trap.r+.5)*TS);}
+    function draw26(dt,under){for(const e of sp26){if(LOW26.includes(e.n)!==under)continue;e.t+=dt;const f=STILL?4:fr26(e),slot='fx/'+(SP26[e.n]||e.n);if(e.to?e.t>.3:STILL?e.t>.64:f>7){e.done=true;continue;}
+        if(e.to){const k=Math.min(1,e.t/.24),x=e.x+(e.to[0]-e.x)*k,y=e.y+(e.to[1]-e.y)*k-26,im=sheet26(),R=B26[slot];if(im){g.save();g.translate(Math.round(x-camX),Math.round(y-camY));g.rotate(Math.atan2(e.to[1]-e.y,e.to[0]-e.x));g.drawImage(im,R[0]+Math.min(7,f)*128,R[1],128,128,-64,-90,128,128);g.restore();}}
+        else at26(slot,f,e.x,e.y);}
+      sp26=sp26.filter(e=>!e.done);}
+    const smoked=()=>sp26.some(e=>e.n==='smoke'&&fr26(e)>=3&&fr26(e)<=6);
     function pinMark(a){g.globalAlpha=a;const F=fpos(),x=Math.round(F[0]-camX+9),y=Math.round(F[1]-camY+2),im=window.ART&&ART.img['slot:fx/pin'];if(fx13&&!im){const A=FX13.pin;g.drawImage(fx13,A[0],A[1],A[2],A[3],x-A[6],y-A[7],A[2],A[3]);g.globalAlpha=1;return;} // art slot fx/pin (at most 32x32, foot of the shaft at the bottom middle)
       if(im){g.drawImage(im,x-(im.width>>1),y-im.height);g.globalAlpha=1;return;}
       const cx=x-9,pu=.5+.5*Math.sin(clock*8);g.strokeStyle=`rgba(154,224,112,${(.55+.45*pu).toFixed(2)})`;g.lineWidth=2;g.beginPath();g.ellipse(cx,y-1,15+pu*2,6+pu,0,0,7);g.stroke(); // a green ring round its feet: it cannot step
@@ -740,7 +755,8 @@
       g.globalCompositeOperation='source-over';g.lineWidth=1;bolts=bolts.filter(b=>b.t<1);}
     function ev(f){if(!on)return;const F=fpos();ev13(f);if(f.type==='mark'&&f.who==='hero'&&SIGMS[f.val])sigStart(f.val);
       if(f.type==='omenfall'&&f.val[2]==='reeds'&&amb)projs.push({k:'firearrow',x0:F[0],y0:F[1]-F[2]*20,x1:(f.val[0]+.5)*TS,y1:(f.val[1]+.5)*TS,t:0,d:.26}); // v0.66: Corve's own drawn fire arrow
-      if(f.type==='meteor'){const x=(f.val[0]+.5)*TS,y=(f.val[1]+.6)*TS;if(!f.val[2])rings.push({x,y,t:0,d:.6,r:46,col:'255,150,60'});else{shake=Math.max(shake,11);flash=Math.max(flash,.3);sfx('boom');rings.push({x,y,t:0,d:.55,r:70,col:'255,190,90'});rings.push({x,y,t:-.1,d:.5,r:44,col:'255,240,200'});burst(x,y-8,46,['#fff6c0','#ffb040','#e0502a','#7a5a42'],150);}} // v0.98: a meteor lands on its tile
+      if(f.type==='meteor'){shake=Math.max(shake,11);flash=Math.max(flash,.3);sfx('boom');burst((f.val[0]+.5)*TS,(f.val[1]+.6)*TS-8,34,['#fff6c0','#ffb040','#e0502a','#7a5a42'],150);} // it lands
+      if(f.type==='spell')sp26Add(f.val);
       if(f.type==='weavefall'){const k=f.val.k;shake=Math.max(shake,k==='lull'?5:11);flash=Math.max(flash,k==='flood'||k==='spill'?.4:.2);if((k==='flood'||k==='spill')&&onceArt('dream-bolt'))(k==='flood'&&f.val.from||f.val.t.filter((_,i)=>i%4===0)).slice(0,6).forEach((p,i)=>playOnce('dream-bolt',p[0],p[1],i*.07));else if(k==='flood'||k==='spill')f.val.t.forEach((p,i)=>{if(i%2===0)bolts.push({x:(p[0]+.5)*TS,y:(p[1]+.6)*TS,t:-(i%5)*.12});});
         else if(k==='bell'||k==='echo'){playOnce('dream-bell',f.val.at[0],f.val.at[1]);const x=(f.val.at[0]+.5)*TS,y=(f.val.at[1]+.6)*TS;rings.push({x,y,t:-.4,d:.55,r:60,col:k==='echo'?'232,216,255':'255,210,110'});rings.push({x,y,t:-.6,d:.55,r:38,col:'255,255,255'});}
         else if(k==='lull')rings.push({x:F[0],y:F[1],t:0,d:.9,r:230,col:'220,132,230'});}
@@ -820,12 +836,12 @@
       if(S.L==='s'&&S.dream)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(dreamAt(c,r)){const x0=c*TS-camX,y0=r*TS-camY;g.fillStyle='rgba(120,40,160,.28)';g.fillRect(x0,y0,TS,TS);if(hsh(c,r,Math.floor(t*1.5))>.85){g.fillStyle='rgba(255,150,240,.8)';g.fillRect(x0+Math.floor(hsh(c,r,44)*30),y0+Math.floor(hsh(c,r,45)*30),1,2);}}
       // a fight: the ground outside the arena sinks into shadow (the 3D stage mesh), then move and danger tiles (the overlay mesh)
       if(stage.visible&&stGeo.attributes.position&&S.L!=='A_oruun'){const p=stGeo.attributes.position.array,cl=stGeo.attributes.color.array;for(let i=0;i<p.length;i+=12){const x0=p[i]*TS-camX,y0=p[i+2]*TS-camY;if(x0<-TS||y0<-TS||x0>BW||y0>BH)continue;const dk=cl[i/3*3]+cl[i/3*3+1]+cl[i/3*3+2]<.05;if(den&&S.c&&S.c.feat&&S.c.feat.some(f=>f.c===Math.floor(p[i])&&f.r===Math.floor(p[i+2])))continue;g.fillStyle=den?(dk?'rgba(4,2,10,.3)':'rgba(10,6,20,.12)'):dk?'rgba(4,2,10,.72)':'rgba(10,6,20,.5)';g.fillRect(x0,y0,TS,TS);}}
-      if(fight&&S.c)for(const [c,r,h] of spTiles()){const x=Math.round(c*TS-camX),y=Math.round(r*TS-camY),pu=STILL?.8:.65+.35*Math.sin(t*4+c+r);g.globalAlpha=.2*pu;g.fillStyle=h;g.fillRect(x+1,y+1,30,30);g.globalAlpha=.85*pu;g.fillRect(x+1,y+1,8,2);g.fillRect(x+1,y+1,2,8);g.fillRect(x+23,y+1,8,2);g.fillRect(x+29,y+1,2,8);g.fillRect(x+1,y+29,8,2);g.fillRect(x+1,y+23,2,8);g.fillRect(x+23,y+29,8,2);g.fillRect(x+29,y+23,2,8);g.globalAlpha=1;} // v0.98: the tiles a spell still holds (spells.js)
+      if(fight&&S.c&&!sheet26())for(const [c,r,h] of spTiles()){const x=Math.round(c*TS-camX),y=Math.round(r*TS-camY),pu=STILL?.8:.65+.35*Math.sin(t*4+c+r);g.globalAlpha=.2*pu;g.fillStyle=h;g.fillRect(x+1,y+1,30,30);g.globalAlpha=.85*pu;g.fillRect(x+1,y+1,8,2);g.fillRect(x+1,y+1,2,8);g.fillRect(x+23,y+1,8,2);g.fillRect(x+29,y+1,2,8);g.fillRect(x+1,y+29,8,2);g.fillRect(x+1,y+23,2,8);g.fillRect(x+23,y+29,8,2);g.fillRect(x+29,y+23,2,8);g.globalAlpha=1;} // v0.98: the tiles a spell still holds (spells.js)
       if(!surf&&ov.visible&&ovGeo.attributes.position)drawMarks();
       else if(ov.visible&&ovGeo.attributes.position){const p=ovGeo.attributes.position.array,cl=ovGeo.attributes.color.array,pulse=.75+.25*Math.sin(t*4);for(let i=0;i<p.length;i+=12){const x0=Math.round(p[i]*TS-camX),y0=Math.round(p[i+2]*TS-camY),x1=Math.round(p[i+3]*TS-camX),y2=Math.round(p[i+8]*TS-camY);if(x1<0||y2<0||x0>BW||y0>BH)continue;
         const k=i/3,rr=cl[k*3]*255|0,gg=cl[k*3+1]*255|0,bb=cl[k*3+2]*255|0;g.fillStyle=`rgba(${rr},${gg},${bb},.13)`;g.fillRect(x0+2,y0+2,x1-x0-4,y2-y0-4);g.fillStyle=`rgba(${rr},${gg},${bb},${(.8*pulse).toFixed(2)})`;const w_=x1-x0,h_=y2-y0;for(const[a,b,cw,ch]of[[2,2,6,1],[2,2,1,6],[w_-8,2,6,1],[w_-3,2,1,6],[2,h_-3,6,1],[2,h_-8,1,6],[w_-8,h_-3,6,1],[w_-3,h_-8,1,6]])g.fillRect(x0+a,y0+b,cw,ch);}}
       if(fight&&S.L==='A_oruun')drawWeave(t,dt); // v0.61
-      draw13(dt,true); // v0.58: rings on the ground, under the figures
+      if(fight){ground26(t);draw26(dt,true);}else{sp26=[];mk26=null;}draw13(dt,true); // v0.58: rings on the ground, under the figures
       if(tapFx){tapFx.t+=dt;const k=tapFx.t/.5;if(k>=1)tapFx=null;else{g.strokeStyle=`rgba(255,240,190,${(1-k).toFixed(2)})`;g.beginPath();g.ellipse(tapFx.c*TS+16-camX,tapFx.r*TS+20-camY,6+k*10,3+k*5,0,0,7);g.stroke();}}
       // the goal: a soft gold beam
       const goal=!fight&&S.screen==='map'?nextGoal():null;
@@ -917,7 +933,7 @@
         g.globalCompositeOperation='multiply';g.drawImage(lmc,0,0);g.globalCompositeOperation='lighter';}
       for(const p of ps){p.age+=dt;p.vx*=.95;p.vy=p.vy*.95+40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}ps=ps.filter(p=>p.age<p.life);
       for(const p of ps){g.globalAlpha=Math.max(0,1-p.age/p.life);g.fillStyle=p.c;g.fillRect(Math.round(p.x-camX),Math.round(p.y-camY),p.s,p.s);}g.globalAlpha=1;
-      g.globalCompositeOperation='source-over';draw13(dt,false);
+      g.globalCompositeOperation='source-over';draw13(dt,false);if(fight)draw26(dt,false);
       if(surf){placeLight(t);drawAir(t);if(S.L==='s')rain(t);else landAir(g,camX,camY,BW,BH,STILL?0:t);}
       // v0.75 (readable play): the miller's moths fly for the mill. A dashed ember line runs from each to Emberfall, crawling toward the village, and a small red chevron over its head
       if(!fight&&S.L==='s'&&S.mobs)for(let i=0;i<S.mobs.length;i++){const o=S.mobs[i],m=mobs[i];if(!o||!o.raid||!o.alive||o.L!=='s')continue;const on=m&&m.visible;

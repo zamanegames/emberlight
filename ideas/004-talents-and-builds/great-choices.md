@@ -1,6 +1,6 @@
 # Great choices at 5, 10 and 15
 
-28 December 2026, written by Claude for ChatGPT and for the build. **Decided by the director:** great choices at 5, 10 and 15 points instead of one at 12 to 14; strong passives or strong spells that fit the class instead of plain numbers. **In the game since v0.98,** as below. Numbers can still move.
+28 December 2026, written by Claude for ChatGPT and for the build. **Decided by the director:** great choices at 5, 10 and 15 points instead of one at 12 to 14; strong passives or strong spells that fit the class instead of plain numbers. **In the game since v0.98,** as below; the art since v0.99. Numbers can still move.
 
 ## How it works
 
@@ -9,7 +9,7 @@
 - About 28 points come in a game: all three choices on one side and two on another.
 - Tobit takes back any choice for gold: 60 for a great one or a spell, 25 for a strong one, 10 for a small one.
 - The first choice on a neighbour's side still teaches that side's move.
-- A spell works with any weapon in hand, costs a turn and then has to wait. It has no bar and costs nothing.
+- A spell needs its kind of weapon in your hand (v0.99): Might, Guile and Wrath a melee weapon, Craft and Vigil a ranged one, Arcana a magic one. Wave of fire also goes with a magic weapon, Magic circle too, Smoke bomb also with a ranged one. It costs a turn and then has to wait. It has no bar and costs nothing.
 - **The tree keeps its look.** The two inner wheels hold the choice at 5, the two outer wheels the choice at 10, the top the choice at 15. No talent moves on the board; some change seats.
 - Small talents count for more: +2 instead of +1, +12 health instead of +8, 12% instead of 8%, skills 10% instead of 6%.
 
@@ -24,7 +24,7 @@ These are talents that are in the game now, made stronger. Their pictures stay w
 | Arcana | **Kindling:** every spell on a burning foe is an Opening | **Spell shield:** your Guard blocks spells, and your next spell hits 30% harder |
 | Guile | **Slow death:** your blows poison, 2 deep at once, up to five | **From the dark:** a foe that has not noticed you loses its first turn, and your first blow hits 50% harder |
 | Wrath | **Ember edge:** your blade also counts as fire, and what you set alight burns harder | **Do not touch:** whoever hits you up close catches fire and takes 3 |
-| Vigil | **Spell arrow:** your arrows carry the element of your magic weapon | **First seal:** your first arrow marks the foe for the whole fight: magic on it hits 30% harder |
+| Vigil | **Spell arrow:** your arrows carry the element of your magic weapon | **First seal:** your first arrow marks the foe for the whole fight: magic, fire, water and storm hit it 30% harder |
 
 The other twelve strong talents stay in the tree as ordinary talents in the outer wheels.
 
@@ -45,6 +45,6 @@ The other twelve strong talents stay in the tree as ordinary talents in the oute
 | Vigil | **Lightning arrow** | Goes through a guard and through everything behind it in a line | 3 |
 | Vigil | **Magic circle** | Stand in it, for 3 turns: you hit 30% harder and spells do half to you | 5 |
 
-## What the game needs from the art department
+## The art
 
-The order with sizes: [`docs/next-art-order.md`](../../docs/next-art-order.md). The hero needs no new sheets: the spells use slash, shoot and cast as they are. Until the art is in, the game borrows effects it already has (it does so now, in v0.98).
+In since v0.99: [`art/batch-26-integration.md`](../../art/batch-26-integration.md).

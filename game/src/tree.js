@@ -25,7 +25,7 @@ const SIDES=[
  s:[['Wildfire','i_flame','Spellburst sets all it hits on fire, and fire burns until the fight is over.','You hit 20% less on a foe that is not burning.'],['Standing storm','i_bolt','Spellburst stays: a storm stands over that place for two more turns.','Its first hit is a third weaker.']]},
 {k:'vigil',n:'Vigil',cls:'Sentinel',col:'#4fa8ee',say:'holds the line and lets them come',move:['Three seals','three arrows at once, each with another element'],in:[0,1],sp:[['Lightning arrow','i_longbow','It goes through a guard and through everything behind it in a line.'],['Magic circle','i_moon','Stand in it, for 3 turns: you hit 30% harder and spells do half to you.']],c:[
  ['Elements','i_rwand','Ranged +2','+12% when you change the element','Spell arrow','Your arrows carry the element of your magic weapon.'],
- ['Sigils','i_scroll','Magic +2','+12% on a marked foe','First seal','Your first arrow marks the foe for the whole fight: magic on it lands 30% harder.'],
+ ['Sigils','i_scroll','Magic +2','+12% on a marked foe','First seal','Your first arrow marks the foe for the whole fight: magic, fire, water and storm hit it 30% harder.'],
  ['The line','i_tower','+12 health','+12% on a foe that just came closer','One more step','A foe that comes toward you is marked, and your next shot at it is an Opening.'],
  ['Planted','i_eye','Ranged +2','+12% if you did not move','Steady hands','If you did not move, Three seals comes back a turn sooner.']],
  s:[['Overwatch','i_tali','A foe that comes closer is shot at once, on its own turn.','You cannot move and shoot in the same turn.'],['Storm of seals','i_combo','Every third shot lets the three seals go by itself.','Plain arrows hit 15% less.']]},

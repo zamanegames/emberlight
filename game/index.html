@@ -579,19 +579,29 @@ main:has(.efStart){padding:0!important;overflow:auto;background:#040520;display:
 #tcard{position:absolute;left:8px;right:8px;bottom:8px;max-width:560px;margin:auto;background:#1a110df7;border:1px solid #8a6238;box-shadow:0 0 0 3px #0d0908,0 0 0 4px #57402f;padding:11px 13px;display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.35}
 #tcard small{font-size:14px}#tcard b{font:700 20px/1.2 EFHead,Georgia,serif;color:#ffd98a}#tcard i{color:#f0907a;font-style:normal}#tcard em{color:#cbb898;font-size:15px;font-style:normal}
 #tcard>div{display:flex;gap:8px;margin-top:8px}#tcard>div button{flex:1}#app[data-ui11] #tcard .go{background:#7a4a1c;border-color:#d79a4a;color:#fff3d8}#app[data-ui11] #tcard button:disabled{opacity:.5}#app[data-ui11] #tcard button.on{border-color:#ffd27a!important;color:#ffd98a!important;background:#2a1a10!important}
-#app[data-ui11] #tcard .two{display:grid;grid-template-columns:1fr 1fr}#tcard section{border:1px solid #57402f;padding:8px 9px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.3;cursor:pointer}#tcard section.on{border-color:#ffd27a;background:#2a1a10}#tcard section.no{opacity:.5}#tcard section b{font-size:18px}
+#app[data-ui11] #tcard .two{display:grid;grid-template-columns:1fr 1fr}#tcard section{border:1px solid #57402f;padding:8px 9px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.3;cursor:pointer}#tcard section.on{border-color:#ffd27a;background:#2a1a10}#tcard section.no{opacity:1;color:#D8C6AE;background:#1B120F;border-color:#57402F}#tcard section.no b{color:#D8B988}#tcard section.no i{color:#FFA58A}#tcard section b{font-size:18px}
 .p25{display:block;image-rendering:pixelated}#tcard .p25{position:absolute;right:10px;top:-34px;background-color:#1a110d!important;border:1px solid #8a6238;box-shadow:0 0 0 3px #0d0908}#tcard .p25~b{padding-right:84px}.bcard{position:relative}.bcard .p25{position:absolute;right:12px;top:12px;border:1px solid #6b4c33}
 .bcard:has(.p25) h2,.bcard:has(.p25) h2+p{padding-right:90px}.bcard:has(.p25) h2+p{min-height:44px}.bp b{flex-shrink:0}.bpaths .pips{flex-wrap:wrap;gap:3px;min-width:0}
 #intro .p25.me{position:absolute;bottom:0;transform-origin:left bottom;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45))}
 .mslots button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:60px;background:#17100d;border:1px solid #57402f;color:inherit;font:inherit}.mslots button.on{border-color:#ffd98a;background:#2a1c14}.mslots button.on small{color:#2a1408}.mslots button{padding:8px 0!important}.mslots button small{font-size:12px!important;white-space:nowrap!important;word-break:normal!important}.mslots button i{position:absolute;right:7px;top:6px;text-shadow:0 0 3px #000,0 0 3px #000;font:600 12px/1 inherit;font-style:normal;color:#ffd98a}
 
-/* v0.98: more than seven buttons in a fight: three in a row, so the picture keeps its room */
-#app main .grid.many{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
-#app main .grid.many button{min-height:62px!important;padding:1px 2px!important;grid-column:auto!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:1px!important;position:relative}
-#app main .grid.many button .ic{width:20px!important;height:20px!important;position:absolute!important;left:0;top:0;margin:0!important}
-#app main .grid.many button .tx{display:block!important;width:100%;text-align:left!important;margin:0!important;padding:0!important}
-#app main .grid.many button .tx b{display:block;font-size:13px!important;letter-spacing:-.2px;line-height:16px!important;min-height:20px!important;padding-left:20px!important;white-space:normal;overflow:hidden;text-align:left!important}
-#app main .grid.many button .tx small{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px!important;line-height:14px!important;margin-top:2px!important;text-align:left!important}
+/* v0.99: the fight buttons. Satchel and Retreat share one slim row; two in a row above it, three when there are many */
+#app[data-ui11=fight] #main .grid.fg{grid-template-columns:repeat(6,minmax(0,1fr))}
+#app[data-ui11=fight] #main .grid.fg button{grid-column:span 3;min-height:72px}
+#app[data-ui11=fight] #main .grid.fg button:is([data-a=bag],[data-a=retreat]){order:3!important;grid-column:span 3!important;min-height:44px!important;padding:0 2px!important}
+#app[data-ui11=fight] #main .grid.fg [data-a=bag]:last-child,#app[data-ui11=fight] #main .grid.fg [data-a=name]{grid-column:1/-1!important}
+#app[data-ui11=fight] #main .grid.fg [data-a=bag]:not(:last-child){grid-column:1/span 3!important}
+#app[data-ui11=fight] #main .grid.fg [data-a=retreat]{grid-column:4/span 3!important}
+#app[data-ui11=fight] #main .grid.fg button:is([data-a=bag],[data-a=retreat]) .tx{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;min-height:26px}
+#app[data-ui11=fight] #main .grid.fg button:is([data-a=bag],[data-a=retreat]) small{font-size:14px;text-align:right;white-space:nowrap}
+#app[data-ui11=fight] #main .grid.fg button:is([data-a=bag],[data-a=retreat]) b{min-height:0;font-size:16px;white-space:nowrap}
+#app[data-ui11=fight] #main .grid.fg i{font-style:normal}
+#app[data-ui11=fight] #main .grid.many button{grid-column:span 2;min-height:66px;padding:0 1px}
+#app[data-ui11=fight] #main .grid.many button b{font-size:14px;line-height:16px;min-height:22px;padding-left:24px;display:flex;align-items:center}
+#app[data-ui11=fight] #main .grid.many button .ic{width:20px;height:20px}
+#app[data-ui11=fight] #main .grid.many button small{display:block;font-size:13px;line-height:14px}
+#app[data-ui11] #tcard section .wn{color:#b9a88c}
+#app[data-ui11] #main .mslots button{position:relative}#app[data-ui11] #main .mslots button i{position:absolute;top:2px;right:3px;left:auto;margin:0;padding:0 3px;font:700 13px/15px EF11,sans-serif;background:#17110dcc;color:#ffd27a;z-index:1}
 
 </style>
 </head>

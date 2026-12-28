@@ -13,7 +13,7 @@ One line each. A point keeps its number for ever. Settled or put-aside points mo
 | O-7 | Art, small | Warrior woman, walking towards you, frames 1, 2 and 8: the axe touches her mouth. 2 pixels lower | 23 Dec | art, not urgent |
 | O-8 | Fact | The Warrior's own quest: its last monster, the Stump-father, stands behind living thorns. You need Kindle or the charcoal-burners' secret; the game says so only when you tap there | 27 Dec | the director, later |
 | O-9 | Fact | Two of eleven quests are still plain "kill three" (silklings, the crowned ones), and step one of each class quest | 25 Dec | later |
-| O-10 | Fact | The live game holds 495 files of 512 (v0.98). One sheet for each batch keeps it so | 28 Dec | everyone |
+| O-10 | Fact | The live game holds 499 files of 512 (v0.99). One sheet for each batch keeps it so | 28 Dec | everyone |
 | O-11 | Observation | Drawing speed on a weak phone has never been measured | 24 Dec | audit welcome |
 
 ## Settled or put aside this week

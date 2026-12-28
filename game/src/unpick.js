@@ -6,7 +6,7 @@
 const UNP={small:10,strong:25,great:60,sell:2,at:[-4,45]};
 const THREAD={mothling:{name:'Moth wing',icon:'i_veil'},bogspawn:{name:'Bog tooth',icon:'i_wave'},stonekin:{name:'Stone heart',icon:'rubble'}};
 const THK=Object.keys(THREAD);
-PEOPLE.tobit={name:'Tobit',spr:'villager2',at:UNP.at,wpn:null,ask:'"I brew the finest drink in Emberfall, #. Nobody remembers it."'};
+PEOPLE.tobit={name:'Tobit',spr:typeof window!=='undefined'&&window.B4&&B4.npc.tobit?'tobit':'villager2',at:UNP.at,wpn:null,ask:'"I brew the finest drink in Emberfall, #. Nobody remembers it."'};
 QUESTS.tobit={name:'The pot that never runs dry',giver:'Tobit',text:'"It wants three things: a moth wing, a bog tooth and a stone heart. Mothlings, Bog-spawn, Stone-kin, one of each. Then the pot never runs dry again. Do not ask me how. I used to know. Then I tasted it. Bring me all three and you get a cup whenever you want to forget a talent."',mob:'thread',need:3,pay:'a cup of his brew, for gold: it makes you forget talents',
  line:q=>thReady()?'Bring Tobit the three items':'Still missing: '+THK.filter(k=>!thN(k)).map(k=>THREAD[k].name.toLowerCase()+' ('+EN[k].name+')').join(', ')};
 const thN=k=>(S.trin||{})[k]||0,thCarry=()=>THK.filter(thN),unpDone=()=>!!(S.quests&&S.quests.tobit&&S.quests.tobit.st===9),thReady=()=>!unpDone()&&THK.every(thN);

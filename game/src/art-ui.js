@@ -40,5 +40,7 @@
   // batch 05: breathing and blinking while standing (columns 0,1,2,1,0,3,0)
   const idle=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{if(B.npc[name])B.npc[name].idle=i;res();};i.onerror=res;i.src=ART_SRC('npc/'+f+'/idle','px/b5/npc-'+f+'-idle-v05.png');});
   const walk=([name,f])=>new Promise(res=>{const i=new Image();i.onload=()=>{if(B.npc[name])B.npc[name].walk=i;res();};i.onerror=res;i.src=ART_SRC('npc/'+f+'/walk','px/b6/npc-'+f+'-walk-v06.png');});
-  Promise.all([...Object.entries(people).map(load),slate]).then(()=>Promise.all(Object.entries(people).map(idle))).then(()=>Promise.all(Object.entries(people).map(walk))).then(()=>{window.B4=B;css();start();});
+  // batch 26: one sheet with the spells, the gear icons and Tobit (stand 192,1728; idle 256,1728, four wide)
+  const b26=new Promise(res=>{const i=new Image();i.onload=()=>{window.B26IM=i;const cut=(x,w)=>{const c=document.createElement('canvas');c.width=w;c.height=256;c.getContext('2d').drawImage(i,x,1728,w,256,0,0,w,256);return c;},st=cut(192,64),c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(st,0,128,64,64,0,0,64,64);c.npc=st;c.idle=cut(256,256);B.npc.tobit=c;res();};i.onerror=res;i.src='px/b26.png';});
+  Promise.all([...Object.entries(people).map(load),slate,b26]).then(()=>Promise.all(Object.entries(people).map(idle))).then(()=>Promise.all(Object.entries(people).map(walk))).then(()=>{window.B4=B;css();start();});
 })();

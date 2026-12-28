@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/game.png" alt="The title screen, Emberfall, the cathedral of glass, the talent tree and a fight with Brakka Thornhide" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.98</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.99</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -38,6 +38,9 @@
 **The talent tree and the three mixed classes.** You look like the move you carry: Vanish a Rogue, Flame cut a Battlemage, Three seals a Sentinel.
 <p align="center"><img src="art/showcase/tree-and-classes.png" alt="The painted talent tree, the choice between two spells, a boss opening, and the three moves frame by frame" width="100%"></p>
 
+**The weapon in your hand decides.** A staff shows the Mage's spells, a blade the Warrior's, a bow the Ranger's. You change it in your Kit, before a fight. Below: the twelve spells.
+<p align="center"><img src="art/showcase/spells.png" alt="The same hero with a staff and with an axe, the weapons in the Kit, the choice between two spells, and the twelve spell effects" width="100%"></p>
+
 **The twelve demigods**, each in an arena of its own, with a trick you can turn against it.
 <p align="center"><img src="art/showcase/demigods.png" alt="Vessa, Hob Mire, Maudie Cinder, Corve, Saint Aldous, Mother Silk, Skarn, the Rust Knight, Brakka, the Twin, Gorm and Nhal in their arenas" width="100%"></p>
 
@@ -54,8 +57,8 @@
 **Four quiet places.** No quest leads here and nothing marks them; you find them by walking.
 <p align="center"><img src="art/showcase/quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court, Orchard Spring" width="100%"></p>
 
-**Loot that makes a build.** 105 pieces: a chest and a carrier in every land, trophies, the smith.
-<p align="center"><img src="art/showcase/gear.png" alt="A chest, the gear you wear, one slot opened, and the smith" width="100%"></p>
+**Loot that makes a build.** 105 pieces, from chests, monsters, demigods and the smith.
+<p align="center"><img src="art/showcase/gear.png" alt="The gear you wear, cloaks, rings, and the smith" width="100%"></p>
 
 **Change your mind.** Bring Tobit a moth wing, a bog tooth and a stone heart and his pot never runs dry. A cup of his brew and you forget any talent, for gold; a great one costs more. He would tell you the recipe, but he tasted it.
 <p align="center"><img src="art/showcase/tobit.png" alt="Tobit's quest, a Mothling's moth wing, the reset menu, and spare items sold at the smith" width="100%"></p>
@@ -69,6 +72,7 @@
 
 | Lately | Version |
 |---|---|
+| The weapon in your hand decides what you can do; the twelve spells drawn, Tobit, 55 gear icons | v0.99 |
 | Great choices at 5, 10 and 15 points; twelve new spells; keepsakes, nest eggs, guarded lights and the daily honey taken out | v0.98 |
 | Talents can be reset for gold, after a short quest; the village has new lines | v0.96 |
 | Fifty-five new pieces of gear | v0.93 |
@@ -82,7 +86,7 @@
 
 | Next | Who |
 |---|---|
-| The drawn spells and their effects, Tobit, and 55 gear icons (batch 26) | ChatGPT, Game Master |
+| Playing the builds, then setting the numbers | Director, Game Master |
 | A check on a real phone | Director |
 
 **Tested:** the last full test, on v0.83 (27 December), won 24 of 24 games; every version since has passed the quick check and tests of what changed. Games played by a test bot run only when the director asks for them. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.

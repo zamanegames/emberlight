@@ -13,6 +13,7 @@ Style: **Lantern Gothic**, flat top-down pixel art, drawn by ChatGPT, built into
 
 | Part of the game | Delivered in | Since | Game file (`game/px/`) |
 |---|---|---|---|
+| **The twelve spells, Tobit, 55 gear icons** | 26 ([report](batch-26-integration.md)) | v0.99 | `b26.png` |
 | **Talent tree; Rogue, Battlemage, Sentinel, their moves and portraits** | 25 ([report](batch-25-integration.md)) | v0.92 | `b25a.png`, `b25b.png` |
 | **The lands of the demigods, the Glass Fields and the cathedral** | 22 ([report](batch-22-integration.md)) | v0.88 | `lands002.png` |
 | What the world remembers; the quest pin | 21 | v0.78 | `b21.png` |

@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.98 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.99 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -215,7 +215,7 @@ Three arrows at once, each with another element.
 | Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
 | Elements | Ranged +2 | +12% when you change the element | Spell arrow | Your arrows carry the element of your magic weapon. |
-| Sigils | Magic +2 | +12% on a marked foe | First seal | Your first arrow marks the foe for the whole fight: magic on it lands 30% harder. |
+| Sigils | Magic +2 | +12% on a marked foe | First seal | Your first arrow marks the foe for the whole fight: magic, fire, water and storm hit it 30% harder. |
 | The line | +12 health | +12% on a foe that just came closer | One more step | A foe that comes toward you is marked, and your next shot at it is an Opening. |
 | Planted | Ranged +2 | +12% if you did not move | Steady hands | If you did not move, Three seals comes back a turn sooner. |
 
@@ -396,10 +396,10 @@ Smith weapons (v0.18): Quarry hammer, Fowler's sling, Rain-glass wand. You hold 
 | Dust Veil | ranged |  | 3 | Vessa | The next attack against you misses. Your next blow from inside the dust is an Opening: +50%. | If the foe is burning, the dust ignites. |
 | Undertow | magic | water | 2 | Hob Mire | Water. Strike, and heal for 60% of the damage you deal. Leaves the foe soaked. Out in the world, it parts fords. | Stormcall deals double to a soaked foe. |
 | Kindle | magic | fire | 3 | Maudie Cinder | Fire. Set the foe burning for three turns; the burn ignores defense. Out in the world, it burns thickets and webs. | Dust Veil ignites a burning foe for a burst. |
-| Toll | melee | crush | 3 | Saint Aldous | Crush. Raise the bell this turn. It falls with your next move, in any style, for massive damage that cannot miss. | Stuns a snared foe: it loses its next move. |
+| Toll | melee | crush | 3 | Saint Aldous | Crush. Raise the bell this turn. It falls with your next move, for massive damage that cannot miss. | Stuns a snared foe: it loses its next move. |
 | Stormcall | magic | air | 2 | Skarn | Air. Lightning cannot miss and ignores bracing. | Double damage to a soaked foe. |
 | Riposte | melee |  | 3 | The Rust Knight | The next attack against you is blocked completely, and you answer it with a double melee blow. | The answer counts as a melee hit: it snares with the Maul. |
-| Echo | any |  | 2 | The Twin | Works in any style. Use the last skill you used again, straight away, whatever its cooldown. | Doubles up any other skill. |
+| Echo | any |  | 2 | The Twin | Works with any weapon. Use the last skill you used again, straight away, whatever its cooldown. | Doubles up any other skill. |
 | Silk Snare | ranged |  | 2 | Mother Silk | The foe is snared for three turns (every hit +3) and loses any veil or bracing. | A Toll on a snared foe stuns it. |
 | Quake | magic | earth | 3 | Gorm | Earth. Heavy damage that tears down bracing and thorns, doubled against a braced foe. Out in the world, it breaks rubble. | Doubled against a braced foe. |
 

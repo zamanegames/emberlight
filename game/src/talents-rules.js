@@ -49,7 +49,10 @@ const titleName=()=>REGION[titleOf()].cls;
 /* ---------- the move in the special button: your class's own from the start, another side's with its first great choice ---------- */
 const knowsMove=p=>TCLS[S.cls]===p||(S.tal||[]).some(k=>TALENT[k].path===p&&TALENT[k].tier);
 const movesKnown=()=>TSIDE.filter(s=>knowsMove(s.k));
-const moveNow=()=>S.mv&&knowsMove(S.mv)?S.mv:TCLS[S.cls]||'might';
+/* v0.99 (the director, answer 143): the weapon in your hand decides. A move, a spell or a skill shows only with a weapon it is made for; the
+   weapon is changed in the Kit, never in a fight. MVST: the weapon each side's move wants. '' = nothing you know fits this weapon */
+const MVST={might:'melee',guile:'melee',wrath:'melee',craft:'ranged',vigil:'ranged',arcana:'magic'},STN={melee:'a melee weapon',ranged:'a ranged weapon',magic:'a magic weapon'};
+const moveNow=()=>{const own=TCLS[S.cls]||'might',m=S.mv&&knowsMove(S.mv)?S.mv:own,fit=k=>MVST[k]===(S.style||MVST[own]);return fit(m)?m:fit(own)?own:(TSIDE.find(s=>fit(s.k)&&knowsMove(s.k))||{k:''}).k;};
 const MOVEA={might:'heavy',craft:'pin',arcana:'burst',guile:'vanish',wrath:'flame',vigil:'triseal'};
 const isMove=a=>['vanish','flame','triseal'].includes(a)||!!SPELL[a]; // the twelve spells: spells.js
 /* ---------- in a fight ---------- */
@@ -61,7 +64,7 @@ const CONDT={reel:c=>c.slow>0,half:(c,st)=>st==='melee'&&S.hp<S.maxHp/2,moved:c=
 const ELTY=['fire','water','air','earth'];
 /* everything the tree does to one blow: the small talents' conditions add up, the rules multiply */
 function treeMult(st,ty){const c=S.c;if(!c)return 1;let n=0;(S.tal||[]).forEach(k=>{const f=TALENT[k].if;if(f&&CONDT[f](c,st,ty))n++;});let m=1+.12*n;
-  if(hasT('might3n')&&S.hp<S.maxHp/2)m*=1.3;if(st==='melee'&&c.over)m*=1.3;if(st==='melee'&&hasT('guile1n')&&held())m*=1.5;if(c.sigil&&st==='magic')m*=1.3;
+  if(hasT('might3n')&&S.hp<S.maxHp/2)m*=1.3;if(st==='melee'&&c.over)m*=1.3;if(st==='melee'&&hasT('guile1n')&&held())m*=1.5;if(c.sigil&&(st==='magic'||ELTY.includes(ty)))m*=1.3;
   if(hasT('arcana2n')&&c.soaked>0&&ELTY.includes(ty))m*=1.15;
   if(st==='ranged'&&hasT('craft1n')&&dist()>=4)m*=1.15;if(c.fd&&!c.struck)m*=1.5;if(st==='magic'&&c.shl)m*=1.3;if(c.bb>0)m*=1.3;if(spIn())m*=1.3;
   if(hasT('craftk0')&&st==='ranged')m*=dist()>=4?1.5:dist()<=2?.7:1;if(c.quar)m*=1.25;if(hasT('arcanak0')&&!(c.burn>0))m*=.8;if(hasT('vigilk1')&&st==='ranged'&&!c.vol)m*=.85;return m*gearMult(st,ty);}
@@ -74,13 +77,12 @@ const VANISH={cd:3,mult:1.5,r:4},FLAME={cd:3,mult:1.5,r:3,line:3},SEALS3={cd:3,m
 function behind(){const c=S.c;let b=null,bd=-1;for(const [i,j] of DIRS4){const x=c.fx+i,z=c.fz+j;if(!inArena(x,z)||x===c.hx&&z===c.hz)continue;const d=mdist(x,z,c.hx,c.hz)-(featAt(x,z)==='coals'?1.5:0);if(d>bd){bd=d;b=[x,z];}}return b;}
 const vanMult=()=>VANISH.mult*(hasT('guilek1')&&!S.c.struck?3:1)*(1+comboGear('guile'));
 const flaMult=()=>FLAME.mult*(1+.4*(hasT('wrathk0')?S.c.heat||0:0))*(1+comboGear('wrath'));
-/* Flame cut goes with the blade or the staff, whichever burns harder in your hands */
-const moveSt=a=>a==='triseal'?mvStyle('ranged'):a==='flame'&&S.wield.magic&&(!S.wield.melee||blow('magic','fire',1,{pos:true})>blow('melee','fire',1,{pos:true}))?'magic':mvStyle('melee');
+const moveSt=a=>S.style;
 const moveEst=a=>a==='vanish'?blow(moveSt(a),wtype(WPN[S.wield[moveSt(a)]],fbody()),vanMult(),{pierce:true,pos:true}):a==='flame'?blow(moveSt(a),'fire',flaMult(),{pos:true}):['fire','water','air'].reduce((n,t)=>n+blow(moveSt(a),t,SEALS3.mult*(1+comboGear('vigil'))),0);
 const mvCost=a=>a==='flame'&&hasT('wrathk1')?Math.max(1,Math.round(S.maxHp*.05)):0;
 function moveWhy(a){if(SPELL[a])return spWhy(a);const c=S.c,d=dist();if(!S.wield[moveSt(a)])return 'No weapon for it';if(silkHolds(a))return 'Bound by silk';if(c.cd[a]>0)return 'Ready in '+c.cd[a];if(mvCost(a)&&S.hp<=mvCost(a))return 'Too little health';
   if(a==='triseal'&&hasT('vigilk0')&&mvd())return 'You moved this turn';const r={vanish:VANISH.r,flame:FLAME.r,triseal:SEALS3.r}[a];if(d>r)return 'Out of reach';if(d>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz))return 'No clear line';if(a==='vanish'&&!behind()&&d>1)return 'No room behind it';return '';}
-const ownsMove=a=>SPELL[a]?hasT(SPELL[a].t):MOVEA[moveNow()]===a;
+const ownsMove=a=>SPELL[a]?hasT(SPELL[a].t)&&spFits(a):MOVEA[moveNow()]===a;
 function treeBtn(){const a=MOVEA[moveNow()];if(!S.c||!isMove(a))return spBtns();const why=moveWhy(a),e=why?0:moveEst(a);
   const T={vanish:['Vanish','mv25:guile:i_cloak','About '+e+', from behind'],flame:['Flame cut','mv25:wrath:i_mkeen','About '+e+', and it burns'+(mvCost(a)?'. Costs '+mvCost(a)+' health':'')],triseal:['Three seals','mv25:vigil:i_scroll','About '+e+' in three shots']}[a];
   return btn(a,'',T[0],why||T[2],'k',!!why,T[1])+spBtns();}
@@ -132,7 +134,7 @@ function treeFoe(){const c=S.c;if(gearFoe())return true;if(c.poi>0){const d=c.po
 /* the foe has moved: did it come closer? True: it fell to Overwatch */
 function treeCame(was){const c=S.c;c.came=dist()<was?1:0;if(!c.came)return false;
   if(hasT('vigil3n')){c.sigil=true;c.osa=1;c.log.push('<span class="gold">One more step:</span> it is marked. Your next shot is an Opening.');fx('mark','foe','sigil');}
-  if(hasT('vigilk0')&&S.wield.ranged&&(dist()<=1||sight(S.L,c.hx,c.hz,c.fx,c.fz))){const w=WPN[S.wield.ranged],t=wtype(w,fbody());fx('shoot','hero',t==='crush'?'stone':'arrow');fxT+=220;const o=c.osa;c.osa=0;const d=blow('ranged',t,1);c.osa=o;c.log.push('<span class="gold">Overwatch:</span> it takes one step too many.');strikeFoe(d,'Your arrow is there first: #.',{ranged:true,tag:'watch',opened:true});fxT+=200;if(c.hp<=0)return true;}
+  if(hasT('vigilk0')&&S.style==='ranged'&&S.wield.ranged&&(dist()<=1||sight(S.L,c.hx,c.hz,c.fx,c.fz))){const w=WPN[S.wield.ranged],t=wtype(w,fbody());fx('shoot','hero',t==='crush'?'stone':'arrow');fxT+=220;const o=c.osa;c.osa=0;const d=blow('ranged',t,1);c.osa=o;c.log.push('<span class="gold">Overwatch:</span> it takes one step too many.');strikeFoe(d,'Your arrow is there first: #.',{ranged:true,tag:'watch',opened:true});fxT+=200;if(c.hp<=0)return true;}
   return false;}
 /* a killing blow. True: you stay up */
 function treeLast(){const c=S.c;if(!c||!hasT('mightk0')||c.unb)return false;c.unb=1;S.hp=1;c.cd.heavy=0;c.rally=true;c.log.push('<span class="gold">Unbroken.</span> You stay on your feet with 1 health. Heavy blow is ready, and your next strike hits twice as hard.');fx('rally','hero',0);return true;}
@@ -194,13 +196,15 @@ function treeFly(i){const [x,y]=TP((-90+60*i)*TD,500),z=Math.max(.5,Math.min(.85
 function treePair(k){const a=TN[k],b=TN[TALENT[k].rival],z=Math.max(.42,Math.min(.8,TV.W/560));treeGo((a.x+b.x)/2,(a.y+b.y)/2+($('tcard').offsetHeight/2-20)/z,z);}
 const tpts=n=>n+(n===1?' point':' points');
 function treeCard(){const V=TV,k=V.sel,el=$('tcard');if(!el)return;const left=S.tp||0;V.rt=k&&!hasT(k)?tpath(k)||[]:[];
-  if(!k){const p=moveNow(),s=TSIDE.find(s=>s.k===p),kk=['0','1'].map(q=>p+'k'+q).find(hasT),M=movesKnown();
-    el.innerHTML=face25(76)+`<small style="color:${s.col}">Your move in a fight</small><b>${s.move[0]}${kk?' · '+TALENT[kk].name:''}</b><span>${kk?TN[kk].d:s.move[1].charAt(0).toUpperCase()+s.move[1].slice(1)+'.'}</span>${M.length>1?`<em>You know ${M.length} moves. Carry one; change it here, outside a fight.</em><div>${M.map(m=>`<button data-t="mv:${m.k}" class="${m.k===p?'on':''}">${m.move[0]}</button>`).join('')}</div>`:''}${unpHere()?`<em class="gold">Tobit holds out a cup. Tap a talent of yours to forget it.</em>`:''}`;return;}
+  if(!k){const p=moveNow(),M=movesKnown(),w=STN[S.style],tob=unpHere()?`<em class="gold">Tobit holds out a cup. Tap a talent of yours to forget it.</em>`:'';
+    if(!p){el.innerHTML=`<small>With ${w} in hand</small><b>No move of your own</b><span>${M.map(m=>m.move[0]+' needs '+STN[MVST[m.k]]).join('. ')}. Change the weapon in your Kit.</span>${tob}`;return;}
+    const s=TSIDE.find(s=>s.k===p),kk=['0','1'].map(q=>p+'k'+q).find(hasT);
+    el.innerHTML=face25(76)+`<small style="color:${s.col}">Your move with ${w}</small><b>${s.move[0]}${kk?' · '+TALENT[kk].name:''}</b><span>${kk?TN[kk].d:s.move[1].charAt(0).toUpperCase()+s.move[1].slice(1)+'.'}</span>${M.length>1?`<em>You know ${M.length} moves. The weapon in your hand decides which ones you have.</em><div>${M.map(m=>`<button data-t="mv:${m.k}" class="${m.k===p?'on':''}"${MVST[m.k]===S.style?'':' disabled'}>${m.move[0]}</button>`).join('')}</div>`:''}${tob}`;return;}
   const n=TN[k],s=TSIDE[n.side],T=TALENT[k],on=hasT(k),far=V.rt.length>left,b=tShut(k)?'<button disabled>Closed</button>':on?(unpHere()?unpBtn(k):'<button disabled>Yours</button>'):V.rt.length===1&&left?`<button class="go" data-t="learn:${k}">Learn</button>`:`<button class="go" data-t="way:${k}"${far?' disabled':''}>${far?tpts(V.rt.length)+' away':'Take the way: '+tpts(V.rt.length)}</button>`;
-  if(T.tier){const [a,z]=[k,T.rival].sort((x,y)=>TN[x].pos-TN[y].pos),need=TNEED[T.tier],h=Math.min(need,sideN(new Set(S.tal),T.path,T.tier)),box=j=>`<section data-t="sel:${j}" class="${j===k?'on':''}${tShut(j)?' no':''}"><b>${TALENT[j].name}</b><span>${TN[j].d}</span>${TN[j].p?`<i>Price: ${TN[j].p}</i>`:spOf(j)?`<i>Then wait ${SPELL[spOf(j)].cd} turns</i>`:''}</section>`;
-    el.innerHTML=`<small style="color:${s.col}">${s.n} · ${T.tier===2?'a new spell, ':''}one or the other${hasT(a)||hasT(z)?'':' · '+h+' of '+need+' talents'}</small><div class="two">${box(a)}${box(z)}</div>${T.tier===1&&!on&&!knowsMove(s.k)?`<em>Also teaches you <strong style="color:${s.col}">${s.move[0]}</strong>: ${s.move[1]}.</em>`:''}<div>${b}<button data-t="sel:">Close</button></div>`;return;}
+  if(T.tier){const [a,z]=[k,T.rival].sort((x,y)=>TN[x].pos-TN[y].pos),need=TNEED[T.tier],h=Math.min(need,sideN(new Set(S.tal),T.path,T.tier)),box=j=>`<section data-t="sel:${j}" class="${j===k?'on':''}${tShut(j)?' no':''}"><b>${TALENT[j].name}</b><span>${TN[j].d}</span>${TN[j].p?`<i>Price: ${TN[j].p}</i>`:spOf(j)?`<i>Then wait ${SPELL[spOf(j)].cd} turns</i><i class="wn">With ${spWith(spOf(j))}</i>`:''}</section>`;
+    el.innerHTML=`<small style="color:${s.col}">${s.n} · ${T.tier===2?'a new spell, ':''}one or the other${hasT(a)||hasT(z)?'':' · '+h+' of '+need+' talents'}</small><div class="two">${box(a)}${box(z)}</div>${T.tier===1&&!on&&!knowsMove(s.k)?`<em>Also teaches you <strong style="color:${s.col}">${s.move[0]}</strong>: ${s.move[1]}. With ${STN[MVST[s.k]]}.</em>`:''}<div>${b}<button data-t="sel:">Close</button></div>`;return;}
   el.innerHTML=`<small style="color:${s.col}">${s.n}${n.c?' · '+n.c:''}${n.cond?' · when you play for it':''}</small><b>${n.n}</b><span>${n.d}</span><div>${b}<button data-t="sel:">Close</button></div>`;}
-function treeTap(t){const [a,v]=t.split(':');if(a==='sel')TV.sel=v||null;else if(a==='mv'){S.mv=v;sfx('ui');}else if(a==='fly'){TV.sel=null;treeCard();v==='all'?treeWhole():treeFly(+v);TV.dirty=true;treeRun();return;}
+function treeTap(t){const [a,v]=t.split(':');if(a==='sel')TV.sel=v||null;else if(a==='mv'){if(MVST[v]===S.style){S.mv=v;sfx('ui');}}else if(a==='fly'){TV.sel=null;treeCard();v==='all'?treeWhole():treeFly(+v);TV.dirty=true;treeRun();return;}
   else if(a==='learn'){if(learn(v))sfx('learn');}else if(a==='way'){const p=tpath(v);if(p&&p.length<=(S.tp||0)){p.forEach(k=>learn(k));sfx('learn');}}
   else if(a==='unp'){if(unpick(v))sfx('learn');}
   if(a==='learn'||a==='way'||a==='mv'||a==='unp')save();if(typeof menuBars==='function')menuBars();treeCard();TV.dirty=true;treeRun();}

@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**Set by the director; brought up to date on 28 December 2026, v0.98.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 28 December 2026, v0.99.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 
@@ -12,6 +12,7 @@
 
 - Six sides: **Might** (Warrior), **Craft** (Ranger), **Arcana** (Mage), and between them **Guile** (Rogue), **Wrath** (Battlemage), **Vigil** (Sentinel).
 - One great tree, greatly expanded, in the shape of the prototype. The director likes the direction and the look.
+- **The weapon in your hand decides (v0.99):** a fight shows only the moves, spells and skills made for it. It is changed in the Kit, never in a fight. Few buttons.
 - **Always one or the other:** three great choices on every side, at 5 (a strong passive), 10 (a spell) and 15 points (a great talent). Tobit takes any of them back for gold.
 - The mixed classes get their own development and their own animations.
 - The village's buildings stay. Later each may become a quest, with a lesser boss that is near or fits.
@@ -27,8 +28,8 @@
 | Who | Now |
 |---|---|
 | Director | Decides |
-| Game Master (Claude) | Great choices at 5, 10 and 15 are in since v0.98. Next: puts batch 26, the gear icons and the Sentinel patch in when the file reaches him |
-| Art department (ChatGPT) | **Batch 26:** the twelve new spells, their effects, and Tobit. ChatGPT reports it done, in one file with the 55 gear icons and the Sentinel patch (`Emberlight-Batch26-Complete.json`). It has not reached the Game Master yet, so none of it is in the game |
+| Game Master (Claude) | Batch 26, the gear icons and the Sentinel patch are in since v0.99. Next: what the director finds when he plays |
+| Art department (ChatGPT) | Nothing on order: all of batch 26 is in the game ([report](art/batch-26-integration.md)) |
 | Daily run (Claude) | Keeps the newest version sound: quick check, fixes. No test games, no new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks at the tree and the three classes in play |
