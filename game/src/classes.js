@@ -20,15 +20,15 @@ const suitPill=o=>{const s=suitOf(o);if(!s)return ' <i class="suit any">Any clas
    Use it when its next move is small, when it is stunned or held, or from a distance it cannot close. Ready again 3 turns later.
    The Ranger's archer skills and the Mage's area spells come in the next runs (one class a run). */
 const HEAVY={cls:'warrior',cd:3,mult:1.6,open:1.25};
-const heavyOk=()=>{const c=S.c;return !!c&&S.cls===HEAVY.cls&&!(c.cd.heavy>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
-const heavyM=()=>S.c&&S.c.hv?HEAVY.mult:S.c&&S.c.pn?PIN.mult:S.c&&S.c.bt?BURST.mult:1; // v0.50: the Ranger's pinning shot is lighter
+const heavyOk=()=>{const c=S.c;return !!c&&moveNow()==='might'&&!(c.cd.heavy>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
+const heavyM=()=>S.c&&S.c.hv?HEAVY.mult:S.c&&S.c.pn?PIN.mult:S.c&&S.c.bt?BURST.mult*(hasT('arcanak1')?.67:1):1; // v0.50: the Ranger's pinning shot is lighter
 const heavyEst=()=>{const c=S.c;if(!c)return 0;const b=c.brace;c.brace=0;const e=Math.round(strikeEst()*HEAVY.mult);c.brace=b;return e;};
 function heavyUp(){const c=S.c;c.cd.heavy=HEAVY.cd+1-(ksOn('grip')?1:0);c.offb=1;fx('mark','hero','heavyup');fxT+=380;
   if(c.brace>0){c.brace=0;c.log.push('<span class="gold">Heavy:</span> it goes straight through its guard.');}}
 function heavyAfter(){const c=S.c;if(!c||!c.hv)return;c.hv=0;
   if(!c.veilMiss&&c.hp>0&&!(c.slow>0)){const y=ksOn('yoke');c.slow=y?2:1;fxT+=200;fx('mark','foe','reels');c.log.push(y?'It reels: 1 tile less on each of its next two moves.':'It reels: 1 tile less next move.');}}
 function offbHit(d){const c=S.c;if(!c||!c.offb||d<=0)return d;c.offb=0;const n=Math.ceil(d*HEAVY.open);fx('mark','hero','offbal');fxT+=160;c.log.push('<span class="bad">Off balance:</span> +'+(n-d)+'.');return n;}
-function heavyBtn(){const c=S.c;if(!c||S.cls!==HEAVY.cls||!S.wield[S.style])return '';const cd=c.cd.heavy>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1; // out of reach, it steps in first, like Strike
+function heavyBtn(){const c=S.c;if(!c||moveNow()!=='might'||!S.wield[S.style])return '';const cd=c.cd.heavy>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1; // out of reach, it steps in first, like Strike
   return btn('heavy','',ap>=0?'Step in, Heavy':'Heavy',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.heavy:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+heavyEst()+', it reels. You: off balance','k hv',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_heavy?'i_heavy':'i_hammer');}
 
 /* ---------- v0.50 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Ranger: PINNING SHOT ----------
@@ -44,18 +44,18 @@ function heavyBtn(){const c=S.c;if(!c||S.cls!==HEAVY.cls||!S.wield[S.style])retu
 const PIN={cls:'ranger',cd:3,mult:2,leap:3,prey:2};
 const crackM=(st,ty)=>S.c&&S.c.pn&&st==='ranged'&&ty==='arrow'&&fbody()==='stone'?1/bodyMult(ty,'stone'):1;
 /* where the leap ends: the free tile, at most PIN.leap steps away, that is furthest from the foe but still in range of the bow or rod in hand; ground with something on it is left alone */
-function leapTo(){const c=S.c,far=S.style==='melee'?99:RANGE[S.style][1];let b=null,bd=dist();const q=[[c.hx,c.hz,0]],was={[kAt(c.hx,c.hz)]:1};while(q.length){const [x,y,n]=q.shift(),d=mdist(x,y,c.fx,c.fz);if(n&&d>bd&&d<=far&&!featAt(x,y)){bd=d;b=[x,y];}if(n<PIN.leap)for(const [i,j] of DIRS4){const X=x+i,Y=y+j,k=kAt(X,Y);if(was[k]||X===c.fx&&Y===c.fz||!inArena(X,Y))continue;was[k]=1;q.push([X,Y,n+1]);}}return b;}
-const pinOk=()=>{const c=S.c;return !!c&&S.cls===PIN.cls&&!(c.cd.pin>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
+function leapTo(n0){const c=S.c,LP=n0||(hasT('craftk0')?5:PIN.leap),far=S.style==='melee'?99:RANGE[S.style][1];let b=null,bd=dist();const q=[[c.hx,c.hz,0]],was={[kAt(c.hx,c.hz)]:1};while(q.length){const [x,y,n]=q.shift(),d=mdist(x,y,c.fx,c.fz);if(n&&d>bd&&d<=far&&!featAt(x,y)){bd=d;b=[x,y];}if(n<LP)for(const [i,j] of DIRS4){const X=x+i,Y=y+j,k=kAt(X,Y);if(was[k]||X===c.fx&&Y===c.fz||!inArena(X,Y))continue;was[k]=1;q.push([X,Y,n+1]);}}return b;}
+const pinOk=()=>{const c=S.c;return !!c&&moveNow()==='craft'&&!(c.cd.pin>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
 const pinEst=()=>{const c=S.c,o=c.pn;c.pn=1;const e=Math.max(1,Math.round(strikeEst()*PIN.mult));c.pn=o;return e;};
 function pinUp(){const c=S.c;c.cd.pin=PIN.cd+1-(ksOn('fletch')?1:0);fx('mark','hero','pinup');fxT+=300;}
 function pinAfter(){const c=S.c;if(!c||!c.pn)return;c.pn=0;
   if(c.veilMiss||c.hp<=0)return;const two=ksOn('line');c.rooted=Math.max(c.rooted||0,two?2:1);c.pinF=1;c.hunt=0;fxT+=220;fx('mark','foe','pinned');
   c.log.push('<span class="gold">Pinned:</span> it cannot take a step on its next '+(two?'two moves.':'move.'));
-  c.prey=two?3:2;const to=leapTo();if(to){fxT+=160;c.hx=to[0];c.hz=to[1];fx('hmove','hero',to);fxT+=300;c.log.push('You spring back out of its reach. <span class="gold">It is prey now:</span> your next blow lands double.');}else c.log.push('<span class="gold">It is prey now:</span> your next blow lands double.');}
+  c.prey=two?3:2;const to=hasT('craftk1')?null:leapTo();if(to){fxT+=160;c.hx=to[0];c.hz=to[1];fx('hmove','hero',to);fxT+=300;c.log.push('You spring back out of its reach. <span class="gold">It is prey now:</span> your next blow lands double.');}else c.log.push('<span class="gold">It is prey now:</span> your next blow lands double.');}
 /* art slot icon/i_pin (32x32 or 64x64): the button shows the old snare drawing until it is in the art list */
-function pinBtn(){const c=S.c;if(!c||S.cls!==PIN.cls||!S.wield[S.style])return '';const cd=c.cd.pin>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,w=weapon();
+function pinBtn(){const c=S.c;if(!c||moveNow()!=='craft'||!S.wield[S.style])return '';const cd=c.cd.pin>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,w=weapon();
   const t=w.style==='ranged'?'Pinning shot':w.style==='magic'?'Binding bolt':'Hamstring';
-  return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins'+(ksOn('line')?' 2 turns':'')+', you leap back','k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
+  return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins'+(ksOn('line')?' 2 turns':'')+(hasT('craftk1')?'':', you leap back'),'k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
 /* ---------- v0.56 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Mage: SPELLBURST ----------
    The Mage's special is an area spell: the blow lands at ×1.25 in the held weapon's damage type and bursts, so every other foe within
    BURST.r tiles of the target takes BURST.share of it. A brood-mate it catches keeps the wound: called in, stepping in front or met later,
@@ -63,8 +63,8 @@ function pinBtn(){const c=S.c;if(!c||S.cls!==PIN.cls||!S.wield[S.style])return '
    never misses into one. The button says how many it will catch, and those foes wear a violet ring while it is ready. Ready again 3 turns later.
    Inside a boss's arena there is nobody else to catch; there it is the bigger blow and the end of the dust. */
 const BURST={cls:'mage',cd:3,mult:1.25,share:.7,r:2};
-const burstOk=()=>{const c=S.c;return !!c&&S.cls===BURST.cls&&!(c.cd.burst>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
-const burstEst=()=>Math.max(1,Math.round(strikeEst()*BURST.mult));
+const burstOk=()=>{const c=S.c;return !!c&&moveNow()==='arcana'&&!(c.cd.burst>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
+const burstEst=()=>Math.max(1,Math.round(strikeEst()*BURST.mult*(hasT('arcanak1')?.67:1)));
 function burstHits(){const c=S.c;if(!c||c.arena)return []; // who else stands in it
   return S.mobs.map((m,i)=>i).filter(i=>{const m=S.mobs[i];return i!==c.mob&&m.alive&&m.L===S.L&&Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))<=BURST.r+(ksOn('lens')?1:0);});}
 function burstUp(){const c=S.c;c.cd.burst=BURST.cd+1;fx('mark','hero','burstup');fxT+=340;
@@ -77,10 +77,10 @@ function burstAfter(){const c=S.c;if(!c||!c.bt)return;c.bt=0;if(c.veilMiss)retur
 const burstLast=c=>c.burstD||1; // what the blow itself did (set by strikeFoe's caller)
 const hurtOf=m=>m&&m.hurt>0?m.hurt:0;
 /* art slot icon/i_burst (32x32 or 64x64): the button shows this class's flame until it is in the art list */
-function burstBtn(){const c=S.c;if(!c||S.cls!==BURST.cls||!S.wield[S.style])return '';const cd=c.cd.burst>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,n=burstHits().length;
+function burstBtn(){const c=S.c;if(!c||moveNow()!=='arcana'||!S.wield[S.style])return '';const cd=c.cd.burst>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,n=burstHits().length;
   return btn('burst','',ap>=0?'Step in, burst':'Spellburst',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.burst:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+burstEst()+(n?', and '+n+' more near it':'. Hits all near it'),'k bt',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_burst?'i_burst':'i_flame');}
 /* One hook for every class's special, so logic.js calls one function per place. */
-function specialBtn(){return heavyBtn()+pinBtn()+burstBtn();}
+function specialBtn(){return heavyBtn()+pinBtn()+burstBtn()+treeBtn();}
 /* v0.50: THE FIGHT PANEL ALWAYS FITS (hard rule: every fight button on a 390x800 screen). A class special, a demigod gift or two and
    Retreat can make a fourth row of buttons; then the fight picture gives way, just enough, never below 150 px, and stays that size
    for the rest of the fight so it does not jump from turn to turn. Called by render() before the view is sized. */

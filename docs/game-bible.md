@@ -1,12 +1,12 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.89 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.90 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
 - Triangle: melee beats ranged, ranged beats magic, magic beats melee. The winner deals ×1.25 and the loser ×0.75.
 - Damage types against bodies: a weak spot deals ×1.5, a resisted type ×0.5.
-- Fights happen on the map tiles: you move up to 3 tiles (more with gear and talents), then act. Reach: melee 1, ranged 5, magic 4. Skill reach: undertow 4, kindle 4, storm 5, snare 5, quake 3. Four damage bonuses (v0.23, cleanup 5), each with its own tag and sound: high ground (ranged or magic from a higher tile x1.2; any blow from a high rock x1.25; both multiply), charge (your first blow when you charge: x1.5), combo (a talent switch: x1.25, or x1.2 Lamplighter), and the Opening (x1.5, once: your first strike with a first-blow talent, or a blow out of dust or a Shadowstep; since v0.24 the ways in never stack). Two keystone rules of the talent web sit on top, not general bonuses: Unbroken's rally (next melee x2) and Deadeye (ranged from 4+ tiles x1.5, through bracing); stepping away from a melee foe gives it a free strike; ranged point-blank is half power.
+- Fights happen on the map tiles: you move up to 3 tiles (more with gear and talents), then act. Reach: melee 1, ranged 5, magic 4. Skill reach: undertow 4, kindle 4, storm 5, snare 5, quake 3. Four damage bonuses (v0.23, cleanup 5), each with its own tag and sound: high ground (ranged or magic from a higher tile x1.2; any blow from a high rock x1.25; both multiply), charge (your first blow when you charge: x1.5), and the Opening (x1.5: a blow out of dust, an aimed shot, a banked mark, or one of four strong talents; the ways in never stack). A pinned foe takes the Ranger's next blow at x2. The great tree's own rules sit on top; stepping away from a melee foe gives it a free strike; ranged point-blank is half power.
 - Foe move multipliers: hit ×1, heavy ×1.8, undertow ×1, toll ×3, storm ×2, kindle ×0.6, pin ×1.2, web ×0.5, quake ×2.2.
 - Level-ups: +4 max health each level, +1 attack every other level, full heal, +1 talent point.
 - Skill slots: 4. Skills only work in their own style. The Stir multiplies skill power by its step: Quiet ×1.08, Restless ×1.16, Waking ×1.24, Rising ×1.32, Oruun stirs ×1.4. Skills no longer raise the Stir (v0.20).
@@ -113,9 +113,9 @@ Standard (v0.27): the +3 foe attack starts at 0 and rises by 1 with each of the 
 ## Classes
 | Class | Style | Health | Attack | Defense | Move | Potions | Kit | Free talent | Blurb |
 |---|---|---|---|---|---|---|---|---|---|
-| Warrior | melee | 46 | 6 | 1 | 5 | 2 | Quilted jerkin | Heavy hands | A woodcutter who swings first. Strongest up close, takes a beating, slow to learn tricks. |
-| Ranger | ranged | 55 | 6 | 1 | 6 | 2 | Traveller's cloak | Steady aim | A hunter from the high pines. Walks further, shoots first, keeps out of reach. |
-| Mage | magic | 40 | 7 | 0 | 5 | 3 | none | Kindled | A kiln-keeper's apprentice who hears the dream. Hits hardest, guards worst. |
+| Warrior | melee | 46 | 6 | 1 | 5 | 2 | Quilted jerkin | Warrior | A woodcutter who swings first. Strongest up close, takes a beating, slow to learn tricks. |
+| Ranger | ranged | 55 | 6 | 1 | 6 | 2 | Traveller's cloak | Ranger | A hunter from the high pines. Walks further, shoots first, keeps out of reach. |
+| Mage | magic | 40 | 7 | 0 | 5 | 3 | none | Mage | A kiln-keeper's apprentice who hears the dream. Hits hardest, guards worst. |
 
 Each class uses its kit its own way (v0.32, answer 64): Warrior, Stand fast: Guard with the axe up close: a blow that lands gets an answer. Ranger, Aim: Guard with the bow, out of arm's reach: your next shot is an Opening. Mage, Hears the dream: You hear what a foe will do after its next move. Warrior answer: 35% of (attack + axe power), at least 2. Aim is one more way into the one Opening (×1.5), never stacked.
 Villagers speak as you pass (v0.32): one line from a villager within 3 tiles, at most one every 4 turns. Lines by what you last did (that day), the Stir step, your class, the evening, what Emberfall has built: "We saw the cart come in. #, you did that." "They say {n} went quiet. Thank you, #." "Pell made a {n} out of bread. It is not a good likeness." "Teodor says {n} is done. Is it, #?" "Bring the smith a piece of {n}. He keeps asking." "You can see {n} from here tonight, #." "The light at {n}! My gran cried." "The new {n} looks like it means it." "We all helped. Well. Some of us watched." "{n} are home. Their goat is not welcome." "More smoke from the chimneys, #. Good smoke." "We lit a lamp for {n}." "Nobody walks {n}'s stretch yet." "You look terrible, #. Eat something." "Wenna says you'll mend. Wenna is always right." "Morning, #." "Mind the geese, #." "Bread's late. Pell overslept again." "Hild says you walk like a hunter. She meant it kindly." "Did you sleep, #? Nobody slept." "The well tastes of rain today." "My dog won't go past the lake road." "Did you dream it too, #?" "Lock your door tonight. Or don't. I don't know any more." "The moths are thick tonight, #." "Is it nearly done, #?" "We sleep in turns now." "Don't look at the lake, #. It looks back." "#. Please hurry." "I can hear him breathing, #." "Bram says you swing like his brother did." "Mind that axe in the square, #." "Bring us a hare sometime, #." "You walk so quiet, #. Make some noise." "Don't stare at the lamps like that, #. It worries people." "Master Orrin asked after you. Twice." "Get home before dark, #." "Lamps on soon." "The wall's good. Benna says it'll hold." "The watch saw nothing last night. Nothing is good." "Full granary, quiet village." "Ysolde's lamplighters are out already."
@@ -139,43 +139,110 @@ Step 1 is the old "kill three" and still pays the class weapon. Step 2: walk to 
 | Aske's bow | Kill three Mothlings / Find Aske's last camp, south of the mill / Put down the Lamp-eater | Aske's last camp (8,28) | A cold fire ring, a bedroll the moths have been at, and a book in a tin. Most of it is tracks and weather. The last page is in a hurry:   "They are not eating the lamps. They are carrying the light down to HIM, under the lake, to keep him warm while he sleeps. Only one person in Emberfall hears them when they go: the quiet one, #. Somebody must tell Hild to—"   Something huge and bright is coming over the barley toward the camp. | The Lamp-eater (17,29), 42 health, attack 6. A moth as wide as a cart, still glowing with somebody else's lamplight. It hides in its own dust, then comes in with its light. | wing, magic; hit veil heavy hit | The Lamp-eater folds up like a lantern somebody has blown out, and a small, ordinary light goes up out of it and away. Hild reads the book on her doorstep all night. In the morning she says: "He said you would hear them. That is why you, #. Nobody else was listening." |
 | The cold kiln | Kill three Bog-spawn / Find the flooded drain behind the reeds / Put down the Drain-mouth | The flooded drain (6,15) | Under the water, the drain stones are cut with kiln-marks, one for every firing for a hundred years. The newest ones are Orrin's. The very last is not a kiln-mark at all. It is your name, cut the day you came to him, and under it:  "Hears the dream. Keep near the fire."   He knew. He has always known what you are. The water bulges, and opens a mouth. | The Drain-mouth (9,12), 50 health, attack 6. A mouth in the reeds the size of a well, with an arm of black water. It grabs what stands beside it and pulls. | fluid, melee; hit undertow heavy hit | The Drain-mouth goes down the drain it came up, all at once, with a sound like a bath. That night the kiln draws properly for the first time since the dream began. Orrin says it to the fire, not to you:  "Yes, I knew. You hear him because the fire never let you sleep through it. That is why it is you, #. Keep near the fire."  |
 
-## The talent web (v0.20, talent-tree.md)
-One web, three corners (Might, Craft, Arcana) and three bridges where they meet: Rogue (Might + Craft), Battlemage (Might + Arcana), Sentinel (Craft + Arcana); The class starts on its corner node. One point per level; you may learn any node joined to one you hold. Small nodes give numbers, notables (◆) a rule, keystones (★) a big rule. Your title follows your points: a bridge keystone makes you that class.
+## The great talent tree (v0.90)
+One wheel with six sides: Might (Warrior), Wrath (Battlemage), Arcana (Mage), Vigil (Sentinel), Craft (Ranger), Guile (Rogue). One point a level and one a broken seal, about 28 in a game. You may learn any talent joined to one you hold. A side opens its two great talents when you hold 11 talents there: one or the other, for good. You carry one move: your class's own, or that of a side where you hold a strong talent; change it in the tree, outside a fight.
 
-| Region | Node | Size | Effect | Joins |
+### Might (Warrior): Heavy blow
+A long wind-up, then a blow that goes through any guard and makes the foe reel.
+
+| Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
-| Might | Heavy hands | small | Melee strikes +2. | Iron skin, Battle hunger, Thick blood |
-| Might | Iron skin | small | +1 defense. | Heavy hands, Knife work |
-| Might | Battle hunger | notable | Your first melee strike in every fight is an Opening (+50%). | Heavy hands, Runed grip |
-| Might | Thick blood | small | +12 max health. | Heavy hands, Unbroken |
-| Might | Unbroken | keystone | Once in every fight, when a blow leaves you under half health you rally: mend 8, and your next melee strike hits twice as hard. | Thick blood |
-| Craft | Steady aim | small | Ranged strikes +2. | Light feet, Opening shot, Pathfinder |
-| Craft | Light feet | small | In a fight you move 1 tile more each turn. | Steady aim, Quiet feet |
-| Craft | Opening shot | notable | Your first ranged strike in every fight is an Opening (+50%). | Steady aim, Runed fletching |
-| Craft | Pathfinder | small | On the map you walk 1 tile more each turn. | Steady aim, Deadeye |
-| Craft | Deadeye | keystone | Ranged strikes from 4 or more tiles away land +50% and go through bracing. A keystone rule: it adds to an Opening. | Pathfinder |
-| Arcana | Kindled | small | Magic strikes +2. | Deep well, First spark, Spellward |
-| Arcana | Spellward | small | Spells on you lose 25%. | Kindled, Warded hide |
-| Arcana | First spark | notable | Your first magic strike in every fight is an Opening (+50%). | Kindled, Ward-cloak |
-| Arcana | Deep well | small | Your skills hit 15% harder. | Kindled, Wildfire |
-| Arcana | Wildfire | keystone | Every magic strike that lands sets the foe burning for 2 turns. | Deep well |
-| Rogue | Knife work | small | Melee and ranged strikes +1. | Iron skin, Hit and run |
-| Rogue | Hit and run | notable | Switch melee and ranged between two blows: the second lands 25% harder and staggers (the foe moves 1 tile less). | Knife work, Backstab, Shadowstep |
-| Rogue | Backstab | notable | Melee strikes on a staggered, snared, netted or pinned foe land 50% harder. | Hit and run, Quiet feet, Shadowstep |
-| Rogue | Quiet feet | small | Monsters on the map notice you 2 tiles later. | Backstab, Light feet |
-| Rogue | Shadowstep | keystone | Once in every fight, a blow that would hit you misses as you slip aside, and your next strike is an Opening (+50%). | Hit and run, Backstab |
-| Battlemage | Runed grip | small | Melee and magic strikes +1. | Battle hunger, Spell-blade |
-| Battlemage | Spell-blade | notable | Switch melee and magic between two blows: the second lands 25% harder and sets the foe burning. | Runed grip, Ember edge, Living forge |
-| Battlemage | Ember edge | notable | Your melee strikes also count as fire: the better of your blade and fire finds the weak spot. | Spell-blade, Warded hide, Living forge |
-| Battlemage | Warded hide | small | +1 defense, spells on you lose 10%. | Ember edge, Spellward |
-| Battlemage | Living forge | keystone | Every skill you use heats your blade: your next melee strike +4, and you mend 2. | Spell-blade, Ember edge |
-| Sentinel | Runed fletching | small | Ranged and magic strikes +1. | Opening shot, Spell arrow |
-| Sentinel | Spell arrow | notable | Switch ranged and magic between two blows: the second lands 25% harder and goes through armour and bracing. | Runed fletching, Sigil shot, Spellbound arrows |
-| Sentinel | Sigil shot | notable | Your first ranged hit in every fight marks the foe with a sigil: your arrows on it land 20% harder, your magic 30%. | Spell arrow, Ward-cloak, Spellbound arrows |
-| Sentinel | Ward-cloak | small | +8 max health. Arrows and spells on you lose 15%: a watcher on the walls knows how to stand behind the stone. | Sigil shot, First spark |
-| Sentinel | Spellbound arrows | keystone | Every ranged hit also carries the element of your magic weapon: the better weak spot counts, and the element lands (fire burns, water soaks). | Spell arrow, Sigil shot |
+| Bulwark | +8 health | Your Guard blocks 4% more | Stand and answer | Your Guard answers every blow that lands, not only the ones up close. |
+| Heavy hand | Melee +1 | +8% on a reeling foe | Follow through | After a Heavy blow, your next melee strike is an Opening. |
+| Blood up | +8 health | +8% melee under half health | No step back | Under half health you hit 30% harder and cannot be staggered. |
+| Iron stride | +1 defense | +8% if you moved before you struck | Shoulder first | A foe you step up to reels. |
 
-Switch notables (Hit and run, Spell-blade, Spell arrow): a strike in one style of the pair right after a strike or skill in the other lands x1.25 (bridge gear +0.15) plus its effect (stagger, burn, pierce). Guard, potion and brews break the chain.
+
+| Great talent | What it changes | Price |
+|---|---|---|
+| Unbroken | Once a fight a killing blow leaves you at 1 health. Your Heavy blow is ready at once and hits twice as hard. | Potions heal you half. |
+| Juggernaut | Your Heavy blow breaks the ground: it hits everything around the foe. Nothing can move or stun you. | You move 1 tile less. |
+
+
+### Wrath (Battlemage): Flame cut
+A burning cut that flies on in a line.
+
+| Wheel | Small | Small, when you play for it | Strong talent | What it does |
+|---|---|---|---|---|
+| Burning blade | Melee +1 | +8% on a burning foe | Ember edge | Your blade also counts as fire: the better of the two finds the weak spot. |
+| Fed by fire | Magic +1 | +8% on the strike after a skill | Overflow | Every skill makes your next melee strike 30% harder. |
+| Hot iron | Skills +6% | Burning +1 a turn | Kindled steel | Strike a burning foe and your skills come back a turn sooner. |
+| Ash skin | +8 health | Spells hurt you 12% less | Do not touch | Whoever hits you up close catches fire. |
+
+
+| Great talent | What it changes | Price |
+|---|---|---|
+| Living forge | Each skill heats your blade, up to three times. Flame cut spends the heat: +40% for each. | Guarding cools it down. |
+| Blood magic | Flame cut and all your skills need no waiting. | Each one costs 5% of your health. |
+
+
+### Arcana (Mage): Spellburst
+A spell that hits the foe and everything beside it.
+
+| Wheel | Small | Small, when you play for it | Strong talent | What it does |
+|---|---|---|---|---|
+| Fire | Magic +1 | Burning +1 a turn | Kindling | Your next spell on a burning foe is an Opening. |
+| Deep water | Skills +6% | +8% on a soaked foe | Soaked through | A soaked foe moves 1 tile less and takes 15% more from every element. |
+| Ember rain | Magic +1 | +8% on a burning foe | Catching | Fire jumps from a burning foe to everything beside it. |
+| Open mind | Spells hurt you 12% less | +8% if you did not move | Quick thought | Your skills come back a turn sooner. |
+
+
+| Great talent | What it changes | Price |
+|---|---|---|
+| Wildfire | Spellburst sets all it hits on fire, and fire burns until the fight is over. | You hit 20% less on a foe that is not burning. |
+| Standing storm | Spellburst stays: a storm stands over that place for two more turns. | Its first hit is a third weaker. |
+
+
+### Vigil (Sentinel): Three seals
+Three arrows at once, each with another element.
+
+| Wheel | Small | Small, when you play for it | Strong talent | What it does |
+|---|---|---|---|---|
+| Elements | Ranged +1 | +8% when you change the element | Spell arrow | Your arrows carry the element of your magic weapon. |
+| Sigils | Magic +1 | +8% on a marked foe | First seal | Your first arrow marks the foe: magic on it lands 30% harder. |
+| The line | +8 health | +8% on a foe that just came closer | One more step | A foe that comes toward you is marked, and your next shot at it is an Opening. |
+| Planted | Ranged +1 | +8% if you did not move | Steady hands | If you did not move, Three seals comes back a turn sooner. |
+
+
+| Great talent | What it changes | Price |
+|---|---|---|
+| Overwatch | A foe that comes closer is shot at once, on its own turn. | You cannot move and shoot in the same turn. |
+| Storm of seals | Every third shot lets the three seals go by itself. | Plain arrows hit 15% less. |
+
+
+### Craft (Ranger): Pinning shot
+Pins the foe and carries you 3 tiles back; the next shot hits twice as hard.
+
+| Wheel | Small | Small, when you play for it | Strong talent | What it does |
+|---|---|---|---|---|
+| Long shot | Ranged +1 | +8% from 4 or more tiles | Clear line | From 4 tiles away your arrows go through bracing. |
+| Trapper | +8 health | +8% on a held foe | No way out | What you pin or snare stays held a turn longer. |
+| Fleet foot | +8 health | +8% if you stepped away first | Hit and gone | After a shot you may step back 1 tile. |
+| The hunt | Ranged +1 | +8% on a foe you have pinned | Finish it | Your first shot at a foe under half health is an Opening. |
+
+
+| Great talent | What it changes | Price |
+|---|---|---|
+| Deadeye | Shots from 4 or more tiles hit 50% harder, and your leap carries you 5 tiles. | Within 2 tiles they hit 30% less. |
+| The quarry | The foe you pin is yours for the whole fight: all you do to it is 25% stronger. | You no longer leap back. |
+
+
+### Guile (Rogue): Vanish
+Step behind the foe and stab.
+
+| Wheel | Small | Small, when you play for it | Strong talent | What it does |
+|---|---|---|---|---|
+| Backstab | Melee +1 | +8% on a held foe | Between the ribs | Strikes on a staggered, snared or pinned foe hit 50% harder. |
+| Venom | Poison +1 a turn | +8% on a poisoned foe | Slow death | Your blows poison. It adds up, five times over. |
+| Smoke | Monsters notice you later | +8% after a blow missed you | First miss | The first blow against you in every fight misses. |
+| First blood | Melee +1 | +8% on an unhurt foe | From the dark | A monster that has not noticed you loses its first turn. |
+
+
+| Great talent | What it changes | Price |
+|---|---|---|
+| Shadowstep | Vanish is ready every second turn, and the next blow against you misses. | You have 15% less health. |
+| Cutthroat | Vanish as your first blow of a fight hits three times as hard. | After that blow your Guard does nothing for one turn. |
+
 
 ## Arena features (v0.15)
 Brood monster and champion fights (not demigods) place: one coals tile between you and the foe (a second in wide arenas), a high rock (70%) 1 to 3 tiles from you, an ember shard (50%) 2 to 4 tiles from you. Water and marsh are features too.
@@ -353,7 +420,7 @@ Two Epic keepsakes per class, each making that class's own special better. They 
 ## Gear
 Five slots: armour, talisman, back, two rings. Smith stock: Quilted jerkin, Ranger's leathers, Hedge-witch robe, Riveted brigandine, Traveller's cloak, Deep quiver, Ash-grey mantle, Hearth wardstone, Ember focus, Flint ring, Feather ring, Coal ring, Iron band, Runed hauberk, Rogue's cloak, Starglass ring.
 
-Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green = smith build gear; Rare blue = drops, chests, quests and the bridge-class pieces; Epic purple = champion trophies; Legendary amber = Ysolde's lantern; gold Relic = demigod gear. Weapons: starting = Common, class-quest = Rare, demigod = Relic. Hybrid pieces add +0.15 to their own combo (1.4 to 1.55).
+Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green = smith build gear; Rare blue = drops, chests, quests and the bridge-class pieces; Epic purple = champion trophies; Legendary amber = Ysolde's lantern; gold Relic = demigod gear. Weapons: starting = Common, class-quest = Rare, demigod = Relic. Bridge gear makes its own side's move 15% stronger.
 
 | Item | Rarity | Slot | Effect | Price | Source |
 |---|---|---|---|---|---|
@@ -394,9 +461,9 @@ Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green =
 | Moth-wing ring | Rare | ring | Magic and ranged strikes +1. |  | Mothling drop (25%) |
 | Grit ring | Rare | ring | +1 defense, melee strikes +1. |  | Stone-kin drop (25%) |
 | Salt ring | Rare | ring | +6 max health, magic strikes +1. |  | Crypt Ghoul drop (25%) |
-| Runed hauberk | Rare | armour | +1 defense, melee and magic strikes +1. Battlemage gear: Spell-blade switches land +15% more. | 70 | smith |
-| Rogue's cloak | Rare | back | +4 max health, melee and ranged strikes +1. Rogue gear: Hit and run switches land +15% more. | 70 | smith |
-| Starglass ring | Rare | ring | Ranged and magic strikes +1. Sentinel gear: Spell arrow switches land +15% more. | 65 | smith |
+| Runed hauberk | Rare | armour | +1 defense, melee and magic strikes +1. Battlemage gear: your Flame cut hits 15% harder. | 70 | smith |
+| Rogue's cloak | Rare | back | +4 max health, melee and ranged strikes +1. Rogue gear: your Vanish hits 15% harder. | 70 | smith |
+| Starglass ring | Rare | ring | Ranged and magic strikes +1. Sentinel gear: your Three seals hit 15% harder. | 65 | smith |
 | Ysolde's lantern | Legendary | talisman | Skills hit 10% harder, magic strikes +1. Once you have lit three Emberlights for Ysolde, your first blow in every fight sets the foe on fire, whatever your class. |  |  |
 | Ember-welded plate | Epic | armour | +3 defense, +8 max health. Nothing that burns can make it any hotter: fire on you loses 30%. | 150 |  |
 | Mothglass lens | Epic | talisman | Your skills hit 20% harder, and a foe's veil of dust never hides it from you. | 140 |  |

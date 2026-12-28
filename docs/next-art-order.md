@@ -2,28 +2,30 @@
 
 The Game Master keeps this page up to date. The art department draws from it; Art Development (scheduled) may prepare drafts and check finished pictures against it. Exact formats: [`art-technical-spec.md`](art-technical-spec.md). Names and sizes: [`ART_SLOTS.md`](ART_SLOTS.md).
 
-## Now: topic 004, three steps
+## Now: topic 004, the final parts (approved by the director, 28 December 2026)
 
-The design: [`tree-design.md`](../ideas/004-talents-and-builds/tree-design.md). The layout to paint on: [`tree-whole.png`](../ideas/004-talents-and-builds/tree-whole.png), positions in [`tree.js`](../ideas/004-talents-and-builds/tree.js) (a field of 2000 x 2000, middle at 1000, 1000).
+He likes the look of the tree ([`01-Wheel`](../ideas/004-talents-and-builds/concepts/01-Wheel.png), [`02-Guile`](../ideas/004-talents-and-builds/concepts/02-Guile.png), [`03-Fork`](../ideas/004-talents-and-builds/concepts/03-Fork.png)) and of the three classes ([`04-Mixed-builds`](../ideas/004-talents-and-builds/concepts/04-Mixed-builds.png)). The tree works in the game since v0.90 with simple art: [`in-game-v090.png`](../ideas/004-talents-and-builds/in-game-v090.png). Draw to these pictures. No text in the art. One PNG and one JSON for each of the two files.
 
-**Step 1. Review the design** in `ideas/004-talents-and-builds/chatgpt-comments.md`: at most three changes, best first. Look hardest at the twelve great talents: is each pair a real choice, or is one always better? Which one would nobody take?
-
-**Step 2. Concept pictures, for the director's review.**
-
-- **The tree in your best look, on this layout,** three phone pictures (390 x 800): the whole wheel; one side close up; the choice between two great talents. They must show without reading: what is yours, what you can take next, the way to a talent, the great talent you are about to lose, the one that is closed for good, and the row of 11 marks that opens the great ones.
-- **Rogue, Battlemage and Sentinel:** each standing and in the strongest moment of its move (Vanish, Flame cut, Three seals), at the size of today's heroes (frames of 64 x 64). Told apart from Warrior, Ranger and Mage at first glance.
-
-**Step 3. Final parts, only after the director's yes to step 2.** One PNG and one JSON, as always. No text in the art.
+**File 25A, the tree**
 
 | Part | Size | How many |
 |---|---|---|
-| The board behind the tree, without talents and links | 1024 x 1024 | 1 |
-| Rims for talents: small, strong, great, start | 96 x 96 each | 4 kinds in 4 states: out of reach, can be taken, yours, closed |
-| A link between talents, seamless along its length | 64 x 16 | 2: dark, lit |
-| Icons: 24 wheels, 12 great talents, 3 moves | 32 x 32 | 39 |
-| Rogue, Battlemage, Sentinel and their moves | order follows after the pictures | |
+| The board: dark wood, roots at the edges, rings; without talents and links | 1024 x 1024 | 1 |
+| Rims, middle clear, for small, strong, great and start | 96 x 96 | 4 kinds in 4 states: out of reach, can be taken, yours, closed for good |
+| Link between two talents, seamless along its length | 64 x 16 | 2: dark, lit |
+| Icons: 24 wheels, 12 great talents, 6 moves | 64 x 64, clear at 32 | 42; names and order as in [`tree.js`](../ideas/004-talents-and-builds/tree.js) (`TSIDE` order: Might, Wrath, Arcana, Vigil, Craft, Guile) |
 
-The game draws the glow, the side's colour and the links' curves itself.
+The game adds glow, side colour, curves, counts and all words itself.
+
+**File 25B, Rogue, Battlemage and Sentinel**
+
+| Part | Size | How many |
+|---|---|---|
+| Hero sheets, woman and man | same five sheets as today's heroes: walk 576 x 256, slash 384 x 256, shoot 832 x 256, spellcast 448 x 256, hurt 384 x 64; frames of 64 x 64, rows up, left, down, right, feet at (32,58), empty hands, with the hand positions ([`ART_SLOTS.md`](ART_SLOTS.md)) | 3 classes x 2 |
+| The move, woman and man | 8 frames x 4 directions; frames of 128 x 128 so smoke, flame and arrows fit | Vanish, Flame cut, Three seals |
+| A portrait for the class | as today's | 3 x 2 |
+
+If B is too much for one file, start with the Rogue, complete. Rogue first in any case: Vanish is what players reach first.
 
 **Everything below is put aside** ([`../NOW.md`](../NOW.md)): do not draw from it until this page says so.
 

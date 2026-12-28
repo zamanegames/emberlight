@@ -330,4 +330,5 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 
 ## 28 December 2026
 
-- **Topic 004:** the new tree works inside a copy of the game with three new moves (`ideas/004-talents-and-builds/build/`). Not live; the director looks at it first.
+- **Topic 004:** the new tree works inside a copy of the game with three new moves first; then approved.
+- **v0.90:** the great talent tree is in the game. ChatGPT's look approved; the final art is ordered.

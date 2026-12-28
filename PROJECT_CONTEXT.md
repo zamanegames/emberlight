@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a talent web, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.89 (27 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.90 (28 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -33,8 +33,9 @@ Done: class specials (v0.56), boss moves (v0.60), Oruun's weaves (v0.61), menus 
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Brief: [`docs/art-brief-for-chatgpt.md`](docs/art-brief-for-chatgpt.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (27 December 2026, v0.89)
+## Current state (27 December 2026, v0.90)
 
+- **v0.90:** the great talent tree: 150 talents, six sides, three new moves, great talents that exclude each other (`ideas/004-talents-and-builds/`).
 - **v0.89:** cleared out: weapon wear-in, the Lamplighter's set and talents. Setting a foe on fire is now one item for every class (`notes/ADDITIONS.md`).
 - **v0.88:** the lands redrawn by the art department, with moving air, night light and soft borders (`art/batch-22-integration.md`).
 - **v0.87:** a small lasting bonus for completed lands, with badges in the Kit.

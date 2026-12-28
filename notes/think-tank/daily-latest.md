@@ -27,6 +27,11 @@
 - **Fact:** quick check and smoke.py PASS; 24 of 24 mixed games won, 0.7 falls (Warrior 1.0, Ranger 0.5, Mage 0.5 on 8 games each). The full test that is due covers v0.85 to v0.89.
 - **Decided:** brewing, landmark bonuses, forge marks and bounties stay. See `NOW.md`.
 
+## Added by the Game Master, 28 December, 02:00: v0.90
+- **Decided and built:** the great talent tree, three new moves; the director approved the design and the look. Cutthroat loses Guard for one turn only.
+- **Fact:** quick check, check-tree.py and smoke.py PASS. About 60 games, no full test. Falls a game: Warrior about 1, Ranger 1.5 to 2.3, Mage 0.3 with Three seals, about 3 pure (Skarn, the Weaver).
+- **Observation:** Blood magic is the weakest great talent in the bot's hands.
+
 ## Done since the last run
 - **Fact:** the first full test of the new world (v0.81 to v0.83), run on v0.83. Settles O-14.
 - **Fact:** v0.84 plays as v0.83. Only the test bot and the browser tests changed (agreed list, job 1).
@@ -52,7 +57,7 @@
 - **Fact:** the first-play test never reaches Bram or Hild from where its first fight ends; it walks too little. A test fault.
 
 ## Next on the agreed list
-See [`NOW.md`](../../NOW.md): one full test of v0.89, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
+See [`NOW.md`](../../NOW.md): one full test of v0.90, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
 
 ## Waiting for the director
 Topic 004; the open lines in `notes/ADDITIONS.md`.

@@ -19,7 +19,7 @@
 
 ## Open, in topic 004
 
-**One design from both answers waits for the director: [`tree-design.md`](ideas/004-talents-and-builds/tree-design.md).** Nobody builds it into the game before his yes. Still open after it: how a build shows on the hero; how loot serves a build.
+**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** Now: the final art (`docs/next-art-order.md`), the director tries the builds, then the numbers. Known weak spot: the pure Mage against Skarn and the Weaver. Still open: how loot serves a build.
 
 ## Who does what now
 

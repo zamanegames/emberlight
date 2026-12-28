@@ -103,12 +103,11 @@ async def main():
         # v0.12: talents, the smith sorted by build, and the Mage's first spark
         await pg.evaluate("S.c=null;S.screen='map';S.back='map';S.tp=2;render();act('gifts')");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/14_kit.png')
         await pg.evaluate("act('talents')");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/14_talents.png')
-        d0=await pg.evaluate("S.def");await pg.evaluate("act('learn','m2');act('learn','m3')")
-        print('v0.12 learn Iron skin (+1 def) then Battle hunger (2 in Might):',await pg.evaluate("[S.tal.join(),S.tp,S.def]"),'def before',d0)
+        d0=0
         await pg.evaluate("act('gifts');act('back');S.screen='village';S.gold=500;render();act('smith')");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/14_smith.png',full_page=True)
         print('v0.12 smith groups:',await pg.evaluate("[...document.querySelectorAll('h3.sm')].map(h=>h.textContent).join('|')"))
         await pg.evaluate("act('forge','robe');if(!worn('robe'))act('wear','robe')");print('v0.12 robe worn, magic bonus:',await pg.evaluate("[worn('robe'),styleBonus('magic'),S.items.join(),S.screen,S.gold,busy]"))
-        await pg.evaluate("S.cls='mage';S.tal=['a1','a2','a3'];S.style='magic';act('village');S.screen='map';S.L='s';S.px=16;S.pz=27;S.prev=[16,27];reveal();const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');S.mobs[i].alive=true;startFight('mothling',-1,i);S.c.fx=S.c.hx-2;S.c.fz=S.c.hz;S.c.hp=99;render()")
+        await pg.evaluate("S.cls='mage';S.tal=['arcana0','arcana10','arcana11'];S.style='magic';act('village');S.screen='map';S.L='s';S.px=16;S.pz=27;S.prev=[16,27];reveal();const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');S.mobs[i].alive=true;startFight('mothling',-1,i);S.c.fx=S.c.hx-2;S.c.fz=S.c.hz;S.c.hp=99;render()")
         await pg.wait_for_timeout(1500);await pg.evaluate("act('strike')");await pg.wait_for_timeout(560);await pg.screenshot(path=D+'/shots/14_mage_first.png')
         await pg.wait_for_timeout(1400);print('v0.12 mage first spark (first strike tagged, then not):',await pg.evaluate("[S.c&&S.c.struck,S.c&&99-S.c.hp]"))
         # v0.13: tempers (a Shelled one cracks, a Frenzied one turns savage), the style hint, the goal pill, the dawn news
@@ -147,7 +146,6 @@ async def main():
         await pg.evaluate("S.c.ap=3;act('cmove','17,28')");await pg.wait_for_timeout(600);await pg.screenshot(path=D+'/shots/17_rock.png')
         print('v0.15 on the rock: posMult melee, featAt:',await pg.evaluate("[posMult('melee'),featAt(S.c.hx,S.c.hz)]"))
         print('v0.15 foe on coals burns at round end:',await pg.evaluate("(()=>{const C=S.c;const h=C.hp;C.fx=18;C.fz=26;groundTurn();return [h,C.hp];})()"))
-        print('v0.15 hybrid: locked before, learnable with 1 might + 1 arcana:',await pg.evaluate("(()=>{S.tal=['m1'];S.tp=3;const a=canLearn('x1');S.tal.push('a1');const b=canLearn('x1');learn('x1');S.c.lastSt='magic';return [a,b,hasT('x1'),comboMult('melee'),comboMult('magic')];})()"))
         await pg.evaluate("S.c.tip='';render()");await pg.wait_for_timeout(500);await pg.screenshot(path=D+'/shots/17_combo.png')
         print('v0.15 combo badge on Melee tab, tip:',await pg.evaluate("[S.style,!!document.querySelector('.tab .badge.cb'),(document.querySelector('.tip')||{}).textContent||'']"))
         await pg.evaluate("act('style','magic');render()");await pg.wait_for_timeout(200);await pg.evaluate("S.c.fx=S.c.hx+1;S.c.fz=S.c.hz;S.c.lastSt='magic';act('style','melee');render()");await pg.wait_for_timeout(300)
@@ -183,17 +181,6 @@ async def main():
         await pg.evaluate("const i=S.mobs.findIndex(m=>m.k==='bogspawn'&&m.L==='s'&&m.alive);if(i>=0)S.mobs[i].tr='swift';S.flags.bounty=null;render()");await pg.wait_for_timeout(300)
         print('v0.16 bounty tap heads out:',await pg.evaluate("(()=>{if(!S.flags.bounty)return 'no bounty';const p=[S.px,S.pz];act('bounty');return [S.screen,p.join(',')!==[S.px,S.pz].join(',')];})()"))
         # v0.17: capstones, combo look, hybrid gear, rarity and compare lines
-        await pg.evaluate("S.c=null;S.screen='map';S.tal=['m1','m2','m3','m4'];S.tp=2;render()")
-        print('v0.17 capstone needs all four, then learns:',await pg.evaluate("(()=>{const a=canLearn('m5'),b=canLearn('r5');act('learn','m5');return [a,b,hasT('m5')];})()"))
-        await pg.evaluate("S.screen='talents';S.back='map';render()");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/19_talents_capstone.png')
-        print('v0.17 capstone button:',await pg.evaluate("[document.querySelectorAll('button.capb').length,(document.querySelector('i.capt')||{}).textContent]"))
-        print('v0.17 Unbroken rallies once:',await pg.evaluate("(()=>{const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;S.L='s';S.px=m.c-1;S.pz=m.r;S.prev=[S.px,S.pz];startFight('mothling',-1,i);const C=S.c;C.hp=C.maxHp=80;S.hp=Math.floor(S.maxHp/2)-1;endTurn();const h1=S.hp,r1=C.rally;S.hp=5;endTurn();return [r1,h1,C.rallied,S.hp];})()"))
-        print('v0.17 rally doubles the next melee strike:',await pg.evaluate("(()=>{S.style='melee';const C=S.c;C.fx=C.hx+1;C.fz=C.hz;C.struck=true;C.lastSt=null;const e1=strikeEst();C.rally=false;const e0=strikeEst();C.rally=true;return [e0,e1];})()"))
-        await pg.evaluate("render()");await pg.wait_for_timeout(300);await pg.evaluate("act('strike')");await pg.wait_for_timeout(450);await pg.screenshot(path=D+'/shots/19_rally_hit.png');await pg.wait_for_timeout(1800)
-        print('v0.17 Deadeye at 4+ tiles:',await pg.evaluate("(()=>{if(!S.c)return 'fight over';S.tal.push('r5');S.style='ranged';const C=S.c;const d=[];for(const k of [1,4]){C.hx=C.fx-k;C.hz=C.fz;d.push([dist(),deadeye(),strikeEst()]);}S.tal.pop();return d;})()"))
-        print('v0.17 Wildfire burns on a magic strike:',await pg.evaluate("(()=>{if(!S.c)return 'fight over';S.tal.push('a5');S.style='magic';const C=S.c;C.hx=C.fx-2;C.hz=C.fz;C.burn=0;C.hp=C.maxHp;C.prism=0;C.veil=false;playerAct('strike');const r=[C.burn,C.log.some(l=>l.includes('Wildfire'))];S.tal.pop();return r;})()"))
-        await pg.wait_for_timeout(2200)
-        print('v0.17 hybrid combo with hybrid gear (1.4 -> 1.55):',await pg.evaluate("(()=>{S.c=null;const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;S.px=m.c-1;S.pz=m.r;startFight('mothling',-1,i);S.tal=['m1','a1','x1'];S.c.lastSt='magic';const a=comboMult('melee');gainItem('runemail',false);act('wear','runemail');const b=comboMult('melee');return [a,b,worn('runemail')];})()"))
         await pg.evaluate("S.c=null;S.mt={shop:'gear',oth:'1'};S.gold=300;S.screen='smith';S.back='village';render()");await pg.wait_for_timeout(300)
         print('v0.17 smith hybrid shelf, rarity pills, compare lines:',await pg.evaluate("[!!document.querySelector('h3.hyb'),document.querySelectorAll('main i.rar').length,document.querySelectorAll('main .cmp').length]"))
         await pg.evaluate("document.querySelector('main h3.sm').scrollIntoView()");await pg.wait_for_timeout(200);await pg.screenshot(path=D+'/shots/19_smith.png')
@@ -251,7 +238,7 @@ async def main():
         print('v0.19 old save gets a look:',await pg.evaluate("(()=>{const d=JSON.parse(JSON.stringify(S));delete d.look;delete d.name;const f=fixSave(d);return [f.look.sex,f.name];})()"))
         # v0.20 (answer 36): Strike and Guard must sit on a 390x800 screen in three fights, or the build fails
         FOLD=[];BOSS=[]
-        for name,js in (('brood+temper+tip',"(()=>{S.c=null;S.aret=null;S.screen='map';S.L='s';const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='shelled';S.px=m.c-2;S.pz=m.r;S.prev=[S.px,S.pz];S.hp=S.maxHp;startFight('mothling',-1,i);S.c.tip=TIPS.combo.text();render();})()"),
+        for name,js in (('brood+temper+tip',"(()=>{S.c=null;S.aret=null;S.screen='map';S.L='s';const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='shelled';S.px=m.c-2;S.pz=m.r;S.prev=[S.px,S.pz];S.hp=S.maxHp;startFight('mothling',-1,i);S.c.tip=TIPS.opening.text();render();})()"),
                         ('champion den',"(()=>{S.c=null;S.aret=null;S.screen='map';const i=S.mobs.findIndex(m=>m.k==='greywing');const m=S.mobs[i];m.alive=true;S.L=m.L;S.px=m.c-1;S.pz=m.r;S.prev=[S.px,S.pz];S.hp=S.maxHp;startFight('greywing',-1,i);render();})()"),
                         ('demigod arena',"(()=>{S.c=null;S.aret=null;S.screen='map';const n=NODES[1];S.cleared[1]=false;S.L='s';S.px=n.c;S.pz=n.r-1;S.prev=[n.c,n.r-1];S.hp=S.maxHp;startFight('vessa',1);render();})()"),
                         ('cinder kiln+tip',"(()=>{S.c=null;S.aret=null;S.screen='map';const n=NODES[6];S.cleared[6]=false;S.L='s';S.px=n.c+1;S.pz=n.r;S.prev=[n.c+1,n.r];S.hp=S.maxHp;S.flags.tip_arena=0;startFight('cinder',6);render();})()"),
@@ -276,13 +263,6 @@ async def main():
         print('v0.20 demigod win pays the village:',await pg.evaluate("(()=>{S.c=null;S.aret=null;S.screen='map';const n=NODES[2];S.cleared[2]=false;S.L='s';S.px=n.c;S.pz=n.r-1;S.prev=[n.c,n.r-1];const p0=S.prov,s0=S.salv,t0=S.stir;startFight('hob',2);S.c.hp=0;win();render();return [S.prov-p0,S.salv-s0,S.stir-t0,document.querySelectorAll('.chip.v').length];})()"))
         await pg.wait_for_timeout(500);await pg.screenshot(path=D+'/shots/23_win_haul.png');await pg.evaluate("act('ok')")
         await pg.evaluate("S.c=null;S.screen='map';S.tp=3;S.tsel=null;act('gifts');act('talents')");await pg.wait_for_timeout(400);await pg.screenshot(path=D+'/shots/24_web.png')
-        print('v0.20 web nodes and links:',await pg.evaluate("[document.querySelectorAll('.tweb g.tn').length,document.querySelectorAll('.tweb line').length,document.querySelectorAll('.tweb g.tn.ok').length]"))
-        k=await pg.evaluate("Object.keys(TALENT).find(canLearn)")
-        await pg.evaluate("act('tsel','%s')"%k);await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/24_web_sel.png')
-        await pg.evaluate("act('tsel','%s')"%k);await pg.wait_for_timeout(300)
-        print('v0.20 tap twice learns:',k,await pg.evaluate("[hasT('%s'),S.tp,titleName()]"%k))
-        print('v0.20 node tap targets >=44px:',await pg.evaluate("Math.min(...[...document.querySelectorAll('.tweb g.tn circle:first-child')].map(c=>Math.round(c.getBoundingClientRect().width)))"))
-        await pg.evaluate("S.tal=['m1','m3','b1','x1','b3','b4'];S.tp=2;render()");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/24_web_battlemage.png')
         await pg.evaluate("act('gifts')");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/24_buildcard.png')
         print('v0.20 build card title:',await pg.evaluate("(document.querySelector('.bcard p')||{}).textContent"))
         # v0.21: Emberfall's buildings (village step 2), the potion merge (cleanup 2), the class title in fights, tapping Emberfall to go in
@@ -304,7 +284,7 @@ async def main():
         print('v0.21 shrine asks more:',await pg.evaluate("(()=>{S.gold=200;S.flags.offer=0;S.screen='village';const a=shrineCost();act('shrine');return [a,shrineCost(),S.gold];})()"))
         await pg.evaluate("S.screen='map';S.L='s';S.px=16;S.pz=25;S.prev=[16,25];render()");await pg.wait_for_timeout(300)
         print('v0.21 tap Emberfall while standing on it:',await pg.evaluate("[tapTile(16,25),S.screen]"))
-        await pg.evaluate("S.screen='map';S.name='Ysa';S.tal=['m1','m3','b1','x1','b3','b4'];S.hp=S.maxHp;const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='';S.px=m.c-1;S.pz=m.r;S.prev=[S.px,S.pz];reveal();startFight('mothling',-1,i);S.c.pburn=3;S.c.tip='';render()");await pg.wait_for_timeout(1500)
+        await pg.evaluate("S.screen='map';S.name='Ysa';S.tal=['might0','might23','wrath11','wrath12','wrath1n'];S.hp=S.maxHp;const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='';S.px=m.c-1;S.pz=m.r;S.prev=[S.px,S.pz];reveal();startFight('mothling',-1,i);S.c.pburn=3;S.c.tip='';render()");await pg.wait_for_timeout(1500)
         print('v0.21 fight title:',await pg.evaluate("(document.querySelector('#stats .ttl')||{}).textContent"),'potion with full health but burning:',await pg.evaluate("(()=>{S.c.bag=true;render();const b=document.querySelector('button[data-a=potion]');return b&&!b.disabled;})()"))
         await pg.screenshot(path=D+'/shots/25_fight_title.png');await pg.evaluate("S.c.bag=false;S.c.hp=0;win();act('ok')")
         # v0.22: guards on the map (village step 3), the talent route (web step), trimmed tips and log (cleanup 3)
@@ -316,14 +296,8 @@ async def main():
         print('v0.22 old save gets guards:',await pg.evaluate("(()=>{const d=JSON.parse(JSON.stringify(S));delete d.guards;d.bld.tower=2;const f=fixSave(d);return f.guards.map(g=>g.nm).join(',');})()"))
         await pg.evaluate("S.screen='map';S.L='s';S.turn=17;S.px=15;S.pz=27;S.prev=[15,27];S.guards.forEach((g,i)=>{g.up=true;g.c=[13,18,16][i];g.r=[24,24,22][i];});S.mobs.push({k:'nightmare',L:'s',c:16,r:21,hc:16,hr:21,alive:true,dead:0,once:true});reveal();zoomed=true;render()");await pg.wait_for_timeout(1800);await pg.screenshot(path=D+'/shots/26_guards_map.png')
         await pg.evaluate("act('wait')");await pg.wait_for_timeout(900);await pg.screenshot(path=D+'/shots/26_guards_clash.png');await pg.wait_for_timeout(1200);await pg.evaluate("zoomed=false")
-        await pg.evaluate("S.screen='talents';S.tal=['m1'];S.tp=3;S.tsel='x1';render()");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/26_web_route.png')
-        print('v0.22 talent route to Spell-blade:',await pg.evaluate("[tpath('x1').join('>'),(document.querySelector('.troute')||{}).textContent,(document.querySelector('button[data-a=learn]')||{}).textContent]"))
-        await pg.evaluate("document.querySelector('button[data-a=learn]').click()");await pg.wait_for_timeout(250)
-        print('v0.22 learn step 1 walks the road:',await pg.evaluate("[S.tal.join(','),S.tp,tpath('x1').join('>')]"))
         # v0.23: four bonuses (the Opening), bridge gear on the web, families come home (village step 4)
-        await pg.evaluate("S.screen='talents';S.tal=['m1','m3','b1'];S.tp=1;S.tsel='x1';if(!S.items.includes('runemail'))S.items.push('runemail');render()");await pg.wait_for_timeout(300);await pg.screenshot(path=D+'/shots/27_web_gear.png')
-        print('v0.23 bridge gear on the web:',await pg.evaluate("[document.querySelectorAll('.tweb image').length,(document.querySelector('.tgear')||{}).textContent]"))
-        print('v0.23 an Opening is one bonus:',await pg.evaluate("(()=>{S.screen='map';S.tal=['m1','m3','r1','r3','r4','r5','g1','x2','g3','g4'];S.style='ranged';const i=S.mobs.findIndex(m=>m.k==='stonekin'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='';S.L='s';S.px=m.c-1;S.pz=m.r;S.prev=[S.px,S.pz];startFight('stonekin',-1,i);const c=S.c;c.ambush=true;const a=opening('ranged');c.ambush=false;const b=opening('ranged');c.struck=true;const d=opening('ranged');return [a,b,d,OPEN];})()"))
+        print('v0.23 an Opening is one bonus:',await pg.evaluate("(()=>{S.screen='map';S.tal=['might0'];S.style='ranged';const i=S.mobs.findIndex(m=>m.k==='stonekin'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='';S.L='s';S.px=m.c-1;S.pz=m.r;S.prev=[S.px,S.pz];startFight('stonekin',-1,i);const c=S.c;c.ambush=true;const a=opening('ranged');c.ambush=false;const b=opening('ranged');c.struck=true;const d=opening('ranged');return [a,b,d,OPEN];})()"))
         await pg.evaluate("S.c.ambush=true;render()");await pg.wait_for_timeout(200)
         print('v0.23 (v0.31 chips) opening shows on the fight picture:',await pg.evaluate("(document.getElementById('fmove').textContent+document.querySelector('main').textContent).includes('Opening +')"))
         print('v0.23 strike spends the Opening once:',await pg.evaluate("(()=>{const c=S.c;c.hx=c.fx-1;c.hz=c.fz;S.style='melee';const h=c.hp;act('strike');return [h-c.hp,c.ambush,(c.log.join(' ').match(/Opening/g)||[]).length];})()"))
@@ -335,7 +309,8 @@ async def main():
         await pg.evaluate("S.screen='map';S.flags.cart=S.turn;S.seen.s='1'.repeat(W*HH);S.px=16;S.pz=27;S.prev=[16,27];S.turn=24*5+3;zoomed=true;render()");await pg.wait_for_timeout(1500);await pg.screenshot(path=D+'/shots/27_village_day.png')
         await pg.evaluate("S.turn=24*5+16;render()");await pg.wait_for_timeout(1500);await pg.screenshot(path=D+'/shots/27_village_night.png');await pg.evaluate("zoomed=false")
         # v0.24: one Opening (cleanup 5 step 2), Cinder's kiln (arenas), seal relics and landmarks (village step 5), Epic and Legendary (answers 9, 26)
-        print('v0.24 Openings never stack, Deadeye is its own rule:',await pg.evaluate("(()=>{S.c=null;S.aret=null;S.end=null;S.screen='map';S.L='s';S.tal=['r1','r3','r4','r5'];S.style='ranged';const i=S.mobs.findIndex(m=>m.k==='stonekin'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='';S.px=m.c-4;S.pz=m.r;S.prev=[S.px,S.pz];startFight('stonekin',-1,i);const c=S.c;c.hx=c.fx-4;c.hz=c.fz;c.ambush=true;const a=[opening('ranged'),openMult('ranged'),capMult('ranged')];c.ambush=false;c.struck=true;const b=[opening('ranged'),openMult('ranged'),capMult('ranged')];c.hp=0;win();act('ok');return [a,b];})()"))
+        r=await pg.evaluate("(()=>{S.c=null;S.aret=null;S.end=null;S.screen='map';S.cls='warrior';S.tal=['might0'];S.tp=30;S.mv='might';const p=tpath('guilek0');p.forEach(k=>learn(k));return [p.length,hasT('guilek0'),canLearn('guilek1'),knowsMove('guile'),titleName()];})()")
+        print('v0.90 the great tree: way to Shadowstep in points, bought, its rival closed, Vanish known, title:',r);assert r==[14,True,False,True,'Rogue']
         print('v0.24 Cinder fights in her own yard:',await pg.evaluate("(()=>{S.c=null;S.aret=null;S.screen='map';const n=NODES[6];S.cleared[6]=false;S.L='s';S.px=n.c+1;S.pz=n.r;S.prev=[n.c+1,n.r];S.hp=S.maxHp;startFight('cinder',6);const c=S.c;return [S.L,c.feat.filter(f=>f.k==='coals').length,c.feat.filter(f=>f.k==='pool').length,mdist(c.hx,c.hz,c.fx,c.fz)];})()"))
         print('v0.24 her coals feed her, water puts one out:',await pg.evaluate("(()=>{const c=S.c,f=c.feat.find(f=>f.k==='coals');c.fx=f.c;c.fz=f.r;c.hp=c.maxHp-10;const h=c.hp;groundTurn();const fed=c.hp-h;if(!S.weapons.includes('rainwand'))S.weapons.push('rainwand');S.wield.magic='rainwand';wpnRule(WPN.rainwand,false);return [fed,f.used,featAt(f.c,f.r),c.log.slice(-2).join(' ').replace(/<[^>]+>/g,'')];})()"))
         await pg.evaluate("(()=>{const c=S.c;c.fx=ARENAS.cinder.boss[0];c.fz=ARENAS.cinder.boss[1];c.feat.forEach(f=>f.used=false);c.tip='';render();})()");await pg.wait_for_timeout(1200);await pg.screenshot(path=D+'/shots/28_cinder_kiln.png')
@@ -696,7 +671,7 @@ async def main():
         r=await pg.evaluate("(()=>{S.cls='warrior';render();const w=!!document.querySelector('[data-a=pin]');S.cls='ranger';S.wield={melee:'axe',ranged:'bow',magic:null};S.weapons=['bow','axe'];S.style='melee';S.c.cd.pin=0;render();const b=document.querySelector('[data-a=pin]');return [w,b?b.innerText.split('\\n')[0]:''];})()")
         print('v0.50 a Warrior has no pin; a Ranger with an axe still has it:',r);assert r[0]==False and r[1] in ('Hamstring','Step in, pin')
         await pg.evaluate("if(S.c){S.c.hp=0;win();act('ok');}")
-        for name,js in (('brood+temper+tip',"(()=>{S.c=null;S.aret=null;S.screen='map';S.L='s';S.cls='warrior';S.style='melee';const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='shelled';S.px=m.c-2;S.pz=m.r;S.prev=[S.px,S.pz];S.hp=S.maxHp;startFight('mothling',-1,i);S.c.tip=TIPS.combo.text();render();})()"),
+        for name,js in (('brood+temper+tip',"(()=>{S.c=null;S.aret=null;S.screen='map';S.L='s';S.cls='warrior';S.style='melee';const i=S.mobs.findIndex(m=>m.k==='mothling'&&m.L==='s');const m=S.mobs[i];m.alive=true;m.tr='shelled';S.px=m.c-2;S.pz=m.r;S.prev=[S.px,S.pz];S.hp=S.maxHp;startFight('mothling',-1,i);S.c.tip=TIPS.opening.text();render();})()"),
                         ('champion den',"(()=>{S.c=null;S.aret=null;S.screen='map';S.cls='warrior';S.style='melee';const i=S.mobs.findIndex(m=>m.k==='greywing');const m=S.mobs[i];m.alive=true;S.L=m.L;S.px=m.c-1;S.pz=m.r;S.prev=[S.px,S.pz];S.hp=S.maxHp;startFight('greywing',-1,i);render();})()"),
                         ('demigod arena',"(()=>{S.c=null;S.aret=null;S.screen='map';S.cls='warrior';S.style='melee';const n=NODES[1];S.cleared[1]=false;S.L='s';S.px=n.c;S.pz=n.r-1;S.prev=[n.c,n.r-1];S.hp=S.maxHp;startFight('vessa',1);render();})()")):
             await pg.evaluate(js);await pg.wait_for_timeout(900)

@@ -1,6 +1,6 @@
 # The great talent tree: one design from both answers (proposal)
 
-27 December 2026, the Game Master, from [`claude.md`](claude.md) and [`chatgpt.md`](chatgpt.md). **Waits for the director.** Not in the game. Data: [`tree.js`](tree.js), to try: [`prototype/index.html`](prototype/index.html). 150 talents (30 in the game today): 6 starts, 108 small, 24 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12).
+28 December 2026, the Game Master, from [`claude.md`](claude.md) and [`chatgpt.md`](chatgpt.md). **Approved by the director; in the game since v0.90.** Data: [`tree.js`](tree.js), to try: [`prototype/index.html`](prototype/index.html). 150 talents: 6 starts, 108 small, 24 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12).
 
 ![The whole tree, with a Warrior who became a Rogue](tree-whole.png)
 ![On a phone](tree-phone.png)
@@ -23,10 +23,10 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
-| Bulwark | +5 health | Your Guard blocks 4% more | **Stand and answer.** Your Guard answers every blow that lands, not only the ones up close. |
-| Heavy hand | Melee +1 | +5% on a reeling foe | **Follow through.** After a Heavy blow, your next melee strike is an Opening. |
-| Blood up | +5 health | +5% melee under half health | **No step back.** Under half health you hit 30% harder and cannot be staggered. |
-| Iron stride | +1 defense | +5% if you moved before you struck | **Shoulder first.** A foe you step up to reels. |
+| Bulwark | +8 health | Your Guard blocks 4% more | **Stand and answer.** Your Guard answers every blow that lands, not only the ones up close. |
+| Heavy hand | Melee +1 | +8% on a reeling foe | **Follow through.** After a Heavy blow, your next melee strike is an Opening. |
+| Blood up | +8 health | +8% melee under half health | **No step back.** Under half health you hit 30% harder and cannot be staggered. |
+| Iron stride | +1 defense | +8% if you moved before you struck | **Shoulder first.** A foe you step up to reels. |
 
 | Great talent, one or the other | What it changes | The price |
 |---|---|---|
@@ -39,15 +39,15 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
-| Burning blade | Melee +1 | +5% on a burning foe | **Ember edge.** Your blade also counts as fire: the better of the two finds the weak spot. |
-| Fed by fire | Magic +1 | +5% on the strike after a skill | **Overflow.** Every skill makes your next melee strike 30% harder. |
-| Hot iron | Skills +3% | Burning +1 a turn | **Kindled steel.** Strike a burning foe and your skills come back a turn sooner. |
-| Ash skin | +5 health | Spells hurt you 4% less | **Do not touch.** Whoever hits you up close catches fire. |
+| Burning blade | Melee +1 | +8% on a burning foe | **Ember edge.** Your blade also counts as fire: the better of the two finds the weak spot. |
+| Fed by fire | Magic +1 | +8% on the strike after a skill | **Overflow.** Every skill makes your next melee strike 30% harder. |
+| Hot iron | Skills +6% | Burning +1 a turn | **Kindled steel.** Strike a burning foe and your skills come back a turn sooner. |
+| Ash skin | +8 health | Spells hurt you 12% less | **Do not touch.** Whoever hits you up close catches fire. |
 
 | Great talent, one or the other | What it changes | The price |
 |---|---|---|
 | **Living forge** | Each skill heats your blade, up to three times. Flame cut spends the heat: +40% for each. | Guarding cools it down. |
-| **Blood magic** | Flame cut and all your skills need no waiting. | Each one costs 8% of your health. |
+| **Blood magic** | Flame cut and all your skills need no waiting. | Each one costs 5% of your health. |
 
 ### Arcana · Mage: bends fire, water and storm
 
@@ -56,9 +56,9 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
 | Fire | Magic +1 | Burning +1 a turn | **Kindling.** Your next spell on a burning foe is an Opening. |
-| Deep water | Skills +3% | +5% on a soaked foe | **Soaked through.** A soaked foe moves 1 tile less and takes 15% more from every element. |
-| Ember rain | Magic +1 | +5% on a burning foe | **Catching.** Fire jumps from a burning foe to everything beside it. |
-| Open mind | Skills +3% | +5% if you did not move | **Quick thought.** Your skills come back a turn sooner. |
+| Deep water | Skills +6% | +8% on a soaked foe | **Soaked through.** A soaked foe moves 1 tile less and takes 15% more from every element. |
+| Ember rain | +8 health | +8% on a burning foe | **Catching.** Fire jumps from a burning foe to everything beside it. |
+| Open mind | Spells hurt you 12% less | +8% if you did not move | **Quick thought.** Your skills come back a turn sooner. |
 
 | Great talent, one or the other | What it changes | The price |
 |---|---|---|
@@ -71,10 +71,10 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
-| Elements | Ranged +1 | +5% when you change the element | **Spell arrow.** Your arrows carry the element of your magic weapon. |
-| Sigils | Magic +1 | +5% on a marked foe | **First seal.** Your first arrow marks the foe: magic on it lands 30% harder. |
-| The line | +4 health | +5% on a foe that just came closer | **One more step.** A foe that comes toward you is marked, and your next shot at it is an Opening. |
-| Planted | Ranged +1 | +5% if you did not move | **Steady hands.** If you did not move, Three seals comes back a turn sooner. |
+| Elements | Ranged +1 | +8% when you change the element | **Spell arrow.** Your arrows carry the element of your magic weapon. |
+| Sigils | Magic +1 | +8% on a marked foe | **First seal.** Your first arrow marks the foe: magic on it lands 30% harder. |
+| The line | +8 health | +8% on a foe that just came closer | **One more step.** A foe that comes toward you is marked, and your next shot at it is an Opening. |
+| Planted | Ranged +1 | +8% if you did not move | **Steady hands.** If you did not move, Three seals comes back a turn sooner. |
 
 | Great talent, one or the other | What it changes | The price |
 |---|---|---|
@@ -87,10 +87,10 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
-| Long shot | Ranged +1 | +5% from 4 or more tiles | **Clear line.** From 4 tiles away your arrows go through bracing. |
-| Trapper | +4 health | +5% on a held foe | **No way out.** What you pin or snare stays held a turn longer. |
-| Fleet foot | +4 health | +5% if you stepped away first | **Hit and gone.** After a shot you may step back 1 tile. |
-| The hunt | Ranged +1 | +5% on a foe you have pinned | **Finish it.** Your first shot at a foe under half health is an Opening. |
+| Long shot | Ranged +1 | +8% from 4 or more tiles | **Clear line.** From 4 tiles away your arrows go through bracing. |
+| Trapper | +8 health | +8% on a held foe | **No way out.** What you pin or snare stays held a turn longer. |
+| Fleet foot | +8 health | +8% if you stepped away first | **Hit and gone.** After a shot you may step back 1 tile. |
+| The hunt | Ranged +1 | +8% on a foe you have pinned | **Finish it.** Your first shot at a foe under half health is an Opening. |
 
 | Great talent, one or the other | What it changes | The price |
 |---|---|---|
@@ -103,15 +103,15 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
-| Backstab | Melee +1 | +5% on a held foe | **Between the ribs.** Strikes on a staggered, snared or pinned foe hit 50% harder. |
-| Venom | Poison +1 a turn | +5% on a poisoned foe | **Slow death.** Your blows poison. It adds up, five times over. |
-| Smoke | Monsters notice you later | +5% after a blow missed you | **First miss.** The first blow against you in every fight misses. |
-| First blood | Melee +1 | +5% on an unhurt foe | **From the dark.** A monster that has not noticed you loses its first turn. |
+| Backstab | Melee +1 | +8% on a held foe | **Between the ribs.** Strikes on a staggered, snared or pinned foe hit 50% harder. |
+| Venom | Poison +1 a turn | +8% on a poisoned foe | **Slow death.** Your blows poison. It adds up, five times over. |
+| Smoke | Monsters notice you later | +8% after a blow missed you | **First miss.** The first blow against you in every fight misses. |
+| First blood | Melee +1 | +8% on an unhurt foe | **From the dark.** A monster that has not noticed you loses its first turn. |
 
 | Great talent, one or the other | What it changes | The price |
 |---|---|---|
 | **Shadowstep** | Vanish is ready every second turn, and the next blow against you misses. | You have 15% less health. |
-| **Cutthroat** | Vanish as your first blow of a fight hits three times as hard. | Guarding does nothing for you. |
+| **Cutthroat** | Vanish as your first blow of a fight hits three times as hard. | After that blow your Guard does nothing for one turn. |
 
 ## Whose idea is what
 

@@ -479,3 +479,9 @@ px.js: FX13 (table), ev13 (event to effect and place), draw13 (rings under the f
 
 ## v0.89, clearing out
 Gone: `WORNKILLS`, `LENTMARK`, `canWorn`, `wornTake` and their kin (people.js), `SETS.lamp`, `ITEM.lampcoat`, talents h1 to h3, `REGION.heart`, `LAMPCOMBO`. `oldFlame()` (logic.js) = wearing Ysolde's lantern with her quest done; do not confuse it with `lampLit()` (standing in Vessa's lamplight). `any:true` on an item means no class pill. fixSave gives points and gold back.
+
+## v0.90, the great talent tree
+- `talents.js` is made by `mktalents.py` from `tree.js` (the design: sides, texts, places), `talents-head.txt` and `talents-rules.js` (what everything does, the three moves, the screen). Never edit talents.js; after a change run mktalents.py, then build.py. tree.js is the same file as in ideas/004-talents-and-builds/.
+- Conditions of small talents: `CONDT`; all of them and the rules meet in `treeMult(style,type)`. Moves: `moveNow()`, `MOVEA`, `doMove`; Three seals is the action `triseal` (`seals` opens the Seals page).
+- Old saves: `treeSave` (S.tree 2). Points: one a level, one a seal.
+- `python3 check-tree.py`: 8 seconds, every talent and move by rule. The bot follows `goals()` in sim.js; `greats=guilek1`, `pure`, `bridge`, `talents` as arguments. A bot that falls three times to one boss grinds slowly: that game is not hung.

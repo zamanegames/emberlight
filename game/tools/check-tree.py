@@ -1,6 +1,7 @@
 import asyncio,json,sys
 from playwright.async_api import async_playwright
-D='/home/claude/n'
+import os
+D=os.path.dirname(os.path.abspath(__file__))
 open(D+'/_t.html','w').write(open(D+'/index.html').read().replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','node_modules/three/build/three.min.js'))
 START="act('title');act('new');S.name='Tess';act('pick','%s');act('ok');act('ok');1"
 RULES=r"""
@@ -22,10 +23,12 @@ RULES=r"""
  c=go('warrior',['guilek1'],'guile','melee');T('cutthroat first vanish',dealt(c,'vanish'));h0=S.hp;c.cd={};dealt(c,'guard');T('guard helps not, loss',h0-S.hp);
  c=go('mage',['wrathk0'],'wrath','magic');S.style='magic';dealt(c,'kindle');S.style='magic';dealt(c,'undertow');T('forge heat',c.heat);T('flame cut hot',dealt(c,'flame'));T('heat spent',c.heat);
  c=go('mage',['wrathk1'],'wrath','magic');h0=S.hp;c.pat=['brace'];dealt(c,'flame');T('blood: cost, cooldown',[h0-S.hp,c.cd.flame]);
- c=go('ranger',['vigil1n'],'vigil','ranged');T('seals, burn, soaked, sigil',[dealt(c,'seals'),c.burn,c.soaked]);
+ c=go('ranger',['vigil1n'],'vigil','ranged');T('seals, burn, soaked, sigil',[dealt(c,'triseal'),c.burn,c.soaked]);
  c=go('ranger',['craftk1'],'craft','ranged');const hx=c.hx;T('quarry pin, stays, mark',[dealt(c,'pin'),c.hx===hx,c.quar]);
  c=go('mage',['arcanak1'],'arcana','magic');T('standing storm first',[dealt(c,'burst'),c.stm]);c=go('mage',['arcanak0'],'arcana','magic');dealt(c,'burst');const b0=c.burn;dealt(c,'guard');dealt(c,'guard');T('wildfire keeps burning',[b0,c.burn]);
  c=go('warrior',['mightk0'],'might','melee');S.hp=1;c.pat=['heavy'];playerAct('strike');FXQ=[];T('unbroken',[!!S.c,S.hp,S.c&&S.c.unb,S.c&&S.c.rally]);
+ // the button itself, through act()
+ for(const [m,st] of [['guile','melee'],['wrath','melee'],['vigil','ranged']]){c=go('ranger',[m+'1n'],m,st);S.screen='combat';busy=false;const h=c.hp;act(MOVEA[m]);T('button '+m,[h-c.hp>0,S.screen]);busy=false;}
  // 4 an old hero
  const d=JSON.parse(JSON.stringify(S));d.c=null;d.screen='map';d.cls='ranger';d.lvl=9;d.tree=undefined;d.tal=['r1','r4','m2','m4','s2'];d.tp=2;d.move=8;d.def=4;d.maxHp=100;d.hp=90;d.cleared={};SEALS.slice(0,3).forEach(i=>d.cleared[i]=true);const x=fixSave(d);T('old hero: talents, points, move, def, health',[x.tal,x.tp,x.move,x.def,x.maxHp,x.mv]);const y=fixSave(JSON.parse(JSON.stringify(x)));T('again: unchanged',[y.tp,y.def]);
  return {out,bad};})()"""

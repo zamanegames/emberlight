@@ -130,9 +130,9 @@ const ITEM={
  r_grit:{slot:'ring',name:'Grit ring',icon:'i_ring',def:1,bonus:{melee:1},drop:'stonekin',from:'Stonekin (sometimes)',desc:'+1 defense, melee strikes +1.'},
  r_salt:{slot:'ring',name:'Salt ring',icon:'i_ring',hp:6,bonus:{magic:1},drop:'ghoul',from:'Ghouls (sometimes)',desc:'+6 max health, magic strikes +1.'},
  /* v0.17 bridge gear (v0.20: named for its bridge class, sold with the rest). cb: the switch notable it sharpens */
- runemail:{slot:'armour',name:'Runed hauberk',icon:'i_mail',def:1,bonus:{melee:1,magic:1},cb:{x1:.15},rar:'rare',price:70,from:'the Emberfall smith',desc:'+1 defense, melee and magic strikes +1. Battlemage gear: Spell-blade switches land +15% more.'},
- warcloak:{slot:'back',name:"Rogue's cloak",icon:'i_cloak',hp:4,bonus:{melee:1,ranged:1},cb:{x2:.15},rar:'rare',price:70,from:'the Emberfall smith',desc:'+4 max health, melee and ranged strikes +1. Rogue gear: Hit and run switches land +15% more.'},
- r_star:{slot:'ring',name:'Starglass ring',icon:'i_ring',bonus:{ranged:1,magic:1},cb:{x3:.15},rar:'rare',price:65,from:'the Emberfall smith',desc:'Ranged and magic strikes +1. Sentinel gear: Spell arrow switches land +15% more.'},
+ runemail:{slot:'armour',name:'Runed hauberk',icon:'i_mail',def:1,bonus:{melee:1,magic:1},cb:{wrath1n:.15},rar:'rare',price:70,from:'the Emberfall smith',desc:'+1 defense, melee and magic strikes +1. Battlemage gear: your Flame cut hits 15% harder.'},
+ warcloak:{slot:'back',name:"Rogue's cloak",icon:'i_cloak',hp:4,bonus:{melee:1,ranged:1},cb:{guile1n:.15},rar:'rare',price:70,from:'the Emberfall smith',desc:'+4 max health, melee and ranged strikes +1. Rogue gear: your Vanish hits 15% harder.'},
+ r_star:{slot:'ring',name:'Starglass ring',icon:'i_ring',bonus:{ranged:1,magic:1},cb:{vigil1n:.15},rar:'rare',price:65,from:'the Emberfall smith',desc:'Ranged and magic strikes +1. Sentinel gear: your Three seals hit 15% harder.'},
  /* v0.18: Ysolde's lantern. v0.89 (answer 131): the Lamplighter's set is gone; the lantern alone carries the flame once her quest is done, for every class */
  lantern:{slot:'talisman',name:"Ysolde's lantern",icon:'i_lantern',any:true,pot:.1,bonus:{magic:1},rar:'legendary',from:'Ysolde the lamplighter (quest)',desc:'Skills hit 10% harder, magic strikes +1. Once you have lit three Emberlights for Ysolde, your first blow in every fight sets the foe on fire, whatever your class.'},
  // v0.26: the Master forge's own two pieces (answers 6, 9, 26: Epic stock worth saving gold for)
@@ -176,13 +176,13 @@ const brewCount=()=>Object.values(S.brews||{}).reduce((a,n)=>a+n,0);
 const worn=k=>!!S.gear&&Object.values(S.gear).includes(k);
 /* ---------- v0.12: who you are. A path chosen at the start, and talents that grow with every level ---------- */
 const CLASS={
- warrior:{name:'Warrior',style:'melee',hp:46,atk:6,def:1,move:5,potions:2,kit:'jerkin',talent:'m1',pal:{C:'#a84a32',O:'#d8782a',H:'#b8bcc4',h:'#8a8e98'},
+ warrior:{name:'Warrior',style:'melee',hp:46,atk:6,def:1,move:5,potions:2,kit:'jerkin',talent:'might0',pal:{C:'#a84a32',O:'#d8782a',H:'#b8bcc4',h:'#8a8e98'},
   way:{name:'Stand fast',icon:'i_shield',line:'Guard with the axe up close: a blow that lands gets an answer.'}, // v0.32 (answer 64): each class uses its kit its own way
   blurb:'A woodcutter who swings first. Strongest up close, takes a beating, slow to learn tricks.',start:'46 health, the axe in hand, a quilted jerkin (+1 defense).'},
- ranger:{name:'Ranger',style:'ranged',hp:55,atk:6,def:1,move:6,potions:2,kit:'travcloak',talent:'r1',pal:{C:'#3a6a2a',O:'#8a6a3a',H:'#6a5a3a',h:'#4a3a22'},
+ ranger:{name:'Ranger',style:'ranged',hp:55,atk:6,def:1,move:6,potions:2,kit:'travcloak',talent:'craft0',pal:{C:'#3a6a2a',O:'#8a6a3a',H:'#6a5a3a',h:'#4a3a22'},
   way:{name:'Aim',icon:'i_bow',line:'Guard with the bow, out of arm\'s reach: your next shot is an Opening.'},
   blurb:'A hunter from the high pines. Walks further, shoots first, keeps out of reach.',start:'55 health, walks 6 tiles a turn, the bow in hand, a traveller\'s cloak.'},
- mage:{name:'Mage',style:'magic',hp:40,atk:7,def:0,move:5,potions:3,kit:null,talent:'a1',pal:{C:'#5a3a8a',O:'#d8d8d0',H:'#4a2a70',h:'#341c52'},
+ mage:{name:'Mage',style:'magic',hp:40,atk:7,def:0,move:5,potions:3,kit:null,talent:'arcana0',pal:{C:'#5a3a8a',O:'#d8d8d0',H:'#4a2a70',h:'#341c52'},
   way:{name:'Hears the dream',icon:'i_moon',line:'You hear what a foe will do after its next move.'},
   blurb:'A kiln-keeper\'s apprentice who hears the dream. Hits hardest, guards worst.',start:'40 health, +1 attack, the rod in hand, 3 potions.'}
 };
@@ -197,80 +197,15 @@ const DIFF={
 /* v0.27 (review 2, plan item 6): grow: the attack bonus starts at 0 and rises by 1 with each of the first seals, up to atk. */
 const dif=()=>DIFF[S.diff]||DIFF.standard;
 const PATHS={might:{name:'Might',style:'melee',icon:'b4:melee:i_sword'},craft:{name:'Craft',style:'ranged',icon:'b4:ranged:i_bow'},arcana:{name:'Arcana',style:'magic',icon:'b4:magic:i_wand'}};
-/* v0.20 (the director, 28 Nov): ONE talent web, no separate hybrid board. Three corners (Might, Craft, Arcana) bleed into each other like the
-   Path of Exile passive tree. Where two corners meet the mix is its own class: Rogue (Might+Craft), Battlemage (Might+Arcana), Sentinel
-   (Craft+Arcana, the arcane archer). v0.89: the Lamplighter heart in the middle is gone. Design: project doc oruun-sleeps/talent-tree.md.
-   Every node: region, size (small, notable, keystone), at [x,y] on the 360x420 web, links (the nodes it joins). You may learn a node
-   joined to one you hold (all:true: joined to all of its links). The old keys m1..a5 and x1..x3 keep their effects. */
-const REGION={might:{name:'Might',cls:'Warrior',col:'#e0604a'},craft:{name:'Craft',cls:'Ranger',col:'#7ac25a'},arcana:{name:'Arcana',cls:'Mage',col:'#c07ae6'},
- rogue:{name:'Rogue',cls:'Rogue',col:'#e8b040',pair:['might','craft']},battlemage:{name:'Battlemage',cls:'Battlemage',col:'#f08a4a',pair:['might','arcana']},
- sentinel:{name:'Sentinel',cls:'Sentinel',col:'#5ab0f0',pair:['craft','arcana']}};
-const TALENT={
- m1:{path:'might',size:'small',at:[180,30],links:['m2','m3','m4'],name:'Heavy hands',bonus:{melee:2},desc:'Melee strikes +2.'},
- m2:{path:'might',size:'small',at:[146,80],links:['m1','g1'],name:'Iron skin',def:1,desc:'+1 defense.'},
- m3:{path:'might',size:'notable',at:[214,80],links:['m1','b1'],name:'Battle hunger',first:'melee',desc:'Your first melee strike in every fight is an Opening (+50%).'},
- m4:{path:'might',size:'small',at:[180,96],links:['m1','m5'],name:'Thick blood',hp:12,desc:'+12 max health.'},
- m5:{path:'might',size:'keystone',at:[180,150],links:['m4'],name:'Unbroken',cap:true,desc:'Once in every fight, when a blow leaves you under half health you rally: mend 8, and your next melee strike hits twice as hard.'},
- r1:{path:'craft',size:'small',at:[30,390],links:['r2','r3','r4'],name:'Steady aim',bonus:{ranged:2},desc:'Ranged strikes +2.'},
- r2:{path:'craft',size:'small',at:[46,330],links:['r1','g2'],name:'Light feet',fmove:1,desc:'In a fight you move 1 tile more each turn.'},
- r3:{path:'craft',size:'notable',at:[92,398],links:['r1','s1'],name:'Opening shot',first:'ranged',desc:'Your first ranged strike in every fight is an Opening (+50%).'},
- r4:{path:'craft',size:'small',at:[78,356],links:['r1','r5'],name:'Pathfinder',move:1,desc:'On the map you walk 1 tile more each turn.'},
- r5:{path:'craft',size:'keystone',at:[118,334],links:['r4'],name:'Deadeye',cap:true,desc:'Ranged strikes from 4 or more tiles away land +50% and go through bracing. A keystone rule: it adds to an Opening.'},
- a1:{path:'arcana',size:'small',at:[330,390],links:['a2','a3','a4'],name:'Kindled',bonus:{magic:2},desc:'Magic strikes +2.'},
- a4:{path:'arcana',size:'small',at:[314,330],links:['a1','b2'],name:'Spellward',take:{magic:.75},desc:'Spells on you lose 25%.'},
- a3:{path:'arcana',size:'notable',at:[268,398],links:['a1','s2'],name:'First spark',first:'magic',desc:'Your first magic strike in every fight is an Opening (+50%).'},
- a2:{path:'arcana',size:'small',at:[282,356],links:['a1','a5'],name:'Deep well',pot:.15,desc:'Your skills hit 15% harder.'},
- a5:{path:'arcana',size:'keystone',at:[242,334],links:['a2'],name:'Wildfire',cap:true,desc:'Every magic strike that lands sets the foe burning for 2 turns.'},
- // Rogue: Might + Craft, along the left edge
- g1:{path:'rogue',size:'small',at:[122,130],links:['m2','x2'],name:'Knife work',bonus:{melee:1,ranged:1},desc:'Melee and ranged strikes +1.'},
- x2:{path:'rogue',size:'notable',at:[98,186],links:['g1','g3','g4'],combo:['melee','ranged'],eff:'stagger',name:'Hit and run',desc:'Switch melee and ranged between two blows: the second lands 25% harder and staggers (the foe moves 1 tile less).'},
- g3:{path:'rogue',size:'notable',at:[76,240],links:['x2','g2','g4'],name:'Backstab',desc:'Melee strikes on a staggered, snared, netted or pinned foe land 50% harder.'},
- g2:{path:'rogue',size:'small',at:[58,288],links:['g3','r2'],quiet:2,name:'Quiet feet',desc:'Monsters on the map notice you 2 tiles later.'},
- g4:{path:'rogue',size:'keystone',at:[132,214],links:['x2','g3'],name:'Shadowstep',desc:'Once in every fight, a blow that would hit you misses as you slip aside, and your next strike is an Opening (+50%).'},
- // Battlemage: Might + Arcana, along the right edge
- b1:{path:'battlemage',size:'small',at:[238,130],links:['m3','x1'],name:'Runed grip',bonus:{melee:1,magic:1},desc:'Melee and magic strikes +1.'},
- x1:{path:'battlemage',size:'notable',at:[262,186],links:['b1','b3','b4'],combo:['melee','magic'],eff:'burn',name:'Spell-blade',desc:'Switch melee and magic between two blows: the second lands 25% harder and sets the foe burning.'},
- b3:{path:'battlemage',size:'notable',at:[284,240],links:['x1','b2','b4'],name:'Ember edge',desc:'Your melee strikes also count as fire: the better of your blade and fire finds the weak spot.'},
- b2:{path:'battlemage',size:'small',at:[302,288],links:['b3','a4'],def:1,take:{magic:.9},name:'Warded hide',desc:'+1 defense, spells on you lose 10%.'},
- b4:{path:'battlemage',size:'keystone',at:[228,214],links:['x1','b3'],name:'Living forge',desc:'Every skill you use heats your blade: your next melee strike +4, and you mend 2.'},
- // Sentinel: Craft + Arcana, the arcane archer, along the bottom edge
- s1:{path:'sentinel',size:'small',at:[132,390],links:['r3','x3'],bonus:{ranged:1,magic:1},name:'Runed fletching',desc:'Ranged and magic strikes +1.'},
- x3:{path:'sentinel',size:'notable',at:[160,366],links:['s1','s3','s4'],combo:['ranged','magic'],eff:'pierce',name:'Spell arrow',desc:'Switch ranged and magic between two blows: the second lands 25% harder and goes through armour and bracing.'},
- s3:{path:'sentinel',size:'notable',at:[200,366],links:['x3','s2','s4'],name:'Sigil shot',desc:'Your first ranged hit in every fight marks the foe with a sigil: your arrows on it land 20% harder, your magic 30%.'},
- s2:{path:'sentinel',size:'small',at:[228,390],links:['s3','a3'],hp:8,take:{ranged:.85,magic:.85},name:'Ward-cloak',desc:'+8 max health. Arrows and spells on you lose 15%: a watcher on the walls knows how to stand behind the stone.'},
- s4:{path:'sentinel',size:'keystone',at:[180,330],links:['x3','s3'],name:'Spellbound arrows',desc:'Every ranged hit also carries the element of your magic weapon: the better weak spot counts, and the element lands (fire burns, water soaks).'},
-};
-const COMBO=1.25;
-const comboKey=st=>{const c=S.c;if(!c||!c.lastSt||c.lastSt===st)return null;return (S.tal||[]).find(k=>{const T=TALENT[k];return T.combo&&T.combo.includes(st)&&T.combo.includes(c.lastSt);})||null;};
-const comboMult=st=>{const c=S.c;if(!c||!c.lastSt||c.lastSt===st)return 1;const k=comboKey(st);return k?COMBO+comboGear(k):1;};
-const comboGear=t=>{let n=0;if(S.gear)for(const k of Object.values(S.gear)){const cb=k&&ITEM[k].cb;if(cb&&cb[t])n+=cb[t];}return n;}; // v0.17: bridge gear sharpens its own switch notable
-const deadeye=()=>!!S.c&&hasT('r5')&&S.style==='ranged'&&dist()>=4;
-const hasT=k=>!!S.tal&&S.tal.includes(k);
-const inPath=p=>(S.tal||[]).filter(k=>TALENT[k].path===p).length;
-const linked=k=>{const T=TALENT[k];return T.all?T.links.every(hasT):T.links.some(hasT);};
-const canLearn=k=>{const T=TALENT[k];return !!T&&!hasT(k)&&(S.tp||0)>0&&linked(k);};
-// v0.22: the shortest walk across the web from what you hold to k (the nodes still to learn, in order). A keystone that needs all its links takes both roads.
-function tpath(k){if(!TALENT[k]||hasT(k))return [];const T=TALENT[k];
-  if(T.all){const out=[];T.links.forEach(j=>(tpath(j)||[]).forEach(x=>{if(!out.includes(x))out.push(x);}));return out.concat([k]);}
-  const held=(S.tal||[]).filter(x=>TALENT[x]),prev={},q=held.slice(),seen=new Set(held);
-  while(q.length){const a=q.shift();for(const b of TALENT[a].links){if(seen.has(b)||!TALENT[b])continue;seen.add(b);prev[b]=a;if(b===k){const out=[];for(let x=k;x&&!hasT(x);x=prev[x])out.unshift(x);return out;}if(!TALENT[b].all)q.push(b);}}
-  return null;}
-function learn(k,free){const T=TALENT[k];if(!T||hasT(k)||(!free&&!canLearn(k)))return false;S.tal.push(k);if(!free)S.tp--;
-  S.def+=T.def||0;if(T.hp){S.maxHp+=T.hp;S.hp+=T.hp;}S.move+=T.move||0;return true;}
-// v0.20: your title follows where your points are: a bridge's keystone (or most of your points in it) makes you that class
-function titleOf(){const t=S.tal||[],n={};t.forEach(k=>n[TALENT[k].path]=(n[TALENT[k].path]||0)+1);
-  for(const [k,r] of [['g4','rogue'],['b4','battlemage'],['s4','sentinel']])if(hasT(k))return r;
-  const br=['rogue','battlemage','sentinel'].sort((a,b)=>(n[b]||0)-(n[a]||0))[0],co=['might','craft','arcana'].sort((a,b)=>(n[b]||0)-(n[a]||0))[0];
-  if((n[br]||0)>=3&&(n[br]||0)>=(n[co]||0))return br;return (n[co]||0)?co:({warrior:'might',ranger:'craft',mage:'arcana'}[S.cls]||'might');}
-const titleName=()=>REGION[titleOf()].cls;
+/* the talent tree lives in talents.js (topic 004) */
 const styleBonus=st=>{let n=ringBonus(st);if(S.gear)for(const k of Object.values(S.gear)){const b=k&&ITEM[k].bonus;if(b&&b[st])n+=b[st];}for(const k of S.tal||[]){const b=TALENT[k].bonus;if(b&&b[st])n+=b[st];}return n;};
 const potBonus=()=>{let n=0;if(S.gear)for(const k of Object.values(S.gear))if(k&&ITEM[k].pot)n+=ITEM[k].pot;for(const k of S.tal||[])n+=TALENT[k].pot||0;return n;};
 /* v0.23 (weekly review 1, cleanup 5, step 1): four damage bonuses on screen, each with its own tag and sound: high ground, combo, charge and the Opening.
    An Opening (+50%) has three ways in: your first strike with a first-blow talent, a blow out of dust or a Shadowstep, or a Deadeye shot from 4+ tiles.
    For now two ways in on the same blow still multiply (the numbers are v0.22's); step 2 folds them once the pure Ranger is retuned. */
-const OPEN=1.5,DEADEYE=1.5,openMult=st=>{const c=S.c;if(!c||!opening(st))return 1;return c.prey>0?PIN.prey:OPEN;}; /* v0.24 (review 1, cleanup 5, step 2): ONE Opening, +50%. Its ways in (a first-blow talent, a blow out of dust or a Shadowstep) never stack. Deadeye is a keystone rule of its own, like Unbroken's rally: shots from 4+ tiles land +50% more */
-const opening=st=>{const c=S.c;if(!c)return '';if(c.prey>0)return 'prey';if(c.ambush)return 'dust';if(st&&!c.struck&&(S.tal||[]).some(k=>TALENT[k].first===st))return 'first';if(st&&!c.struck&&wmarkOf(S.wield[st])==='banked')return 'banked';if(st==='ranged'&&c.aim>0)return 'aim';return '';} /* v0.27 (review 2 cleanup 1): a Banked mark is one more way into the one Opening */;
-const OPENWHY={dust:'out of the dust',first:'your first blow',banked:'the coal in the haft wakes',range:'from range',aim:'you took aim',prey:'it is pinned'}; // v0.32: the Ranger's Aim is one more way into the one Opening
+const OPEN=1.5,openMult=st=>{const c=S.c;if(!c||!opening(st))return 1;return c.prey>0?PIN.prey:OPEN;}; /* v0.24 (review 1, cleanup 5, step 2): ONE Opening, +50%. Its ways in (a first-blow talent, a blow out of dust or a Shadowstep) never stack. Deadeye is a keystone rule of its own, like Unbroken's rally: shots from 4+ tiles land +50% more */
+const opening=st=>{const c=S.c;if(!c)return '';if(c.prey>0)return 'prey';if(c.ambush)return 'dust';if(st==='melee'&&c.fol)return 'follow';if(st==='magic'&&c.burn>0&&!c.kdl&&hasT('arcana1n'))return 'kindling';if(st==='ranged'&&(c.osa||hasT('vigil3n')&&c.came))return 'step';if(st==='ranged'&&!c.fin&&c.hp<c.maxHp/2&&hasT('craft4n'))return 'finish';if(st&&!c.struck&&wmarkOf(S.wield[st])==='banked')return 'banked';if(st==='ranged'&&c.aim>0)return 'aim';return '';} /* v0.27 (review 2 cleanup 1): a Banked mark is one more way into the one Opening */;
+const OPENWHY={dust:'out of the dust',follow:'follow through',kindling:'the fire opens it',step:'it took one more step',finish:'finish it',banked:'the coal in the haft wakes',range:'from range',aim:'you took aim',prey:'it is pinned'}; // v0.32: the Ranger's Aim is one more way into the one Opening
 /* v0.32 (answer 64): each class uses its Guard in its own way. Warrior: Stand fast (guard up close with the axe: a melee blow that lands is answered).
    Ranger: Aim (guard with the bow out of arm's reach: the next shot is an Opening, instead of the +4). Mage: hears the dream (sees the move after next). */
 const guardWay=()=>{const c=S.c;if(!c)return '';if(S.cls==='warrior'&&S.style==='melee'&&S.wield.melee)return 'stand';if(S.cls==='ranger'&&S.style==='ranged'&&S.wield.ranged&&dist()>1)return 'aim';return '';}; // v0.34 (answer 76): Aim is the Ranger's alone; the Huntsman's set only makes it stronger
@@ -281,7 +216,7 @@ const thenMove=()=>{const c=S.c;if(!c||S.cls!=='mage')return '';const p=pattern(
 const highGround=style=>{const C=S.c;return !!C&&(featAt(C.hx,C.hz)==='rock'||style!=='melee'&&tileH(S.L,C.hx,C.hz)>=tileH(S.L,C.fx,C.fz)+.5);};
 const STARTW={melee:'axe',ranged:'bow',magic:'wand'};
 function pickClass(k){const C=CLASS[k];if(!C)return;S.cls=k;S.hp=S.maxHp=C.hp;S.atk=C.atk;S.def=C.def;S.move=C.move;S.potions=Math.max(0,C.potions+dif().potions);S.style=C.style;S.weapons=[STARTW[C.style]];S.wield={melee:null,ranged:null,magic:null,[C.style]:STARTW[C.style]}; /* v0.27 (answer 44): one weapon in total */
-  S.tal=[];S.tp=0;learn(C.talent,true);if(C.kit)gainItem(C.kit);const q=myQuest();if(q&&S.quests[q])S.quests[q].st=1;}
+  S.tal=[];S.tp=0;learn(C.talent,true);S.mv=TCLS[k];S.tree=2;if(C.kit)gainItem(C.kit);const q=myQuest();if(q&&S.quests[q])S.quests[q].st=1;}
 const ownItem=k=>!!S.items&&S.items.includes(k);
 const ringBonus=st=>{let n=0;if(S.gear)for(const s of ['ring1','ring2']){const k=S.gear[s];if(k&&ITEM[k].ring===st)n+=2;}return n;};
 const gearTake=(style,type)=>{let m=1;const ts=(S.gear?Object.values(S.gear).map(k=>k&&ITEM[k].take):[]).concat((S.tal||[]).map(k=>TALENT[k].take));for(const t of ts){if(!t)continue;if(t[style])m*=t[style];if(type&&t[type])m*=t[type];}return m;};
@@ -512,9 +447,8 @@ function fixSave(d){growSeen(d);moveSave(d);if(d&&d.hp!==undefined){if(!d.cls){d
   if(d.items&&d.items.includes('lampcoat')){ // v0.89 (answer 131): the Lamplighter's coat is gone: its effect comes off, 40 gold for it
     if(d.gear)for(const s in d.gear)if(d.gear[s]==='lampcoat'){d.gear[s]=null;d.def-=1;d.maxHp-=6;d.hp=Math.max(1,Math.min(d.hp,d.maxHp));}
     d.items=d.items.filter(k=>k!=='lampcoat');d.gold=(d.gold||0)+40;}
-  if(d.tal){const n=d.tal.length;d.tal=d.tal.filter(k=>!/^h[123]$/.test(k));d.tp=(d.tp||0)+n-d.tal.length;} // v0.89: the Lamplighter's talents are gone: their points come back
   if(d.flags){delete d.flags.wk;delete d.flags.worn;} // v0.89: lent weapons no longer wear in; a mark already won stays
-  if(d.tal){for(const [x,e] of [['x1','b1'],['x2','g1'],['x3','s1']])if(d.tal.includes(x)&&!d.tal.includes(e))d.tal.push(e);d.tal=d.tal.filter(k=>TALENT[k]);} // v0.20: old hybrid talents become the bridges' switch notables, with their entry node
+  treeSave(d); // the great tree: old talents come off, every point comes back
   {const o=S;S=d;try{refreshDream();}catch(e){}S=o;}
   if(!d.look)d.look={sex:'m',skin:1,hair:1};if(d.name===undefined)d.name=''; // v0.19: heroes from older saves get a default look
   if(d.flags)delete d.flags.scar; // v0.19: bosses always start fresh
@@ -809,7 +743,8 @@ function startFight(key,node,mob,charge){
   S.c.ax=Math.round((S.c.hx+S.c.fx)/2);S.c.az=Math.round((S.c.hz+S.c.fz)/2);
   if(!e.mob||e.champ)enterArena();
   placeFeats();
-  S.scene=null;S.screen='combat';S.pendingWorld=false;
+  if(hasT('guile4n')&&m&&!e.champ&&charge!=='foe'){S.c.stun=true;S.c.log.push('<span class="gold">From the dark:</span> it has not seen you yet. It loses its first turn.');}
+  treeStart();S.scene=null;S.screen='combat';S.pendingWorld=false;
 }
 /* v0.19: a boss fight loads the boss's own arena (arenas.js). c.ret is where you stood on the map; S.aret takes you back there
    when the notice after the fight is closed, so the last blow, the fall and the spoils all play out in the arena. */
@@ -890,6 +825,7 @@ function placeFeats(){
   if(Math.random()<.5)take('shard',t=>t[2]>=2&&t[2]<=4&&t[3]>=2);
 }
 function arrive(){ // v0.15: stepping onto a feature
+  treeStep();
   const C=S.c,f=C.feat&&C.feat.find(f=>f.c===C.hx&&f.r===C.hz&&!f.used);if(!f)return;
   if(f.k==='shard'){f.used=true;const h=Math.min(6,S.maxHp-S.hp);S.hp+=h;C.shardB=3;C.log.push('<span class="gold">You take up the ember shard'+(h?': +'+h+' health, and':'. Its warmth runs into your hands:')+' your next blow +3.</span>');sfx('goal');}
   else if(f.k==='rock'){C.log.push('You climb the high rock. Your blows land 25% harder from here.');}
@@ -913,8 +849,7 @@ const TIPS={
  swap:{on:'combat',when:()=>S.weapons.filter(k=>WPN[k].style===S.style).length>1,text:()=>'Two '+STYLE[S.style].name.toLowerCase()+' weapons: tap <b>'+STYLE[S.style].name+'</b> again to swap. Free.'},
  arena:{on:'combat',when:()=>S.c.feat&&S.c.feat.length,text:()=>FEATKEY[S.c.key]?FEATKEY[S.c.key].all:'The ground fights: '+[...new Set(S.c.feat.map(f=>f.k))].map(k=>FEAT[k].tip).join(' ')},
  bossarena:{on:'combat',when:()=>!!S.c.arena,text:()=>'<b>Its own place.</b> You return after.'},
- opening:{on:'combat',when:()=>!!opening(S.style),text:()=>'<b>Opening:</b> this blow lands +'+Math.round((openMult(S.style)-1)*100)+'%. One of four bonuses, with high ground, charge and combo.'}, // v0.23. v0.24: Openings never stack
- combo:{on:'combat',when:()=>['melee','ranged','magic'].some(st=>comboMult(st)>1),text:()=>'<b>Switch ready:</b> strike in the style marked Combo.'},
+ opening:{on:'combat',when:()=>!!opening(S.style),text:()=>'<b>Opening:</b> this blow lands +'+Math.round((openMult(S.style)-1)*100)+'%. High ground and a charge add to it.'}, // v0.23. v0.24: Openings never stack
  burning:{on:'combat',when:()=>S.c.pburn>0,text:()=>'On fire: step into <b>water</b>, or drink a potion.'},
  hunt:{on:'combat',when:()=>S.c.hunt>0,text:()=>'<b>Hunted:</b> keep away and it comes faster, harder.'},
  satchel:{on:'combat',when:()=>brewCount()>0,text:()=>'A brew is in your <b>Satchel</b>. Using it takes your turn.'},
@@ -967,8 +902,8 @@ function sight(L,x0,y0,x1,y1){ // Bresenham line; the two end tiles never block
   for(let n=0;n<64;n++){const e2=2*err;if(e2>=dy){err+=dy;x+=sx;}if(e2<=dx){err+=dx;y+=sy;}if(x===x1&&y===y1)return true;const f=featAt(x,y);if(BLOCKS_SIGHT.includes(tileAt(L,x,y))||f==='pillar'||f==='hedge'||f==='cairn'&&tileAt(L,x0,y0)!=='='&&tileAt(L,x1,y1)!=='=')return false;} // v0.29: from a ledge you see over a storm cairn
   return true;
 }
-const cMove=()=>3+(worn('stormmantle')?1:0)-(worn('cairnplate')?1:0)+(hasT('r2')?1:0);
-const foeSpd=()=>{const e=EN[S.c.key],h=(S.c.hunt||0)-(S.c.slow>0?1:0);if(e.mob)return Math.max(1,e.spd+(S.c.tr?TEMPER[S.c.tr].spd:0)+h);const st=e.boss?PHASE[S.c.phase].style:e.style;return Math.max(1,(st==='melee'?4:e.boss?2:3)+h);}; // v0.18: a sling stagger costs it a tile
+const cMove=()=>3+(worn('stormmantle')?1:0)-(worn('cairnplate')?1:0)-(hasT('mightk1')?1:0);
+const foeSpd=()=>{const e=EN[S.c.key],h=(S.c.hunt||0)-(S.c.slow>0?1:0)-(S.c.soaked>0&&hasT('arcana2n')?1:0);if(e.mob)return Math.max(1,e.spd+(S.c.tr?TEMPER[S.c.tr].spd:0)+h);const st=e.boss?PHASE[S.c.phase].style:e.style;return Math.max(1,(st==='melee'?4:e.boss?2:3)+h);}; // v0.18: a sling stagger costs it a tile
 const hunts=()=>!!EN[S.c.key].champ; // v0.16: crowned champions will not be kited (v0.19: champions only; demigods fight in their own way)
 const dist=()=>mdist(S.c.hx,S.c.hz,S.c.fx,S.c.fz);
 function inArena(c,r){
@@ -996,6 +931,7 @@ function stepIn(){ // walk to the nearest striking tile before a Strike that is 
 }
 function canHit(kind,hx,hz){ // '' if you can use this from (hx,hz), otherwise why not
   const C=S.c;hx=hx??C.hx;hz=hz??C.hz;const d=mdist(hx,hz,C.fx,C.fz);let hi;
+  if(kind==='strike'&&weapon().style==='ranged'&&hasT('vigilk0')&&mvd(hx,hz))return 'Overwatch: no shot on a turn you moved';
   if(kind==='strike')hi=RANGE[weapon().style][1];else if(SKRANGE[kind])hi=SKRANGE[kind];else if(BREW[kind]&&BREW[kind].range)hi=BREW[kind].range;else return '';
   if(d>hi)return 'Out of range: '+d+' tiles away, reach '+hi;
   if(d>1&&!sight(S.L,hx,hz,C.fx,C.fz))return 'Something blocks your line of sight';
@@ -1037,18 +973,16 @@ const fbody=()=>EN[S.c.key].body;
 const mult=(style,type)=>tri(style,foeStyle())*bodyMult(type,fbody())*posMult(style);
 const nightRing=st=>st==='ranged'&&worn('r_grey')&&(night()||S.L==='d')?3:0;
 // v0.20: the web's rules on a strike. Ember edge (b3) and Spellbound arrows (s4) pick the better damage type; Spell arrow (x3) pierces
-const strikeType=w=>{const b=fbody();let ty=wtype(w,b);const alt=w.style==='melee'&&hasT('b3')?'fire':w.style==='ranged'&&hasT('s4')&&S.wield.magic?WPN[S.wield.magic].type:null;
+const strikeType=w=>{const b=fbody();let ty=wtype(w,b);const alt=w.style==='melee'&&hasT('wrath1n')?'fire':w.style==='ranged'&&hasT('vigil1n')&&S.wield.magic?WPN[S.wield.magic].type:null;
   if(alt&&bodyMult(alt,b)>bodyMult(ty,b))ty=alt;return ty;};
-const comboEff=st=>{const k=comboKey(st);return k?TALENT[k].eff:null;};
-const webMult=st=>{const c=S.c;return (st==='melee'&&hasT('g3')&&(c.slow>0||c.snared>0||c.rooted>0)?1.5:1)*(c.sigil?(st==='magic'?1.3:st==='ranged'?1.2:1):1);};
-const strikeBase=()=>{const c=S.c,w=weapon(),pc=comboEff(w.style)==='pierce';return Math.max(1,S.atk+w.pow+wmAtk(w)+styleBonus(w.style)+nightRing(w.style)+(c.poise?4:0)+(c.shardB||0)+(c.forge&&w.style==='melee'?4:0)-((pc?0:c.def)+(w.pierce||w.breaker||pc||deadeye()?0:c.brace)));};
-const strikeEst=()=>{const c=S.c,w=weapon();return Math.max(1,Math.round((strikeBase()+1)*mult(w.style,strikeType(w))*crackM(w.style,strikeType(w))*(c.charge?1.5:1)*(opening(w.style)?openMult(w.style):1)*comboMult(w.style)*capMult(w.style)*webMult(w.style)))+(c.snared>0?3:0);};
-const capMult=st=>(st==='melee'&&S.c&&S.c.rally?2:1)*(st==='ranged'&&deadeye()?DEADEYE:1); /* v0.24: the two keystone rules: Unbroken's rally, Deadeye's range */ // v0.17: Unbroken's rally (a keystone rule of the web). v0.23: Deadeye is an Opening now
+const strikeBase=()=>{const c=S.c,w=weapon();return Math.max(1,S.atk+w.pow+wmAtk(w)+styleBonus(w.style)+nightRing(w.style)+(c.poise?4:0)+(c.shardB||0)-(c.def+(w.pierce||w.breaker||w.style==='ranged'&&hasT('craft1n')&&dist()>=4?0:c.brace)));};
+const strikeEst=()=>{const c=S.c,w=weapon();return Math.max(1,Math.round((strikeBase()+1)*mult(w.style,strikeType(w))*crackM(w.style,strikeType(w))*(c.charge?1.5:1)*(opening(w.style)?openMult(w.style):1)*capMult(w.style)*treeMult(w.style,strikeType(w))))+(c.snared>0?3:0);};
+const capMult=st=>S.c&&S.c.rally?2:1; /* v0.24: the two keystone rules: Unbroken's rally, Deadeye's range */ // v0.17: Unbroken's rally (a keystone rule of the web). v0.23: Deadeye is an Opening now
 const bellDmg=()=>Math.max(1,Math.round((S.atk*2+8)*pot()*bodyMult('crush',fbody())));
-const tideDmg=()=>Math.max(1,Math.round(((S.atk+4)*pot()-(S.c.def+S.c.brace))*mult('magic','water')));
-const stormDmg=()=>Math.max(1,Math.round(((S.atk+6)*pot()-S.c.def)*mult('magic','air')))*(S.c.soaked>0?2:1);
-const quakeDmg=()=>Math.max(1,Math.round(((S.atk+8)*pot()-S.c.def)*mult('magic','earth')))*(S.c.brace?2:1);
-const burnDmg=()=>Math.max(1,Math.round(4*pot()*bodyMult('fire',fbody())));
+const tideDmg=()=>Math.max(1,Math.round(((S.atk+4)*pot()-(S.c.def+S.c.brace))*mult('magic','water')*treeMult('magic','water')));
+const stormDmg=()=>Math.max(1,Math.round(((S.atk+6)*pot()-S.c.def)*mult('magic','air')*treeMult('magic','air')))*(S.c.soaked>0?2:1);
+const quakeDmg=()=>Math.max(1,Math.round(((S.atk+8)*pot()-S.c.def)*mult('magic','earth')*treeMult('magic','earth')))*(S.c.brace?2:1);
+const burnDmg=()=>Math.max(1,Math.round(4*pot()*bodyMult('fire',fbody())))+tcnt('fire');
 const boomDmg=()=>Math.max(1,Math.round(12*pot()*bodyMult('fire',fbody())));
 const riposteDmg=()=>{const w=WPN[S.wield.melee];return Math.max(1,Math.round(Math.max(1,S.atk+w.pow+styleBonus('melee')-S.c.def)*2*tri('melee',foeStyle())*bodyMult(w.type,fbody())));};
 function douse(){const c=S.c;if(!c||c.key!=='cinder'||!c.feat)return;const f=c.feat.find(f=>f.k==='coals'&&!f.used&&f.c===c.fx&&f.r===c.fz);if(!f)return; // v0.24: water on Cinder while she stands in a coal puts that coal out
@@ -1100,7 +1034,7 @@ function gift(g){
   else if(g==='quake'){const d=quakeDmg();c.brace=0;c.briar=0;strikeFoe(d,'The ground comes up under it for #.',{sure:true,ranged:true,magic:true,fx:'boom'});}
 }
 function playerAct(a,v){
-  const c=S.c;if(!c)return;fxT=0;c.hv=c.pn=c.bt=0;if(a==='heavy'){if(!heavyOk())return;c.hv=1;a='strike';}else if(a==='pin'){if(!pinOk())return;c.pn=1;a='strike';}else if(a==='burst'){if(!burstOk())return;c.bt=1;a='strike';} // v0.40: the Warrior's Heavy (classes.js)
+  const c=S.c;if(!c)return;if(!c.t0)treeStart();fxT=0;c.hv=c.pn=c.bt=0;if(isMove(a)&&(!ownsMove(a)||moveWhy(a)))return;if(a==='heavy'){if(!heavyOk())return;c.hv=1;a='strike';}else if(a==='pin'){if(!pinOk())return;c.pn=1;a='strike';}else if(a==='burst'){if(!burstOk())return;c.bt=1;a='strike';} // v0.40: the Warrior's Heavy (classes.js)
   if(a==='retreat'){
     if(S.woke||EN[c.key].boss)return;
     const it=intent(),hit=it.dmg&&foeCanHit(it.style,c.fx,c.fz)?it.dmg:0;S.hp-=hit;S.c=null;
@@ -1113,7 +1047,7 @@ function playerAct(a,v){
   if(P){if(c.webbed>0||!S.equip.includes(a)||c.cd[a]>0||(a==='toll'&&c.bell)||(P.style&&P.style!==S.style))return;
     if(a==='echo'&&(!c.last||(c.last==='toll'&&c.bell)))return;}
   else if(a==='brew'){const B=BREW[v];if(!B||!B.fight||!(S.brews[v]>0)||(B.range&&canHit(v)))return;}
-  else if(!['strike','guard','potion','name'].includes(a))return;
+  else if(!['strike','guard','potion','name'].includes(a)&&!isMove(a))return;
   if((a==='strike'||SKRANGE[a])&&canHit(a))return;
   c.bag=false;
   if(c.bell&&a!=='toll'&&!(a==='echo'&&c.last==='toll')){
@@ -1121,7 +1055,8 @@ function playerAct(a,v){
     strikeFoe(bellDmg(),'The bell falls for #.',{sure:true,ranged:true});
     if(c.snared>0&&c.hp>0){c.stun=true;c.log.push('Snared, it cannot get clear. It is stunned.');fx('stun','foe');}
     if(c.hp<=0)return win();fxT+=420;}
-  if(a==='strike'){const w=weapon(),ty=strikeType(w),m=mult(w.style,ty)*crackM(w.style,ty),braced=c.brace>0,ce=comboEff(w.style),wm=webMult(w.style),bs=w.style==='melee'&&wm>1,sg=w.style!=='melee'&&c.sigil,sb=w.style==='ranged'&&hasT('s4')&&ty!==wtype(w,fbody()),fg=w.style==='melee'&&c.forge;
+  if(isMove(a))doMove(a);
+  else if(a==='strike'){const w=weapon(),ty=strikeType(w),m=mult(w.style,ty)*crackM(w.style,ty),braced=c.brace>0,wm=treeMult(w.style,ty),bs=w.style==='melee'&&hasT('guile1n')&&held(),sg=w.style==='magic'&&c.sigil,sb=w.style==='ranged'&&hasT('vigil1n')&&ty!==wtype(w,fbody()),was={burn:c.burn>0,hv:c.hv,pn:c.pn,bt:c.bt,op:opening(w.style)};
     if(c.hv)heavyUp();if(c.pn)pinUp();if(c.bt)burstUp();fx('windup','hero',w.style);fxT+=170; // v0.09: a beat of anticipation: the axe goes back, the bow draws, the rod gathers light
     { // v0.26: a reed bed on Corve's isle hides you once, either way round: his shot loses you, or you shoot out of it and he never saw you coming
       const rb=c.key==='corve'?reedsIn():null;
@@ -1132,27 +1067,21 @@ function playerAct(a,v){
       c.log.push('He catches your blade and answers it: '+back+' damage to you.');}
     else{
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
-      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),cm=comboMult(w.style),ck=comboKey(w.style),ra=w.style==='melee'&&c.rally,de=w.style==='ranged'&&deadeye();let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*cm*capMult(w.style)*wm*heavyM()));c.burstD=d;const tag=c.hv?'heavy':ra?'rally':cm>1?'combo':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':fg?'forge':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
-      if(fg){c.forge=false;const h=Math.min(2,S.maxHp-S.hp);S.hp+=h;}
-      const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(cm>1?' <span class="gold">'+TALENT[ck].name+': +'+Math.round((cm-1)*100)+'%.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +'+(w.style==='magic'?30:20)+'%.</span>':'')+(fg?' <span class="gold">Living forge: +4, you mend.</span>':'')+(sb?' <span class="gold">Spellbound: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
-      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}if(op==='prey')c.prey=0;c.xtra=(c.pn?PIN.mult:1)*(op==='prey'?PIN.prey:1);strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.xtra=1;c.poise=false;heavyAfter();pinAfter();burstAfter();
+      learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),ra=c.rally,de=w.style==='ranged'&&hasT('craftk0')&&dist()>=4;let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*capMult(w.style)*wm*heavyM()));c.burstD=d;const tag=c.hv?'heavy':ra?'rally':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
+      const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +30%.</span>':'')+(sb?' <span class="gold">Spell arrow: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
+      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}if(op==='prey')c.prey=0;c.xtra=(c.pn?PIN.mult:1)*(op==='prey'?PIN.prey:1);strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.xtra=1;c.poise=false;heavyAfter();pinAfter();burstAfter();treeStruck(w,ty,w.style==='ranged',was);
       if(w.snare&&c.hp>0)c.snared=Math.max(c.snared,2);
       if(!c.veilMiss&&c.hp>0){wpnRule(w,braced);if(c.waim)wardAim();}c.waim=0; // v0.39: the warden's bow-ring
       if(!c.veilMiss&&c.hp>0&&ty==='fire')burnHedge();
-      if(!c.veilMiss&&c.hp>0&&cm>1){ // v0.20: each bridge's switch notable lands its own effect
-        if(ce==='stagger'&&!(c.slow>0)){c.slow=1;c.log.push('<span class="gold">Hit and run:</span> it reels and will move 1 tile less.');fx('stagger','foe');}
-        else if(ce==='burn'){c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());c.log.push('<span class="gold">Spell-blade:</span> the edge sets it burning.');fx('kindle','foe');}
-        else if(ce==='pierce')c.log.push('<span class="gold">Spell arrow:</span> it goes clean through its armour.');}
-      if(!c.veilMiss&&c.hp>0&&w.style==='ranged'&&hasT('s3')&&!c.sigil){c.sigil=true;c.log.push('<span class="gold">Sigil shot:</span> a sigil burns on it. Your magic on it lands 30% harder.');fx('mark','foe','sigil');}
+      if(!c.veilMiss&&c.hp>0&&w.style==='ranged'&&hasT('vigil2n')&&!c.sigil){c.sigil=true;c.log.push('<span class="gold">First seal:</span> a sigil burns on it. Your magic on it lands 30% harder.');fx('mark','foe','sigil');}
       if(!c.veilMiss&&c.hp>0&&sb){if(ty==='fire'){c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');}else if(ty==='water')c.soaked=Math.max(c.soaked,2);}
       if(!c.veilMiss&&c.hp>0&&oldFlame()&&!c.kindled){c.kindled=true;c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());c.log.push('<span class="gold">Ysolde\'s lantern:</span> the old flame catches on it.');fx('kindle','foe');}
-      if(w.style==='magic'&&hasT('a5')&&c.hp>0&&c.prism<=0&&!c.veilMiss){c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());c.log.push('<span class="gold">Wildfire:</span> it catches and burns.');fx('kindle','foe');}
     }}
-  else if(a==='guard'){c.lastSt=null;c.guard=true;const gw=guardWay();
+  else if(a==='guard'){c.lastSt=null;c.guard=true;if(c.heat){c.heat=0;c.log.push('Your blade cools while you guard.');}const gw=guardWay();
     if(gw==='aim'){c.aim=2;c.log.push('You raise your guard and draw a bead. Your next shot is an Opening.');fx('guard','hero');fx('mark','hero','aim');
       if(S.cls==='ranger'&&setOn('hunt')){const h=Math.min(3,S.maxHp-S.hp);if(h>0){S.hp+=h;c.log.push('<span class="gold">Still hunter:</span> you breathe, and mend '+h+'.');fx('heal','hero',h);}}} // v0.32: the Ranger aims. v0.33: the Huntsman's set
     else{c.poise=true;c.stand=gw==='stand';c.log.push(gw==='stand'?'You plant your feet, axe up. A blow that lands gets an answer; your next strike +4.':'You raise your guard. Your next strike gains +4.');fx('guard','hero');if(gw==='stand')fx('mark','hero','plant');}}
-  else if(a==='potion'){c.lastSt=null;S.potions--;const h=Math.min(potHeal(),S.maxHp-S.hp);S.hp+=h;const cl=c.pburn>0||c.webbed>0||c.pinned>0;c.pburn=0;c.webbed=0;c.pinned=0;c.log.push('You drink a potion and recover '+h+'.'+(cl?' Everything burning or clinging to you lets go.':''));fx('heal','hero',h);}
+  else if(a==='potion'){c.lastSt=null;S.potions--;const h=Math.min(Math.round(potHeal()*(hasT('mightk0')?.5:1)),S.maxHp-S.hp);S.hp+=h;const cl=c.pburn>0||c.webbed>0||c.pinned>0;c.pburn=0;c.webbed=0;c.pinned=0;c.log.push('You drink a potion and recover '+h+'.'+(cl?' Everything burning or clinging to you lets go.':''));fx('heal','hero',h);}
   else if(a==='brew'){c.lastSt=null;S.brews[v]--;
     {fx('shoot','hero',v==='flask'?'fire':v==='net'?'silk':'earth');fxT+=230;
       if(v==='flask'){const d=flaskDmg();c.hp=Math.max(0,c.hp-d);c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');fx('hit','foe',d);c.log.push('The flask bursts over it for '+d+'. It is burning.');}
@@ -1166,7 +1095,7 @@ function playerAct(a,v){
   else{
     if(a==='echo'){c.log.push('Echo.');fx('echo','hero');fxT+=180;gift(c.last);}
     else{gift(a);c.last=a;if(P.style)c.lastSt=P.style;}
-    fx('stir','hero');c.cd[a]=P.cd+1;if(hasT('b4')&&!c.forge){c.forge=true;c.log.push('<span class="gold">Living forge:</span> your blade glows. Next melee strike +4, and you mend 2.');fx('mark','hero','forge');}
+    fx('stir','hero');c.cd[a]=P.cd+1;treeSkill(a);
   }
   if(S.hp<=0){defeat();if(!S.c)return;} // the grave lamp can keep you in the fight
   if(c.hp<=0)return win();
@@ -1174,7 +1103,8 @@ function playerAct(a,v){
 }
 function enemyAct(again){
   const c=S.c,e=EN[c.key];
-  if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(c.hp<=0)return win();fxT+=200;}
+  if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(hasT('arcanak0'))c.burn++;if(c.hp<=0)return win();fxT+=200;}
+  if(!again&&treeFoe())return win();
   if(c.bellAt){bellFall();if(S.hp<=0){defeat();if(!S.c)return;}if(c.hp<=0)return win();} // v0.34 (answer 79): the bell he cut comes down
   if(c.omen){omenFall();if(S.hp<=0){defeat();if(!S.c)return;}} // v0.60: what it warned you of
   if(phaseCheck())return endTurn();
@@ -1182,7 +1112,7 @@ function enemyAct(again){
   if(c.stun){c.stun=false;c.log.push(c.name+' reels and loses its move.');fx('stun','foe');return endTurn();}
   if(shieldTurn()||fleeTurn()||callTurn())return; // v0.34: a hurt brood monster runs for home; v0.35: or calls its brood; v0.36: or a brood-mate steps in front of it
   const it=intent(),t=it.t;c.brace=0;c.riposte=false;if(c.briar>0)c.briar--;if(c.prism>0)c.prism--;
-  foeMove(it);
+  {const w0=dist();foeMove(it);if(treeCame(w0))return win();}
   const far=t==='toll'&&tollFar()&&dist()<=2; // v0.28: his toll carries in the belfry
   if(needsRange(t)&&!far&&!foeCanHit(it.style,c.fx,c.fz)&&hunts()&&c.rooted<=0&&(c.hunt||0)<3){c.hunt=(c.hunt||0)+1;c.log.push('<span class="bad">'+c.name+' will not be kept at arm\'s length. It comes on faster and harder: +'+c.hunt+' move, next blow +'+(20*c.hunt)+'%.</span>');fx('frenzy','foe');fxT+=300;c.i--;return endTurn();}
   if(needsRange(t)&&!far&&!foeCanHit(it.style,c.fx,c.fz)){c.log.push(c.name+(c.rooted>0?(c.pinF?' tears at the pin in its foot and stays where it is. Its attack is still coming.':' strains against the net. It cannot reach you.'):dist()>1?' moves to reach you. Its attack is still coming.':' circles you.'));c.i--;return endTurn();}
@@ -1215,14 +1145,14 @@ function enemyAct(again){
     else if(it.style!=='melee'||dist()>1){fx('shoot','foe',t==='kindle'?'fire':t==='undertow'?'water':t==='web'?'silk':it.style==='ranged'?'arrow':'dream');fxT+=230;}else fx('lunge','foe');
     const pl=it.raw==='echo'&&c.key==='twin'?pillarBy():null; // v0.25: the stone beside you takes the echo
     if(pl){pl.k='rubble';c.log.push('<span class="gold">The echo slams into the pillar beside you instead.</span> It rings, and cracks.');fx('echoed','hero',[pl.c,pl.r]);fxT+=200;}
-    else if(c.blind&&t!=='quake'){c.blind=false;c.log.push(c.name+' swings blind and misses.');fx('miss','hero');}
-    else if(c.pveil&&t!=='quake'){c.pveil=false;c.log.push('The blow goes through dust where you were standing.');fx('miss','hero');}
-    else if(hasT('g4')&&!c.shadow&&t!=='quake'){c.shadow=true;c.ambush=true;c.log.push('<span class="gold">Shadowstep:</span> you slip aside and the blow finds nothing. Your next strike is an Opening.');fx('miss','hero');fx('mark','hero','shadowstep');}
+    else if(c.blind&&t!=='quake'){c.blind=false;c.mis=1;c.log.push(c.name+' swings blind and misses.');fx('miss','hero');}
+    else if(c.pveil&&t!=='quake'){c.pveil=false;c.mis=1;c.log.push('The blow goes through dust where you were standing.');fx('miss','hero');}
+    else if((c.slip||hasT('guile3n')&&!c.shadow)&&t!=='quake'){if(c.slip)c.slip=0;else c.shadow=true;c.mis=1;c.log.push('<span class="gold">'+(hasT('guilek0')?'Shadowstep':'First miss')+':</span> you slip aside and the blow finds nothing.');fx('miss','hero');fx('mark','hero','shadowstep');}
     else if(c.pripo){c.pripo=false;const back=riposteDmg();c.hp=Math.max(0,c.hp-back);fx('block','hero',0);fxT+=180;fx('lunge','hero');fx('hit','foe',back);
       c.log.push('You turn the blow aside and answer it for '+back+'.');if(WPN[S.wield.melee].snare)c.snared=Math.max(c.snared,2);}
     else{
-      const blocked=c.guard&&t!=='storm';
-      if(blocked)d=Math.ceil(d*(t==='toll'?.8:.4)*wardBlock(t)); // v0.39: the warden's eye-ring
+      const blocked=c.guard&&t!=='storm'&&!(c.noG>0);
+      if(blocked)d=Math.ceil(d*((t==='toll'?.8:.4)-.04*tcnt('guard'))*wardBlock(t)); // v0.39: the warden's eye-ring
       const rb=c.key==='corve'&&(t==='pin'||it.style==='ranged')?reedsIn():null; // v0.26: the reeds on his isle
       if(rb){d=Math.round(d*.6);rb.k='trodden';c.log.push('<span class="gold">The reeds take it.</span> He shoots at a shape that is mostly reed, and poles round for the angle: that stand is trodden flat.');fx('miss','hero');sfx('st_marsh');}
       const hb=c.key==='brakka'&&t==='heavy'?hedgeBy(c.hx,c.hz):null; // v0.27: his heavy swing catches in his own hedge
@@ -1233,15 +1163,17 @@ function enemyAct(again){
       if(fl&&!c.rootwise){d=Math.ceil(d*.5);c.rootwise=true;c.log.push('<span class="gold">The old stone holds.</span> The ground heaves all round it, and his roots break on cut stone. He goes very still, and thinks about it.');fx('stonehold','hero',[fl.c,fl.r]);fxT+=320;}
       else if(fl){const to=dragTo();d=Math.ceil(d*.75);if(to){c.hx=to[0];c.hz=to[1];fx('rootdrag','hero',[fl.c,fl.r,to[0],to[1]]);fxT+=200;fx('hmove','hero',to);fxT+=300;}c.log.push('<span class="bad">His roots come up round the stone</span> and drag you off it, toward him.');}
       d=offbHit(d);S.hp-=d;fx(blocked?'block':'hit','hero',d);
-      const sf=blocked&&c.stand&&dist()<=1&&S.hp>0&&c.hp>0; // v0.32: the Warrior stands fast and answers
+      const sf=blocked&&(c.stand&&dist()<=1||hasT('might1n')&&!!S.wield.melee)&&S.hp>0&&c.hp>0; // v0.32: the Warrior stands fast and answers
       c.log.push(c.name+(t==='heavy'?' lands a heavy blow for ':t==='toll'?(e.words?e.words.toll:' brings the bell down for '):t==='undertow'?' pulls you under for ':t==='storm'?' calls lightning down for ':t==='kindle'?' throws a coal for ':t==='pin'?' pins you with a shot for ':t==='web'?' throws a web over you for ':t==='quake'?' shakes the ground for ':' hits you for ')+d+(blocked?' through your guard.':'.'));
       if(sf){const back=standDmg();c.hp=Math.max(0,c.hp-back);fxT+=160;fx('lunge','hero');fx('mark','hero','stand');fx('hit','foe',back);c.log.push('<span class="gold">Stand fast:</span> you take it on the haft and answer for '+back+'.');if(c.hp<=0){c.lastT=t;return win();}}
       if((worn('r_thorn')||worn('r_bramble'))&&it.style==='melee'&&dist()<=1&&c.hp>0){c.hp=Math.max(0,c.hp-2);c.log.push('Your '+(worn('r_thorn')?'thorn':'bramble')+' ring bites back for 2.');fx('hit','foe',2);if(c.hp<=0){c.lastT=t;return win();}}
       if(c.tr==='swift'&&dist()<=1&&S.hp>0&&c.hp>0&&!(c.rooted>0)&&!(c.snared>0))dartOff(); // v0.33 (review 2 Fix: tempers, second pass): a Swift one bites and darts off
       if(t==='undertow'){const h=Math.min(c.maxHp-c.hp,Math.round(d*1.5));if(h>0){c.hp+=h;c.log.push('He swells with what he took: +'+h+'.');fx('tide','foe');fx('heal','foe',h);}}
+      if(hasT('wrath4n')&&it.style==='melee'&&dist()<=1&&c.hp>0){c.log.push('<span class="gold">Do not touch:</span> it catches fire.');setBurn(2);}
       if(t==='kindle'){c.pburn=3;c.log.push('You are burning.');fx('kindle','hero');}
       else if(c.tr==='ember'&&!worn('emberheart')){c.pburn=Math.max(c.pburn,2);c.log.push('Embers cling to you: you burn for 2 turns.');fx('kindle','hero');}
-      if((t==='pin'||t==='web')&&worn('weavershawl'))c.log.push('It slides off the Weaver\'s shawl. Nothing holds you.');
+      if((t==='pin'||t==='web')&&treeFirm())c.log.push('<span class="gold">Juggernaut:</span> nothing holds you.');
+      else if((t==='pin'||t==='web')&&worn('weavershawl'))c.log.push('It slides off the Weaver\'s shawl. Nothing holds you.');
       else if(t==='pin'&&rb){c.log.push('Nothing pins you: the shot is in the reeds.');}
       else if(t==='pin'){c.pinned=2;c.log.push('You are pinned: you cannot change style next turn.');}
       else if(t==='web'&&sh){}
@@ -1264,15 +1196,14 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
 function endTurn(){
   const c=S.c;
   godTurn(); // v0.61 (oruun.js)
-  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;if(c.prey>0)c.prey--;c.i++;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
+  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;if(c.prey>0)c.prey--;c.i++;if(hasT('might3n')||treeFirm())c.legs=0;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;if(c.burn<=0)c.kdl=0;if(c.noG>0)c.noG--;c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
-  if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0)c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!--c.rooted)c.pinF=0;
+  if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0&&!nwo('snared'))c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!nwo('rooted')&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
   if(c.pburn>0&&S.hp>0){const b=burnOnYou();c.pburn--;S.hp-=b;c.log.push('You burn for '+b+'.');fxT+=200;fx('burn','hero',b);}
   if(S.hp<=0){defeat();if(!S.c)return;}
   if(c.hp<=0)return win();
-  if(hasT('m5')&&!c.rallied&&S.hp>0&&S.hp<S.maxHp/2){c.rallied=true;c.rally=true;const h=Math.min(8,S.maxHp-S.hp);S.hp+=h; // v0.17: Unbroken
-    c.log.push('<span class="gold">Unbroken.</span> You will not go down like this: +'+h+', and your next melee strike hits twice as hard.');fx('rally','hero',h);}
+  treeStart(); // where you and it stand as your turn begins
 }
 function questKill(kind,lines){
   for(const id in QUESTS){const Q=QUESTS[id],q=S.quests[id];
@@ -1315,7 +1246,7 @@ function win(){
   const up=S.lvl>lvl?'<div class="lvlup"><b>Level '+S.lvl+'!</b><small>+'+4*(S.lvl-lvl)+' max health'+(Math.ceil(S.lvl/2)-Math.ceil(lvl/2)>0?', +'+(Math.ceil((S.lvl)/2)-Math.ceil(lvl/2))+' attack':'')+', fully healed. <span class="gold">+'+(S.lvl-lvl)+' talent point'+(S.lvl-lvl>1?'s':'')+': open your Kit.</span></small></div>':'';
   if(up){fxT+=420;fx('lvlup','hero',S.lvl);Object.assign(FXQ[FXQ.length-1],{fhp:0,fmax:c.maxHp});}
   if(e.mob){const m=S.mobs[c.mob];m.alive=false;m.dead=S.turn;S.kills++;(S.flags.kk=S.flags.kk||{})[c.key]=S.turn;if(m.nest)nestBreak(m,c.key,lines);if(m.raid)raidWin(m,lines);questKill(e.champ?'champ':c.key,lines);if(e.qb)chainWin(c.key,lines);helpWin(c,lines);shieldWin(c,lines);const lh=lendHint();if(lh)lines.push(lh);}
-  else{S.cleared[c.node]=true;const n=sealsDone(),sr=sealRise(n),so=[];addStir(sr,so,'seal');if(n===HELD.from)so.push('<b>He is close now.</b> Dawn can push the Stir no lower than '+stirHeld()+'.');
+  else{S.cleared[c.node]=true;S.tp=(S.tp||0)+1;lines.push('<span class="gold">+1 talent point</span> for the seal.');const n=sealsDone(),sr=sealRise(n),so=[];addStir(sr,so,'seal');if(n===HELD.from)so.push('<b>He is close now.</b> Dawn can push the Stir no lower than '+stirHeld()+'.');
     if(c.key==='hob')hobFell(lines); // v0.78: the marsh lets go (echoes.js)
     S.flags.cart=S.turn; // v0.23: the cart stands by the gate for a day
     lines.push('<span class="stir">The seal breaks: the Stir rises '+sr+'.</span> '+so.join(' ')+' <span class="gold">Emberfall\'s carts come back full.</span>'); /* v0.38: shorter, so the folded win screen reaches Continue sooner */sfx('cart');
@@ -1331,6 +1262,7 @@ function win(){
   notice(c.name+' falls',e.mob?ksC+up+chipH+lines.join(' '):lines.slice(0,2).join('')+up+chipH+lines.slice(2).join(' '),'map');
 }
 function defeat(){
+  if(treeLast())return;
   if(S.c&&worn('gravelamp')&&!S.c.lamp){S.c.lamp=true;S.hp=1;addStir(3);S.c.log.push('The Gravedigger\'s lamp flares. You stay on your feet with 1 health. The Stir rises by 3.');fx('heal','hero',0);return;}
   if(S.c)deed('fell',(EN[S.c.key].mob&&!EN[S.c.key].champ?'A '+EN[S.c.key].name:EN[S.c.key].name.split(',')[0]));
   fxT+=200;fx('die','hero');fxT+=600;const boss=S.c&&EN[S.c.key].boss,ac=S.c&&S.c.arena?S.c:null;S.c=null; // v0.10: let the killing blow land, then a slow fall before the notice
@@ -1644,7 +1576,7 @@ function act(a,v){
   else if(a==='wear'){if(!equipItem(v))return;}
   else if(a==='talents'){S.screen='talents';}
   else if(a==='learn'){if(!learn(v))return;sfx('learn');}
-  else if(a==='tsel'){if(S.tsel===v&&canLearn(v)){learn(v);sfx('learn');}else{S.tsel=v;sfx('tsel');}}
+  else if(a==='tsel'){S.tsel=v;}
   else if(a==='pchoose'||a==='plend'||a==='pbounty'||a==='pworn'){if(!personAct(a,v))return;} // v0.27 (v0.30: Hild pays bounties)
   else if(a==='vsel'){if(S.screen!=='village')return;S.vsel=S.vsel===v?'-':v;}
   else if(a==='jsec'){if(S.screen!=='quests')return;S.jsec=S.jsec===v?'':v;sfx('ui');} // v0.37: open one Journal line
@@ -1747,7 +1679,7 @@ function buildCard(){
   const sts=['melee','ranged','magic'],pw=sts.map(strikePow),top=Math.max(...pw);
   const regs=Object.keys(REGION).filter(g=>inPath(g)),paths=regs.map(g=>`<div class="bp"><b style="color:${REGION[g].col};width:96px">${REGION[g].name}</b><span class="pips">${(S.tal||[]).filter(k=>TALENT[k].path===g).map(k=>'<i class="on'+(TALENT[k].size==='keystone'?' cap':'')+'" style="background:'+REGION[g].col+';border-color:'+REGION[g].col+'"></i>').join('')}</span></div>`).join('');
   const tiles=sts.map((st,i)=>`<div class="bs${pw[i]===top?' top':''}"><small>${STYLE[st].name}</small><b>${pw[i]||'–'}</b><em>${!pw[i]?'no weapon':pw[i]===top?'strongest':WPN[S.wield[st]].name.replace(/^(The |Old )/,'')}</em>${styleNote(st)}</div>` /* v0.39: who lends the next weapon, and wear-in pips (people.js) */).join('');
-  const rules=(S.tal||[]).filter(k=>TALENT[k].size!=='small'),hl=rules.length?rules.map(k=>'<span class="hy" style="color:'+REGION[TALENT[k].path].col+'">'+TALENT[k].name+'</span>').join(' · '):'<span class="dim">No rules yet: walk the web toward a ◆ notable or a ★ keystone.</span>';
+  const rules=(S.tal||[]).filter(k=>TALENT[k].size!=='small'),hl=rules.length?rules.map(k=>'<span class="hy" style="color:'+REGION[TALENT[k].path].col+'">'+TALENT[k].name+'</span>').join(' · '):'<span class="dim">No rules yet: take a strong talent in the tree.</span>';
   return `<div class="panel bcard"><h2>Your build</h2><p class="dim">${S.name?S.name+', ':''}<b style="color:${REGION[titleOf()].col}">${titleName()}</b> · level ${S.lvl} · ${dif().name}</p>
   ${S.cls&&CLASS[S.cls]?wayRow(S.cls):''}<div class="bpaths">${paths}</div><div class="bstyles">${tiles}</div><p class="bhy">${hl}</p>
   <p class="dim">Health ${S.maxHp} · Defense ${S.def} · Walk ${walkN()} · Skills ×${pot().toFixed(2)}</p></div>`;
@@ -1820,7 +1752,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.89.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.90.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1837,30 +1769,6 @@ const V={
   <div class="diffs" role="radiogroup" aria-label="Difficulty">${Object.keys(DIFF).map(k=>{const D=DIFF[k],on=(S.diff||'standard')===k;return `<button data-a="diff" data-v="${k}" role="radio" aria-checked="${on}" class="df df-${k}${on?' on':''}"><img alt="" src="${url(D.icon)}"><b>${D.name}</b></button>`;}).join('')}</div>
   <p class="dblurb"><b>${dif().name}:</b> ${dif().blurb}</p>
   <div class="stack">${Object.keys(CLASS).map(k=>{const C=CLASS[k];return `<button data-a="pick" data-v="${k}" class="cls cls-${k}">${heroPic(C.style,k,'class="cp"')}<span class="tx"><b>${C.name}</b><small class="st">${STYLE[C.style].name} · ${PATHS[TALENT[C.talent].path].name} talents</small><small>${C.blurb}</small><small class="gold">${C.start}</small>${wayRow(k)}</span></button>`;}).join('')}</div>`;}, // v0.32: the class's own way with its kit, instead of the first talent's line
- talents(){ // v0.20: the talent web (talent-tree.md). One board, three corners, three bridges, the heart. Tap a node to see it, tap again to learn
-  const pts=S.tp||0,sel=TALENT[S.tsel]?S.tsel:null,ks=Object.keys(TALENT),R=k=>REGION[TALENT[k].path].col,drawn={};
-  const lines=ks.map(k=>TALENT[k].links.map(j=>{const id=[k,j].sort().join();if(drawn[id]||!TALENT[j])return '';drawn[id]=1;const [x1,y1]=TALENT[k].at,[x2,y2]=TALENT[j].at,on=hasT(k)&&hasT(j),half=hasT(k)||hasT(j);
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?R(hasT(k)?k:j):half?'#b08050':'#5a4030'}" stroke-width="${on?5:3}"${half&&!on?' stroke-dasharray="6 5"':''}/>`;}).join('')).join('');
-  // v0.22: tap a node you cannot reach yet and the road to it lights up across the web, numbered, with the first step to learn
-  const route=sel&&!hasT(sel)&&!linked(sel)?tpath(sel):null,ri={};(route||[]).forEach((k,i)=>ri[k]=i+1);
-  const rlines=(route||[]).map((k,i)=>{const from=TALENT[k].links.filter(j=>hasT(j)||(ri[j]&&ri[j]<ri[k]));return from.map(j=>{const [x1,y1]=TALENT[j].at,[x2,y2]=TALENT[k].at;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffd870" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9" opacity=".95"/>`;}).join('');}).join('');
-  const nodes=ks.map(k=>{const T=TALENT[k],[x,y]=T.at,h=hasT(k),ok=canLearn(k),open=!h&&linked(k),r=T.size==='keystone'?21:T.size==='notable'?17:13,c=ri[k]?'#ffd870':R(k),s=k===sel;
-    const shape=T.size==='keystone'?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" transform="rotate(45 ${x} ${y})"`:`<circle cx="${x}" cy="${y}" r="${r}"`;
-    return `<g data-a="tsel" data-v="${k}" class="tn${h?' on':''}${ok?' ok':''}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${shape} fill="${h?c:'#1a1210'}" stroke="${s?'#ffffff':h||open?c:'#7a5238'}" stroke-width="${s?4:3}"/>${T.size!=='small'?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="${h?'#17140f':c}">${T.size==='keystone'?'★':'◆'}</text>`:''}${ok?`<circle cx="${x+r-2}" cy="${y-r+2}" r="5" fill="#f0d060"/>`:''}${ri[k]&&k!==sel?`<circle cx="${x-r+1}" cy="${y-r+1}" r="8" fill="#ffd870"/><text x="${x-r+1}" y="${y-r+5}" text-anchor="middle" font-size="11" fill="#17140f">${ri[k]}</text>`:''}</g>`;}).join('');
-  const labels=Object.keys(REGION).map(g=>{const at={might:[180,8],craft:[4,416],arcana:[356,416],rogue:[6,206],battlemage:[354,206],sentinel:[180,416]}[g],an=g==='craft'||g==='rogue'?'start':g==='arcana'||g==='battlemage'?'end':'middle';
-    return `<text x="${at[0]}" y="${at[1]+4}" text-anchor="${an}" font-size="12" fill="${REGION[g].col}" opacity="${inPath(g)?1:.7}">${REGION[g].name.toUpperCase()}</text>`;}).join('');
-  // v0.23: each bridge's own gear sits on the web beside its switch notable: gold-ringed when yours, dim while it is still at the smith
-  const bgear=Object.keys(ITEM).filter(k=>ITEM[k].cb),gearAt={x1:[292,158],x2:[68,158],x3:[166,398]};
-  const gicons=bgear.map(k=>{const t=Object.keys(ITEM[k].cb)[0],p=gearAt[t];if(!p)return '';const own=ownItem(k),on=worn(k),col=REGION[TALENT[t].path].col;
-    return `<g data-a="tsel" data-v="${t}" class="tn"><circle cx="${p[0]}" cy="${p[1]}" r="16" fill="#1a1210" stroke="${on?'#ffd870':own?col:'#7a5238'}" stroke-width="${on?3:2}"${own?'':' stroke-dasharray="3 3"'}/><image href="${url(ITEM[k].icon)}" x="${p[0]-12}" y="${p[1]-12}" width="24" height="24" opacity="${own?1:.55}" style="image-rendering:pixelated"/></g>`;}).join('');
-  const gearLine=k=>{const T=TALENT[k],g=bgear.find(i=>TALENT[Object.keys(ITEM[i].cb)[0]].path===T.path);if(!g)return '';const I=ITEM[g];
-    return `<span class="tgear"><img alt="" src="${url(I.icon)}"><b>${I.name}</b> · ${worn(g)?'<i class="good">worn</i>':ownItem(g)?'in your Kit':'the smith, '+I.price+' gold'}: ${REGION[T.path].cls} gear, its switch lands +15% more.</span>`;};
-  let info='<p class="dim">Tap a node to read it. You can learn any node joined to one you hold.</p>';
-  if(sel){const T=TALENT[sel],G=REGION[T.path],h=hasT(sel),ok=canLearn(sel);
-    info=`<div class="tinfo" style="border-color:${G.col}"><small style="color:${G.col}">${G.name} · ${T.size}</small><b>${T.name}</b><span>${T.desc}</span>${G.pair?gearLine(sel):''}${h?'<em class="good">Learned.</em>':ok?'':route&&route.length?`<em class="troute">${route.length} points away: <b>${route.map(k=>TALENT[k].name).join(' → ')}</b></em>`:`<em class="dim">${linked(sel)?'No talent points: level up first.':T.all?'Needs both nodes it joins.':'Learn a node joined to it first.'}</em>`}</div>${h?'':route&&route.length?btn('learn',route[0],'Learn step 1: '+TALENT[route[0]].name,route.length-1+' more after it',canLearn(route[0])?'go':'',!canLearn(route[0])):btn('learn',sel,'Learn '+T.name,'',ok?'go':'',!ok)}`;}
-  return `<div class="panel tweb"><div class="trow"><h2>Talents</h2><span class="tpts${pts?' on':''}">${pts} point${pts===1?'':'s'}</span></div><p class="dim sm">${S.name?S.name+', ':''}<b style="color:${REGION[titleOf()].col}">${titleName()}</b></p>
-   <svg viewBox="0 0 360 424" role="img" aria-label="The talent web"><path d="M180 30 L30 390 L330 390 Z" fill="rgba(255,213,133,.05)" stroke="#976645" stroke-width="2"/>${lines}${rlines}${labels}${gicons}${nodes}</svg>${info}</div>
-  ${btn('gifts','','Back to your kit','','go')}`;},
  notice(){const n=S.notice;return `<div class="panel"><h2>${n.title}</h2><div>${n.body}</div></div>${btn('ok','','Continue','','go')}`;},
  map(){return '';},
  scene(){ // v0.33 (interface): the card before a boss fight, folded: what it says, then three icon rows and your kit as chips, and Fight above the fold
@@ -1886,7 +1794,7 @@ const V={
   const rows=S.powers.filter(p=>POW[p].cd!==undefined).map(p=>{const P=POW[p],on=S.equip.includes(p);
     return btn('equip',p,(on?'Carried: ':'')+P.name+suitPill(P),(P.style?STYLE[P.style].name+' skill. ':'Any style. ')+P.desc+' <span class="calm">'+P.combo+'</span> Taken from '+P.from+'.',on?'k':'',!on&&S.equip.length>=SLOTS,P.icon);}).join('');
   return `${buildCard()}<p class="dim kitnote">One weapon in hand per style (swap free, even in a fight), five gear slots, ${SLOTS} skills. A skill works only in its own style, and opens ground in the world carried or not.</p>
-  ${btn('talents','',(S.tp?'Talents: '+S.tp+' point'+(S.tp>1?'s':'')+' to spend':'Talents'),titleName()+': '+(S.tal||[]).length+' node'+((S.tal||[]).length===1?'':'s')+' of the web.',S.tp?'go':'',false,'i_xp')}
+  ${btn('talents','',(S.tp?'Talents: '+S.tp+' point'+(S.tp>1?'s':'')+' to spend':'Talents'),titleName()+': '+(S.tal||[]).length+' talents',S.tp?'go':'',false,'i_xp')}
   <h3>Weapons</h3><div class="stack">${wp}</div>
   <h3>Worn</h3><div class="seals">${Object.keys(GSLOT).map(s=>{const k=S.gear[s],I=k&&ITEM[k];return `<div class="seal ${k?'done r-'+rarOf(k):''}"><img alt="" src="${url(I?I.icon:GSLOT[s].icon)}"><span><b>${GSLOT[s].name}</b><small>${I?I.name:'Empty'}</small></span></div>`;}).join('')}</div>
   <h3>Gear: ${S.items.length} found</h3><div class="stack">${S.items.slice().sort((a,b)=>worn(b)-worn(a)).map(k=>{const I=ITEM[k],on=worn(k),sl=I.slot==='ring'?'Ring':GSLOT[I.slot].name;
@@ -1930,7 +1838,7 @@ const r=rarOf(k);
   const forOf=k=>{const I=ITEM[k],b=Object.keys(I.bonus||{}).concat(I.ring?[I.ring]:[]);return I.cb?'any':b.length===1?b[0]:I.pot?'magic':'any';}; // v0.12: gear sorted by the build it serves
   const rows=[['melee','For the Warrior'],['ranged','For the Ranger'],['magic','For the Mage'],['any','For anyone, and the bridges']].map(([g,t])=>{const ks=smithList().filter(k=>forOf(k)===g);if(!ks.length)return '';
     return `<h3 class="sm${g==='hybrid'?' hyb':''}">${t}</h3>`+ks.map(k=>{const I=ITEM[k],own=ownItem(k),r=rarOf(k),x=I.cb&&TALENT[Object.keys(I.cb)[0]];
-    return btn('forge',k,rarTag(r)+(own?'Yours: '+I.name:I.name+' · '+gearPrice(k)+' gold'+(gearPrice(k)<I.price?' <span class="good">(forge price)</span>':''))+suitPill(I),(I.slot==='ring'?'Ring':GSLOT[I.slot].name)+'. '+I.desc+(x&&!hasT(Object.keys(I.cb)[0])?' <span class="dim">Combo needs the '+x.name+' talent.</span>':'')+(own?'':' '+cmpLine(k)),'r-'+r,own||S.gold<gearPrice(k),I.icon);}).join('');}).join('');
+    return btn('forge',k,rarTag(r)+(own?'Yours: '+I.name:I.name+' · '+gearPrice(k)+' gold'+(gearPrice(k)<I.price?' <span class="good">(forge price)</span>':''))+suitPill(I),(I.slot==='ring'?'Ring':GSLOT[I.slot].name)+'. '+I.desc+(x&&!knowsMove(x.path)?' <span class="dim">Needs the move '+TSIDE.find(q=>q.k===x.path).move[0]+'.</span>':'')+(own?'':' '+cmpLine(k)),'r-'+r,own||S.gold<gearPrice(k),I.icon);}).join('');}).join('');
   const wrow=`<h3 class="sm">Weapons: a second damage type for each style</h3><p class="dim sm">Keep both: in a fight, tap the style again to swap. Free.</p>`+WSMITH.map(k=>{const X=WPN[k],own=S.weapons.includes(k),r=wrarOf(k),cur=WPN[S.wield[X.style]];
     return btn('buyw',k,rarTag(r)+(own?'Yours: '+X.name:X.name+' · '+X.price+' gold')+suitPill(X),STYLE[X.style].name+'. '+X.desc+(own?'':!cur?' <span class="cmp">Your first '+STYLE[X.style].name.toLowerCase()+' weapon.</span>':' <span class="cmp">Instead of '+cur.name+': '+cap(cur.type==='prism'?'prism':cur.type)+' → '+cap(X.type)+(X.pow===cur.pow?', same attack':', attack '+(X.pow>cur.pow?'+':'−')+Math.abs(X.pow-cur.pow))+'.</span>') /* v0.39 (answer 62): the swap hint once, above the cards */,'r-'+r,own||S.gold<X.price,X.icon);}).join('');
   return `<div class="panel row"><img class="portrait" alt="" src="${portrait(window.B4&&B4.npc.p_benna?'p_benna':'i_ring')}"><div><h2>The smith</h2><p>Old Benna works by the light of the one forge in Emberfall that never went out. "Bring me gold, I'll bring you something that keeps you breathing."</p><p class="dim">You have ${S.gold} gold. New gear goes on if its slot is free.${bld('forge')>1?' <span class="gold">Her rare shelf is open: bridge gear at two thirds.</span>':''}</p></div></div>
@@ -1974,7 +1882,7 @@ const r=rarOf(k);
   const mine=ownW(S.style),bw=bestW(S.style); // v0.18: swap weapons in a fight, free
   const swapTip=mine.length>1&&bw!==S.wield[S.style]&&wsc(bw)>wsc(S.wield[S.style])?`<p class="tip">Tip: tap <b>${STYLE[S.style].name}</b> again to swap to the <b>${WPN[bw].name}</b>: ${wtype(WPN[bw],body)} finds its weak spot. Free, it does not use your turn.</p>`:'';
   const tabs=['melee','ranged','magic'].map(s=>{if(!S.wield[s])return `<button class="tab none" disabled aria-label="${STYLE[s].name}: no weapon yet"><span class="tx"><b>${STYLE[s].name}</b></span></button>`; /* v0.31 (cleanup): a style with no weapon is a narrow dim tab, no "no weapon" line */const X=WPN[S.wield[s]],ty=wtype(X,body),kn=known(c.key,ty),rg=RANGE[s][1];
-    return `<button data-a="style" data-v="${s}" class="tab ${S.style===s?'on':''}${prismHits(s)&&!paneBy()?' mirr':''}"${c.pinned>0&&S.style!==s?' disabled':''}>${prismHits(s)&&!paneBy()?'<i class="badge pr" title="Thrown back">↩</i>':comboMult(s)>1?'<i class="badge cb">Combo</i>':''}<img class="ic" alt="" src="${url(X.icon)}"><span class="tx"><b>${window.B4?`<img class="b4i" alt="" src="${B4.icon(s,24)}">`:''}${STYLE[s].name} <span class="rch ${dist()<=rg?'':'bad'}" title="reach ${rg}">↔${rg}</span></b><small class="${kn==='w'?'good':kn==='r'?'bad':''}">${cap(ty)}${kn==='w'?': weak spot':kn==='r'?': resisted':kn==='n'?': plain':' · ?'}${ownW(s).length>1?`<i class="sw${S.style===s&&bestW(s)!==S.wield[s]&&wsc(bestW(s))>wsc(S.wield[s])?' go':''}" title="Tap again to swap weapon">×${ownW(s).length}</i>`:''}</small></span></button>`;}).join('');
+    return `<button data-a="style" data-v="${s}" class="tab ${S.style===s?'on':''}${prismHits(s)&&!paneBy()?' mirr':''}"${c.pinned>0&&S.style!==s?' disabled':''}>${prismHits(s)&&!paneBy()?'<i class="badge pr" title="Thrown back">↩</i>':''}<img class="ic" alt="" src="${url(X.icon)}"><span class="tx"><b>${window.B4?`<img class="b4i" alt="" src="${B4.icon(s,24)}">`:''}${STYLE[s].name} <span class="rch ${dist()<=rg?'':'bad'}" title="reach ${rg}">↔${rg}</span></b><small class="${kn==='w'?'good':kn==='r'?'bad':''}">${cap(ty)}${kn==='w'?': weak spot':kn==='r'?': resisted':kn==='n'?': plain':' · ?'}${ownW(s).length>1?`<i class="sw${S.style===s&&bestW(s)!==S.wield[s]&&wsc(bestW(s))>wsc(S.wield[s])?' go':''}" title="Tap again to swap weapon">×${ownW(s).length}</i>`:''}</small></span></button>`;}).join('');
   const pw=S.equip.filter(p=>!POW[p].style||POW[p].style===S.style).map(p=>{const P=POW[p],cd=c.cd[p]>0,up=p==='toll'&&c.bell,noecho=p==='echo'&&(!c.last||(c.last==='toll'&&c.bell));
     const what=p==='undertow'?tideDmg()+' damage, '+P.short:p==='toll'?(up?'The bell is raised':bellDmg()+' damage, '+P.short):p==='storm'?stormDmg()+' damage, '+P.short+(c.soaked>0?', doubled: soaked':''):p==='quake'?quakeDmg()+' damage, '+P.short:p==='kindle'?burnDmg()+' a turn. '+P.short:p==='echo'?(c.last?'Repeat '+POW[c.last].name:'Nothing to repeat yet'):p==='riposte'?'Answer for about '+riposteDmg():p==='veil'&&c.burn>0?'Dodge, and ignite for '+boomDmg():P.short;
     const why=canHit(p);return btn(p,'',P.name,(c.webbed>0?'Bound by silk. ':cd?'Ready in '+c.cd[p]+'. ':why?why+'. ':'')+what+'.','k',cd||up||noecho||c.webbed>0||!!why,P.icon);}).join('');

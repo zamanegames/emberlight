@@ -1,68 +1,14 @@
-/* ---------- The great talent tree (topic 004, answers 128 to 130) ----------
-   One wheel, six sides, 150 talents. The data (TSIDE) and the places (TN, a field of 2000 x 2000) come from the design page
-   ideas/004-talents-and-builds/tree.js; mktalents.py joins them with the rules below (talents-rules.js). Do not edit talents.js by hand.
-   TALENT keeps the shape the rest of the game reads: path, size, links, name, desc and the plain bonuses. */
-const TNEED=11; /* talents on a side before its great talents open */
-/* c = four wheels: name, icon, plain small talent, small talent with a condition, strong talent, what it does. Wheels 1 and 2 are the first fork; wheel 3 leads to the first great talent, wheel 4 to the second. */
-const TSIDE=[
-{k:'might',n:'Might',cls:'Warrior',col:'#e0604a',say:'stands and breaks things',move:['Heavy blow','a long wind-up, then a blow that goes through any guard and makes the foe reel'],own:1,c:[
- ['Bulwark','i_shield','+5 health','Your Guard blocks 4% more','Stand and answer','Your Guard answers every blow that lands, not only the ones up close.'],
- ['Heavy hand','i_maul','Melee +1','+5% on a reeling foe','Follow through','After a Heavy blow, your next melee strike is an Opening.'],
- ['Blood up','i_flame','+5 health','+5% melee under half health','No step back','Under half health you hit 30% harder and cannot be staggered.'],
- ['Iron stride','i_boots','+1 defense','+5% if you moved before you struck','Shoulder first','A foe you step up to reels.']],
- s:[['Unbroken','i_seal','Once a fight a killing blow leaves you at 1 health. Your Heavy blow is ready at once and hits twice as hard.','Potions heal you half.'],['Juggernaut','i_mail','Your Heavy blow breaks the ground: it hits everything around the foe. Nothing can move or stun you.','You move 1 tile less.']]},
-{k:'wrath',n:'Wrath',cls:'Battlemage',col:'#f0823c',say:'sets the blade on fire',move:['Flame cut','a burning cut that flies on in a line'],c:[
- ['Burning blade','i_mkeen','Melee +1','+5% on a burning foe','Ember edge','Your blade also counts as fire: the better of the two finds the weak spot.'],
- ['Fed by fire','i_mbank','Magic +1','+5% on the strike after a skill','Overflow','Every skill makes your next melee strike 30% harder.'],
- ['Hot iron','i_hammer','Skills +3%','Burning +1 a turn','Kindled steel','Strike a burning foe and your skills come back a turn sooner.'],
- ['Ash skin','i_lcoat','+5 health','Spells hurt you 4% less','Do not touch','Whoever hits you up close catches fire.']],
- s:[['Living forge','i_forge','Each skill heats your blade, up to three times. Flame cut spends the heat: +40% for each.','Guarding cools it down.'],['Blood magic','i_potion','Flame cut and all your skills need no waiting.','Each one costs 8% of your health.']]},
-{k:'arcana',n:'Arcana',cls:'Mage',col:'#b070e8',say:'bends fire, water and storm',move:['Spellburst','a spell that hits the foe and everything beside it'],own:1,c:[
- ['Fire','i_wand','Magic +1','Burning +1 a turn','Kindling','Your next spell on a burning foe is an Opening.'],
- ['Deep water','i_wave','Skills +3%','+5% on a soaked foe','Soaked through','A soaked foe moves 1 tile less and takes 15% more from every element.'],
- ['Ember rain','i_candle','Magic +1','+5% on a burning foe','Catching','Fire jumps from a burning foe to everything beside it.'],
- ['Open mind','i_moon','Skills +3%','+5% if you did not move','Quick thought','Your skills come back a turn sooner.']],
- s:[['Wildfire','i_flame','Spellburst sets all it hits on fire, and fire burns until the fight is over.','You hit 20% less on a foe that is not burning.'],['Standing storm','i_bolt','Spellburst stays: a storm stands over that place for two more turns.','Its first hit is a third weaker.']]},
-{k:'vigil',n:'Vigil',cls:'Sentinel',col:'#4fa8ee',say:'holds the line and lets them come',move:['Three seals','three arrows at once, each with another element'],c:[
- ['Elements','i_rwand','Ranged +1','+5% when you change the element','Spell arrow','Your arrows carry the element of your magic weapon.'],
- ['Sigils','i_scroll','Magic +1','+5% on a marked foe','First seal','Your first arrow marks the foe: magic on it lands 30% harder.'],
- ['The line','i_tower','+4 health','+5% on a foe that just came closer','One more step','A foe that comes toward you is marked, and your next shot at it is an Opening.'],
- ['Planted','i_eye','Ranged +1','+5% if you did not move','Steady hands','If you did not move, Three seals comes back a turn sooner.']],
- s:[['Overwatch','i_tali','A foe that comes closer is shot at once, on its own turn.','You cannot move and shoot in the same turn.'],['Storm of seals','i_combo','Every third shot lets the three seals go by itself.','Plain arrows hit 15% less.']]},
-{k:'craft',n:'Craft',cls:'Ranger',col:'#74c456',say:'keeps away and never misses',move:['Pinning shot','pins the foe and carries you 3 tiles back; the next shot hits twice as hard'],own:1,c:[
- ['Long shot','i_longbow','Ranged +1','+5% from 4 or more tiles','Clear line','From 4 tiles away your arrows go through bracing.'],
- ['Trapper','i_snare','+4 health','+5% on a held foe','No way out','What you pin or snare stays held a turn longer.'],
- ['Fleet foot','i_boots','+4 health','+5% if you stepped away first','Hit and gone','After a shot you may step back 1 tile.'],
- ['The hunt','i_xp','Ranged +1','+5% on a foe you have pinned','Finish it','Your first shot at a foe under half health is an Opening.']],
- s:[['Deadeye','i_echo','Shots from 4 or more tiles hit 50% harder, and your leap carries you 5 tiles.','Within 2 tiles they hit 30% less.'],['The quarry','i_bow','The foe you pin is yours for the whole fight: all you do to it is 25% stronger.','You no longer leap back.']]},
-{k:'guile',n:'Guile',cls:'Rogue',col:'#e6b43a',say:'is never where you strike',move:['Vanish','step behind the foe and stab'],c:[
- ['Backstab','i_sword','Melee +1','+5% on a held foe','Between the ribs','Strikes on a staggered, snared or pinned foe hit 50% harder.'],
- ['Venom','i_thorn','Poison +1 a turn','+5% on a poisoned foe','Slow death','Your blows poison. It adds up, five times over.'],
- ['Smoke','i_veil','Monsters notice you later','+5% after a blow missed you','First miss','The first blow against you in every fight misses.'],
- ['First blood','i_mkeen','Melee +1','+5% on an unhurt foe','From the dark','A monster that has not noticed you loses its first turn.']],
- s:[['Shadowstep','i_cloak','Vanish is ready every second turn, and the next blow against you misses.','You have 15% less health.'],['Cutthroat','i_riposte','Vanish as your first blow of a fight hits three times as hard.','Guarding does nothing for you.']]}];
-const TN={},TE=[];const tlink=(a,b)=>{TE.push([a,b]);TN[a].l.push(b);TN[b].l.push(a);};const tadd=(id,o)=>{TN[id]=Object.assign({id,l:[]},o);};
-const TP=(a,r)=>[1000+Math.cos(a)*r,1000+Math.sin(a)*r],TD=Math.PI/180;
-TSIDE.forEach((s,i)=>{const A=(-90+60*i)*TD,k=s.k;
- {const [x,y]=TP(A,200);tadd(k+'0',{x,y,t:'start',side:i,icon:s.c[0][1],n:s.cls,d:'The '+s.cls+' starts here.'});}
- [[A-14.5*TD,395],[A+14.5*TD,395],[A-15.5*TD,625],[A+15.5*TD,625]].forEach(([a,r],j)=>{const c=s.c[j],[cx,cy]=TP(a,r),q=k+(j+1);tadd(q+'n',{x:cx,y:cy,t:'notable',side:i,wheel:j,icon:c[1],n:c[4],d:c[5],c:c[0]});
-  [180,270,0,90].forEach((g,m)=>{const b=a+g*TD;tadd(q+m,{x:cx+Math.cos(b)*66,y:cy+Math.sin(b)*66,t:'small',side:i,wheel:j,icon:c[1],n:c[0],d:c[m%2?3:2],cond:m%2});}); /* 0 inward, 1 counterclockwise, 2 outward, 3 clockwise */
-  tlink(q+0,q+1);tlink(q+1,q+2);tlink(q+2,q+3);tlink(q+3,q+0);tlink(q+2,q+'n');});
- tlink(k+'0',k+'10');tlink(k+'0',k+'20');tlink(k+'13',k+'21');tlink(k+'12',k+'30');tlink(k+'22',k+'40');tlink(k+'33',k+'41');
- s.s.forEach((z,j)=>{const [x,y]=TP(A+(j?8.5:-8.5)*TD,828);tadd(k+'k'+j,{x,y,t:'key',side:i,icon:z[1],n:z[0],d:z[2],p:z[3]});tlink(k+(j?'42':'32'),k+'k'+j);});});
-TSIDE.forEach((s,i)=>{const nx=TSIDE[(i+1)%6].k,A=(-90+60*i)*TD;const [x1,y1]=TP(A+20*TD,222),[x2,y2]=TP(A+40*TD,222);tadd('x'+i,{x:x1,y:y1,t:'small',side:i,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});tadd('y'+i,{x:x2,y:y2,t:'small',side:(i+1)%6,cross:1,icon:'i_xp',n:'Crossroads',d:'+3 health'});tlink(s.k+'0','x'+i);tlink('x'+i,'y'+i);tlink('y'+i,nx+'0');});
-TSIDE.forEach((s,i)=>tlink(s.k+'23',TSIDE[(i+1)%6].k+'11'));
 const REGION={};TSIDE.forEach(s=>{REGION[s.k]={name:s.n,cls:s.cls,col:s.col};});
 REGION.guile.pair=['might','craft'];REGION.wrath.pair=['might','arcana'];REGION.vigil.pair=['craft','arcana'];
 /* what the small talents do: for each side and wheel [plain, when you play for it] */
 const TSMALL={
- might:[[{hp:5},{guard:1}],[{bonus:{melee:1}},{if:'reel'}],[{hp:5},{if:'half'}],[{def:1},{if:'moved'}]],
- wrath:[[{bonus:{melee:1}},{if:'burning'}],[{bonus:{magic:1}},{if:'skill'}],[{pot:.03},{fire:1}],[{hp:5},{take:{magic:.96}}]],
- arcana:[[{bonus:{magic:1}},{fire:1}],[{pot:.03},{if:'soaked'}],[{bonus:{magic:1}},{if:'burning'}],[{pot:.03},{if:'still'}]],
- vigil:[[{bonus:{ranged:1}},{if:'element'}],[{bonus:{magic:1}},{if:'marked'}],[{hp:4},{if:'closer'}],[{bonus:{ranged:1}},{if:'still'}]],
- craft:[[{bonus:{ranged:1}},{if:'far'}],[{hp:4},{if:'held'}],[{hp:4},{if:'away'}],[{bonus:{ranged:1}},{if:'pinned'}]],
+ might:[[{hp:8},{guard:1}],[{bonus:{melee:1}},{if:'reel'}],[{hp:8},{if:'half'}],[{def:1},{if:'moved'}]],
+ wrath:[[{bonus:{melee:1}},{if:'burning'}],[{bonus:{magic:1}},{if:'skill'}],[{pot:.06},{fire:1}],[{hp:8},{take:{magic:.88}}]],
+ arcana:[[{bonus:{magic:1}},{fire:1}],[{pot:.06},{if:'soaked'}],[{hp:8},{if:'burning'}],[{take:{magic:.88}},{if:'still'}]],
+ vigil:[[{bonus:{ranged:1}},{if:'element'}],[{bonus:{magic:1}},{if:'marked'}],[{hp:8},{if:'closer'}],[{bonus:{ranged:1}},{if:'still'}]],
+ craft:[[{bonus:{ranged:1}},{if:'far'}],[{hp:8},{if:'held'}],[{hp:8},{if:'away'}],[{bonus:{ranged:1}},{if:'pinned'}]],
  guile:[[{bonus:{melee:1}},{if:'held'}],[{venom:1},{if:'poisoned'}],[{quiet:1},{if:'missed'}],[{bonus:{melee:1}},{if:'unhurt'}]]};
-const TSTART={might:[{melee:2},'Melee strikes +2.'],craft:[{ranged:2},'Ranged strikes +2.'],arcana:[{magic:2},'Magic strikes +2.'],wrath:[{melee:1,magic:1},'Melee and magic strikes +1.'],vigil:[{ranged:1,magic:1},'Ranged and magic strikes +1.'],guile:[{melee:1,ranged:1},'Melee and ranged strikes +1.']};
+const TSTART={might:[{melee:2},'Melee strikes +2.'],craft:[{ranged:2},'Ranged strikes +2.'],arcana:[{magic:2},'Magic strikes +2. Spells hurt you 20% less.'],wrath:[{melee:1,magic:1},'Melee and magic strikes +1.'],vigil:[{ranged:1,magic:1},'Ranged and magic strikes +1.'],guile:[{melee:1,ranged:1},'Melee and ranged strikes +1.']};
 const TALENT={};
 for(const k in TN){const n=TN[k],s=TSIDE[n.side],T={path:s.k,size:n.t==='key'?'keystone':n.t==='notable'?'notable':'small',at:[n.x,n.y],links:n.l,name:n.n,desc:n.d};
   if(n.t==='key'){T.price=n.p;T.desc=n.d+' The price: '+n.p.charAt(0).toLowerCase()+n.p.slice(1);T.rival=k.slice(0,-1)+(k.slice(-1)==='0'?'1':'0');}
@@ -70,7 +16,7 @@ for(const k in TN){const n=TN[k],s=TSIDE[n.side],T={path:s.k,size:n.t==='key'?'k
   else if(n.cross){T.cross=true;T.hp=3;}
   else if(n.t==='small')Object.assign(T,TSMALL[s.k][n.wheel][n.cond?1:0]);
   TALENT[k]=T;}
-TALENT.guilek0.hpm=.85; // Shadowstep's price
+TALENT.arcana0.take={magic:.8};TALENT.guilek0.hpm=.85; // Shadowstep's price
 const hasT=k=>!!S.tal&&S.tal.includes(k);
 const tcnt=(f,v)=>(S.tal||[]).reduce((n,k)=>n+(TALENT[k]&&(v===undefined?TALENT[k][f]||0:TALENT[k][f]===v?1:0)),0);
 const inPath=p=>(S.tal||[]).filter(k=>TALENT[k].path===p&&!TALENT[k].cross).length;
@@ -101,8 +47,8 @@ const titleName=()=>REGION[titleOf()].cls;
 const knowsMove=p=>TCLS[S.cls]===p||(S.tal||[]).some(k=>TALENT[k].path===p&&(TALENT[k].size==='notable'||TALENT[k].price));
 const movesKnown=()=>TSIDE.filter(s=>knowsMove(s.k));
 const moveNow=()=>S.mv&&knowsMove(S.mv)?S.mv:TCLS[S.cls]||'might';
-const MOVEA={might:'heavy',craft:'pin',arcana:'burst',guile:'vanish',wrath:'flame',vigil:'seals'};
-const isMove=a=>['vanish','flame','seals'].includes(a);
+const MOVEA={might:'heavy',craft:'pin',arcana:'burst',guile:'vanish',wrath:'flame',vigil:'triseal'};
+const isMove=a=>['vanish','flame','triseal'].includes(a);
 /* ---------- in a fight ---------- */
 const comboGear=t=>{let n=0;if(S.gear)for(const k of Object.values(S.gear)){const cb=k&&ITEM[k].cb;if(cb)for(const j in cb)if(TALENT[j].path===t)n+=cb[j];}return n;}; // bridge gear sharpens its side's move
 const held=()=>{const c=S.c;return c.slow>0||c.snared>0||c.rooted>0;};
@@ -111,7 +57,7 @@ const CONDT={reel:c=>c.slow>0,half:(c,st)=>st==='melee'&&S.hp<S.maxHp/2,moved:c=
   marked:c=>!!c.sigil,closer:c=>!!c.came,far:c=>dist()>=4,held:c=>held(),away:c=>!!c.t0&&dist()>c.t0[2],pinned:c=>!!c.quar||c.rooted>0&&!!c.pinF,poisoned:c=>c.poi>0,missed:c=>!!c.mis,unhurt:c=>c.hp>=c.maxHp};
 const ELTY=['fire','water','air','earth'];
 /* everything the tree does to one blow: the small talents' conditions add up, the rules multiply */
-function treeMult(st,ty){const c=S.c;if(!c)return 1;let n=0;(S.tal||[]).forEach(k=>{const f=TALENT[k].if;if(f&&CONDT[f](c,st,ty))n++;});let m=1+.05*n;
+function treeMult(st,ty){const c=S.c;if(!c)return 1;let n=0;(S.tal||[]).forEach(k=>{const f=TALENT[k].if;if(f&&CONDT[f](c,st,ty))n++;});let m=1+.08*n;
   if(hasT('might3n')&&S.hp<S.maxHp/2)m*=1.3;if(st==='melee'&&c.over)m*=1.3;if(st==='melee'&&hasT('guile1n')&&held())m*=1.5;if(c.sigil&&st==='magic')m*=1.3;
   if(hasT('arcana2n')&&c.soaked>0&&ELTY.includes(ty))m*=1.15;
   if(hasT('craftk0')&&st==='ranged')m*=dist()>=4?1.5:dist()<=2?.7:1;if(c.quar)m*=1.25;if(hasT('arcanak0')&&!(c.burn>0))m*=.8;if(hasT('vigilk1')&&st==='ranged'&&!c.vol)m*=.85;return m;}
@@ -120,32 +66,34 @@ const ribs=()=>!!S.c&&S.c.held1&&hasT('guile1n');
 function blow(st,ty,m,o){const c=S.c,w=WPN[S.wield[st]];if(!w)return 1;o=o||{};const op=opening(st)?openMult(st):1;
   return Math.max(1,Math.round(Math.max(1,S.atk+w.pow+wmAtk(w)+styleBonus(st)+nightRing(st)+(c.poise?4:0)-(c.def+(o.pierce?0:c.brace)))*tri(st,foeStyle())*bodyMult(ty,fbody())*(o.pos?1:posMult(st))*(c.charge?1.5:1)*op*treeMult(st,ty)*m));}
 const mvStyle=want=>S.wield[want]?want:S.style;
-const VANISH={cd:3,mult:1.5,r:4},FLAME={cd:3,mult:1.3,r:3,line:3},SEALS3={cd:3,mult:.5,r:5};
+const VANISH={cd:3,mult:1.5,r:4},FLAME={cd:3,mult:1.5,r:3,line:3},SEALS3={cd:3,mult:.5,r:5};
 function behind(){const c=S.c;let b=null,bd=-1;for(const [i,j] of DIRS4){const x=c.fx+i,z=c.fz+j;if(!inArena(x,z)||x===c.hx&&z===c.hz)continue;const d=mdist(x,z,c.hx,c.hz)-(featAt(x,z)==='coals'?1.5:0);if(d>bd){bd=d;b=[x,z];}}return b;}
 const vanMult=()=>VANISH.mult*(hasT('guilek1')&&!S.c.struck?3:1)*(1+comboGear('guile'));
 const flaMult=()=>FLAME.mult*(1+.4*(hasT('wrathk0')?S.c.heat||0:0))*(1+comboGear('wrath'));
-const moveSt=a=>mvStyle(a==='seals'?'ranged':'melee');
+/* Flame cut goes with the blade or the staff, whichever burns harder in your hands */
+const moveSt=a=>a==='triseal'?mvStyle('ranged'):a==='flame'&&S.wield.magic&&(!S.wield.melee||blow('magic','fire',1,{pos:true})>blow('melee','fire',1,{pos:true}))?'magic':mvStyle('melee');
 const moveEst=a=>a==='vanish'?blow(moveSt(a),wtype(WPN[S.wield[moveSt(a)]],fbody()),vanMult(),{pierce:true,pos:true}):a==='flame'?blow(moveSt(a),'fire',flaMult(),{pos:true}):['fire','water','air'].reduce((n,t)=>n+blow(moveSt(a),t,SEALS3.mult*(1+comboGear('vigil'))),0);
-const mvCost=a=>a==='flame'&&hasT('wrathk1')?Math.max(1,Math.round(S.maxHp*.08)):0;
+const mvCost=a=>a==='flame'&&hasT('wrathk1')?Math.max(1,Math.round(S.maxHp*.05)):0;
 function moveWhy(a){const c=S.c,d=dist();if(!S.wield[moveSt(a)])return 'No weapon for it';if(c.webbed>0)return 'Bound by silk';if(c.cd[a]>0)return 'Ready in '+c.cd[a];if(mvCost(a)&&S.hp<=mvCost(a))return 'Too little health';
-  if(a==='seals'&&hasT('vigilk0')&&mvd())return 'You moved this turn';const r={vanish:VANISH.r,flame:FLAME.r,seals:SEALS3.r}[a];if(d>r)return 'Out of reach';if(d>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz))return 'No clear line';if(a==='vanish'&&!behind()&&d>1)return 'No room behind it';return '';}
+  if(a==='triseal'&&hasT('vigilk0')&&mvd())return 'You moved this turn';const r={vanish:VANISH.r,flame:FLAME.r,triseal:SEALS3.r}[a];if(d>r)return 'Out of reach';if(d>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz))return 'No clear line';if(a==='vanish'&&!behind()&&d>1)return 'No room behind it';return '';}
 const ownsMove=a=>MOVEA[moveNow()]===a;
 function treeBtn(){const a=MOVEA[moveNow()];if(!S.c||!isMove(a))return '';const why=moveWhy(a),e=why?0:moveEst(a);
-  const T={vanish:['Vanish','i_cloak','About '+e+', from behind'],flame:['Flame cut','i_mkeen','About '+e+', and it burns'+(mvCost(a)?'. Costs '+mvCost(a)+' health':'')],seals:['Three seals','i_scroll','About '+e+' in three shots']}[a];
+  const T={vanish:['Vanish','i_cloak','About '+e+', from behind'],flame:['Flame cut','i_mkeen','About '+e+', and it burns'+(mvCost(a)?'. Costs '+mvCost(a)+' health':'')],triseal:['Three seals','i_scroll','About '+e+' in three shots']}[a];
   return btn(a,'',T[0],why||T[2],'k',!!why,T[1]);}
-function setBurn(n){const c=S.c;if(c.hp<=0)return;c.burn=Math.max(c.burn,n);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');}
+function setBurn(n){const c=S.c;if(c.hp<=0)return;c.kdl=0;c.burn=Math.max(c.burn,n);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');}
 function hurtNear(r,d,dead){let n=0;const c=S.c;if(c.arena)return 0;S.mobs.forEach((m,i)=>{if(i===c.mob||!m.alive||m.L!==S.L||Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))>r)return;if(c.behind&&c.behind.i===i)c.behind.hp=Math.max(1,c.behind.hp-d);else m.hurt=(m.hurt||0)+d;n++;});return n;}
 /* the three new moves. Each ends your turn like a strike */
 function doMove(a){const c=S.c,st=moveSt(a),w=WPN[S.wield[st]],cost=mvCost(a),quick=c.struck;if(moveWhy(a))return false;if(cost){S.hp-=cost;c.log.push('<span class="bad">Blood magic:</span> '+cost+' health.');fx('hit','hero',cost);fxT+=160;}
-  c.cd[a]=({vanish:VANISH,flame:FLAME,seals:SEALS3}[a].cd)+1;c.charge0=c.charge;
+  c.cd[a]=({vanish:VANISH,flame:FLAME,triseal:SEALS3}[a].cd)+1;c.charge0=c.charge;
   if(a==='vanish'){const d=moveEst(a),to=behind();if(hasT('guilek0'))c.cd[a]=2;fx('mark','hero','vanish');fx('dust','hero');fxT+=240;if(to){c.hx=to[0];c.hz=to[1];fx('hmove','hero',to);fxT+=260;}
     strikeFoe(d,'You are gone, and then you are behind it: #.'+(hasT('guilek1')&&!quick?' <span class="gold">Cutthroat: three times as hard.</span>':''),{touch:true,tag:'backstab',opened:true});
+    if(hasT('guilek1')&&!quick){c.noG=2;c.log.push('<span class="bad">You are wide open:</span> your Guard does nothing next turn.');}
     if(hasT('guilek0')){c.slip=1;c.log.push('<span class="gold">Shadowstep:</span> the next blow against you misses.');}}
   else if(a==='flame'){const d=moveEst(a),dx=Math.sign(c.fx-c.hx),dz=Math.sign(c.fz-c.hz),h=c.heat||0;if(hasT('wrathk1'))c.cd[a]=0;if(hasT('wrathk0'))c.heat=0;fx('mark','hero','flame');fx('windup','hero','melee');fxT+=200;fx('shoot','hero','fire');fxT+=230;
     strikeFoe(d,'A burning cut flies at it for #.'+(hasT('wrathk0')&&h?' <span class="gold">The blade spends its heat: '+h+'.</span>':''),{sure:true,ranged:true,tag:'forge',opened:true});if(!c.veilMiss)setBurn(2);if(c.hp>0)burnHedge();
     if(!c.arena){let n=0;for(let i=1;i<=FLAME.line;i++){const x=c.fx+dx*i,z=c.fz+dz*i;S.mobs.forEach((m,j)=>{if(j!==c.mob&&m.alive&&m.L===S.L&&m.c===x&&m.r===z){m.hurt=(m.hurt||0)+Math.round(d*.7);n++;}});}if(n)c.log.push('<span class="gold">Flame cut:</span> it flies on and catches '+n+' more.');}}
   else volley(true);
-  if(hasT('vigil4n')&&a==='seals'&&!mvd())c.cd[a]--;c.struck=true;c.charge=false;c.poise=false;c.over=0;c.skl=0;c.mis=0;c.lastSt=st;if(c.prey>0)c.prey=0;if(c.aim>0)c.aim=0;if(a!=='seals')c.fol=0;if(st==='melee')poisonIt();return true;}
+  if(hasT('vigil4n')&&a==='triseal'&&!mvd())c.cd[a]--;c.struck=true;c.charge=false;c.poise=false;c.over=0;c.skl=0;c.mis=0;c.lastSt=st;if(c.prey>0)c.prey=0;if(c.aim>0)c.aim=0;if(a!=='triseal')c.fol=0;if(st==='melee')poisonIt();return true;}
 function volley(own){const c=S.c,st=mvStyle('ranged');c.vol=1;if(own)fx('mark','hero','seals');fxT+=160;let n=0;
   for(const t of ['fire','water','air']){if(c.hp<=0)break;const d=blow(st,t,SEALS3.mult*(1+comboGear('vigil')));learnBody(c.key,t);fx('shoot','hero',t);fxT+=200;strikeFoe(d,({fire:'A seal of fire: #.',water:'A seal of water: #.',air:'A seal of storm: #.'})[t],{ranged:true,sure:n>0,tag:'sigil',opened:n>0});c.ambush=false;n++;}
   c.vol=0;if(c.hp>0){c.soaked=Math.max(c.soaked,2);setBurn(2);}}
@@ -161,7 +109,7 @@ function treeStruck(w,ty,ranged,was){const c=S.c;if(!c)return;const st=w.style,h
   if(st==='ranged'&&hit){if(!was.pn&&hasT('vigilk1')){c.sh3=(c.sh3||0)+1;if(c.sh3>=3){c.sh3=0;c.log.push('<span class="gold">Storm of seals:</span> the third shot lets them go.');volley(false);}}
     if(c.hp>0&&!was.pn&&hasT('craft3n')&&dist()<4){const to=leapTo(1);if(to){c.hx=to[0];c.hz=to[1];fxT+=140;fx('hmove','hero',to);fxT+=220;c.log.push('<span class="gold">Hit and gone:</span> you step back.');}}}}
 /* a skill was used */
-function treeSkill(a){const c=S.c;c.skl=1;if(hasT('wrath2n'))c.over=1;if(hasT('arcana4n')&&c.cd[a]>1)c.cd[a]--;if(hasT('wrathk1')){const n=Math.max(1,Math.round(S.maxHp*.08));c.cd[a]=0;S.hp=Math.max(1,S.hp-n);c.log.push('<span class="bad">Blood magic:</span> '+n+' health.');fx('hit','hero',n);}
+function treeSkill(a){const c=S.c;c.skl=1;if(a==='kindle')c.kdl=0;if(hasT('wrath2n'))c.over=1;if(hasT('arcana4n')&&c.cd[a]>1)c.cd[a]--;if(hasT('wrathk1')){const n=Math.max(1,Math.round(S.maxHp*.05));c.cd[a]=0;S.hp=Math.max(1,S.hp-n);c.log.push('<span class="bad">Blood magic:</span> '+n+' health.');fx('hit','hero',n);}
   if(hasT('wrathk0')&&(c.heat||0)<3){c.heat=(c.heat||0)+1;c.log.push('<span class="gold">Living forge:</span> your blade is '+['','warm','hot','white-hot'][c.heat]+'.');fx('mark','hero','forge');}}
 /* the hero stepped up to the foe (arrive) */
 function treeStep(){const c=S.c;if(c&&hasT('might4n')&&c.t0&&c.t0[2]>1&&dist()<=1&&!(c.slow>0)&&!c.shf){c.shf=1;c.slow=1;c.log.push('<span class="gold">Shoulder first:</span> it reels.');fx('mark','foe','reels');}}

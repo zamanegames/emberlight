@@ -22,6 +22,12 @@ accepted.
 For each answer, include the date, the answer or decision, and its impact.
 Link to related work where useful.
 
+### 2026-12-28: the great tree goes in, ChatGPT's look is approved
+
+- **Answer / decision:** The tree goes live with simple art now; ChatGPT draws the final art in the look of its concept pictures. Cutthroat's loss of Guard lasts only the turn after its opening blow. Few test games.
+- **Rationale:** The director likes the looks and wants to try the builds.
+- **Impact / follow-up:** v0.90. Numbers are tuned after he has played.
+
 ### 2026-12-27: what grew without the director
 
 - **Answer / decision:** Wear-in, the Lamplighter's set and talents go out. Brewing, landmarks with their bonuses, bounties (not developed), Ysolde's quest and forge marks stay; forge marks will later cost what you find in the world. Mining and smithing are for the future.

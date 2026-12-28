@@ -4,22 +4,19 @@ const els={};
 global.document={getElementById:id=>els[id]||(els[id]=el()),addEventListener(){},createElement(){throw new Error('no dom')}};
 global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 let src=fs.readFileSync(require('path').join(__dirname,'game.js'),'utf8');if(process.env.NOKEEP==='1')src=src.replace('const ksFor=src=>S.cls?','const ksFor=src=>false?'); // v0.76: NOKEEP=1 is the control without keepsakes
-const G=new Function(src+';return {walkN,STRIDE,VILLAGE,doorAt,cMove,omenZone,fireAt,foeReach,foeSpd,heavyOk,heavyEst,HEAVY,burstOk,burstEst,burstHits,BURST,pinOk,pinEst,PIN,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,kAt,kC,kR,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,comboMult,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
+const G=new Function(src+';return {walkN,STRIDE,VILLAGE,doorAt,cMove,omenZone,fireAt,foeReach,foeSpd,heavyOk,heavyEst,HEAVY,burstOk,burstEst,burstHits,BURST,pinOk,pinEst,PIN,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,tpath,knowsMove,moveNow,MOVEA,isMove,moveWhy,moveEst,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,kAt,kC,kR,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
 process.argv.filter(a=>/^\w+=[\d.]+$/.test(a)).forEach(a=>{const [k,v]=a.split('=');G.STIRR[k]=+v;}); // v0.21: try Stir numbers from the command line, e.g. seal=6 night=4
 const PREF={armour:['runemail','mail','cairnplate','glass','brigandine','boghide','barkhide','leathers','silkvest','jerkin','robe'],talisman:['gravelamp','lantern','lullaby','focus','wardstone','emberheart'],back:['warcloak','dustcloak','weavershawl','stormmantle','quiver','ashmantle','bogwrap','travcloak','huntcloak'],
  ring:['r_root','r_bramble','r_stone','r_grey','r_tide','r_bone','r_flint','r_coal','r_feather','r_iron','r_grit','r_moth','r_salt','r_thorn']};
-// v0.12: the bot picks a path (cycling Warrior, Ranger, Mage unless told) and spends talent points: its own path first
-// v0.15: the Warrior plays a spell-blade: one Arcana talent opens the Spell-blade combo (melee after magic and back)
-// v0.17: capstones (m5/r5/a5) as soon as the path is full; the Ranger plays a battle-ranger (one Might talent opens melee <-> ranged combos)
-// v0.20: the talent web. Each class alternates a bridge build and a pure corner build (by run), so bridge classes are measured against pure ones
-const TORDER={ // each class's bridge covers the style its own beats lose to: Warrior and Ranger to Rogue, Mage to Battlemage. The Sentinel is the weakest bridge in the bot's hands (v0.20: 4 to 10 deaths a run), see REPORTS
- warrior:{bridge:['m2','g1','x2','g4','g3','m4','m5','m3','g2','r2','r1','b1','x1'],pure:['m4','m5','m2','m3','b1','x1','g1','x2','b3','b4','g3','g4']}, // Rogue
- ranger:{bridge:['r2','g2','g3','x2','g4','g1','r4','r5','r3','m2','s1','x3','s3','s4'],pure:['r2','r4','r5','r3','g2','g3','x2','g4','s1','x3','s3','s4']}, // Rogue
- mage:{bridge:['a4','b2','b3','x1','b4','b1','a2','a5','a3','m3','m1','m4'],pure:['a2','a5','a4','a3','b2','b3','x1','b1','s2','s3','x3','s4']}}; // Battlemage
-// v0.21: `node sim.js 12 ranger sentinel` (or mage) walks the Sentinel bridge, to keep it as strong as the others
-const SENT={ranger:['r3','s1','x3','s3','s4','r2','s2','r4','r5','a3','a1'],mage:['a3','s2','s3','x3','s4','s1','a2','a5','a4','r3','r1'],warrior:['m3','b1','x1','b3','s3','x3','s4','s1','m2','m4','m5']};
-const build=cls=>opts0.build||(Math.floor((runI-1)/3)%2?'pure':'bridge');
-let runN=0,runI=0,opts0={},HEAVYN=0,PINN=0,BURSTN=0,PINHELD=0; // v0.40: Heavy blows the bot's Warriors swung
+/* The great tree (topic 004). Two ways to grow, turn about: 'pure' = the class's own side to a great talent, then a neighbour's; 'bridge' = first a
+   neighbour's move and its great talent, then its own side. Which of the two great talents changes every six games. The bot learns one talent
+   at a time along the way the game itself shows (tpath). Overwatch is left out: the bot cannot stand still. `node sim.js 12 ranger sentinel`
+   walks the other bridge. `greats=guilek1` tries one great talent. */
+const TSIDEOF={warrior:'might',ranger:'craft',mage:'arcana'},NEXT={warrior:['guile','wrath'],ranger:['guile','vigil'],mage:['wrath','vigil']};
+function goals(cls){const own=TSIDEOF[cls],b=build(cls),q=Math.floor((runI-1)/6)%2,nb=NEXT[cls][b==='sentinel'?1:0],k=p=>p==='vigil'?'vigilk1':p+'k'+q,ask=(process.argv.find(a=>/^greats=/.test(a))||'').slice(7);
+  if(ask)return [ask.slice(0,-2)+'1n',ask,k(own)];return b==='pure'?[own+'1n',k(own),nb+'1n',k(nb)]:[nb+'1n',k(nb),own+'1n',k(own)];}
+const build=cls=>opts0.build||['pure','bridge'].find(b=>process.argv.includes(b))||(Math.floor((runI-1)/3)%2?'pure':'bridge');
+const MOVEN={};let runN=0,runI=0,opts0={},HEAVYN=0,PINN=0,BURSTN=0,PINHELD=0; // v0.40: Heavy blows the bot's Warriors swung
 /* v0.26: Benna's forge. Once it stands, the bot marks every weapon it carries and (at the Great forge) its armour, keeping enough
    Salvage back for the next building. Keen on its own style's weapon, Weighted on the others; the armour mark fits the class. */
 function forgeWork(){
@@ -31,7 +28,8 @@ function forgeWork(){
   const k=wield.find(k=>!G.wmarkOf(k)||(G.WPN[k].style===mine&&G.wmarkOf(k)!=='keen'));
   if(k){G.act('bforge');G.act('mark',k+':'+want(k));G.act('smith');G.act('village');return true;}
   return false;}
-function spend(){const S=G.S;while(S.tp>0){const k=(build(S.cls)==='sentinel'?SENT[S.cls]:TORDER[S.cls][build(S.cls)]).find(G.canLearn)||Object.keys(G.TALENT).find(G.canLearn);if(!k)break;G.act('learn',k);}}
+function spend(){const S=G.S;while(S.tp>0){let k=null;for(const g of goals(S.cls)){const p=G.tpath(g);if(p&&p.length){k=p[0];break;}}k=k||Object.keys(G.TALENT).find(G.canLearn);if(!k||!G.canLearn(k))break;G.act('learn',k);}
+  const want=G.TALENT[goals(S.cls)[1]].path;if(G.knowsMove(want))S.mv=want;}
 function dress(){ // wear the best gear we own
   const S=G.S;
   const hunt=!process.argv.includes('nohunt')&&S.cls==='ranger'&&G.SETS.hunt.pieces.every(G.ownItem); // v0.33: a Ranger who owns the whole Huntsman's set wears it
@@ -93,7 +91,7 @@ function tactical(){
 function policy(){
   tactical();
   if(!G.S.c||G.S.screen!=='combat')return 'noop';
-  const S=G.S,c=S.c,it=G.intent(),rdy=p=>S.equip.includes(p)&&!(c.cd[p]>0)&&c.webbed<=0&&(!G.POW[p].style||G.POW[p].style===S.style)&&!G.canHit(p);
+  const S=G.S,c=S.c,it=G.intent(),rdy=p=>S.equip.includes(p)&&!(c.cd[p]>0)&&c.webbed<=0&&(!G.POW[p].style||G.POW[p].style===S.style)&&!G.canHit(p)&&!(S.tal.includes('wrathk1')&&S.hp<S.maxHp*.5);
   const big=(it.dmg>=Math.max(10,S.maxHp*.22)||it.t==='undertow')&&!c.stun&&!(c.key==='twin'&&it.raw==='echo'&&G.pillarBy())&&!(c.key==='corve'&&it.t==='pin'&&G.reedsIn())&&!(c.key==='aldous'&&it.t==='toll'&&G.ropeBy()); // v0.25: a pillar takes the echo; v0.26: the reeds take Corve's shot
   const B=k=>G.S.brews[k]>0&&(!G.BREW[k].range||!G.canHit(k));
   if(S.potions>0&&(c.pburn>1&&S.hp<S.maxHp-10||c.webbed>1))return 'potion'; // v0.21: the tonic is a potion now
@@ -117,6 +115,8 @@ function policy(){
   if(c.veil&&rdy('storm'))return 'storm';
   if(S.style==='melee'&&c.riposte&&!(c.key==='rust'&&!c.colourwise&&G.colourIn()))return 'guard';
   if(G.prismHits(S.style)&&!G.paneBy())return 'guard'; // v0.33: any caught style in Nhal's cathedral
+  // the three moves of the mixed sides: whenever ready and worth more than a strike
+  {const mv=G.MOVEA[G.moveNow()];if(G.isMove(mv)&&!G.moveWhy(mv)&&!c.veil&&(G.canHit('strike')||G.moveEst(mv)>G.strikeEst())){MOVEN[mv]=(MOVEN[mv]||0)+1;return mv;}}
   // v0.50: the Ranger's pinning shot: while it still has to walk to you and its blow is coming, pin its feet
   // v0.85: ×2, springs back 3 tiles, next blow double: worth using on anything as soon as it is ready
   if(G.pinOk()&&!G.canHit('strike')&&!c.veil&&!(S.style==='melee'&&c.riposte)&&!G.prismHits(S.style)&&c.hp>G.strikeEst()){PINN++;return 'pin';}
@@ -128,8 +128,8 @@ function policy(){
 }
 // route across both layers, through stairs, using the game's own passable()
 function route(tL,tc,tr){
-  const S=G.S,key=(L,c,r)=>L+','+c+','+r,start=key(S.L,S.px,S.pz),prev={},q=[[S.L,S.px,S.pz]];prev[start]=null;
-  while(q.length){const [L,c,r]=q.shift();
+  const S=G.S,key=(L,c,r)=>L+','+c+','+r,start=key(S.L,S.px,S.pz),prev={},q=[[S.L,S.px,S.pz]];prev[start]=null;let seen=0;
+  while(q.length){const [L,c,r]=q.shift();if(++seen>12000){if(process.argv.includes('talents'))console.log('ROUTE GAVE UP from',start,'to',tL,tc,tr,'now at',L,c,r);return null;}
     if(L===tL&&c===tc&&r===tr){let k=key(L,c,r),out=[];while(k){out.unshift(k);k=prev[k];}return out.map(x=>{const a=x.split(',');return [a[0],+a[1],+a[2]];});}
     const t=G.tileAt(L,c,r);
     if((t==='v'||t==='^')&&!(L===S.L&&c===S.px&&r===S.pz)){const D=G.doorAt(L,c,r),n=D?[D.to,...D.at]:[t==='v'?'d':'s',c,r],k=key(...n);if(!(k in prev)){prev[k]=key(L,c,r);q.push(n);}}
@@ -150,7 +150,7 @@ function run(opts){
   let maxD=0,maxS=0,pkSeal=0,lastSeal=0,trace=[];
   while(G.S.screen!=='ending'&&n++<20000){
     const S=G.S;if(S.tp>0&&S.screen!=='combat')spend();maxD=Math.max(maxD,G.dreamCount());if(S.stir>maxS){maxS=S.stir;pkSeal=G.sealsDone();}{const sd=G.sealsDone();if(sd!==lastSeal){lastSeal=sd;trace.push(sd+':'+S.stir);}}
-    if(S.screen==='notice'){if(S.notice.title==='You fall'){log.deaths++;if(process.argv.includes('deaths'))console.log('DEATH',S.cls,log.foe,log.fst); /* v0.36 (answer 68): `node sim.js 12 ranger deaths` lists every fall and how that fight began */log.killers=log.killers||{};log.killers[log.foe]=(log.killers[log.foe]||0)+1;if(log.foe&&!G.EN[log.foe].mob&&log.killers[log.foe]>=2){log.defer=log.defer||{};log.defer[log.foe]=G.S.lvl+(log.killers[log.foe]>=3?3:1);}/* v0.16: beaten twice, go and grow first, as a player would. v0.26: beaten three times, grow three levels, and do not walk back in on the second pass either */if(log.foe&&G.EN[log.foe].champ){log.champFail=log.champFail||{};log.champFail[log.foe]=(log.champFail[log.foe]||0)+1;}if(log.deaths>25)break;}G.act('ok');continue;}
+    if(S.screen==='notice'){if(S.notice.title==='You fall'){log.deaths++;if(log.deaths>15){S.end='fallen';S.screen='ending';break;}if(process.argv.includes('deaths'))console.log('DEATH',S.cls,log.foe,log.fst); /* v0.36 (answer 68): `node sim.js 12 ranger deaths` lists every fall and how that fight began */log.killers=log.killers||{};log.killers[log.foe]=(log.killers[log.foe]||0)+1;if(log.foe&&!G.EN[log.foe].mob&&log.killers[log.foe]>=2){log.defer=log.defer||{};log.defer[log.foe]=G.S.lvl+(log.killers[log.foe]>=3?3:1);}/* v0.16: beaten twice, go and grow first, as a player would. v0.26: beaten three times, grow three levels, and do not walk back in on the second pass either */if(log.foe&&G.EN[log.foe].champ){log.champFail=log.champFail||{};log.champFail[log.foe]=(log.champFail[log.foe]||0)+1;}if(log.deaths>25)break;}G.act('ok');continue;}
     if(S.screen==='event'){G.act('choose',opts.stir?1:0);continue;}
     if(S.screen==='scene'){kitFor(G.NODES[S.scene].enemy);if(opts.gear!==false)dress();log.fights++;G.act('fight');continue;}
     if(S.screen==='person'){if(S.person==='hild'&&S.flags.bounty&&S.flags.bounty.done){G.act('pbounty');log.bounty=(log.bounty||0)+1;}else if(G.canLend(S.person))G.act('plend');else if(!(S.folk||{})[S.person])G.act('pchoose',S.turn%2);else G.act('map');continue;} // v0.27: the people of Emberfall
@@ -229,6 +229,7 @@ function run(opts){
       const pos=S.L+S.px+','+S.pz;if(pos===lastPos){same++;if(same>60){log.events.push('stuck at '+pos+' goal '+goal);break;}}else{same=0;lastPos=pos;}
     }
   }
+  if(process.argv.includes('talents'))console.log(G.S.cls,build(G.S.cls),'talents',G.S.tal.length-1,'left',G.S.tp,'great',G.S.tal.filter(k=>G.TALENT[k].price).join(' '),'lvl',G.S.lvl);
   if(process.argv.includes('trace'))console.log('TRACE',G.S.cls,'peak',maxS,'at seal',pkSeal,'end',G.S.stir,trace.join(' ')); // v0.74: the Stir at each broken seal (`node sim.js 6 trace`)
   const S=G.S;
   const where=S.L+' '+S.px+','+S.pz+' screen '+S.screen+' seals '+G.sealsDone()+' stuckN '+log.stuck+' steps '+n+' hp '+S.hp+'/'+S.maxHp+' lvl '+S.lvl+' cleared '+Object.keys(S.cleared).join('.');
@@ -253,7 +254,7 @@ if(require.main===module){
   console.log('Greta\'s ring found',rs.filter(r=>r.ring===9).length,'of',N); // v0.30
   console.log('Mage spellbursts a game',(BURSTN/Math.max(1,rs.filter(r=>r.cls==='mage').length)).toFixed(1),'others caught',avg('burstHit'));
   console.log('Ranger pinning shots a game',(PINN/Math.max(1,rs.filter(r=>r.cls==='ranger').length)).toFixed(1));
-  console.log('Warrior Heavy blows a game',(HEAVYN/Math.max(1,rs.filter(r=>r.cls==='warrior').length)).toFixed(1));
+  console.log('moves of the mixed sides, all games',JSON.stringify(MOVEN));console.log('Warrior Heavy blows a game',(HEAVYN/Math.max(1,rs.filter(r=>r.cls==='warrior').length)).toFixed(1));
   console.log('stir by source (total over runs)',JSON.stringify(G.STIRLOG));
   {const sw=rs.reduce((a,r)=>a+(r.stairWait||0),0);if(sw)console.log('stair waits (the bot took one stair back and forth in a turn)',sw);}
   rs.filter(r=>/^stuck/.test(r.end)).forEach(r=>console.log('STUCK',r.cls,r.end,r.where,r.ev)); // v0.21: the rare stuck run, with where it stopped
