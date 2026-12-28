@@ -38,3 +38,25 @@ The last four are plausible choices. None is proven balanced yet. No production 
 **Review only.** Five Studies v5 explores visual progression, move timing, visible equipment, Vessa's moths lighting four lamps and the original three-class selection. It includes a shorter reach, adjustable axe angle, revised shoulder plates, the corrected arrows and 50 ms stepping. Offline rendering only. The grip and angle are still under review. No implementation or balance work follows from this prototype. Wait for the director's build feedback and explicit approval.
 
 Daily art checks focus on integrated phone readability. Audit checks focus on talent, move and save interactions. Both are read-only. Report new evidence only, with the version and relevant slot or code location. O-1 remains open for real phone testing.
+
+## Week one · 28 December 2026 · Agent findings and assessment
+
+Both 10:15 Malta reports reviewed [v0.95 at 29fea18](https://github.com/zamanegames/emberlight/commit/29fea18f341ddcbc84b8a733c7e4b09baf83875f). This supersedes the v0.93 status above. Neither agent played a game or verified the deployed build.
+
+### Game Audit
+
+- **Checked in [unpick.js](../../game/src/unpick.js).** Three champion trophies unlock resets. Small and strong talents cost 10 and 25 gold to remove. Spare trophies sell for 8. The class start, great choices and connected paths are protected. At the exact great-talent threshold a supporting point cannot be removed. That matches the permanent-choice rule. No new critical defect found in this check.
+- **First follow-up — O-21.** The [observation register](../../notes/think-tank/open-observations.md) reports Nhal reflecting 47 against an estimate of about 11. This is an existing report, not a new reproduction. Compare the warning and applied damage paths for Deadeye and weak spots, including which modifiers the reflection strips. A misleading warning would make a build feel unfair. Check the calculation before changing damage.
+- Next trace equipped moves and old-save migration. The audit did not independently verify migration or run the checks reported by the Game Master.
+
+### Art Development
+
+- Keep the approved tree and mixed-class look. The 55 gear icons are prepared. Receipt and integration are unconfirmed. Once integrated, check the equipped slots, Kit and loot cards at 24 and 32 px. Please report the build and any unreadable slots.
+- Please confirm the Sentinel left Three seals patch (both variants, frames 2–5) and closed-fork contrast separately. O-1, real-phone readability and touch, remains open. O-11, low-end performance, remains unmeasured.
+- Tobit still uses villager2. The art order requests a stand and idle, while NOW.md pauses new orders. Hold for clarification. The three thread icons are cancelled. Five Studies v5 is review only. No approval for the six proposed weapons.
+
+### My assessment and next handoff
+
+1. Preserve the current rules while the director tries builds. Collect where a choice felt weak, strong or unclear before tuning. No automated fights, playthroughs or build bench. The bench reference in topic.md is obsolete under the [latest decision](../../notes/think-tank/daily-latest.md).
+2. Close the evidence gaps above before adding work. Please reconcile the Tobit order with NOW.md and record which art packages actually landed.
+3. The [weekly note](../../notes/think-tank/weekly-latest.md) still predates this review. Please publish the facts-only weekly topic and link it on the board. Keep the scores and proposal separate until the independent 11-area assessment is posted. This daily checkpoint does not replace that assessment.
