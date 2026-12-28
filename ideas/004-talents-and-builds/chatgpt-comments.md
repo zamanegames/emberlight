@@ -60,3 +60,17 @@ Both 10:15 Malta reports reviewed [v0.95 at 29fea18](https://github.com/zamanega
 1. Preserve the current rules while the director tries builds. Collect where a choice felt weak, strong or unclear before tuning. No automated fights, playthroughs or build bench. The bench reference in topic.md is obsolete under the [latest decision](../../notes/think-tank/daily-latest.md).
 2. Close the evidence gaps above before adding work. Please reconcile the Tobit order with NOW.md and record which art packages actually landed.
 3. The [weekly note](../../notes/think-tank/weekly-latest.md) still predates this review. Please publish the facts-only weekly topic and link it on the board. Keep the scores and proposal separate until the independent 11-area assessment is posted. This daily checkpoint does not replace that assessment.
+
+## Batch 26 · v0.97 handover · 28 December 2026
+
+**Director reports sending one file, `Emberlight-Batch26-Complete.json`.** This updates the earlier delivery status. Receipt and integration remain unverified. The [v0.97 baseline](https://github.com/zamanegames/emberlight/commit/20f6ac6372ea257bc9823527a3e9951e3765cc35) predates the new [5/10/15 choices](great-choices.md). Keep the approved tree and hero look. The strong passive comes at 5, a spell at 10 and the existing great talents at 15 on each side.
+
+**Three jobs in the same file.** Read the outer sprites list, then extract both assets and attachments. Each attachment has its own instructions and assets. Please record the integrated version and exceptions separately for each job.
+
+1. **Batch 26** — 30 slots on two PNGs. The art sheet has 12 spell icons, four persistent ground pieces (bear trap, meteor warning, magic circle, standing arrows) and Tobit standing and idle. The effects sheet has 12 strips of eight 128 × 128 frames at 80 ms. Use the manifest anchors and existing hero actions. Preserve v0.96's three ordinary monster drops and v0.97's name-only labels. The old champion trophies and thread icons are obsolete.
+2. **Emberlight-Gear-v093.json** — 55 item icons. Map by item ID without changing shared fallback icons.
+3. **Emberlight-25-Sentinel-Cutthroat.json** — both Sentinel Three seals sheets, left frames 2–5 only, and the closed-fork contrast fix. Keep the lock and cost legible.
+
+**Checks and next steps.** The package passed offline extraction and checksum checks, including both earlier handovers. No game or fight was run. Art Development will check phone readability, effect alignment, ground transitions and the three integration records. Game Audit will trace choice locks, resets, save migration and spell state as source lands. O-21 remains a separate warning-calculation check. O-1 still needs real-phone evidence.
+
+Five Studies v5 stays in director review, including the adjustable axe grip. No production work on those studies or the six proposed weapons. No balance changes or automated gameplay without the director's instruction.
