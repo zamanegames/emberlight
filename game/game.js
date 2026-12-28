@@ -5359,7 +5359,7 @@ function buildWorld(){
       m.position.copy(p);if(o.ring){m.position.x+=Math.cos(a)*o.ring;m.position.y+=Math.sin(a)*o.ring*.8;}
       else{m.position.x+=(Math.random()-.5)*(o.spread||.3);m.position.y+=(Math.random()-.5)*(o.spread||.3);}
       if(o.to)u.vel.copy(o.to).sub(m.position).multiplyScalar(1/(o.life||.5));else u.vel.set(Math.cos(a)*sp,(o.up||0)+Math.sin(a)*sp*.8,Math.sin(a)*sp*.3);
-      u.life=u.max=(o.life||.5)*(.7+Math.random()*.5);u.grav=o.grav||0;u.size=o.size||.14;u.grow=o.grow||0;u.alpha=o.alpha||1;
+      u.life=u.max=(o.life||.5)*(.7+Math.random()*.5);u.grav=o.grav||0;u.size=o.size||.14;u.grow=o.grow||0;u.alpha=o.alpha||1;m.scale.setScalar(u.size); // a new spark was one large pale square for its first picture
       m.material.color.set(o.colors[i%o.colors.length]);m.visible=true;
     }
   }

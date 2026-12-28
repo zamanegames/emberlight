@@ -1,15 +1,15 @@
-# Oruun Sleeps: technical spec for art (22 Dec 2026)
+# Oruun Sleeps: technical spec for art
 
-> **Status (24 Dec 2026, v0.73):** the format rules below apply. Lantern Gothic is chosen and nearly everything in the list further down is drawn and in the game ([`../art/`](../art/)); the list stays as a record. What is wanted now: [`next-art-order.md`](next-art-order.md). **Since batch 16 the best delivery is one sheet per batch, transparent, inside one JSON file** with slot, x, y, width, height, frames, frame_ms and still_frame for every picture, a checksum and a message.
+**The best delivery is one sheet per section, transparent, inside one JSON file** with slot, x, y, width, height, frames, frame_ms and still_frame for every picture, a checksum and a message. What is wanted now: [`next-art-order.md`](next-art-order.md).
 
-The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. This page adds the **technical side**: what the game is now, how it draws things, and the exact format art needs to be in so Claude can build it in.
+The game's story, world and characters are in `docs/art-brief.md`. This page adds the **technical side**: what the game is now, how it draws things, and the exact format art needs to be in so Claude can build it in.
 
 ## Where things are in this repository
 
 | Path | What |
 |---|---|
 | `game/index.html` + `game/game.js` | The current build. Open `game/index.html` in a browser (it needs internet for three.js). Phone-size window (390 × 844) is best. |
-| `art/showcase/` | The game as it looks now (the files with the highest version number). |
+| `art/showcase/` | The game as it looks now. |
 | `game/px/` | The pixel art the game uses now, so you can see sizes and sheet layouts. **Nearly all of it is our own. The loose sheets terrain, trees, plants, rocks, mush, props and houses are free third-party art (LPC, see `game/px/CREDITS.txt`): don't copy them.** |
 | `game/src/` | The full source. The rendering code for the new look is `px.js` (also inside `world.js`). |
 | `docs/game-bible.md` | Every rule, monster, boss, place and number. |
@@ -44,31 +44,10 @@ The game's story, world and characters are in `docs/art-brief-for-chatgpt.md`. T
 7. **Objects** (trees, houses, lamps, rocks, graves): any size; the base sits on a 32 px tile. Trees about 96 px wide and 112 px tall. Cottages about 96 × 96 px (3 × 3 tiles), larger buildings up to 128 × 112 px.
 8. **Consistent everything:** one palette, one outline rule (e.g. dark coloured outline, not black), light always from the top left.
 
-## The list made at the start (22 Dec; almost all done)
+## Weapons
 
-- **Hero:** 3 paths (Warrior with axe, Ranger with bow, Mage with staff). Walk, attack, hurt. Later: Rogue and Sentinel.
-- **Villagers:** Old Bram, Hild, Pell the baker, Master Orrin, Benna the smith, 2 generic villagers, a guard of the watch (with lantern). Walk and idle.
-- **Monsters (7):** Mothling, Bog-spawn, Stone-kin, Thornling, Crypt Ghoul, Silkling, Nightmare. Plus 3 quest bosses (the Stump-father, the Lamp-eater, the Drain-mouth) and 6 crowned champions (bigger, crowned versions).
-- **Demigods (12) and Oruun:** big sprites, idle plus attack plus hurt, and a **portrait** each (about 128 × 128) for the boss entrance card.
-- **Surface tiles:** grass, dirt path, barley field, marsh and reeds, water, the star lake, quarry sand, dream haze, hedge and cliff walls, a bridge, stairs down.
-- **The Deep tiles:** cave floor, cave wall, crystals, glowing moss, mushrooms, webs, roots.
-- **Boss arenas (13):** a ground set plus 2 to 4 props each (see the arena list in `game-bible.md`).
-- **Buildings in Emberfall:** cottages (2 to 3 kinds), bell tower, granary, hall, forge, palisade, the hearth, plus "built" and "not built yet" looks.
-- **Props:** Emberlight (lit and unlit), lamp posts, braziers, graves, statues/idols, fences, gate (shut and open), chests, dream shards, beehives, kiln, windmill, trees (4 to 6 kinds), bushes, rocks, flowers.
-- **UI:** panel and button frames, about 40 icons (gold, potion, seal, health, gear slots, styles: melee/ranged/magic, damage types: slash/crush/arrow/fire/water/air/earth, body types), the Stir meter, the minimap frame.
-- **Title screen:** Oruun rising from the lake (a painted key art is fine here; it doesn't have to be pixel-grid).
+The hero is a body sheet with empty hands plus **one drawing of the weapon**; the code holds it, turns it through swings and adds trails and glow. Exception: the three moves of batch 25 carry their weapon in the picture.
 
-## Claude's ideas for the direction (take or leave)
-
-- **Light is the story.** The whole game is lamplight against a spreading dream. A style where warm lamplight looks precious and the violet dream looks beautiful-but-wrong will carry everything.
-- **Two worlds in one palette:** an earthy autumn palette for the waking valley, and a separate dream palette (violet, pink, star-white) that only Oruun's things use. When dream things appear, the player should *feel* it in the colours.
-- **Silhouettes first:** at 64 px on a phone, each monster and demigod has to read from its shape alone (moth wings, a bell, a hedge-back, a crown of roots).
-- **Demigods should feel like Pokémon legendaries:** each one with a signature colour and a shape you could draw from memory.
-- **Readable tactics:** whatever the style, move tiles (blue), danger tiles (red) and loot (gold) must pop against the ground.
-
-## Order of work suggested at the start (done)
-
-1. The 5 direction mockups from the brief (one image per message).
-2. The director picks one (done: Lantern Gothic).
-3. First production batch in that style: **grass, path and water autotiles, 2 trees, 1 cottage, the Warrior's walk sheet and the Mothling.** Claude builds them in straight away and sends back screenshots, so we confirm the format works before making the rest.
-4. Then everything else, area by area.
+- `game/px/h_<id>.png`: the held weapon, pointing straight up, handle at the bottom, 22 to 40 px tall. `game/px/wi_<id>.png`: its icon, 32 x 32, handle bottom left.
+- Bows with the limb on the left and the string on the right. No glow.
+- The twelve weapons and all gear stand in [`game-bible.md`](game-bible.md).

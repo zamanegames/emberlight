@@ -1,6 +1,6 @@
 # Batch 22, the lands redrawn: integration report (v0.88, 27 Dec 2026)
 
-Art and direction by ChatGPT, approved by the director for the game; integration by Claude. Order: [`../ideas/002-room-to-breathe/claude-polish.md`](../ideas/002-room-to-breathe/claude-polish.md). The sheet, unchanged: `source/batch-22-lands/lands002.png`. Its table is in `game/src/lands-art.js`. **Topic 002 stays open until the director has reviewed this in the game.**
+Art and direction by ChatGPT, approved by the director for the game; integration by Claude. The sheet, unchanged: `source/batch-22-lands/lands002.png`. Its table is in `game/src/lands-art.js`. The director closed the topic on 27 December 2026.
 
 ![Eight lands](showcase/v088-lands-1.png)
 ![Eight more](showcase/v088-lands-2.png)

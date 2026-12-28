@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**27 December 2026, set by the director.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 28 December 2026, v0.92.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 
@@ -26,11 +26,11 @@
 | Who | Now |
 |---|---|
 | Director | Decides |
-| Game Master (Claude) | The design and the building of topic 004 |
+| Game Master (Claude) | Sets the numbers with the director after he has tried the builds |
 | Art department (ChatGPT) | Batch 25 is delivered and in the game. A look at it in play; no new order until the director has tried the builds |
 | Daily run (Claude) | Keeps the newest version sound; builds the measuring bench for builds. No new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
-| Art Development (ChatGPT) | Looks only at what topic 004 needs |
+| Art Development (ChatGPT) | Looks at the tree and the three classes in play |
 | Game Audit (ChatGPT) | Reviews the code that talents, class specials and fights stand on |
 
 ## Put aside (nobody works on these, nobody brings them up)

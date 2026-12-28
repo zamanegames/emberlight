@@ -12,6 +12,7 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | `px/b19b.png`, `px/b19a.png`, `px/b19.png` | Emberfall's houses; the demigods at map size; Oruun's last fight. |
 | `px/b6-small.png` | 49 small batch 06 pictures packed into one. |
 | `px/b11/`, `px/fx13.png` | The walnut and brass interface (batch 11) and the fight effects (batch 13). |
+| `px/b21.png`, `px/lands002.png`, `px/b25a.png`, `px/b25b.png` | What the world remembers; the lands; the talent tree; Rogue, Battlemage and Sentinel. |
 | `px/b9/` | ChatGPT's batch 09 (flat arenas for Vessa, Hob and Cinder, their features, the redrawn hedge). |
 | `px/b8/` | ChatGPT's batch 08 (Vessa, Hob, Cinder, fight effects, monster attacks, scenery, landmarks). |
 | `px/b7/` | ChatGPT's batch 07 (the Deep and champion dens). |
@@ -19,8 +20,8 @@ A browser game for phones in portrait (HTML, CSS and JavaScript, three.js r128 f
 | `px/b5/` | ChatGPT's batch 05 (movement, deep scenery, mobile title). |
 | `px/b4/`, `art-ui.js` | ChatGPT's batch 04 and the code that puts it on screen. |
 | `px/` | Pixel art used by the surface view: `emberfall.png` (our own Lantern Gothic art, batch 1) the weapon drawings (`h_*`, `wi_*`) and free LPC stand-in sheets, with `px/CREDITS.txt` (credits must ship with the game). |
-| `src/` | Source modules. `build.py` joins them into `game.js` in this order: head, mapdata, arenas, lands, art, art2, logic, people, foes, oruun, finds, place-art, places, echoes, bosses, classes, pins, journal, menus, ui11, world. `build.py` slots `px.js` into `world.js` and `menus.css` into the page. |
-| `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `menus.py` (taps through every menu), `placecheck.py` (the four quiet places), `showcase.py` (the pictures in the README), `landgen_glass.py` (draws the maps of the Glass Fields), `check.sh` (all of them with one command), `pxshot.py` (screenshots of the pixel-art view). |
+| `src/` | Source modules. `build.py` joins them into `game.js` (the order stands there), slots `px.js` into `world.js` and `menus.css` into the page. `talents.js` and `art25.js` are made by `mktalents.py` and `mkart25.py`: never edit them by hand. |
+| `tools/` | Build and tests: `build.py`, `bible.js` (exports the game bible), `sim.js` (bots that play whole games), `fights.js`, `smoke.py` (Playwright smoke test), `firstplay.py`, `menus.py` (taps through every menu), `placecheck.py` (the four quiet places), `check-tree.py` (every talent and move), `showcase.py` (the pictures in the README), `landgen_glass.py` (draws the maps of the Glass Fields), `check.sh` (all of them with one command), `pxshot.py` (screenshots of the pixel-art view). |
 | `DEV_NOTES.md`, `CHANGELOG.md` | The developer notes and the change history. |
 
 ## Build and test
@@ -42,6 +43,6 @@ bash check.sh quick   # about 1 minute; "full" takes about 12
 
 ## Art licence status
 
-Our own art (from ChatGPT, see `../art/`) is ours to use: `px/emberfall.png`, `px/art/`, `px/b4/` to `px/b11/`, `px/slots/`, `px/fx13.png` and the weapon drawings.
+Our own art (from ChatGPT, see `../art/`) is ours to use: `px/emberfall.png`, `px/art/`, `px/b4/` to `px/b11/`, `px/slots/`, `px/fx13.png`, `px/b16.png` to `px/b25b.png`, `px/lands002.png` and the weapon drawings.
 
 What is left of the free LPC scenery is listed with its licence in `px/CREDITS.txt`, which must ship with the game. The LPC heroes were removed in v0.57.

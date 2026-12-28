@@ -11,23 +11,16 @@ One line each. A point keeps its number for ever. Settled points move to the low
 | O-7 | Art, small | Warrior woman, walking towards you, frames 1, 2 and 8: the axe touches her mouth. 2 pixels lower | 23 Dec | art, not urgent |
 | O-8 | Fact | The Warrior's own quest: its last monster, the Stump-father, stands behind living thorns. You need the Kindle skill or the charcoal-burners' secret. The game says so when you tap there, but not before | 27 Dec | weekly review to judge |
 | O-9 | Fact | Two of eleven quests are still plain "kill three" (silklings, the crowned ones), and step one of each class quest | 25 Dec | later |
-| O-10 | Fact | The live game holds 478 files of 512. One sheet for each batch keeps it so | 27 Dec | everyone |
+| O-10 | Fact | The live game holds 489 files of 512. One sheet for each batch keeps it so | 27 Dec | everyone |
 | O-11 | Observation | Drawing speed on a weak phone with fading trees, rain and the whirlpool has never been measured | 24 Dec | audit welcome |
-| O-13 | Fact | Orchard Spring is 17 steps from the inn since v0.81. A round by the west bank and the lane on row 38 can be walked; the river bridge is a detour | 27 Dec | topic 002 |
+| O-13 | Fact | Orchard Spring is 17 steps from the inn since v0.81. A round by the west bank and the lane on row 38 can be walked; the river bridge is a detour | 27 Dec | put aside |
 | O-20 | Fact | A test game takes 642 turns (28 game days) since the new world, against 347 (15 days) on v0.80 | 27 Dec | question 26 |
 | O-15 | Fact | Only the Glass Fields are a map you enter. Eleven demigods and Oruun still stand on the main map | 27 Dec | Game Master |
 | O-17 | Fact | The halls in the Deep where the Twin, Mother Silk, Gorm and Nhal stood are empty since v0.81. Champions, shards, chests and secrets are still there | 27 Dec | the director, later |
-| O-18 | Fact | Zoomed out (18 tiles) two lands can share one screen: Skarn with Aldous, the gate of glass with the Rust Knight, Maudie with Corve. A cliff cuts Maudie's outline | 27 Dec | topic 002 |
+| O-18 | Fact | Zoomed out (18 tiles) two lands can share one screen: Skarn with Aldous, the gate of glass with the Rust Knight, Maudie with Corve. Maudie's cliff is lower since v0.88 | 27 Dec | put aside |
 | O-19 | Fact | Nests spread inside the old valley and into the lands you enter (the Glass Fields and the Cathedral); the outer main-map lands get none | 27 Dec | the director, later |
 | O-21 | Fact | Nhal's mirror can give back more than her warning says: it ignores Deadeye and weak spots (47 against "about 11" in one test fight) | 27 Dec | daily run to judge |
 
 ## Settled this week
 
-| No. | What | How |
-|---|---|---|
-| O-3 | A village that never builds loses 12 of 12 test games (v0.80: 9 of 12) | Decided by the director, 27 Dec: it should lose nearly every game; 9 of 12 is acceptable |
-| O-16 | The lands were stand-ins drawn in code | v0.88: redrawn by ChatGPT (batch 22) |
-| O-14 | The new world had only the quick test | Full test on v0.83, 27 Dec: 24/24, 0.7 falls; see O-3, O-20 |
-| O-5 | A monster that called for help got it 0.2 times a game (this list first said about once: that was wrong) | v0.79: 1.3 times a game |
-| - | The magnifying glass did nothing in the flat view | v0.80 |
-| O-12 | Damage numbers might sit on faces | Looked at on v0.80: they stand above or beside the head. No fault |
+O-3 (a village that never builds should lose), O-5 (help really comes, v0.79), O-12 (numbers do not cover faces), O-14 (full test of the new world), O-16 (the lands redrawn, v0.88).

@@ -12,8 +12,8 @@ You read this repository, look for faults in the game's code, and recommend fixe
 ## Where the code is
 
 - Edit points are in `game/src/`. **`game/game.js` is built from them** by `game/tools/build.py`: never report a fault only there; name the source file.
-- Order of loading: head, mapdata, arenas, art, art2, logic, people, foes, oruun, finds, place-art, places, echoes, classes, journal, menus, ui11, world (with px.js inside it).
-- `logic.js` rules and screens, `foes.js` monster and boss moves, `oruun.js` the last fight, `classes.js` class specials, `finds.js` and `places.js` secrets and the quiet places, `menus.js` menus and navigation, `px.js` the pixel-art drawing (weather, fading of what hides the hero, Emberfall's houses, Oruun's arena), `world.js` input, effects and the older 3D fallback.
+- Order of loading: the list in `game/tools/build.py`.
+- `logic.js` rules and screens, `foes.js` monster and boss moves, `oruun.js` the last fight, `talents-rules.js` the talent tree and its moves, `classes.js` class specials, `lands.js` lands you enter, `finds.js` and `places.js` secrets and the quiet places, `menus.js` menus and navigation, `px.js` the pixel-art drawing (weather, fading of what hides the hero, Emberfall's houses, Oruun's arena), `world.js` input, effects and the older 3D fallback.
 - Tests: `game/tools/check.sh quick` (1 minute) and `full` (12 minutes). `sim.js` plays whole games with a bot.
 
 ## What to look for, in this order
@@ -26,9 +26,9 @@ You read this repository, look for faults in the game's code, and recommend fixe
 
 If you can run the code, run the tests and say what you ran. If you only read it, say so.
 
-## Worth a look now (27 December 2026)
+## Worth a look now (28 December 2026)
 
-**The code the new talent tree will stand on** ([`NOW.md`](../NOW.md), topic 004): `TALENT`, `REGION`, `learn`, `tpath`, `strike`, `strikeEst`, `opening`, combos and statuses in `logic.js`; the class specials in `classes.js`; saves. What would break with 120 talents or more, with talents that exclude each other, with a special that a build replaces? Older points (`px.js`, `lands.js`) wait, unless they can stop or lose a game.
+**The new talent tree and its art, v0.90 to v0.92:** `talents-rules.js` (rules, three moves, tree screen; `talents.js` is built from it), `art25-rules.js`, the hero in `px.js`. Do all 150 talents do what they say, together too? What of a fight, a save or a move survives where it should not? Does an old save come through?
 
 ## How to report
 

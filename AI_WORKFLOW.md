@@ -4,7 +4,7 @@ Use this page as the common operating note for every assistant working on
 Emberlight. **What matters now stands in [`NOW.md`](NOW.md): read it first, it
 wins over every other page.**
 
-## The team (24 December 2026)
+## The team
 
 | Who | Runs | Job | Writes here? |
 |---|---|---|---|
@@ -37,6 +37,8 @@ Claude's scheduled runs keep three short pages in [`notes/think-tank/`](notes/th
 
 - Start from the newest commit and say which one you read.
 - Test what changed. The full game test runs once for each version whose rules changed, not every time somebody touches the game.
+- This repository shows the game as it is now (the director, 28 December 2026): replace
+  pictures and notes, remove what is out of date; git keeps the rest.
 - Replace notes instead of adding to them. Point to a page instead of copying it.
 - After something was improved, look back: did it do what it was meant to do? The weekly review asks this of every finished job.
 

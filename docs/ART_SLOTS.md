@@ -1,4 +1,4 @@
-# Art slots: how new art drops into the game (v0.48, 22 Dec 2026)
+# Art slots: how new art drops into the game
 
 Every drawing the game can take has a **slot** (its address). ChatGPT names the slot in its delivery; one command checks the files and puts them in. No game code changes. Anything not in the list keeps the drawing it has now, so a half-finished set is safe.
 
@@ -45,9 +45,7 @@ Publish art-list.js twice (top level and dev/) together with the new px/slots/ f
 It refuses: wrong size, damaged file, magenta left in, no transparency, empty frames, missing hand points, unknown slot, the same slot twice.
 
 Good to know
-- A demigod's arena turns from the old 3D view to flat by itself once its den is in the list.
 - A boss's answer to his arena changes the picture (a broken pillar, a burnt reed bed, a dried pool). Those spent looks are still drawn by code or simply disappear: they have no slot yet. When a boss's counter is built, add a slot for its warning and its spent look the same day.
-- Tried on 22 Dec with test shapes: a boss, his arena and hedges, a hero, a weapon and an icon went in without touching code. No real delivery has gone through it yet.
 
 ## Sheets outside the art list (since v0.73)
-Batches 16 to 19 come as one sheet each with a table in the code. 19A: `foe/<demigod>/map`, `prop/column`, `icon/i_heavy`, `fx/pin`. 19: `foe/oruun/idle-1` to `idle-4`, `attack`, `cast`, `hurt`, `die`, `arena/oruun/den`, `den-4`, `edge`, `pillar`, `drift`, `card/oruun`, `fx/oruun-wake`. To redraw one, deliver the sheet again with the same rectangles.
+Since batch 16 every section comes as one sheet with a table in the code (`lands-art.js` for 22, `art25.js` for 25). 19A: `foe/<demigod>/map`, `prop/column`, `icon/i_heavy`, `fx/pin`. 19: `foe/oruun/idle-1` to `idle-4`, `attack`, `cast`, `hurt`, `die`, `arena/oruun/den`, `den-4`, `edge`, `pillar`, `drift`, `card/oruun`, `fx/oruun-wake`. To redraw one, deliver the sheet again with the same rectangles.

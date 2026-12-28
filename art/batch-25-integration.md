@@ -2,7 +2,7 @@
 
 Art by ChatGPT, approved by the director; integration by Claude. Original, unchanged: `source/batch-25/`.
 
-![The tree, the cards, a boss opening, and the three moves frame by frame](showcase/v092-tree-and-classes.png)
+![The tree, the cards, a boss opening, and the three moves frame by frame](showcase/tree-and-classes.png)
 
 **All 61 parts of 25A and all 42 parts of 25B are in the game.** Both checksums matched and every part sat where the lists said.
 

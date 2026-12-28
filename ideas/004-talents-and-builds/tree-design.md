@@ -1,9 +1,6 @@
-# The great talent tree: one design from both answers (proposal)
+# The great talent tree
 
-28 December 2026, the Game Master, from [`claude.md`](claude.md) and [`chatgpt.md`](chatgpt.md). **Approved by the director; in the game since v0.90.** Data: [`tree.js`](tree.js), to try: [`prototype/index.html`](prototype/index.html). 150 talents: 6 starts, 108 small, 24 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12).
-
-![The whole tree, with a Warrior who became a Rogue](tree-whole.png)
-![On a phone](tree-phone.png)
+**In the game since v0.90.** 150 talents: 6 starts, 108 small, 24 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12). The data: [`tree.js`](../../game/src/tree.js).
 
 ## How a hero grows
 
@@ -19,7 +16,7 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 ### Might · Warrior: stands and breaks things
 
-**Its move:** Heavy blow (in the game): a long wind-up, then a blow that goes through any guard and makes the foe reel.
+**Its move:** Heavy blow: a long wind-up, then a blow that goes through any guard and makes the foe reel.
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
@@ -35,7 +32,7 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 ### Wrath · Battlemage: sets the blade on fire
 
-**Its move:** Flame cut (new): a burning cut that flies on in a line.
+**Its move:** Flame cut: a burning cut that flies on in a line.
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
@@ -51,7 +48,7 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 ### Arcana · Mage: bends fire, water and storm
 
-**Its move:** Spellburst (in the game): a spell that hits the foe and everything beside it.
+**Its move:** Spellburst: a spell that hits the foe and everything beside it.
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
@@ -67,7 +64,7 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 ### Vigil · Sentinel: holds the line and lets them come
 
-**Its move:** Three seals (new): three arrows at once, each with another element.
+**Its move:** Three seals: three arrows at once, each with another element.
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
@@ -83,7 +80,7 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 ### Craft · Ranger: keeps away and never misses
 
-**Its move:** Pinning shot (in the game): pins the foe and carries you 3 tiles back; the next shot hits twice as hard.
+**Its move:** Pinning shot: pins the foe and carries you 3 tiles back; the next shot hits twice as hard.
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
@@ -99,7 +96,7 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 
 ### Guile · Rogue: is never where you strike
 
-**Its move:** Vanish (new): step behind the foe and stab.
+**Its move:** Vanish: step behind the foe and stab.
 
 | Wheel | Small, plain | Small, when you play for it | Strong talent |
 |---|---|---|---|
@@ -113,15 +110,6 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 | **Shadowstep** | Vanish is ready every second turn, and the next blow against you misses. | You have 15% less health. |
 | **Cutthroat** | Vanish as your first blow of a fight hits three times as hard. | After that blow your Guard does nothing for one turn. |
 
-## Whose idea is what
-
-- From ChatGPT: try the move early, choose which one you carry, a stretch that shortcuts cannot skip, close the rival only after buying, cause and use inside a wheel, Vigil lets the foe come instead of walking away.
-- From Claude: the late great choice, great talents that change the move, small talents with conditions.
-- Changed since the first design: Glass mind became Standing storm and The quarry lost its number, because both only changed how hard you hit.
-
 ## Still to settle
 
-- All numbers are first guesses, measured class by class before they go live.
-- New in fights: poison (Guile). Everything else uses what the game has.
-- Setting foes on fire: today only Ysolde's lantern. Wrath and Arcana get their own ways here; the director wants one for each class.
-- How the build shows on the hero: ChatGPT's three steps, after his concept pictures.
+All numbers are first values. They are set with the director after he has played, and measured class by class.
