@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**Set by the director; brought up to date on 28 December 2026, v0.93.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 28 December 2026, v0.94.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 
@@ -19,7 +19,7 @@
 
 ## Open, in topic 004
 
-**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** The final art (batch 25) is in since v0.92. Now: the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Loot for the builds is in since v0.93: 55 new pieces of gear, asked for by the director. Six new weapons are proposed, not decided.
+**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** The final art (batch 25) is in since v0.92. Now: the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Loot for the builds is in since v0.93: 55 new pieces of gear, asked for by the director. Talents can be taken back since v0.94 (Tobit the unpicker). Six new weapons are proposed, not decided.
 
 ## Who does what now
 

@@ -10,7 +10,7 @@ Use `TBD` where the team has not decided yet.
 - **Genre:** Turn-based fantasy RPG: exploration of a hand-made land, tactical grid fights, loot, a great talent tree, a village to rebuild.
 - **Target platforms:** Phones, portrait, one thumb. Currently a browser prototype.
 - **Target audience:** TBD
-- **Current development stage:** Browser prototype v0.93 (28 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
+- **Current development stage:** Browser prototype v0.94 (28 Dec 2026). Free core game first: one map, 12 demigods, one main boss. No deadline.
 
 ## Direction
 
@@ -32,8 +32,9 @@ Use `TBD` where the team has not decided yet.
 - **Art and asset constraints:** True pixel art; 32 × 32 tiles; characters in 64 × 64 frames (rows up, left, down, right); assets drawn in neutral daylight (light, shadows and night are added in code); transparent or #FF00FF background; only CC0, CC-BY, OGA-BY or our own art. Full spec: [`docs/art-technical-spec.md`](docs/art-technical-spec.md). Story and world: [`docs/art-brief.md`](docs/art-brief.md).
 - **Terminology / naming:** the Stir (steps: Quiet, Restless, Waking, Rising, Oruun stirs); Emberlights (lamps the hero lights); broods (monster families); demigods; the Hearth (Emberfall's village system). Full list: [`docs/game-bible.md`](docs/game-bible.md).
 
-## Current state (28 December 2026, v0.93)
+## Current state (28 December 2026, v0.94)
 
+- **v0.94:** talents can be taken back for gold; Tobit the unpicker and his quest (`game/src/unpick.js`).
 - **v0.93:** fifty-five new pieces of gear, 105 in all (`game/src/gear55.js`).
 - **v0.92:** the painted talent tree, and Rogue, Battlemage and Sentinel with their own look and moves (ChatGPT, batch 25).
 - **v0.91:** Spell shield (Guard also blocks spells) and fire burns silk.

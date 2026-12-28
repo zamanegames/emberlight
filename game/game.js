@@ -124,6 +124,7 @@ const audio=(()=>{
     goal(t){[784,988,1175].forEach((f,i)=>tone(f,t+i*.11,.5,'sine',.06));}, // v0.13: the next goal is marked
     talk_bram(t){[0,.13,.3].forEach((d,i)=>tone([131,117,124][i],t+d,.14,'triangle',.13,105));}, // v0.27: people speak: low, plain, quick
     talk_hild(t){[0,.2].forEach((d,i)=>tone([294,247][i],t+d,.22,'sine',.09,[262,220][i]));},
+    talk_tobit(t){[0,.12,.3].forEach((d,i)=>tone([262,233,247][i],t+d,.12,'triangle',.07,[250,225,240][i]));noise(t+.42,.05,.06,3200,1500,1.5);}, // v0.94: a thin voice and a snip
     talk_orrin(t){[0,.18].forEach((d,i)=>tone([196,175][i],t+d,.26,'triangle',.08,[185,165][i]));noise(t+.05,.2,.05,1800,600,1.2);}, // v0.37: Orrin's low hum and the kiln's crackle (an effect, not music)
     talk_pell(t){[0,.08,.16,.28].forEach((d,i)=>tone([392,440,415,494][i],t+d,.09,'triangle',.07));},
     hedgefire(t){noise(t,.9,.4,1800,300,1,'lowpass');for(let i=0;i<7;i++)noise(t+.06+i*.09,.03,.3,3500,1500,3);tone(110,t,.7,'sine',.18,55);}, // v0.27: a thorn wall goes up
@@ -2540,7 +2541,7 @@ function win(){
   if(e.champ){const mk=MATOF(e.champ);S.mats[mk]=(S.mats[mk]||0)+3;lines.push('<span class="gold">A crowned champion is gone for good.</span> <span class="calm">You take 3 pieces of '+MAT[mk].name.toLowerCase()+'</span> ('+S.mats[mk]+' carried).<br>');if(e.loot&&!ownItem(e.loot)){gainItem(e.loot);const I=ITEM[e.loot],r=rarOf(e.loot);card(I.icon,rarTag(r)+'Trophy · '+GSLOT[slotFor(e.loot)].name,I.name,I.desc,worn(e.loot)?'You put it on.':'In your Kit.','r-'+r);}} // v0.24: a champion's trophy is an Epic card
   if(e.mob&&!e.champ){const mk=MATOF(c.key);if(mk){const n=c.key==='nightmare'?1:(Math.random()<.35?2:1)+(c.tr==='grizzled'||c.tr==='hulking'?1:0);S.mats[mk]=(S.mats[mk]||0)+n;chips.push([MAT[mk].icon,MAT[mk].name+' ×'+n,S.mats[mk]+' carried']);if(!S.flags.mathint){S.flags.mathint=true;lines.push('<span class="calm">Every monster leaves something.</span> Wenna in Emberfall brews it into flasks, nets and potions.');}}}
   if(e.mob){const dk=Object.keys(ITEM).find(k=>ITEM[k].drop===c.key&&!ownItem(k));if(dk&&Math.random()<(c.tr==='grizzled'?.6:c.tr?.35:.25))lines.push(gainItem(dk));}
-  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);
+  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);thWin(c,card);
   chips.unshift(['i_coin','+'+gold+' gold',S.gold+gold+' in your purse'],['i_xp','+'+xpG+' experience','']);
   if(!e.mob)haul(20,40,chips);else if(e.champ)haul(10,16,chips);else if(c.key!=='nightmare'){const m0=S.mobs[c.mob];haul(hasMark('corve')?1:0,rnd(1,3)+(m0&&m0.nest?3:0),chips);} /* v0.31: the Huntsman's stone */ // v0.20: beating things pays the village
   if(c.tr==='grizzled')lines.push('<span class="calm">Emberfall will be telling this one for a week: the old '+EN[c.key].name+' is gone.</span>');
@@ -2884,7 +2885,7 @@ function act(a,v){
   else if(a==='talents'){S.screen='talents';}
   else if(a==='learn'){if(!learn(v))return;sfx('learn');}
   else if(a==='tsel'){S.tsel=v;}
-  else if(a==='pchoose'||a==='plend'||a==='pbounty'||a==='pworn'){if(!personAct(a,v))return;} // v0.27 (v0.30: Hild pays bounties)
+  else if(a==='pchoose'||a==='plend'||a==='pbounty'||a==='pworn'||a==='thtake'||a==='thgive'||a==='unpgo'||a==='unpall'){if(!personAct(a,v))return;} // v0.27 (v0.30: Hild pays bounties)
   else if(a==='vsel'){if(S.screen!=='village')return;S.vsel=S.vsel===v?'-':v;}
   else if(a==='jsec'){if(S.screen!=='quests')return;S.jsec=S.jsec===v?'':v;sfx('ui');} // v0.37: open one Journal line
   else if(a==='smith'){S.screen='smith';}
@@ -3059,7 +3060,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.93.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.94.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3490,14 +3491,15 @@ function treePair(k){const a=TN[k],b=TN[TALENT[k].rival],z=Math.max(.42,Math.min
 const tpts=n=>n+(n===1?' point':' points');
 function treeCard(){const V=TV,k=V.sel,el=$('tcard');if(!el)return;const left=S.tp||0;V.rt=k&&!hasT(k)?tpath(k)||[]:[];
   if(!k){const p=moveNow(),s=TSIDE.find(s=>s.k===p),kk=['0','1'].map(q=>p+'k'+q).find(hasT),M=movesKnown();
-    el.innerHTML=face25(76)+`<small style="color:${s.col}">Your move in a fight</small><b>${s.move[0]}${kk?' · '+TALENT[kk].name:''}</b><span>${kk?TN[kk].d:s.move[1].charAt(0).toUpperCase()+s.move[1].slice(1)+'.'}</span>${M.length>1?`<em>You know ${M.length} moves. Carry one; change it here, outside a fight.</em><div>${M.map(m=>`<button data-t="mv:${m.k}" class="${m.k===p?'on':''}">${m.move[0]}</button>`).join('')}</div>`:''}`;return;}
-  const n=TN[k],s=TSIDE[n.side],T=TALENT[k],on=hasT(k),far=V.rt.length>left,b=tShut(k)?'<button disabled>Closed</button>':on?'<button disabled>Yours</button>':V.rt.length===1&&left?`<button class="go" data-t="learn:${k}">Learn</button>`:`<button class="go" data-t="way:${k}"${far?' disabled':''}>${far?tpts(V.rt.length)+' away':'Take the way: '+tpts(V.rt.length)}</button>`;
+    el.innerHTML=face25(76)+`<small style="color:${s.col}">Your move in a fight</small><b>${s.move[0]}${kk?' · '+TALENT[kk].name:''}</b><span>${kk?TN[kk].d:s.move[1].charAt(0).toUpperCase()+s.move[1].slice(1)+'.'}</span>${M.length>1?`<em>You know ${M.length} moves. Carry one; change it here, outside a fight.</em><div>${M.map(m=>`<button data-t="mv:${m.k}" class="${m.k===p?'on':''}">${m.move[0]}</button>`).join('')}</div>`:''}${unpHere()?`<em class="gold">Tobit waits. Tap a talent of yours to take it out.</em>`:''}`;return;}
+  const n=TN[k],s=TSIDE[n.side],T=TALENT[k],on=hasT(k),far=V.rt.length>left,b=tShut(k)?'<button disabled>Closed</button>':on?(unpHere()?unpBtn(k):'<button disabled>Yours</button>'):V.rt.length===1&&left?`<button class="go" data-t="learn:${k}">Learn</button>`:`<button class="go" data-t="way:${k}"${far?' disabled':''}>${far?tpts(V.rt.length)+' away':'Take the way: '+tpts(V.rt.length)}</button>`;
   if(T.price){const a=k.slice(0,-1)+'0',z=k.slice(0,-1)+'1',h=Math.min(TNEED,sideN(new Set(S.tal),T.path)),box=j=>`<section data-t="sel:${j}" class="${j===k?'on':''}${tShut(j)?' no':''}"><b>${TALENT[j].name}</b><span>${TN[j].d}</span><i>Price: ${TN[j].p}</i></section>`;
     el.innerHTML=`<small style="color:${s.col}">${s.n} · one or the other, for good${hasT(a)||hasT(z)?'':' · '+h+' of '+TNEED+' talents'}</small><div class="two">${box(a)}${box(z)}</div><div>${b}<button data-t="sel:">Close</button></div>`;return;}
   el.innerHTML=`<small style="color:${s.col}">${s.n}${n.c?' · '+n.c:''}${n.cond?' · when you play for it':''}</small><b>${n.n}</b><span>${n.d}</span>${n.t==='notable'&&!on&&!knowsMove(s.k)?`<em>Also teaches you <strong style="color:${s.col}">${s.move[0]}</strong>: ${s.move[1]}.</em>`:''}<div>${b}<button data-t="sel:">Close</button></div>`;}
 function treeTap(t){const [a,v]=t.split(':');if(a==='sel')TV.sel=v||null;else if(a==='mv'){S.mv=v;sfx('ui');}else if(a==='fly'){TV.sel=null;treeCard();v==='all'?treeWhole():treeFly(+v);TV.dirty=true;treeRun();return;}
   else if(a==='learn'){if(learn(v))sfx('learn');}else if(a==='way'){const p=tpath(v);if(p&&p.length<=(S.tp||0)){p.forEach(k=>learn(k));sfx('learn');}}
-  if(a==='learn'||a==='way'||a==='mv')save();if(typeof menuBars==='function')menuBars();treeCard();TV.dirty=true;treeRun();}
+  else if(a==='unp'){if(unpick(v))sfx('learn');}
+  if(a==='learn'||a==='way'||a==='mv'||a==='unp')save();if(typeof menuBars==='function')menuBars();treeCard();TV.dirty=true;treeRun();}
 V.talents=()=>'<div id="tw"><div id="tjump"><button data-t="fly:all">Whole tree</button>'+TSIDE.map((s,i)=>`<button data-t="fly:${i}" style="color:${s.col}">${s.n}</button>`).join('')+'</div><div id="tcard"></div></div>';
 function treeMount(){const el=$('tw');if(!el)return;const V=TV;if(!V.cv){V.cv=document.createElement('canvas');treeHands(V.cv);}el.prepend(V.cv);
   el.onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled)return;e.stopPropagation();treeTap(b.dataset.t);};
@@ -3694,7 +3696,7 @@ const stylesOwned=()=>['melee','ranged','magic'].filter(s=>S.wield&&S.wield[s]);
 const lendWpn=id=>id==='hild'&&S.cls==='ranger'?'sling':PEOPLE[id].wpn,slingLend=id=>!!lendWpn(id)&&lendWpn(id)!==PEOPLE[id].wpn; // v0.37: Orrin lends nothing (wpn null)
 const canLend=id=>{const k=lendWpn(id),w=WPN[k];if(!S.wield||!w)return false;if(slingLend(id))return !S.weapons.includes(k)&&S.kills>=1;if(S.wield[w.style])return false;const n=stylesOwned().length;return n<2?S.kills>=LENDKILLS:sealsDone()>=1;};
 const lenders=()=>Object.keys(PEOPLE).filter(id=>!lendWpn(id)?false:slingLend(id)?!S.weapons.includes('sling'):!S.wield[WPN[PEOPLE[id].wpn].style]);
-const folkNews=id=>!(S.folk&&S.folk[id])||canLend(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
+const folkNews=id=>id==='tobit'?tobNews():!(S.folk&&S.folk[id])||canLend(id)||id==='hild'&&!!(S.flags.bounty&&S.flags.bounty.done)||!!(typeof chainLine==='function'&&chainLine(id)); // v0.28: or the next step of your class quest // the gold mark over a head: something to ask, or something to lend
 function lendHint(){const all=lenders().filter(canLend);if(all.some(slingLend)&&!S.flags.lendsl){S.flags.lendsl=1;return '<span class="gold">First blood. Hild in Emberfall has a sling for you:</span> arrows skip off stone, and a stone does not. Walk up to her.';} /* v0.36 (answer 68) */const l=all.filter(id=>!slingLend(id));if(!l.length)return '';const key='lend'+stylesOwned().length;if(S.flags[key])return '';S.flags[key]=1;
   return '<span class="gold">'+(S.flags.lend2?'A seal is broken. ':'Three down, and Emberfall saw it. ')+l.map(id=>PEOPLE[id].name).join(' or ')+' will lend you a weapon:</span> walk up to them in Emberfall.';}
 // v0.39 (interface): the build card's style tiles say where the next weapon comes from (who lends it, and how close you are).
@@ -3703,19 +3705,19 @@ function styleNote(st){const k=S.wield&&S.wield[st];
     if(canLend(id))return '<i class="bsn go">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' has one: ask</i>';
     return '<i class="bsn">'+P.name.replace(/^Old |^Pell the baker$/,m=>m==='Old '?'':'Pell')+' lends one'+(stylesOwned().length<2?' · '+Math.min(LENDKILLS,S.kills)+'/'+LENDKILLS+' kills':' · after a seal')+'</i>';}
   return '';}
-function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.screen='person';sfx('talk_'+id);}
+function talkTo(id){if(!PEOPLE[id])return;if(scarfTalk(id)){S.ev={key:'bramscarf'};S.screen='event';sfx('talk_'+id);return;} /* v0.69 */S.person=id;S.ptalk='';S.unpask=0;S.screen='person';sfx('talk_'+id);}
 function personLine(id){const P=PEOPLE[id],m=(S.folk||{})[id],d=S.flags.deed;
   {const cl=chainLine(id);if(cl)return cl;} // v0.28: your class quest comes first
   if(d&&d.k==='fell'&&dayNum()-d.day<=1)return P.fell;
   if(stepOf()>=3)return P.rise;
   if(sealsDone()>=8)return P.late;
   return (sealsDone()>=1&&dayNum()%2?P.seal:P.after)[m];}
-function personAct(a,v){const id=S.person,P=PEOPLE[id];if(S.screen!=='person'||!P)return false;
+function personAct(a,v){const id=S.person,P=PEOPLE[id];if(S.screen!=='person'||!P)return false;if(id==='tobit')return tobAct(a,v);
   if(a==='pchoose'){const o=P.opts[+v];if(!o||(S.folk||{})[id])return false;(S.folk=S.folk||{})[id]=o.k;S.ptalk='<p>'+herName(o.run())+'</p><p class="gold">'+o.sub+'.</p>';sfx('goal');return true;}
   if(a==='pbounty'&&id==='hild'){const t=payBounty();if(!t)return false;S.ptalk=t;return true;} // v0.30
   if(a==='plend'){if(!canLend(id))return false;const sl=slingLend(id);S.ptalk=gainWeapon(lendWpn(id),herName(sl?SLINGSAY:P.lendSay));if(sl)S.wield.ranged='sling';sfx('chest');return true;}
   return false;}
-V.person=()=>{const id=S.person,P=PEOPLE[id],m=(S.folk||{})[id],lend=canLend(id),own=!S.ptalk&&m?personLine(id):'',qk={bram:'bram',hild:'hild',orrin:'orrin'}[id],Q=QUESTS[qk],q=Q&&Q.cls===S.cls&&S.quests[qk];
+V.person=()=>{if(S.person==='tobit')return tobitView();const id=S.person,P=PEOPLE[id],m=(S.folk||{})[id],lend=canLend(id),own=!S.ptalk&&m?personLine(id):'',qk={bram:'bram',hild:'hild',orrin:'orrin'}[id],Q=QUESTS[qk],q=Q&&Q.cls===S.cls&&S.quests[qk];
   const body=S.ptalk?S.ptalk+(m?'':'<p class="pline" style="clear:both">'+herName(P.ask)+'</p>'):'<p class="pline">'+herName(m?own:P.ask)+'</p>';
   const w=WPN[lendWpn(id)],later=w&&!slingLend(id)&&!S.wield[w.style]&&!lend?`<p class="dim sm"><img class="ic" alt="" style="width:24px;height:24px;vertical-align:middle" src="${url(w.icon)}"> ${w.name}: ${stylesOwned().length<2?'lent once you have beaten '+LENDKILLS+' monsters ('+Math.min(LENDKILLS,S.kills)+' of '+LENDKILLS+')':'lent once you have broken a seal'}.</p>`:'';
   return `<div class="person"><img class="pface" alt="" src="${portrait(P.spr)}"><h2>${P.name}</h2></div><div class="panel psay">${body}${q&&q.st===1?`<p class="calm sm">${Q.name}: ${q.n} of ${Q.need}.</p>`:q&&(q.st===2||q.st===3)?`<p class="calm sm">${Q.name}, step ${q.st} of 3: ${CHAIN[qk].steps[q.st-1]}${q.st===2?' ('+CHAIN[qk].find.where+')':''}.</p>`:''}${later}</div>
@@ -4670,6 +4672,58 @@ function ksWin(c,e,m){const k=m&&m.ks&&!hasKeep(m.ks)?m.ks:e.champ?ksFor('c'):nu
 const ksRows=()=>(S.keeps||[]).filter(k=>KEEP[k]).map(k=>{const K=KEEP[k];return mrow('k:'+k,{ic:K.icon,name:K.name,line:K.desc,r:'epic',on:true,tag:'<i class="mtag ok">Keepsake</i>',desc:rarTag('epic')+suitPill(K)+' Keepsake: rides in your pack, no slot.<br>'+K.desc,btns:''});}).join('');
 DEEDTXT.keep=[n=>`Benna turned your ${n.charAt(0).toLowerCase()+n.slice(1)} over twice and handed it back. "That was somebody's. Wear it like it still is."`,n=>`Old Teodor says he knew whoever owned that ${n.charAt(0).toLowerCase()+n.slice(1)}. He names a different person every time he tells it.`];
 
+/* ---------- v0.94 (the director, 28 Dec 2026, answer 137): TOBIT THE UNPICKER, and taking talents back ----------
+   He lives in the blue cottage in Emberfall. For gold he takes a talent out again and you get the point back. Your class's own start and the great
+   talents stay for good (the director's rule: one or the other). A talent that others hang on, or that a great one needs, has to wait.
+   His quest: three crowned champions each always leave a thread. Every thread he gets makes him better at it. S.thr[k]: 1 in your pack, 2 his. */
+const UNP={small:10,strong:25,at:[-4,45]};
+const THREAD={greywing:{name:'Moth-silver thread',from:'Old Greywing',icon:'i_veil',gives:'Half price',line:'he asks half the gold for everything',say:'"Moth-silver. It slides. I shall ask you half from now on, #, because it will take me half as long."'},
+ bloated:{name:'Drowned thread',from:'The Bloated One',icon:'i_wave',gives:'All at once',line:'he can take out everything in one go',say:'"This has been under water for longer than I have been alive, and it has not rotted. With this I can open the whole coat in one pull."'},
+ gravedigger:{name:'Shroud thread',from:'The Gravedigger',icon:'i_candle',gives:'One a day free',line:'the first talent of every day costs nothing',say:'"A stitch nobody was meant to undo." He is quiet for a while. "One a day, #. For nothing. I would like to keep my hand in."'}};
+const THK=Object.keys(THREAD);
+PEOPLE.tobit={name:'Tobit the unpicker',spr:'villager2',at:UNP.at,wpn:null,ask:'"What you have learned is only a seam, #. I can take it out again."',opts:[],after:{},seal:{},end:{}};
+QUESTS.tobit={name:'Three good threads',giver:'Tobit the unpicker',text:'"I can take out what you have learned, #, but my thread is poor and my hands are slow. Three old crowned things carry better: the grey moth, the swollen one in the marsh, and the one who digs behind the chapel. Each of them has a thread on it. Bring me those."',mob:'thread',need:3,pay:'a better unpicker with every thread',
+ line:q=>{const l=THK.filter(k=>!thState(k)).map(k=>THREAD[k].from),h=THK.filter(k=>thState(k)===1).length;return (h?'Bring Tobit what you carry ('+h+')'+(l.length?'. ':''):'')+(l.length?'Beat '+l.join(', ').replace(/, ([^,]*)$/,' and $1'):'')+': '+THK.filter(k=>thState(k)===2).length+' of 3 threads his';}};
+/* an older game in which one of the three has already fallen: the thread was in your pack all along */
+const thState=k=>{const t=(S.thr||{})[k];if(t)return t;const m=S.mobs&&S.mobs.find(m=>m.k===k);return m&&!m.alive&&m.dead!==undefined?1:0;};
+const thHas=k=>(S.thr||{})[k]===2;
+function thWin(c,card){if(!THREAD[c.key]||(S.thr||{})[c.key])return;(S.thr=S.thr||{})[c.key]=1;goalKey='';const T=THREAD[c.key];card(T.icon,'For Tobit in Emberfall',T.name,'It was wound round it like a ribbon. Tobit the unpicker gets better with it: '+T.line+'.','In your pack.','r-epic');}
+/* ---- taking a talent out ---- */
+const unpHere=()=>!!S&&!S.c&&S.L==='s'&&mdist(S.px,S.pz,UNP.at[0],UNP.at[1])<=1;
+const unpFree=()=>thHas('gravedigger')&&S.flags.unpday!==dayNum();
+const unpCost=k=>{const n=TALENT[k].size==='notable'?UNP.strong:UNP.small;return thHas('greywing')?Math.ceil(n/2):n;};
+const unpPrice=k=>unpFree()?0:unpCost(k);
+/* why a talent cannot come out now, or '' */
+function unpWhy(k,H0){const T=TALENT[k],H=new Set(H0||S.tal||[]);if(!H.has(k))return 'Not yours';if(k===TCLS[S.cls]+'0')return 'Your class begins here';if(T.price)return 'This choice is for good';H.delete(k);
+  const g=[...H].filter(x=>TALENT[x].price);for(const x of g)if(sideN(H,TALENT[x].path)<TNEED)return TALENT[x].name+' needs it';
+  const seen=new Set([TCLS[S.cls]+'0']),q=[...seen];while(q.length){const a=q.shift();if(TALENT[a].price)continue;for(const b of H)if(!seen.has(b)&&(TALENT[b].links.includes(a)||TALENT[b].rival&&TALENT[TALENT[b].rival].links.includes(a))){seen.add(b);q.push(b);}}
+  return seen.size<H.size?'Others hang on it':'';}
+function unlearn(k){const T=TALENT[k];S.tal=S.tal.filter(x=>x!==k);S.tp=(S.tp||0)+1;S.def-=T.def||0;S.move-=T.move||0;if(T.hp){S.maxHp-=T.hp;S.hp=Math.max(1,Math.min(S.hp,S.maxHp));}}
+function unpick(k){if(!unpHere()||unpWhy(k)||S.gold<unpPrice(k))return false;const fr=unpFree();S.gold-=unpPrice(k);if(fr)S.flags.unpday=dayNum();unlearn(k);return true;}
+/* everything that can come out, from the outside in: [talents, gold] */
+function unpAll(){const H=new Set(S.tal||[]),out=[];let on=true;while(on){on=false;for(const k of [...H].reverse())if(!unpWhy(k,H)){H.delete(k);out.push(k);on=true;}}return [out,out.reduce((n,k)=>n+unpCost(k),0)];}
+function unpickAll(){if(!unpHere()||!thHas('bloated'))return false;const [L,g]=unpAll();if(!L.length||S.gold<g)return false;S.gold-=g;L.forEach(unlearn);return true;}
+/* the button on an owned talent's card, only while you stand beside him */
+function unpBtn(k){const why=unpWhy(k),p=unpPrice(k);return why?`<button disabled>${why}</button>`:S.gold<p?`<button disabled>Needs ${p} gold</button>`:`<button class="go" data-t="unp:${k}">Take it out: ${p?p+' gold':'free today'}</button>`;}
+/* ---- the talk ---- */
+const tobNews=()=>!S.quests||!S.quests.tobit||S.quests.tobit.st===0||S.quests.tobit.st===1&&THK.some(k=>thState(k)===1);
+function tobAct(a,v){const q=S.quests.tobit;
+  if(a==='thtake'&&q.st===0){q.st=1;S.ptalk='"Good. They will not give them up kindly, #. Nothing that wears a crown does."';sfx('goal');return true;}
+  if(a==='thgive'&&THREAD[v]&&thState(v)===1){if(q.st===0)q.st=1;(S.thr=S.thr||{})[v]=2;q.n=THK.filter(thHas).length;goalKey='';S.ptalk=THREAD[v].say;if(q.n===3){q.st=9;q.paid='Tobit has all three threads';}sfx(q.n===3?'learn':'goal');return true;}
+  if(a==='unpgo'){S.back='map';S.screen='talents';TV.sel=null;return true;}
+  if(a==='unpall'){if(S.unpask!==1){S.unpask=1;return true;}S.unpask=0;const n=unpAll()[0].length;if(!unpickAll())return false;S.ptalk='He finds the one end that matters and pulls. '+n+' talents come out like a hem. "There. Now, who would you like to be, #?"';sfx('learn');return true;}
+  return false;}
+function tobitView(){const q=S.quests.tobit,P=PEOPLE.tobit,[L,g]=unpAll(),all=thHas('bloated'),carry=THK.filter(k=>thState(k)===1),fr=unpFree(),h=thHas('greywing');
+  const say=S.ptalk||(q.st===9?'"Best thread I ever had. Sit down, #. What is it you no longer want to be?"':q.st===1?'"Still looking? The grey moth, the swollen one, the digger. Take your time. I have plenty to unpick."':P.ask);
+  return `<div class="person"><img class="pface" alt="" src="${portrait(P.spr)}"><h2>${P.name}</h2></div><div class="panel psay"><p class="pline">${herName(say)}</p>
+   <p class="calm sm">He takes a talent out for gold and you get the point back: ${unpCost('might0')} for a small one, ${unpCost('might1n')} for a strong one${fr?', <span class="gold">and one is free today</span>':''}. Your great choice stays for good. You have ${S.gold} gold.</p></div>
+   ${q.st===0?`<div class="panel psay"><p class="pline">${herName(QUESTS.tobit.text)}</p></div>`:`<div class="thr">${THK.map(k=>{const T=THREAD[k],s=thState(k);return `<div class="${s===2?'on':s?'has':''}"><img alt="" src="${url(T.icon)}"><b>${T.gives}</b><small>${s===2?'Done':s?'In your pack':T.from}</small></div>`;}).join('')}</div>`}
+   <div class="stack">${carry.map(k=>btn('thgive',k,'Give him the '+THREAD[k].name.toLowerCase(),'From now on '+THREAD[k].line,'go',false,THREAD[k].icon)).join('')}
+   ${q.st===0?btn('thtake','','"I will bring you three."','Quest: '+QUESTS.tobit.name,carry.length?'':'go',false,'i_scroll'):''}
+   ${btn('unpgo','','Show me the seams','Open your talents and tap the one that should come out',q.st===0||carry.length?'':'go',S.tal.length<2,'i_xp')}
+   ${all?btn('unpall','',S.unpask?'Sure? Take out all '+L.length:'Take out everything',L.length?L.length+' talents, '+g+' gold'+(S.gold<g?'. You have '+S.gold:''):'Nothing can come out',S.unpask?'go':'',!L.length||S.gold<g,'i_scroll'):''}
+   ${btn('map','','Walk on','')}</div>`;}
+
 /* ---------- v0.77 (ideas board G-3, the director 27 Dec 2026): pin a quest. The gold line on the map then leads to that quest's next step instead of the
    nearest demigod. The button sits inside an OPEN quest in the Journal, so no menu grows. S.qpin is the quest's id ('pin' alone is the Ranger's shot). A step without one place ("beat three of
    them") shows its count and no direction; a tap then opens the quest. It never points at secrets or the quiet places. Done or closed: the line is the old one again. */
@@ -4679,6 +4733,7 @@ let pinFar={};
 function pinWalk(c,r){if(c===S.px&&r===S.pz)return 0;let d=1e6+mdist(c,r,S.px,S.pz);for(const [a,b] of [[0,0],...DIRS4]){const k=kAt(c+a,r+b);if(k in pinFar)d=Math.min(d,pinFar[k]+(a||b?1:0));}return d;}
 /* the next step's place: {L,c,r}, or null when there is no single one; t: what the line says when there is none */
 function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk(p[0],p[1]),p]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])[0],s=(p,L)=>p&&{L:L||'s',c:p[0],r:p[1]},home=()=>s([NODES[0].c,NODES[0].r]);
+  if(id==='tobit')return THK.some(k=>thState(k)===1)?s(UNP.at):s(near(THK.filter(k=>!thState(k)).map(k=>S.mobs.find(m=>m.k===k)).filter(Boolean).map(m=>[m.c,m.r])));
   if(CHAIN[id]&&q.st===2)return s(CHAIN[id].find.at);
   if(CHAIN[id]&&q.st===3){const m=S.mobs.find(m=>m.alive&&m.k===CHAIN[id].boss.k);return s(m?[m.c,m.r]:CHAIN[id].boss.at,m&&m.L);}
   if(Q.home)return q.st===1?s(Q.home.at):home();
@@ -4689,7 +4744,7 @@ function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk
   if(Q.road&&q.st===3){const n=NODES.find(n=>n.enemy==='twin');return S.L==='s'?s(DOOR):n&&(pinWalk(n.c,n.r)<1e6||!pinStair())?{L:n.L,c:n.c,r:n.r}:s(DOOR);} // down the quarry's own stair; from another part of the deep, up first
   return null;}
 function pinStair(to){const D=doorTo(S.L,to||'s');if(D)return [D.c,D.r];let b=null,bd=1e9;for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++)if('v^'.includes(mapAt(S.L,c,r)||'-')&&!doorAt(S.L,c,r)){const d=pinWalk(c,r);if(d<bd){bd=d;b=[c,r];}}return b;}
-const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter'}; // the line on the map is short
+const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter',tobit:'Three good threads'}; // the line on the map is short
 function pinGoal(){const id=pinQ();if(!id)return null;pinFar=bfs(999).d;const Q=QUESTS[id],q=S.quests[id];let p=pinSpot(id),stair=false;
   const G={id:'pin',pin:id,L:S.L,name:PINNAME[id]||Q.name,where:''};
   if(!p){G.sub=q.n!==undefined&&Q.need>1&&q.n<Q.need?q.n+' of '+Q.need:'';return G;}

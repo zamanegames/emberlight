@@ -1,0 +1,17 @@
+// v0.94: Tobit: every talent can come out in some order, great choices and their needs stay, stats come back exactly, the quest, the gold. node check-unpick.js
+const fs=require('fs');const el=()=>({innerHTML:'',style:{},scrollTop:0,textContent:'',className:'',classList:{add(){},remove(){},toggle(){}},firstElementChild:{textContent:''},appendChild(){},getContext(){return {}}});const els={};
+global.document={getElementById:id=>els[id]||(els[id]=el()),addEventListener(){},createElement(){throw new Error('no dom')}};global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
+new Function(fs.readFileSync(__dirname+'/game.js','utf8')+String.raw`;{
+const bad=[],T=(n,v)=>{console.log((v?'ok   ':'BAD  ')+n);if(!v)bad.push(n);};
+const start=c=>{act('title');act('new');S.name='T';act('pick',c);act('ok');act('ok');S.L='s';S.px=UNP.at[0]+1;S.pz=UNP.at[1];S.screen='map';};
+const stat=()=>[S.def,S.maxHp,S.move,styleBonus('melee'),styleBonus('ranged'),styleBonus('magic'),Math.round(potBonus()*100)].join();
+for(const c of ['warrior','ranger','mage'])for(const g of [null,'guilek0','mightk1','vigilk1']){start(c);const s0=stat();S.tp=60;const t0=60;if(g){(tpath(g)||[]).forEach(k=>learn(k));}for(let i=0;i<14;i++){const o=Object.keys(TALENT).filter(k=>canLearn(k)&&!TALENT[k].price);learn(o[(i*37)%o.length]);}
+ S.thr={bloated:2};S.gold=99999;const n0=S.tal.length;if(!g)S.maxHp0=0;const ok=unpickAll(),left=S.tal.length;T(c+' '+(g||'no great')+': '+n0+' -> '+left,ok&&S.tp+left-1===t0&&(!g?left===1&&stat()===s0:hasT(g)&&sideN(new Set(S.tal),TALENT[g].path)===TNEED&&!S.tal.some(k=>!TALENT[k].price&&!unpWhy(k))));}
+start('warrior');S.tp=5;learn(Object.keys(TALENT).find(k=>canLearn(k)));const k=S.tal[1];S.gold=9;T('too poor',!unpick(k));S.gold=100;T('one out, 10 gold',unpick(k)&&S.gold===90&&S.tp===5);S.tp=5;learn(k);S.px=5;T('not here, not out',!unpick(k));S.px=UNP.at[0]+1;T('the start stays',!unpick(S.tal[0]));
+start('mage');T('he stands free',passable('s',...UNP.at)&&Object.keys(bfs(999).d).includes(String(kAt(UNP.at[0]+1,UNP.at[1]))));tapTile(...UNP.at);T('talk',S.screen==='person'&&S.person==='tobit'&&tobNews());act('thtake');T('quest taken',S.quests.tobit.st===1&&!tobNews());
+S.qpin='tobit';goalKey='';let G=pinGoal();T('pin leads to a champion',G&&G.c!==undefined);journalMenu();jFull('tobit',false);
+for(const b of THK){const i=S.mobs.findIndex(m=>m.k===b),m=S.mobs[i];S.L=m.L;S.px=m.c;S.pz=m.r;S.screen='map';startFight(m.k,-1,i);S.c.hp=0;const w=S.c;win();if(S.aret)leaveArena();T(b+' always leaves it',thState(b)===1&&/thread/i.test(S.notice.body));}
+S.L='s';S.screen='map';S.px=UNP.at[0]+1;S.pz=UNP.at[1];G=pinGoal();T('pin leads to Tobit',G&&G.c===UNP.at[0]);talkTo('tobit');for(const b of THK){act('thgive',b);tobitView();}T('quest done',S.quests.tobit.st===9&&S.quests.tobit.n===3);jFull('tobit',false);
+S.tp=9;learn(Object.keys(TALENT).find(k=>canLearn(k)));learn(Object.keys(TALENT).find(k=>canLearn(k)));S.gold=50;const a=S.tal[S.tal.length-1],g0=S.gold;T('first of the day free',unpick(a)&&S.gold===g0);const b=S.tal[S.tal.length-1];T('then half',unpick(b)&&S.gold===g0-5);
+start('warrior');S.mobs.find(m=>m.k==='bloated').alive=false;S.mobs.find(m=>m.k==='bloated').dead=3;T('older game: thread in the pack',thState('bloated')===1&&tobNews());delete S.quests.tobit;const d=fixSave(JSON.parse(JSON.stringify(S)));T('older save gets the quest',!!(d||S).quests.tobit);
+console.log('BAD',bad.length,bad.join(' | '));}`)();

@@ -32,6 +32,11 @@
 - **Fact:** quick check, check-tree.py and smoke.py PASS. About 60 games, no full test. Falls a game: Warrior about 1, Ranger 1.5 to 2.3, Mage 0.3 with Three seals, about 3 pure (Skarn, the Weaver).
 - **Observation:** Blood magic is the weakest great talent in the bot's hands.
 
+## Added by the Game Master, 28 December, 05:00: v0.94
+- **Decided and built:** talents can be taken back for gold; Tobit the unpicker and his quest. Rules changed.
+- **Fact:** check-unpick.js, check-tree.py and the quick check PASS. The full test is owed for v0.85 to v0.94.
+- **Observation:** a hero whose talents are just enough for a great choice can take nothing back until he learns one more on that side.
+
 ## Added by the Game Master, 28 December, 04:30: v0.93
 - **Decided and built:** 55 new pieces of gear (the director: "we simply need more items"). Rules changed.
 - **Fact:** check-gear.js: all 55 can be found, all 55 do what they say. Quick check and check-tree.py PASS. The full test is owed for v0.85 to v0.93.
@@ -71,7 +76,7 @@
 - **Fact:** the first-play test never reaches Bram or Hild from where its first fight ends; it walks too little. A test fault.
 
 ## Next on the agreed list
-See [`NOW.md`](../../NOW.md): one full test of v0.93, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
+See [`NOW.md`](../../NOW.md): one full test of v0.94, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
 
 ## Waiting for the director
 Topic 004; the open lines in `notes/ADDITIONS.md`.

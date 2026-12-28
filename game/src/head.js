@@ -124,6 +124,7 @@ const audio=(()=>{
     goal(t){[784,988,1175].forEach((f,i)=>tone(f,t+i*.11,.5,'sine',.06));}, // v0.13: the next goal is marked
     talk_bram(t){[0,.13,.3].forEach((d,i)=>tone([131,117,124][i],t+d,.14,'triangle',.13,105));}, // v0.27: people speak: low, plain, quick
     talk_hild(t){[0,.2].forEach((d,i)=>tone([294,247][i],t+d,.22,'sine',.09,[262,220][i]));},
+    talk_tobit(t){[0,.12,.3].forEach((d,i)=>tone([262,233,247][i],t+d,.12,'triangle',.07,[250,225,240][i]));noise(t+.42,.05,.06,3200,1500,1.5);}, // v0.94: a thin voice and a snip
     talk_orrin(t){[0,.18].forEach((d,i)=>tone([196,175][i],t+d,.26,'triangle',.08,[185,165][i]));noise(t+.05,.2,.05,1800,600,1.2);}, // v0.37: Orrin's low hum and the kiln's crackle (an effect, not music)
     talk_pell(t){[0,.08,.16,.28].forEach((d,i)=>tone([392,440,415,494][i],t+d,.09,'triangle',.07));},
     hedgefire(t){noise(t,.9,.4,1800,300,1,'lowpass');for(let i=0;i<7;i++)noise(t+.06+i*.09,.03,.3,3500,1500,3);tone(110,t,.7,'sine',.18,55);}, // v0.27: a thorn wall goes up
