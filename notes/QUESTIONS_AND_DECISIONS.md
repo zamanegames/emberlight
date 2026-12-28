@@ -25,15 +25,16 @@ What holds today. A proposal is not a decision; only the director's answer to Cl
 
 ### Classes and talents
 
-- **Six sides:** Might (Warrior), Craft (Ranger), Arcana (Mage), Guile (Rogue), Wrath (Battlemage), Vigil (Sentinel). Deep in each side **always one or the other**, for good (27 Dec).
+- **Six sides:** Might (Warrior), Craft (Ranger), Arcana (Mage), Guile (Rogue), Wrath (Battlemage), Vigil (Sentinel). On each side **always one or the other** (27 Dec), at 5, 10 and 15 points (28 Dec, v0.98).
 - **A move belongs to the hero, not to the weapon,** and works on a waiting time, without a new bar. Every class can do elemental damage (22 Dec).
 - **Pinning shot:** double damage, a leap of 3 tiles, the next blow double (27 Dec). **Cutthroat** loses Guard only for the turn after its opening blow (28 Dec). **Spell shield** and **fire burns silk** (28 Dec). **The Warrior's Heavy keeps its price** (22 Dec).
 - **No Lamplighter build, no weapon wear-in.** Setting foes on fire is one item for every class now; later each class may get its own way (27 Dec).
 
-- **Talents can be reset** for gold, small and strong ones; the great choice stays for good. First a simple quest: one item each from a Mothling, a Bog-spawn and a Stone-kin, dropped every time. They have no other use; spare ones sell for a little gold (28 Dec, v0.96).
+- **Talents can be reset** for gold, **every one of them**; the great ones cost more. He brews something that makes you forget. First a simple quest: one item each from a Mothling, a Bog-spawn and a Stone-kin, dropped every time. They have no other use; spare ones sell for a little gold (28 Dec, v0.98).
 - **Villagers have names, not titles** (28 Dec, v0.97).
 - **Villagers may simply be there.** Not everybody needs a quest or a reward yet. What they say about your deeds stays, short and with some edge, no quaint chatter (28 Dec, v0.96).
-- **Great choices at 5, 10 and 15 points; strong passives or strong spells for each class** (28 Dec; the details are not decided).
+- **Great choices at 5, 10 and 15 points; strong passives or strong spells for each class** (28 Dec, v0.98). The numbers are the Game Master's first pick and can move.
+- **Out:** keepsakes, nest eggs, guarded lights, the daily honey (28 Dec, v0.98).
 - **No test games** unless the director asks. Quick check only (28 Dec).
 - **More gear:** 55 new pieces on top of the 50 there were (28 Dec, v0.93).
 

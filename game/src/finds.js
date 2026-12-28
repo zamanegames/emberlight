@@ -35,17 +35,11 @@ Object.assign(ITEM,{
  minercandle:{slot:'talisman',name:"Lamp-miner's candle",icon:'i_candle',pot:.15,hp:4,rar:'epic',from:"The lamp-miners' side room (a secret, Mage)",desc:'Your skills hit 15% harder, +4 max health. It has been burning in the dark for forty years and is no shorter.'}});
 const MINERKIT={warrior:'minerharness',ranger:'minerquiver',mage:'minercandle'};
 // v0.38 (living world, plan item 4): the old skeps. Wenna's mother kept bees behind the far apple trees before the lamps went out, and
-// nobody told the bees. Found from the orchard, they stay: by day they work the orchard (world.js), and once a day a comb mends you.
+// nobody told the bees. Found from the orchard, they stay: by day they work the orchard (world.js). v0.98: no daily comb any more.
 SECRETS.bees={L:'s',at:[1,23],name:'The old skeps',kind:'living',title:'Straw hives in the nettles',
  text:'Behind the last apple trees, three straw skeps sit on a plank, half sunk in nettles. They should be empty. They are humming. Wenna\'s mother kept bees here before the lamps went out, #, and nobody ever told the bees.<br><br>The comb is heavy and dark gold. You take a piece and leave the rest. They let you.',
- run(){return honeyTake();}};
-const HONEY=10; // health from a comb; once a day, by walking up to the skeps
-const honeyReady=()=>!!(S.flags&&S.flags.finds&&S.flags.finds.bees)&&S.flags.honey!==dayNum();
+ run(){return '';}};
 const beesOut=()=>!!(S.flags&&S.flags.finds&&S.flags.finds.bees)&&hour()>=7&&hour()<19; // they work the orchard by day
-function honeyTake(){S.flags.honey=dayNum();S.flags.combs=(S.flags.combs||0)+1;const h=Math.min(HONEY,S.maxHp-S.hp);S.hp+=h;sfx('bees');
-  const [c,r]=SECRETS.bees.at;(S.gfx=S.gfx||[]).push({k:'honey',c,r,tc:c,tr:r,gi:-1,h});
-  return '<span class="good">A comb from the old skeps'+(h?': +'+h+' health':'')+'.</span> <span class="calm">They make more by tomorrow.</span>';}
-function honeyAt(){if(S.L!=='s'||!honeyReady())return '';const [c,r]=SECRETS.bees.at;return Math.max(Math.abs(S.px-c),Math.abs(S.pz-r))<=1?honeyTake():'';}
 BARK.finds.bees=['Bees in the old orchard. So something survived.','Honey again. First sweet thing in years.'];
 // v0.39 (builds and loot, plan item 4: the deep's west walks): the Gate-warden's cell. A door in the wall of the long west corridor of the
 // deep, rusted shut; inside, the cell of the warden who kept the Gate's road when it still opened, and his three rings, one for each way a

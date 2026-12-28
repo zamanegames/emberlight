@@ -52,7 +52,7 @@ Do not draw these until this page says so. Their full descriptions: [this page a
 
 ## Good to know
 
-- The live game may hold 512 files; it holds 494. One sheet per section is best.
+- The live game may hold 512 files; it holds 495. One sheet per section is best.
 - The four quiet places stay free of enemies.
 
 ## Do not draw

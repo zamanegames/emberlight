@@ -8,7 +8,7 @@
       The tiles round that rope glow red and the rope shudders; on his next turn its bell comes down there, so move out. It takes that rope
       away for good. This is on top of what he did already (once rung, he holds the rope beside you). */
 const FLEE=.3;
-const canFlee=()=>{const c=S.c,e=c&&EN[c.key];return !!e&&c.mob>=0&&!!e.mob&&!e.champ&&!e.qb&&c.key!=='nightmare'&&c.tr!=='frenzied'&&!nestOf()&&S.kills>0&&!c.fled&&c.hp>0&&c.hp<=c.maxHp*FLEE&&!(c.rooted>0)&&!(c.snared>0);};
+const canFlee=()=>{const c=S.c,e=c&&EN[c.key];return !!e&&c.mob>=0&&!!e.mob&&!e.champ&&!e.qb&&c.key!=='nightmare'&&c.tr!=='frenzied'&&S.kills>0&&!c.fled&&c.hp>0&&c.hp<=c.maxHp*FLEE&&!(c.rooted>0)&&!(c.snared>0);};
 const caught=()=>{const c=S.c;return dist()<=1||c.rooted>0||c.snared>0;}; // what keeps a running monster from getting away
 function fleeHome(){ // it turns and runs for home, two tiles at most: a hero who steps in can still catch it
   const c=S.c,m=S.mobs[c.mob],home=m?[m.hc,m.hr]:[c.fx,c.fz],sp=Math.min(2,foeSpd()),d={},q=[[c.fx,c.fz]];d[kAt(c.fx,c.fz)]=0;
@@ -29,7 +29,6 @@ function fleeTurn(){ // called by enemyAct before the monster acts; true if its 
   const c=S.c;
   if(c.fled===1){if(!caught()){escapeHome();return true;}c.fled=2;c.log.push('<span class="gold">Cornered.</span> It turns on you with nowhere left to run.');fx('mark','foe','cornered');fxT+=240;return false;}
   if(canFlee()){fleeHome();endTurn();return true;}
-  nestStand(); // v0.38: the one on a nest stands over its eggs instead
   return false;
 }
 // the path a foe would walk to reach you, round walls (answer 69: a slow monster never walked round a wall, it stood still)
@@ -186,44 +185,20 @@ function mateRow(c,e){ // a small mark for each of its kind near (red: coming to
 /* ---------- v0.37 (weekly review 3 plan item 13, answer 74): the watch meets the Nightmares at Emberfall itself.
    Until now nearly every Nightmare stopped at the edge of the Emberlights round the valley's middle and never reached Emberfall, so the
    watch hardly fought (0.5 kills a game) and the guards' tiers and deaths were never seen. Now:
-   - only one Nightmare in four is sent to snuff an Emberlight (was one in two); the rest march on Emberfall;
+   - every Nightmare marches on Emberfall (v0.98; one in four used to be sent to put an Emberlight out);
    - a Nightmare marching on Emberfall keeps MARCHKEEP tiles off a lit brazier instead of the whole light, so it skirts the light's edge
-     and comes in by the north road; a Nightmare sent for a light stops at the light's edge as before, and only that one snuffs it;
+     and comes in by the north road;
    - the first hour a Nightmare comes within the watch's reach (6 tiles, unchanged), a horn sounds, the log says so, and the guards go out. */
-const LIGHTSHARE=.25,MARCHKEEP=BEACON_SAFE-1;
-const lightKeep=(m,i)=>m.tgt>=0?beaconR(i):MARCHKEEP+(posted(i)?1:0);
+const MARCHKEEP=BEACON_SAFE-1;
+const lightKeep=()=>MARCHKEEP;
 const lightBars=(m,c,r)=>BEACONS.some(([bc,br],i)=>S.lit[i]&&(c-bc)**2+(r-br)**2<=lightKeep(m,i)**2+1);
 function watchCall(nms,out){const fresh=nms.filter(m=>!m.met);if(!fresh.length)return;fresh.forEach(m=>m.met=1);
   const g=onWatch().length,d=dirFrom(fresh[0].c,fresh[0].r);S.flags.watchCalls=(S.flags.watchCalls||0)+1;
   (S.gfx=S.gfx||[]).push({k:'horn',c:fresh[0].c,r:fresh[0].r,tc:fresh[0].c,tr:fresh[0].r,gi:-1});
   out.push('<span class="bad">'+(fresh.length>1?fresh.length+' Nightmares come':'A Nightmare comes')+' out of the dark'+(d?' in the '+d+' fields':'')+'.</span> '+(g?'<span class="gold">A horn on the watchtower: '+(g>1?'the watch goes':'the guard goes')+' out to meet '+(fresh.length>1?'them':'it')+'.</span>':'<span class="dim">Nobody is on the watch.</span>'));}
-/* ---------- v0.38 (weekly review 3 plan item 7, second pass: nests first): a nest grows ----------
-   Before, a nest was one monster on a ring of twigs. Now it lays: every dawn a nest nobody has broken gains an egg (the eggs show on the
-   ring on the map); at NESTEGGS eggs it hatches, a young one of its brood crawls out beside it (twice at most), and Emberfall hears of it the
-   evening before ("it will hatch at dawn"). The one on the nest will not run (it stands over its eggs: a chip, a mark and a sound), and
-   breaking the nest crushes the eggs: each pays one of the brood's material and NESTSALV Salvage. sim.js counts eggs, hatchings, breaks. */
-const NESTEGGS=3,NESTHATCH=2,NESTSALV=2,HURTAT=.4; // HURTAT (v0.38 looks): at 40% health or less a foe looks badly hurt (world.js)
-const nestOf=()=>{const c=S.c;return c&&c.mob>=0&&S.mobs[c.mob]&&S.mobs[c.mob].nest?S.mobs[c.mob]:null;};
-const nestChip=()=>{const m=nestOf();return m?['On its nest'+(m.eggs?' · '+m.eggs+' egg'+(m.eggs>1?'s':''):'')+': will not run','n']:null;};
-function nestStand(){ // called from fleeTurn: where another would run, the one on the nest stands over its eggs, once a fight
-  const c=S.c;if(c.nestStood||!nestOf()||c.hp>c.maxHp*FLEE||c.hp<=0)return;c.nestStood=1;
-  c.log.push('<span class="gold">It will not leave its nest.</span> It plants itself over the eggs.');fx('mark','foe','guards its eggs');sfx('tell');fxT+=240;}
-function nestSpot(m){ // a free tile beside the nest for a young one
-  const occ=new Set(S.mobs.filter(o=>o.alive).map(o=>o.L+(kAt(o.c,o.r))));
-  for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const c=m.hc+a,r=m.hr+b;if(c<1||r<1||c>=CORE-1||r>=CORE-1||!passable(m.L,c,r)||occ.has(m.L+(kAt(c,r)))||'v^suWFRGbh'.includes(tileAt(m.L,c,r)))continue;
-    if(siteAt(m.L,c,r)!==undefined||chestAt(m.L,c,r)>=0||fragAt(m.L,c,r)>=0||beaconAt(m.L,c,r)>=0||(m.L===S.L&&c===S.px&&r===S.pz))continue;return [c,r];}
-  return null;}
-function nestDawn(out){ // at dawn, from worldTurn: every unbroken nest lays; a full one hatches
-  S.mobs.forEach(m=>{if(!m.nest||!m.alive||(S.c&&S.mobs[S.c.mob]===m))return;m.eggs=(m.eggs||0)+1;S.flags.eggs=(S.flags.eggs||0)+1;
-    const where=(m.L==='d'?'down in ':isLand(m.L)?'in ':'by ')+regionName(m.L,m.hc,m.hr),nm=EN[m.k].name;
-    if(m.eggs>=NESTEGGS&&(m.hatched||0)<NESTHATCH){const p=nestSpot(m);if(!p){m.eggs=NESTEGGS;return;}
-      const y={k:m.k,L:m.L,c:p[0],r:p[1],hc:p[0],hr:p[1],alive:true,dead:0,once:true,born:S.turn,tr:'',young:1};rollTemper(y);S.mobs.push(y);m.eggs=0;m.hatched=(m.hatched||0)+1;S.flags.hatched=(S.flags.hatched||0)+1;
-      out.push('<span class="bad">The '+nm+' nest '+where+' has hatched.</span> A young one crawls out beside it. Break the nest and it stops.');}
-    else if(m.eggs===NESTEGGS-1&&(m.hatched||0)<NESTHATCH)out.push('<span class="gold">Word from Emberfall:</span> the '+nm+' nest '+where+' is full of eggs. It hatches at dawn tomorrow.');});}
-function nestBreak(m,k,lines){ // from win(): the nest is broken, and its eggs with it
-  const n=m.eggs||0;m.nest=false;m.eggs=0;S.flags.nestsBroken=(S.flags.nestsBroken||0)+1;let pay='';
-  if(n){const mk=MATOF(k);if(mk)S.mats[mk]=(S.mats[mk]||0)+n;S.salv=(S.salv||0)+n*NESTSALV;pay=' You crush '+n+' egg'+(n>1?'s':'')+': <span class="calm">+'+n+' '+(mk?MAT[mk].name.toLowerCase():'')+', +'+n*NESTSALV+' Salvage for Emberfall.</span>';}
-  lines.push('<span class="gold">The nest is broken.</span> The '+EN[k].name+'s will not spread from here.'+pay);sfx('crack');}
+/* v0.98: a nest is one monster on a ring of twigs, no more; the eggs of v0.38 are out (the director, answer 142) */
+const HURTAT=.4; // at 40% health or less a foe looks badly hurt (world.js)
+function nestBreak(m,k,lines){m.nest=false;S.flags.nestsBroken=(S.flags.nestsBroken||0)+1;lines.push('<span class="gold">The nest is broken.</span> The '+EN[k].name+'s will not spread from here.');sfx('crack');} // from win()
 /* v0.38 (interface): the gift cards on a win screen fold. A demigod's win was two phone screens (skill, relic and gear each a paragraph):
    now each card is its name and one short line, and a tap opens the rest (a native <details>, so no new action). */
 const firstLine=t=>{const x=String(t).replace(/<[^>]+>/g,''),i=x.search(/[.!?](\s|$)/);return i>0&&i<x.length-2?x.slice(0,i+1):x;};

@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/game.png" alt="The title screen, Emberfall, the cathedral of glass, the talent tree and a fight with Brakka Thornhide" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.97</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.98</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -24,7 +24,7 @@
 |---|---|
 | **You** | Explore a hand-made land, fight on a grid, collect loot, grow a great talent tree, bring a village back to life |
 | **Classes** | Warrior, Ranger and Mage, growing into Rogue, Battlemage and Sentinel on one tree. Six moves: Heavy blow, Pinning shot, Spellburst, Vanish, Flame cut, Three seals |
-| **Talents** | 150 on six sides: Might, Wrath, Arcana, Vigil, Craft, Guile. Deep in each side stand two great talents: one or the other, for good |
+| **Talents** | 150 on six sides: Might, Wrath, Arcana, Vigil, Craft, Guile. Your 5th, 10th and 15th talent on a side is a great choice, one or the other: a strong passive, a new spell, and a great talent that changes how you play |
 | **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Every big move is warned one turn before. Read the enemy and choose |
 | **Loot** | 105 pieces of gear and 12 weapons. Many change how you fight, and every land hides two |
 | **The one clock** | **The Stir** (0 to 100) rises every night and with every broken seal. At 100, Emberfall falls asleep |
@@ -36,7 +36,7 @@
 ## See it
 
 **The talent tree and the three mixed classes.** You look like the move you carry: Vanish a Rogue, Flame cut a Battlemage, Three seals a Sentinel.
-<p align="center"><img src="art/showcase/tree-and-classes.png" alt="The painted talent tree, the choice between two great talents, a boss opening, and the three moves frame by frame" width="100%"></p>
+<p align="center"><img src="art/showcase/tree-and-classes.png" alt="The painted talent tree, the choice between two spells, a boss opening, and the three moves frame by frame" width="100%"></p>
 
 **The twelve demigods**, each in an arena of its own, with a trick you can turn against it.
 <p align="center"><img src="art/showcase/demigods.png" alt="Vessa, Hob Mire, Maudie Cinder, Corve, Saint Aldous, Mother Silk, Skarn, the Rust Knight, Brakka, the Twin, Gorm and Nhal in their arenas" width="100%"></p>
@@ -57,7 +57,7 @@
 **Loot that makes a build.** 105 pieces: a chest and a carrier in every land, trophies, the smith.
 <p align="center"><img src="art/showcase/gear.png" alt="A chest, the gear you wear, one slot opened, and the smith" width="100%"></p>
 
-**Change your mind.** Bring Tobit a moth wing, a bog tooth and a stone heart and he resets your talents for gold. The great choice stays.
+**Change your mind.** Bring Tobit a moth wing, a bog tooth and a stone heart and his pot never runs dry. A cup of his brew and you forget any talent, for gold; a great one costs more. He would tell you the recipe, but he tasted it.
 <p align="center"><img src="art/showcase/tobit.png" alt="Tobit's quest, a Mothling's moth wing, the reset menu, and spare items sold at the smith" width="100%"></p>
 
 **The menus.**
@@ -69,6 +69,7 @@
 
 | Lately | Version |
 |---|---|
+| Great choices at 5, 10 and 15 points; twelve new spells; keepsakes, nest eggs, guarded lights and the daily honey taken out | v0.98 |
 | Talents can be reset for gold, after a short quest; the village has new lines | v0.96 |
 | Fifty-five new pieces of gear | v0.93 |
 | The talent tree painted; Rogue, Battlemage and Sentinel with their own look and moves | v0.92 |
@@ -81,7 +82,7 @@
 
 | Next | Who |
 |---|---|
-| Great choices at 5, 10 and 15 points, with twelve new spells ([plan](ideas/004-talents-and-builds/great-choices.md)) | Game Master, ChatGPT |
+| The drawn spells and their effects, Tobit, and 55 gear icons (batch 26) | ChatGPT, Game Master |
 | A check on a real phone | Director |
 
 **Tested:** the last full test, on v0.83 (27 December), won 24 of 24 games; every version since has passed the quick check and tests of what changed. Games played by a test bot run only when the director asks for them. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.

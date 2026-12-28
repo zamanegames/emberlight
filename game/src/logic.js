@@ -204,19 +204,19 @@ const potBonus=()=>{let n=0;if(S.gear)for(const k of Object.values(S.gear))if(k&
    An Opening (+50%) has three ways in: your first strike with a first-blow talent, a blow out of dust or a Shadowstep, or a Deadeye shot from 4+ tiles.
    For now two ways in on the same blow still multiply (the numbers are v0.22's); step 2 folds them once the pure Ranger is retuned. */
 const OPEN=1.5,openMult=st=>{const c=S.c;if(!c||!opening(st))return 1;return c.prey>0?PIN.prey:OPEN;}; /* v0.24 (review 1, cleanup 5, step 2): ONE Opening, +50%. Its ways in (a first-blow talent, a blow out of dust or a Shadowstep) never stack. Deadeye is a keystone rule of its own, like Unbroken's rally: shots from 4+ tiles land +50% more */
-const opening=st=>{const c=S.c;if(!c)return '';if(c.prey>0)return 'prey';if(c.ambush)return 'dust';if(st==='melee'&&c.fol)return 'follow';if(st==='magic'&&c.burn>0&&!c.kdl&&hasT('arcana1n'))return 'kindling';if(st==='ranged'&&(c.osa||hasT('vigil3n')&&c.came))return 'step';if(st==='ranged'&&!c.fin&&c.hp<c.maxHp/2&&hasT('craft4n'))return 'finish';if(st&&!c.struck&&wmarkOf(S.wield[st])==='banked')return 'banked';if(st==='ranged'&&c.aim>0)return 'aim';return '';} /* v0.27 (review 2 cleanup 1): a Banked mark is one more way into the one Opening */;
+const opening=st=>{const c=S.c;if(!c)return '';if(c.prey>0)return 'prey';if(c.ambush)return 'dust';if(st==='melee'&&c.fol)return 'follow';if(st==='magic'&&c.burn>0&&hasT('arcana1n'))return 'kindling';if(st==='ranged'&&(c.osa||hasT('vigil3n')&&c.came))return 'step';if(st==='ranged'&&!c.fin&&c.hp<c.maxHp/2&&hasT('craft4n'))return 'finish';if(st&&!c.struck&&wmarkOf(S.wield[st])==='banked')return 'banked';if(st==='ranged'&&c.aim>0)return 'aim';return '';} /* v0.27 (review 2 cleanup 1): a Banked mark is one more way into the one Opening */;
 const OPENWHY={dust:'out of the dust',follow:'follow through',kindling:'the fire opens it',step:'it took one more step',finish:'finish it',banked:'the coal in the haft wakes',range:'from range',aim:'you took aim',prey:'it is pinned'}; // v0.32: the Ranger's Aim is one more way into the one Opening
 /* v0.32 (answer 64): each class uses its Guard in its own way. Warrior: Stand fast (guard up close with the axe: a melee blow that lands is answered).
    Ranger: Aim (guard with the bow out of arm's reach: the next shot is an Opening, instead of the +4). Mage: hears the dream (sees the move after next). */
 const guardWay=()=>{const c=S.c;if(!c)return '';if(S.cls==='warrior'&&S.style==='melee'&&S.wield.melee)return 'stand';if(S.cls==='ranger'&&S.style==='ranged'&&S.wield.ranged&&dist()>1)return 'aim';return '';}; // v0.34 (answer 76): Aim is the Ranger's alone; the Huntsman's set only makes it stronger
-const standDmg=()=>Math.max(2,Math.round((S.atk+((WPN[S.wield.melee]||{}).pow||0))*.35))+wardStand(); // v0.39: the warden's axe-ring (finds.js)
+const standDmg=()=>Math.max(2,Math.round((S.atk+((WPN[S.wield.melee]||{}).pow||0))*(hasT('might1n')?.7:.35)))+wardStand(); // v0.39: the warden's axe-ring (finds.js)
 const THENN={hit:'attack',heavy:'heavy blow',brace:'brace',veil:'dust veil',briar:'thorns',charge:'charge',sleep:'dream',riposte:'riposte',prism:'prism',undertow:'undertow',toll:'toll',storm:'storm',kindle:'kindle',pin:'pin',web:'web',quake:'quake',echo:'echo'};
 const BIGNEXT=['heavy','toll','storm','quake','undertow','charge','sleep','echo'];
 const thenMove=()=>{const c=S.c;if(!c||S.cls!=='mage')return '';const p=pattern(c);return p[(c.i+1)%p.length];}; // the mage hears the move after next
 const highGround=style=>{const C=S.c;return !!C&&(featAt(C.hx,C.hz)==='rock'||style!=='melee'&&tileH(S.L,C.hx,C.hz)>=tileH(S.L,C.fx,C.fz)+.5);};
 const STARTW={melee:'axe',ranged:'bow',magic:'wand'};
 function pickClass(k){const C=CLASS[k];if(!C)return;S.cls=k;S.hp=S.maxHp=C.hp;S.atk=C.atk;S.def=C.def;S.move=C.move;S.potions=Math.max(0,C.potions+dif().potions);S.style=C.style;S.weapons=[STARTW[C.style]];S.wield={melee:null,ranged:null,magic:null,[C.style]:STARTW[C.style]}; /* v0.27 (answer 44): one weapon in total */
-  S.tal=[];S.tp=0;learn(C.talent,true);S.mv=TCLS[k];S.tree=2;if(C.kit)gainItem(C.kit);const q=myQuest();if(q&&S.quests[q])S.quests[q].st=1;}
+  S.tal=[];S.tp=0;learn(C.talent,true);S.mv=TCLS[k];S.tree=3;if(C.kit)gainItem(C.kit);const q=myQuest();if(q&&S.quests[q])S.quests[q].st=1;}
 const ownItem=k=>!!S.items&&S.items.includes(k);
 const ringBonus=st=>{let n=0;if(S.gear)for(const s of ['ring1','ring2']){const k=S.gear[s];if(k&&ITEM[k].ring===st)n+=2;}return n;};
 const gearTake=(style,type)=>{let m=1;const ts=(S.gear?Object.values(S.gear).map(k=>k&&ITEM[k].take):[]).concat((S.tal||[]).map(k=>TALENT[k].take));for(const t of ts){if(!t)continue;if(t[style])m*=t[style];if(type&&t[type])m*=t[type];}return m;};
@@ -457,7 +457,7 @@ function fixSave(d){growSeen(d);moveSave(d);if(d&&d.hp!==undefined){if(!d.cls){d
    0 to 100 in five named steps. Broken seals, every night, Nightmares at Emberfall's fences and unlit Emberlights raise it; Emberfall's
    Hearth pushes it back every dawn. At 100 Emberfall falls asleep. The old dream tide and the ward are gone: the dream on the map is
    simply where the Stir has reached (dreamReach), and every other effect hangs off the steps (STEPS). Design: emberfall-hearth.md. */
-const STIRR={snuff:2,start:10,seal:6,night:5,nightUnlit:3,nightStep:2,fence:1,hearth:1,perLight:.25,wardstone:2,firstNm:20,every:[16,12,9,7,5],cap:[1,2,3,4,5]};
+const STIRR={start:10,seal:6,night:5,nightUnlit:3,nightStep:2,fence:1,hearth:1,perLight:.25,wardstone:2,firstNm:20,every:[16,12,9,7,5],cap:[1,2,3,4,5]};
 const STEPS=[{name:'Quiet',col:'#7fc8d8',say:'Oruun sleeps deep. The Nightmares are few.'},{name:'Restless',col:'#b8a0e0',say:'He turns in his sleep. More Nightmares climb out of the dream.'},
  {name:'Waking',col:'#dc84e6',say:'His children grow bolder: tougher broods, Nightmares more often.'},{name:'Rising',col:'#f06ab0',say:'The dream runs fast. Broods and demigods hit hard; Nightmares come every few hours.'},
  {name:'Oruun stirs',col:'#ff5a6a',say:'He is nearly awake. At 100 Emberfall falls asleep for good.'}];
@@ -496,17 +496,16 @@ function stirTurn(out){ // one hour of the Nightmare pressing on the valley
   if(S.turn>=STIRR.firstNm&&S.turn%STIRR.every[st]===0&&live<STIRR.cap[st]){ // Nightmares climb out of the edge of the dream: more, more often, with every step
     const edge=[];for(let k=0;k<W*HH;k++){if(S.dream[k]!=='1')continue;const c=kC(k),r=kR(k);if(c>=32&&r<=-3||!passable('s',c,r)||mobAt('s',c,r)>=0||siteAt('s',c,r)!==undefined)continue;if(S.L==='s'&&Math.abs(c-S.px)+Math.abs(r-S.pz)<5)continue;
       if(!dreamAt(c-1,r)||!dreamAt(c+1,r)||!dreamAt(c,r-1)||!dreamAt(c,r+1))edge.push([c,r]);}
-    if(edge.length){const [c,r]=edge[Math.floor(Math.random()*edge.length)];const tg=stepOf()>=2&&Math.random()<LIGHTSHARE?lightTarget(c,r):-1; /* v0.37 (answer 74): most march on Emberfall itself */S.mobs.push({k:'nightmare',L:'s',c,r,hc:c,hr:r,alive:true,dead:0,once:true,tgt:tg});out.push(tg>=0?'A Nightmare climbs out of the dream and turns toward the Emberlight at '+lightName(tg)+'.':'A Nightmare climbs out of the dream and turns toward Emberfall.');}
+    if(edge.length){const [c,r]=edge[Math.floor(Math.random()*edge.length)];S.mobs.push({k:'nightmare',L:'s',c,r,hc:c,hr:r,alive:true,dead:0,once:true});out.push('A Nightmare climbs out of the dream and turns toward Emberfall.');}
   }
   guardTurn(out); // v0.22: the watch walks the fields and fights
   hedgeTurn(out); // v0.24
-  snuffTurn(out); // v0.25
   const th=villageThreat();
   if(th.n){const raw=Math.max(1,Math.round(th.n*STIRR.fence*dif().tide)),n=Math.max(0,raw-bld('wall')-(hasMark('gorm')?1:0));if(!n)out.push('A Nightmare claws at the '+(bld('wall')?BUILD.wall.names[bld('wall')-1].toLowerCase():'fences')+'. '+(hasMark('gorm')?'The roots hold.':'It holds.')); /* v0.31: the Root throne */else{addStir(n,out,'fence');out.push('<b>'+(th.n>1?th.n+' Nightmares are':'A Nightmare is')+' at Emberfall\'s fences: the Stir rises '+n+'.</b>');}}
   const h=hour();
   if(h===21){const n=nightRise();addStir(n,out,'night');out.push('<span class="stir">Night falls: the Stir rises '+n+'.</span>'+(hasMark('skarn')?' <span class="dim">The vane turned first (−1).</span>':''));sfx('night');}
   if(h===7){const l=Object.keys(S.lit||{}).length,gr=2*bld('granary')+(hasMark('hob')?3:0);if(l||gr)S.prov=(S.prov||0)+2*l+gr; /* v0.24: the Drowned well */
-    guardDawn(out);postDawn(out);homeDawn(out); /* v0.25: the lamplighters eat */ // v0.23: then a family may come home. v0.22: the fields send food, the hurt are patched up, the watch eats, then the Hearth (with every guard back on the watch) pushes
+    guardDawn(out);homeDawn(out); /* v0.25: the lamplighters eat */ // v0.23: then a family may come home. v0.22: the fields send food, the hurt are patched up, the watch eats, then the Hearth (with every guard back on the watch) pushes
     const fl=stirHeld(),hh=hearth(),n=Math.max(0,Math.min(hh,S.stir-fl));addStir(-n,out,'dawn');
     out.push('<span class="calm">Dawn: Emberfall holds back '+n+' Stir.</span>'+(n<hh?' <span class="stir">The broken seals hold it at '+fl+'.</span>':'')+(l||gr?' <span class="gold">'+(l?'The fields by your '+l+' Emberlight'+(l>1?'s':'')+' send':'Emberfall\'s stores take in')+' +'+(2*l+gr)+' Provisions.</span>':''));sfx(n<hh?'held':'dawn');}
 }
@@ -528,8 +527,8 @@ const BUILD={
  wall:{names:['Palisade','Stone wall'],icon:'i_wall',hearth:1,cost:[[30,0],[70,10]],desc:['Stakes round the fields. A Nightmare at the fences raises the Stir 1 less each hour.','Quarry stone over the stakes. Nightmares at the fences raise the Stir 2 less each hour.']},
  tower:{names:['Watchtower','Watchtower II','Watchtower III'],icon:'i_tower',hearth:1,cost:[[35,5],[55,10],[85,15]],desc:['One guard walks the fields with a spear and a lantern, and goes for Nightmares near Emberfall. Militia: 2 wounds and they fall. Eats 1 Provision a dawn.','A second guard, and the watch train as Spearmen: 3 wounds each. Two eat 2 Provisions a dawn.','A third guard, and the watch are Wardens: 4 wounds each. Three eat 3 Provisions a dawn.']},
  granary:{names:['Granary','Great granary'],icon:'i_granary',hearth:1,cost:[[20,10],[50,20]],desc:['People come back to the fields: +2 Provisions every dawn.','The barns are full again: +4 Provisions every dawn.']},
- // v0.25 (emberfall-hearth.md step 6): Ysolde's guild comes back. Post a lamplighter at a lit Emberlight: Nightmares cannot snuff it, and its light reaches a tile further
- hall:{names:['Lamp hall','Great lamp hall'],icon:'i_hall',hearth:1,cost:[[40,15],[70,25]],desc:['Ysolde\'s guild comes back. Post lamplighters at 2 lit Emberlights: Nightmares cannot snuff them, and their light reaches 1 tile further. Each eats 1 Provision a dawn.','Four lamplighters out at the Emberlights.']},
+ // v0.25 (emberfall-hearth.md step 6): Ysolde's guild comes back. v0.98: no lamplighters to post; the hall only helps the Hearth
+ hall:{names:['Lamp hall','Great lamp hall'],icon:'i_hall',hearth:1,cost:[[40,15],[70,25]],desc:['A hall full of lamps. It helps the Hearth push the Stir back at dawn.','Twice the lamps, twice the help.']},
  // v0.26 (emberfall-hearth.md step 7, review cleanup 6): the forge. It takes over from the old flat whetstone, coat and boots: Benna works marks you choose (paid in gold since v0.29), and her stock grows with it
  forge:{names:['Forge','Great forge','Master forge'],icon:'i_forge',hearth:1,cost:[[25,5],[70,20],[115,30]],desc:['Benna gets her own fire back. She will work a mark into any weapon you carry and one into your armour: your choice of three each, for Salvage, changed whenever you like.','Her rare shelf opens: the bridge-class gear at two thirds the gold.','Benna\'s best: two Epic pieces on the shelf, and every mark costs half the gold.']}
 };
@@ -633,28 +632,9 @@ function guardTurn(out){
   });
   S.guards=S.guards.filter(g=>!g.dead);
 }
-/* v0.25 (emberfall-hearth.md step 6): lamplighters and snuffed lights. From Waking on, half the Nightmares that climb out of the dream go for the
-   nearest lit Emberlight nobody guards. One standing at the edge of its light makes it gutter (shown on the map, a warning in the log and on
-   the Emberfall pill); after two hours of guttering it goes out: the Stir rises 2, the dream comes back, and you can light it again by walking
-   to it. The Lamp hall lets you post lamplighters at lit Emberlights (2 per level, chosen in the Hearth panel): a guarded light cannot be
-   snuffed and keeps Nightmares one tile further off. Each lamplighter eats 1 Provision a dawn; unfed, they come home. S.posts: beacon indexes. */
-const SNUFFR=(BEACON_SAFE+1)**2+1,GUTTER=2;
+/* v0.98 (the director, answer 142): a light you lit stays lit. Nobody has to be posted there; every Nightmare marches on Emberfall. */
 const LIGHTN=['the Crossing','the Gate road','Reed Marsh','Sunken Chapel','the Rustfield','Thornwood','the Orchard','Pinewood'],lightName=i=>LIGHTN[i]||regionName('s',BEACONS[i][0],BEACONS[i][1]); // v0.25: every Emberlight has its own name
-const postCap=()=>2*bld('hall');
-const posted=i=>!!S.posts&&S.posts.includes(i)&&!!S.lit&&!!S.lit[i]&&bld('hall')>0&&!(S.flags&&S.flags.pUnfed);
-const beaconR=i=>BEACON_SAFE+(posted(i)?1:0);
-const lightTarget=(c,r)=>{let b=-1,bd=1e9;BEACONS.forEach(([bc,br],i)=>{if(!S.lit[i]||posted(i))return;const d=Math.abs(bc-c)+Math.abs(br-r);if(d<bd){bd=d;b=i;}});return b;};
-function togglePost(i){S.posts=S.posts||[];const j=S.posts.indexOf(i);if(j>=0){S.posts.splice(j,1);return true;}if(!S.lit[i]||!bld('hall')||S.posts.filter(k=>S.lit[k]).length>=postCap())return false;S.posts=S.posts.filter(k=>S.lit[k]);S.posts.push(i);deed('post',lightName(i));return true;}
-function snuffTurn(out){S.gutter=S.gutter||{};
-  BEACONS.forEach(([bc,br],i)=>{if(!S.lit[i]||posted(i)||stepOf()<2){delete S.gutter[i];return;}
-    const sn=S.mobs.find(m=>m.alive&&m.k==='nightmare'&&m.L==='s'&&m.tgt===i&&(m.c-bc)**2+(m.r-br)**2<=SNUFFR); /* v0.37: only the one sent for this light snuffs it; marchers pass by */if(!sn){delete S.gutter[i];return;}
-    const where=lightName(i);S.gutter[i]=(S.gutter[i]||0)+1;
-    if(S.gutter[i]<=GUTTER+(hasMark('twin')?1:0)){ /* v0.31: the Echo stone calls the lamplighters */if(S.gutter[i]===1){out.push('<span class="bad">The Emberlight at '+where+' gutters: a Nightmare is at the edge of its light.</span>'+(hasMark('twin')?' <span class="dim">The echo stone buys it an hour.</span>':''));sfx('gutter');}return;}
-    delete S.gutter[i];delete S.lit[i];sn.alive=false;sn.dead=S.turn;refreshDream(); /* it drinks the light and is gone */deed('snuff',where);S.flags.snuffed=(S.flags.snuffed||0)+1;addStir(STIRR.snuff,out,'snuff');
-    out.push('<b class="bad">A Nightmare drinks the Emberlight at '+where+' and is gone: the Stir rises '+STIRR.snuff+'.</b> Walk there to light it again.');sfx('snuff');});}
-function postDawn(out){const n=(S.posts||[]).filter(i=>S.lit[i]).length;if(!n||!bld('hall'))return;const was=!!S.flags.pUnfed;
-  if((S.prov||0)>=n){S.prov-=n;S.flags.pUnfed=false;if(was)out.push('<span class="gold">The lamplighters are fed and back at their lights.</span>');}
-  else{S.flags.pUnfed=true;out.push('<span class="bad">No Provisions for the lamplighters: they come home, and the lights stand unguarded.</span>');}}
+const beaconR=()=>BEACON_SAFE;
 function guardDawn(out){const t=bld('tower');if(!t)return;postGuards();
   const hurt=S.guards.filter(g=>g.w>0);hurt.forEach(g=>{g.w=hasMark('silk')?0:g.w-1;g.up=true;}); // v0.31: Wenna dresses one wound a night; the Silk spindle's weavers bind them all
   if(hurt.length)out.push('<span class="gold">Wenna dresses '+hurt.map(g=>g.nm).join(' and ')+(hasMark('silk')?': the weavers\' bandages close every wound.':': one wound each.')+'</span>');
@@ -671,7 +651,7 @@ const MARK={
  skarn:{relic:'A storm feather',name:'Stormcrow vane',spr:'mark_skarn',at:[12, 36],job:'It turns before the dark does: the Stir rises 1 less at nightfall.',lore:'Skarn used to tell the farmers when to cut the hay. The vane still turns before the rain does, and nobody argues with it.'},
  rust:{relic:"The Rust Knight's helm",name:"The old knight's post",spr:'mark_rust',at:[-2, 37],job:'The watch touch the helm: every guard takes 1 more wound before falling.',lore:'He stood guard for a war nobody remembers. The watch touch the helm on their way out, and on their way back.'},
  corve:{relic:"Corve's arrowhead",name:"Huntsman's stone",spr:'mark_corve',at:[5, 39],job:'The hunters follow you out: +1 Provisions for every brood monster you bring down.',lore:'Corve taught Emberfall to hunt, and then when to stop. The stone marks how far into the fields the deer may come.'},
- twin:{relic:'An echo stone',name:'Echo stone',spr:'mark_twin',at:[5, 43],job:'It calls the lamplighters: a guttering Emberlight holds 1 hour longer.',lore:'Speak to the stone and it answers a moment late, in your own voice. The children ask it whether # will come home. It always says yes.'},
+ twin:{relic:'An echo stone',name:'Echo stone',spr:'mark_twin',at:[5, 43],lore:'Speak to the stone and it answers a moment late, in your own voice. The children ask it whether # will come home. It always says yes.'},
  silk:{relic:"Mother Silk's spindle",name:'Silk spindle',spr:'mark_silk',at:[-2, 39],job:'The weavers bandage the watch: every wound closes at dawn, not just one.',lore:'Every shawl in the valley started on her spindle, long before the wells. The weavers touch it for luck and then wash their hands.'},
  gorm:{relic:'A root-crown shard',name:'Root throne',spr:'mark_gorm',at:[-6, 40],job:'Roots hold the fences: a Nightmare there raises the Stir 1 less.',lore:'Gorm held the soil together through the flood year. The old men sit on his throne in the evenings and argue about it.'},
  nhal:{relic:'A glass tear',name:'Glass font',spr:'mark_nhal',at:[2, 39],job:'Wenna fills your flasks at the font: potions heal 5 more.',lore:'Nhal showed people their faces before there were mirrors. The font still does, slightly wrong, and everyone looks kinder in it.'}
@@ -735,7 +715,7 @@ function startFight(key,node,mob,charge){
   if(bonus)S.c.log.push('<span style="color:'+STEPS[stepOf()].col+'">The Stir is '+STEPS[stepOf()].name+'.</span> His children are tougher and hit harder.');
   if(fed)S.c.log.push('It stands in the dream, and the dream feeds it: +2 attack.');
   if(e.champ)S.c.log.push('A crowned champion. '+e.tell.split('. ')[0].replace(/\.?$/,'.')+(over?' <span class="bad">It has grown while it waited for you.</span>':''));
-  if(T)S.c.log.push('<span class="gold">'+T.short+'</span>'+ksFight(m)); // v0.22: one short line (the full one is on the map)
+  if(T)S.c.log.push('<span class="gold">'+T.short+'</span>'); // v0.22: one short line (the full one is on the map)
   if(worn('dustcloak')){S.c.pveil=true;S.c.log.push('Your cloak sheds a haze of moth-dust around you.');}
   if(worn('wakeeye')){addStir(1,null,'skill');}
   if(grow&&e.champ)S.c.log.push('Every broken seal has spilled power into the broods. It is stronger for all '+grow+'.');
@@ -743,7 +723,7 @@ function startFight(key,node,mob,charge){
   S.c.ax=Math.round((S.c.hx+S.c.fx)/2);S.c.az=Math.round((S.c.hz+S.c.fz)/2);
   if(!e.mob||e.champ)enterArena();
   placeFeats();gearStart();
-  if(hasT('guile4n')&&m&&!e.champ&&charge!=='foe'){S.c.stun=true;S.c.log.push('<span class="gold">From the dark:</span> it has not seen you yet. It loses its first turn.');}
+  if(hasT('guile4n')&&m&&!e.champ&&charge!=='foe'){S.c.stun=true;S.c.fd=1;S.c.log.push('<span class="gold">From the dark:</span> it has not seen you yet. It loses its first turn.');}
   treeStart();S.scene=null;S.screen='combat';S.pendingWorld=false;
 }
 /* v0.19: a boss fight loads the boss's own arena (arenas.js). c.ret is where you stood on the map; S.aret takes you back there
@@ -982,7 +962,7 @@ const bellDmg=()=>Math.max(1,Math.round((S.atk*2+8)*pot()*bodyMult('crush',fbody
 const tideDmg=()=>Math.max(1,Math.round(((S.atk+4)*pot()-(S.c.def+S.c.brace))*mult('magic','water')*treeMult('magic','water')));
 const stormDmg=()=>Math.max(1,Math.round(((S.atk+6)*pot()-S.c.def)*mult('magic','air')*treeMult('magic','air')))*(S.c.soaked>0?2:1);
 const quakeDmg=()=>Math.max(1,Math.round(((S.atk+8)*pot()-S.c.def)*mult('magic','earth')*treeMult('magic','earth')))*(S.c.brace?2:1);
-const burnDmg=()=>Math.max(1,Math.round(4*pot()*bodyMult('fire',fbody())))+tcnt('fire');
+const burnDmg=()=>Math.max(1,Math.round(4*pot()*bodyMult('fire',fbody())))+tcnt('fire')+(hasT('wrath1n')?2:0);
 const boomDmg=()=>Math.max(1,Math.round(12*pot()*bodyMult('fire',fbody())));
 const riposteDmg=()=>{const w=WPN[S.wield.melee];return Math.max(1,Math.round(Math.max(1,S.atk+w.pow+styleBonus('melee')-S.c.def)*2*tri('melee',foeStyle())*bodyMult(w.type,fbody())));};
 function douse(){const c=S.c;if(!c||c.key!=='cinder'||!c.feat)return;const f=c.feat.find(f=>f.k==='coals'&&!f.used&&f.c===c.fx&&f.r===c.fz);if(!f)return; // v0.24: water on Cinder while she stands in a coal puts that coal out
@@ -1070,7 +1050,7 @@ function playerAct(a,v){
       if(w.style!=='melee'){fx('shoot','hero',w.style==='ranged'?(ty==='crush'?'stone':'arrow'):ty);fxT+=230;}
       learnBody(c.key,ty);const op=opening(w.style),om=op?openMult(w.style):1,hg=highGround(w.style),ra=c.rally,de=w.style==='ranged'&&hasT('craftk0')&&dist()>=4;let d=Math.max(1,Math.round((strikeBase()+rnd(0,2))*m*(c.charge?1.5:1)*om*capMult(w.style)*wm*heavyM()));c.burstD=d;const tag=c.hv?'heavy':ra?'rally':op?'opening':de?'deadeye':c.charge?'charge':hg?'high':bs?'backstab':sg?'sigil':sb?'spellbound':m>=1.5?'weak':m<=.6?'resist':'';/* v0.23: the four bonuses tag first */c.charge=false;c.struck=true;c.shardB=0;c.lastSt=w.style;if(ra)c.rally=false;
       const how=(c.hv?' <span class="gold">Heavy: ×'+HEAVY.mult+'.</span>':'')+(bs?' <span class="gold">Backstab: +50%.</span>':'')+(sg?' <span class="gold">Sigil: +30%.</span>':'')+(sb?' <span class="gold">Spell arrow: it carries '+ty+'.</span>':'')+(op?' <span class="gold">Opening: +'+Math.round((om-1)*100)+'%, '+OPENWHY[op]+'.</span>':'')+(c.charge?' <span class="gold">Charge: +50%.</span>':'')+(ra?' <span class="gold">Unbroken: double.</span>':'')+(de?' <span class="gold">Deadeye: +50%.</span>':'')+(m>=1.5?' It is weak to '+ty+'.':m<=.6?' It barely notices.':'')+(w.style==='ranged'&&dist()<=1?' Point-blank: half power.':'')+(hg?' <span class="gold">High ground.</span>':'');
-      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}if(op==='prey')c.prey=0;c.xtra=(c.pn?PIN.mult:1)*(op==='prey'?PIN.prey:1);strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op});c.xtra=1;c.poise=false;heavyAfter();pinAfter();burstAfter();treeStruck(w,ty,w.style==='ranged',was);
+      if(w.style==='ranged'){if(op==='aim')c.waim=1;c.aim=0;}if(op==='prey')c.prey=0;c.xtra=(c.pn?PIN.mult:1)*(op==='prey'?PIN.prey:1);strikeFoe(d,(c.poise?'You strike from your guard for #.':w.style==='ranged'?'Your shot lands for #.':w.style==='magic'?'Your '+ty+' lands for #.':'You strike for #.')+how,{touch:w.style==='melee',ranged:w.style!=='melee',magic:w.style==='magic',tag,opened:!!op,sure:op==='follow'});c.xtra=1;c.poise=false;heavyAfter();pinAfter();burstAfter();treeStruck(w,ty,w.style==='ranged',was);
       if(w.snare&&c.hp>0)c.snared=Math.max(c.snared,2);
       if(!c.veilMiss&&c.hp>0){wpnRule(w,braced);if(c.waim)wardAim();}c.waim=0; // v0.39: the warden's bow-ring
       if(!c.veilMiss&&c.hp>0&&ty==='fire')burnHedge();
@@ -1113,7 +1093,7 @@ function enemyAct(again){
   if(c.stun){c.stun=false;c.log.push(c.name+' reels and loses its move.');fx('stun','foe');return endTurn();}
   if(shieldTurn()||fleeTurn()||callTurn())return; // v0.34: a hurt brood monster runs for home; v0.35: or calls its brood; v0.36: or a brood-mate steps in front of it
   const it=intent(),t=it.t;c.brace=0;c.riposte=false;if(c.briar>0)c.briar--;if(c.prism>0)c.prism--;
-  {const w0=dist();foeMove(it);if(treeCame(w0))return win();}
+  {const w0=dist();foeMove(it);if(treeCame(w0)||spFall())return win();if(spSnap()){c.i--;return endTurn();}}
   const far=t==='toll'&&tollFar()&&dist()<=2; // v0.28: his toll carries in the belfry
   if(needsRange(t)&&!far&&!foeCanHit(it.style,c.fx,c.fz)&&hunts()&&c.rooted<=0&&(c.hunt||0)<3){c.hunt=(c.hunt||0)+1;c.log.push('<span class="bad">'+c.name+' will not be kept at arm\'s length. It comes on faster and harder: +'+c.hunt+' move, next blow +'+(20*c.hunt)+'%.</span>');fx('frenzy','foe');fxT+=300;c.i--;return endTurn();}
   if(needsRange(t)&&!far&&!foeCanHit(it.style,c.fx,c.fz)){c.log.push(c.name+(c.rooted>0?(c.pinF?' tears at the pin in its foot and stays where it is. Its attack is still coming.':' strains against the net. It cannot reach you.'):dist()>1?' moves to reach you. Its attack is still coming.':' circles you.'));c.i--;return endTurn();}
@@ -1148,12 +1128,12 @@ function enemyAct(again){
     if(pl){pl.k='rubble';c.log.push('<span class="gold">The echo slams into the pillar beside you instead.</span> It rings, and cracks.');fx('echoed','hero',[pl.c,pl.r]);fxT+=200;}
     else if(c.blind&&t!=='quake'){c.blind=false;c.mis=1;c.log.push(c.name+' swings blind and misses.');fx('miss','hero');}
     else if(c.pveil&&t!=='quake'){c.pveil=false;c.mis=1;c.log.push('The blow goes through dust where you were standing.');fx('miss','hero');}
-    else if((c.slip||hasT('guile3n')&&!c.shadow)&&t!=='quake'){if(c.slip)c.slip=0;else c.shadow=true;c.mis=1;c.log.push('<span class="gold">'+(hasT('guilek0')?'Shadowstep':'First miss')+':</span> you slip aside and the blow finds nothing.');fx('miss','hero');fx('mark','hero','shadowstep');}
+    else if((c.slip||hasT('guile3n')&&!c.shadow)&&t!=='quake'){const sm=c.slip>0;if(sm)c.slip--;else c.shadow=true;c.mis=1;c.log.push('<span class="gold">'+(!sm?'First miss':'You are not there')+':</span> you slip aside and the blow finds nothing.');fx('miss','hero');fx('mark','hero','shadowstep');}
     else if(c.pripo){c.pripo=false;const back=riposteDmg();c.hp=Math.max(0,c.hp-back);fx('block','hero',0);fxT+=180;fx('lunge','hero');fx('hit','foe',back);
       c.log.push('You turn the blow aside and answer it for '+back+'.');if(WPN[S.wield.melee].snare)c.snared=Math.max(c.snared,2);}
     else{
       const blocked=c.guard&&(t!=='storm'||hasT('arcana3n'))&&!(c.noG>0);
-      if(blocked)d=Math.ceil(d*((t==='toll'?.8:.4)-.04*tcnt('guard'))*wardBlock(t)); // v0.39: the warden's eye-ring
+      if(blocked)d=Math.ceil(d*((t==='toll'?.8:.4)-.06*tcnt('guard'))*wardBlock(t)); // v0.39: the warden's eye-ring
       const rb=c.key==='corve'&&(t==='pin'||it.style==='ranged')?reedsIn():null; // v0.26: the reeds on his isle
       if(rb){d=Math.round(d*.6);rb.k='trodden';c.log.push('<span class="gold">The reeds take it.</span> He shoots at a shape that is mostly reed, and poles round for the angle: that stand is trodden flat.');fx('miss','hero');sfx('st_marsh');}
       const hb=c.key==='brakka'&&t==='heavy'?hedgeBy(c.hx,c.hz):null; // v0.27: his heavy swing catches in his own hedge
@@ -1163,7 +1143,7 @@ function enemyAct(again){
       const fl=c.key==='gorm'&&t==='quake'&&c.arena?flagIn():null; // v0.31: the old stone holds once; then his roots drag you off it (answer 50)
       if(fl&&!c.rootwise){d=Math.ceil(d*.5);c.rootwise=true;c.log.push('<span class="gold">The old stone holds.</span> The ground heaves all round it, and his roots break on cut stone. He goes very still, and thinks about it.');fx('stonehold','hero',[fl.c,fl.r]);fxT+=320;}
       else if(fl){const to=dragTo();d=Math.ceil(d*.75);if(to){c.hx=to[0];c.hz=to[1];fx('rootdrag','hero',[fl.c,fl.r,to[0],to[1]]);fxT+=200;fx('hmove','hero',to);fxT+=300;}c.log.push('<span class="bad">His roots come up round the stone</span> and drag you off it, toward him.');}
-      d=gearTaken(offbHit(d),it);S.hp-=d;fx(blocked?'block':'hit','hero',d);gearHurt(it,blocked);
+      d=spTaken(gearTaken(offbHit(d),it),it);if(blocked&&it.style==='magic'&&hasT('arcana3n'))c.shl=1;S.hp-=d;fx(blocked?'block':'hit','hero',d);gearHurt(it,blocked);
       const sf=blocked&&(c.stand&&dist()<=1||hasT('might1n')&&!!S.wield.melee)&&S.hp>0&&c.hp>0; // v0.32: the Warrior stands fast and answers
       c.log.push(c.name+(t==='heavy'?' lands a heavy blow for ':t==='toll'?(e.words?e.words.toll:' brings the bell down for '):t==='undertow'?' pulls you under for ':t==='storm'?' calls lightning down for ':t==='kindle'?' throws a coal for ':t==='pin'?' pins you with a shot for ':t==='web'?' throws a web over you for ':t==='quake'?' shakes the ground for ':' hits you for ')+d+(blocked?' through your guard.':'.'));
       if(sf){const back=standDmg();c.hp=Math.max(0,c.hp-back);fxT+=160;fx('lunge','hero');fx('mark','hero','stand');fx('hit','foe',back);c.log.push('<span class="gold">Stand fast:</span> you take it on the haft and answer for '+back+'.');if(c.hp<=0){c.lastT=t;return win();}}
@@ -1171,7 +1151,7 @@ function enemyAct(again){
       if((worn('r_thorn')||worn('r_bramble'))&&it.style==='melee'&&dist()<=1&&c.hp>0){c.hp=Math.max(0,c.hp-2);c.log.push('Your '+(worn('r_thorn')?'thorn':'bramble')+' ring bites back for 2.');fx('hit','foe',2);if(c.hp<=0){c.lastT=t;return win();}}
       if(c.tr==='swift'&&dist()<=1&&S.hp>0&&c.hp>0&&!(c.rooted>0)&&!(c.snared>0))dartOff(); // v0.33 (review 2 Fix: tempers, second pass): a Swift one bites and darts off
       if(t==='undertow'){const h=Math.min(c.maxHp-c.hp,Math.round(d*1.5));if(h>0){c.hp+=h;c.log.push('He swells with what he took: +'+h+'.');fx('tide','foe');fx('heal','foe',h);}}
-      if(hasT('wrath4n')&&it.style==='melee'&&dist()<=1&&c.hp>0){c.log.push('<span class="gold">Do not touch:</span> it catches fire.');setBurn(2);}
+      if(hasT('wrath4n')&&it.style==='melee'&&dist()<=1&&c.hp>0){c.hp=Math.max(1,c.hp-3);fx('hit','foe',3);c.log.push('<span class="gold">Do not touch:</span> it takes 3 and catches fire.');setBurn(2);}
       if(t==='kindle'){c.pburn=3;c.log.push('You are burning.');fx('kindle','hero');}
       else if(c.tr==='ember'&&!worn('emberheart')){c.pburn=Math.max(c.pburn,2);c.log.push('Embers cling to you: you burn for 2 turns.');fx('kindle','hero');}
       if((t==='pin'||t==='web')&&treeFirm())c.log.push('<span class="gold">Juggernaut:</span> nothing holds you.');
@@ -1198,7 +1178,7 @@ function phaseCheck(){ // Oruun wakes into his children at 75%, 50% and 25%
 function endTurn(){
   const c=S.c;
   godTurn(); // v0.61 (oruun.js)
-  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;if(c.prey>0)c.prey--;c.i++;if(hasT('might3n')||treeFirm())c.legs=0;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;if(c.burn<=0)c.kdl=0;if(c.noG>0)c.noG--;c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
+  c.guard=false;c.stand=false;c.hv=0;c.pn=0;c.offb=0;c.lastBlow=0;if(c.aim>0)c.aim--;if(c.prey>0)c.prey--;c.i++;if(hasT('might3n')||treeFirm())c.legs=0;c.ap=Math.max(1,cMove()-(c.legs||0));c.legs=0;if(c.burn<=0)c.kdl=0;if(c.noG>0)c.noG--;spEnd();c.opp=false;c.rounds=(c.rounds||0)+1;if(S.cls==='mage'&&BIGNEXT.includes(thenMove())&&c.hp>0)fx('mark','hero','foresee'); // v0.32: the Mage hears a big move coming two turns out // v0.30: rounds fought, so first-time tips can step aside
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0&&!nwo('snared'))c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!nwo('rooted')&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
@@ -1222,7 +1202,6 @@ function win(){
   const c=S.c,e=EN[c.key];c.hp=0;fx('die','foe');S.c=null;S.wins++;S.px=c.hx;S.pz=c.hz;if(c.arena)arenaOut(c.retL,c.ret[0],c.ret[1]);
   if(e.boss){S.powers.push('dream');S.end='win';S.screen='ending';return;}
   const T=TEMPER[c.tr]||null,rew=T?T.rew:1,xpG=Math.round(e.xp*rew);
-  const ksC=ksWin(c,e,e.mob?S.mobs[c.mob]:null); // v0.76: a keepsake gets its own beat at the top (classes.js)
   const gold=Math.round(e.gold*[1,1.5,2][band()]*rew);
   const lines=[],chips=[];fxT+=380;fx('coins','foe',gold);Object.assign(FXQ[FXQ.length-1],{fhp:0,fmax:c.maxHp});
   if(e.fall)lines.push('<i>'+e.fall+'</i><br>');
@@ -1262,7 +1241,7 @@ function win(){
     lines.splice(1,0,cards.join(''));}
   else if(cards.length)lines.push(cards.join(''));
   const chipH='<div class="spoils">'+chips.map(([ic,t,sub,v])=>'<span class="chip'+(v?' v':'')+'"><img alt="" src="'+url(ic)+'"><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></span>').join('')+'</div>';
-  notice(c.name+' falls',e.mob?ksC+up+chipH+lines.join(' '):lines.slice(0,2).join('')+up+chipH+lines.slice(2).join(' '),'map');
+  notice(c.name+' falls',e.mob?up+chipH+lines.join(' '):lines.slice(0,2).join('')+up+chipH+lines.slice(2).join(' '),'map');
 }
 function defeat(){
   if(treeLast())return;
@@ -1444,7 +1423,7 @@ function ageBroods(){
   const old=S.mobs.filter(m=>m.alive&&!EN[m.k].champ&&m.k!=='nightmare'&&m.tr!=='grizzled'&&S.turn-(m.born||1)>=48&&Math.random()<.3);
   if(!old.length)return '';
   old.forEach(m=>{m.tr='grizzled';});const m=old[0];S.flags.grizzled=(S.flags.grizzled||0)+old.length;
-  return '<span class="gold">Word from Emberfall:</span> the '+EN[m.k].name+' '+(m.L==='d'?'down in ':isLand(m.L)?'out in ':'out by ')+regionName(m.L,m.c,m.r)+' has grown old and grizzled'+(old.length>1?', and '+(old.length-1)+' more like it':'')+'. Grizzled ones hit harder and carry more.'+ksAge(old);
+  return '<span class="gold">Word from Emberfall:</span> the '+EN[m.k].name+' '+(m.L==='d'?'down in ':isLand(m.L)?'out in ':'out by ')+regionName(m.L,m.c,m.r)+' has grown old and grizzled'+(old.length>1?', and '+(old.length-1)+' more like it':'')+'. Grizzled ones hit harder and carry more.';
 }
 /* v0.19: broods spread. At dawn, a brood with three or more alive that nobody has hunted for two days may send out a nest: a new monster
    a few tiles further toward Emberfall, marked on the map by a ring of twigs. Break the nest (kill it) and it never comes back. At most five at a time. */
@@ -1462,7 +1441,7 @@ function spreadBroods(){
 }
 function worldTurn(pre){ // the world takes its turn: time passes, the dream spreads, monsters move, things come back
   S.pendingWorld=false;S.turn++;
-  const out=pre?[pre]:[];{const h=honeyAt()||springAt();if(h)out.push(h);} // v0.38: the old skeps (finds.js)
+  const out=pre?[pre]:[];{const h=springAt();if(h)out.push(h);} // v0.38: the old skeps (finds.js)
   if(worn('bogwrap')&&S.hp<S.maxHp)S.hp++;
   stirTurn(out);millTurn(out);
   if(S.end==='fallen'){S.screen='ending';render();return;}
@@ -1484,9 +1463,8 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
           if(Math.abs(cc-S.px)+Math.abs(rr-S.pz)===1){goal=n;break;}q.push([cc,rr]);}}
       if(goal!==null){let k=goal;while(k in prev){path.unshift([kC(k),kR(k)]);k=prev[k];}path=path.slice(0,mobSpd(m));}
     }else if(m.raid){path=raidPath(m,free); // v0.75: the miller's moths fly for the mill (people.js)
-    }else if(m.k==='nightmare'){ // not hunting you: march on Emberfall. v0.25: from Waking, some go to snuff an unguarded Emberlight instead
-      if(m.tgt>=0&&!(S.lit[m.tgt]&&!posted(m.tgt)))m.tgt=-1;
-      const TB=m.tgt>=0?BEACONS[m.tgt]:null,there=(c,r)=>TB?(c-TB[0])**2+(r-TB[1])**2<=SNUFFR:Math.abs(c-VILLAGE[0])+Math.abs(r-VILLAGE[1])<=3;
+    }else if(m.k==='nightmare'){ // not hunting you: march on Emberfall. v0.98: all of them; a lit Emberlight stays lit
+      const TB=null,there=(c,r)=>Math.abs(c-VILLAGE[0])+Math.abs(r-VILLAGE[1])<=3;
       if(!there(m.c,m.r)){
         const d={},prev={},q=[[m.c,m.r]];d[kAt(m.c,m.r)]=0;let goal=null;
         while(q.length&&goal===null){const [c,r]=q.shift(),k=kAt(c,r);
@@ -1500,7 +1478,7 @@ function worldTurn(pre){ // the world takes its turn: time passes, the dream spr
   });
   if(!wasNight&&night())out.push('Night falls. Things hunt further in the dark.');
   if(S.L==='s'&&dreamAt(S.px,S.pz)&&!pre)out.push('You are standing in the dream.');
-  if(hour()===7){out.push('Day '+dayNum()+' begins.');const news=ageBroods();if(news)out.push(news);const md=marshDawn();if(md)out.push(md);const nest=spreadBroods();if(nest)out.push(nest);nestDawn(out);} // v0.38: nests lay and hatch (foes.js)
+  if(hour()===7){out.push('Day '+dayNum()+' begins.');const news=ageBroods();if(news)out.push(news);const md=marshDawn();if(md)out.push(md);const nest=spreadBroods();if(nest)out.push(nest);}
   S.msg=out.join(' ');
   const maxLen=Math.max(0,...moves.map(m=>m.path.length));
   const done=()=>{
@@ -1594,7 +1572,6 @@ function act(a,v){
   else if(a==='buyw'){const w=WPN[v];if(!w||!w.price||S.weapons.includes(v)||S.gold<w.price)return;S.gold-=w.price;S.weapons.push(v);S.wield[w.style]=v;sfx('chest');S.flags.wbought=v;} // v0.18: smith weapons
   else if(a==='build'){if(S.screen!=='village'||!buildIt(v))return;sfx('build');}
   else if(a==='recruit'){if(S.screen!=='village')return;const nm=recruit();if(!nm){sfx('ui');return;}sfx('build');S.msg=nm+' takes up the spear and walks out to the fences.';} // v0.31: fill an empty post
-  else if(a==='post'){if(S.screen!=='village'||!togglePost(+v))return;sfx((S.posts||[]).includes(+v)?'kindle':'ui');} // v0.25 // v0.21: Emberfall's Hearth
   else if(a==='raise'){if(S.screen!=='village'||!raiseMark(v))return;sfx('build');setTimeout(()=>sfx(v==='aldous'?'bell':'goal'),600);} // v0.24: a landmark goes up
   else if(a==='forge'){const I=ITEM[v];if(!I||!I.price||ownItem(v)||S.gold<gearPrice(v))return;S.gold-=gearPrice(v);gainItem(v);sfx(I.rar==='epic'?'epic':'chest');}
   else if(a==='wield'){const w=WPN[v];if(!w||!S.weapons.includes(v))return;S.wield[w.style]=v;}
@@ -1681,9 +1658,9 @@ function tipsPanel(){const t=S.flags&&S.flags.tipt||{},ks=Object.keys(t);return 
 const wayRow=k=>{const C=CLASS[k],col=REGION[TALENT[C.talent].path].col;return `<span class="way" style="border-color:${col}"><img alt="" src="${url(C.way.icon)}"><span><b style="color:${col}">${C.way.name}</b><span>${C.way.line}</span></span></span>`;}; // v0.32 (answer 64)
 function buildCard(){
   const sts=['melee','ranged','magic'],pw=sts.map(strikePow),top=Math.max(...pw);
-  const regs=Object.keys(REGION).filter(g=>inPath(g)),paths=regs.map(g=>`<div class="bp"><b style="color:${REGION[g].col};width:96px">${REGION[g].name}</b><span class="pips">${(S.tal||[]).filter(k=>TALENT[k].path===g).map(k=>'<i class="on'+(TALENT[k].size==='keystone'?' cap':'')+'" style="background:'+REGION[g].col+';border-color:'+REGION[g].col+'"></i>').join('')}</span></div>`).join('');
+  const regs=Object.keys(REGION).filter(g=>inPath(g)),paths=regs.map(g=>`<div class="bp"><b style="color:${REGION[g].col};width:96px">${REGION[g].name}</b><span class="pips">${(S.tal||[]).filter(k=>TALENT[k].path===g).map(k=>'<i class="on'+(TALENT[k].tier?' cap':'')+'" style="background:'+REGION[g].col+';border-color:'+REGION[g].col+'"></i>').join('')}</span></div>`).join('');
   const tiles=sts.map((st,i)=>`<div class="bs${pw[i]===top?' top':''}"><small>${STYLE[st].name}</small><b>${pw[i]||'–'}</b><em>${!pw[i]?'no weapon':pw[i]===top?'strongest':WPN[S.wield[st]].name.replace(/^(The |Old )/,'')}</em>${styleNote(st)}</div>` /* v0.39: who lends the next weapon, and wear-in pips (people.js) */).join('');
-  const rules=(S.tal||[]).filter(k=>TALENT[k].size!=='small'),hl=rules.length?rules.map(k=>'<span class="hy" style="color:'+REGION[TALENT[k].path].col+'">'+TALENT[k].name+'</span>').join(' · '):'<span class="dim">No rules yet: take a strong talent in the tree.</span>';
+  const rules=(S.tal||[]).filter(k=>TALENT[k].tier||TALENT[k].size==='strong'),hl=rules.length?rules.map(k=>'<span class="hy" style="color:'+REGION[TALENT[k].path].col+'">'+TALENT[k].name+'</span>').join(' · '):'<span class="dim">No rules yet: take a strong talent in the tree.</span>';
   return `<div class="panel bcard">${face25(64)}<h2>Your build</h2><p class="dim">${S.name?S.name+', ':''}<b style="color:${REGION[titleOf()].col}">${titleName()}</b> · level ${S.lvl} · ${dif().name}</p>
   ${S.cls&&CLASS[S.cls]?wayRow(S.cls):''}<div class="bpaths">${paths}</div><div class="bstyles">${tiles}</div><p class="bhy">${hl}</p>
   <p class="dim">Health ${S.maxHp} · Defense ${S.def} · Walk ${walkN()} · Skills ×${pot().toFixed(2)}</p></div>`;
@@ -1704,8 +1681,6 @@ const DEEDTXT={ // v0.96: shorter and harder (the director: "cooler phrases")
  tam:[()=>`Three days alone in the Thornwood with a hatchet. Nobody calls Tam a boy now.`],
  watch:[n=>`${n} put a Nightmare on the stakes last night and finished the shift.`,n=>`"It came up to the stakes," says ${n}. "It did not go back."`],
  mark:[k=>`The ${MARK[k].name.replace(/^The /,'').toLowerCase()} stands in the square now. ${markLore(k)}`],
- snuff:[n=>`The Emberlight at ${n} is out. Something is standing where the light was.`],
- post:[n=>`A lamplighter walks out to ${n} with a pole and a knife. "It stays lit."`],
  guardfell:[n=>`${n} fell on the fence line, facing out. The lantern stays lit.`,n=>`They buried ${n} with the spear. "We held," says Wenna.`],
  recruit:[n=>`${n} has taken up the spear. No speech. Just the spear.`]
 };
@@ -1732,14 +1707,9 @@ function markCard(k){ // v0.24, v0.27: one seal relic or landmark, opened from i
   const M=MARK[k];if(!M)return '';const chip=(ic,n,have)=>`<i class="cst${have<n?' short':''}"><img alt="" src="${url(ic)}">${n}</i>`;
   if(hasMark(k))return `<p class="mlore"><img alt="" src="${url(M.spr)}"><span><b>${M.name}</b>${M.job?' <span class="good">'+M.job+'</span>':''} <span class="dim">${markLore(k)}</span></span></p>`;
   const ok=canRaise(k);return `<button data-a="raise" data-v="${k}" class="bld mk${ok?' ok':''}"${ok?'':' aria-disabled="true"'}><img class="ic" alt="" src="${url(M.spr)}"><span class="tx"><b>Raise: ${M.name}</b><small>${M.relic}.${M.job?' '+M.job:''} ${(marksUp()+1)%MARKHEARTH?'':'<span class="gold">+1 Hearth.</span>'}</small><span class="brow2">${chip('i_salv',MARKCOST[0],S.salv||0)}${chip('i_prov',MARKCOST[1],S.prov||0)}</span></span></button>`;}
-// v0.25: lamplighters at the Emberlights, chosen in the Hearth panel under the Lamp hall
-function postRow(){if(!bld('hall'))return '';const n=(S.posts||[]).filter(i=>posted(i)).length;
-  return `<h3 class="sm">Lamplighters <span class="dim">${n} of ${postCap()} posted${S.flags.pUnfed?' · <span class="bad">unfed</span>':''}</span></h3><div class="psts">${BEACONS.map(([c,r],i)=>{const on=(S.posts||[]).includes(i)&&S.lit[i],g=S.gutter&&S.gutter[i];
-    return `<button data-a="post" data-v="${i}" class="pst${on?' on':''}${g?' bad':''}"${S.lit[i]?'':' disabled'}><img alt="" src="${url(on?'lamplighter':S.lit[i]?'b4:lantern:i_flame':'beacon')}"><span><b>${cap(lightName(i).replace(/^the /,''))}</b><small>${!S.lit[i]?'dark':on?'guarded':g?'guttering!':'tap to post'}</small></span></button>`;}).join('')}</div>`;}
-// v0.25: the Emberfall pill on the map. One thing at a time: a light guttering (go and save it), a relic waiting, or something to build
+// v0.25: the Emberfall pill on the map. One thing at a time: a relic waiting, or something to build
 let pillKey='';
 function pillInfo(){if(!S||S.screen!=='map'||S.L!=='s'||!S.flags)return null;
-  const g=Object.keys(S.gutter||{}).map(Number).find(i=>S.lit[i]);if(g!==undefined){const [c,r]=BEACONS[g];return {k:'g'+g,ic:'b4:lantern:i_flame',cls:'bad',t:'Emberlight guttering',s:cap(lightName(g))+' · Nightmare at its edge',c,r};}
   const mk=Object.keys(MARK).find(canRaise);if(mk)return {k:'m'+mk,ic:MARK[mk].spr,t:'Relic waiting',s:'Raise '+(/^(The |\w+'s )/.test(MARK[mk].name)?'':'the ')+MARK[mk].name.replace(/^The /,'the '),c:VILLAGE[0],r:VILLAGE[1]};
   const bk=['tower','wall','granary','hall','forge'].find(canBuild);if(bk)return {k:'b'+bk,ic:BUILD[bk].icon,t:'Emberfall can build',s:BUILD[bk].names[bld(bk)],c:VILLAGE[0],r:VILLAGE[1]};
   return null;}
@@ -1756,7 +1726,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.97.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.98.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1818,7 +1788,7 @@ const r=rarOf(k);
   const tile=(v,ic,nm,cl,foot)=>`<button data-a="vsel" data-v="${v}" class="vt ${cl}${sel===v?' on':''}" aria-label="${nm}"><img alt="" src="${url(ic)}"><b>${nm}</b>${foot}</button>`;
   const bt=ks.map(x=>{const B=BUILD[x],l=bld(x);return tile('b:'+x,B.icon,['wall','tower','granary','hall','forge'].includes(x)?{wall:'Wall',tower:'Watch',granary:'Granary',hall:'Lamps',forge:'Forge'}[x]:B.names[0],(l?'has':'')+(canBuild(x)?' ok':''),`<span class="pips">${B.names.map((_,n)=>`<i class="${n<l?'on':''}"></i>`).join('')}</span>`);}).join('');
   const mt=mk.length?`<div class="vtiles mk">${mk.map(x=>tile('m:'+x,MARK[x].spr,MARK[x].name,hasMark(x)?'has':canRaise(x)?'ok':'',''  )).join('')}</div>`:'';
-  const det=!sel||sel==='-'?'':sel[0]==='b'?bldCard(sel.slice(2))+(sel==='b:hall'?postRow():sel==='b:tower'?guardRow():''):markCard(sel.slice(2));
+  const det=!sel||sel==='-'?'':sel[0]==='b'?bldCard(sel.slice(2))+(sel==='b:tower'?guardRow():''):markCard(sel.slice(2));
   return `<div class="panel hearth"><div class="trow"><h2>Emberfall</h2><span class="dim">Day ${dayNum()}, ${dayPart().toLowerCase()}</span></div><p class="dim sm">${siege?'<span class="bad">Nightmares are at the fences.</span>':mood}</p>
    <p>Each dawn it holds back <b class="gold">${hearth()} Stir</b>. <span class="dim">Tonight: +${nightRise()}.</span></p>
    <div class="stores"><span class="store"><img alt="" src="${url('i_prov')}"><b>${S.prov||0}</b> Provisions</span><span class="store"><img alt="" src="${url('i_salv')}"><b>${S.salv||0}</b> Salvage</span></div>
@@ -1894,7 +1864,7 @@ const r=rarOf(k);
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
   const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],
     c.hunt&&['Hunting +'+c.hunt,'b'],lampLit()&&['Lamplight','g'],featAt(c.hx,c.hz)==='pool'&&['In his pool','g'],c.pveil&&['You: veiled','g'],c.shardB&&['Shard +3','g'],highGround(S.style)&&['High ground','g'],featAt(c.hx,c.hz)==='coals'&&['In coals!','b'],c.pripo&&['Counter-guard','g'],thenMove()&&!c.stun&&['Then: '+(THENN[thenMove()]||thenMove()),'m'],colourIn()&&!c.colourwise&&['Under his colours','g'],c.rally&&['Unbroken ×2','g'],opening(S.style)&&['Opening +'+Math.round((openMult(S.style)-1)*100)+'%','g'],c.charge&&['Charging ×1.5','g'],c.bell&&['Bell raised','g'],
-    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),callChip(),shieldChip(),nestChip(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
+    c.key==='skarn'&&c.arena&&dist()>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz)&&['Hidden','g'],shaftIn()&&['In daylight','g'],flagIn()&&(c.rootwise?['On stone: roots reach','n']:['On old stone','g']),c.pburn>0&&['You burn '+c.pburn,'b'],c.pinned>0&&['Pinned','b'],c.webbed>0&&['Skills bound','b'],bellChip(),omenChip(),callChip(),shieldChip(),...spChips(),c.fled===1&&['Running: catch it','b']].filter(Boolean); /* v0.34: the falling bell, a runner */
   const nm=e.boss&&fragsFound()===6&&!c.named?btn('name','','Speak his name','"Anath." Ends this stage of the fight and stuns him. Once.','go',false,'i_moon'):'';
   const reachTxt=needsRange(it.t)&&!c.stun?(foeCanHit(it.style,c.fx,c.fz)||it.t==='toll'&&tollFar()&&dist()<=2?' <span class="bad">It can reach you.</span>':' <span class="dim">It must move to reach you.</span>'):'';
   const sw=canHit('strike'),nb=brewCount(),ap=sw?approachTile('strike'):-1,apd=ap>=0?mdist(c.hx,c.hz,kC(ap),kR(ap)):0;
@@ -1911,7 +1881,7 @@ const r=rarOf(k);
   <div class="log" aria-live="polite">${c.log.filter(Boolean).slice(tip||swapTip?-1:-2).map(l=>`<p>${l}</p>`).join('')}</div>
   <p class="movebar"><b>${c.ap}</b>/${cMove()} moves · ${dist()} tile${dist()===1?'':'s'} apart${highGround(S.style)?' · <span class="good">high ground</span>':''}.${S.kills>=1||c.tip?'':' <span class="dim">Tap a blue tile to step.</span>'}${dist()===1&&it.style==='melee'&&!c.opp&&!c.stun?' <span class="bad">Stepping away gives it a free strike.</span>':''}</p>
   ${c.bag?'':`${swapTip||tip}<div class="tabs" style="grid-template-columns:${['melee','ranged','magic'].map(s=>S.wield[s]?'minmax(0,2fr)':'minmax(0,1fr)').join(' ')}">${tabs}</div>`}
-  <div class="grid">${acts}</div>${other.length&&!c.bag?`<p class="dim sm">In other styles: ${other.join(', ')}.</p>`:''}`;},
+  <div class="grid${!c.bag&&acts.split('<button').length>8?' many':''}">${acts}</div>${other.length&&!c.bag?`<p class="dim sm">In other styles: ${other.join(', ')}.</p>`:''}`;},
  ending(){
   const how=S.stir<=30?'He was barely awake when you reached him. The valley will never know how close it came.':S.stir>=70?'He was almost awake when you reached him. The valley felt every blow.':'He was half awake when you reached him. Emberfall slept badly that night and did not know why.';
   const E=S.end==='fallen'?['Emberfall sleeps','The dream came over the fences in the night. Nobody screamed; they were already asleep. Every lamp in Emberfall is still lit, and everyone in the village is dreaming the same dream, and it is his.']:S.end==='collapse'

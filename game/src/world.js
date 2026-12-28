@@ -52,7 +52,7 @@ function render(){
   {const mb=fight?$('main').querySelector('.movebar'):null,ch=fight?$('main').querySelector('.fchips'):null,fm=$('fmove');if(fm){fm.innerHTML='';if(ch)fm.appendChild(ch);if(mb)fm.appendChild(mb);}} // v0.31: and the state chips above them // v0.29 (review 2 cleanup 3): moves and distance sit on the fight picture, so Strike and Guard move up
   {const k=menuKey();if(k!==lastMenu)$('main').scrollTop=0;else $('main').scrollTop=keepTop;lastMenu=k;}if(jumpTo){const el=document.getElementById(jumpTo);jumpTo='';if(el)el.scrollIntoView({block:'start'});} // v0.28: the Stir card
   $('snd').firstElementChild.textContent=audio.isOn()?'Sound':'Muted';if($('snd').classList)$('snd').classList.toggle('muted',!audio.isOn());{const hk=$('hkit');if(hk&&hk.classList)hk.classList.toggle('has',S.tp>0);}
-  if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':S.flags.lootfx==='keep'?'keep':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings
+  if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings
   if(S.screen==='combat'&&lastScr!=='combat'&&S.c)fightIntro(S.c);lastScr=S.screen; // v0.11: every fight opens with a wipe; bosses with their own intro
   menuBars(); // v0.63
   ui11(); // batch 11: before anything is measured or drawn
@@ -355,15 +355,11 @@ function buildWorld(){
   // v0.19: a ring of twigs on the ground under every nest a brood has sent out
   const nestTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');const g=x.createRadialGradient(32,32,4,32,32,30);g.addColorStop(0,'rgba(255,150,60,.75)');g.addColorStop(.6,'rgba(200,90,40,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
     for(let i=0;i<26;i++){const a=i/26*6.283,r=20+(i%3)*2;x.strokeStyle=i%2?'#3a2410':'#c08040';x.lineWidth=4;x.beginPath();x.moveTo(32+Math.cos(a)*r,32+Math.sin(a)*r);x.lineTo(32+Math.cos(a+.5)*(r+5),32+Math.sin(a+.5)*(r+5));x.stroke();}return cv;})();
-  const nestTexs=[0,1,2,3].map(n=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.drawImage(nestTex,0,0); // v0.38: the eggs a nest has laid show on its ring
-    [[20,47],[44,47],[32,53]].slice(0,n).forEach(([ex,ey])=>{x.fillStyle='#2a1a10';x.beginPath();x.ellipse(ex,ey+1,6,8,0,0,6.283);x.fill();x.fillStyle='#f2ead2';x.beginPath();x.ellipse(ex,ey,5,7,0,0,6.283);x.fill();x.fillStyle='#b89a6a';x.fillRect(ex-2,ey-1,2,2);x.fillRect(ex+1,ey+3,2,2);x.fillStyle='#ffffff';x.fillRect(ex-2,ey-5,2,3);});return mkTex(cv);});
   const nests=[];
-  function nestFor(i){while(nests.length<=i){const n=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.9),new THREE.MeshBasicMaterial({map:nestTexs[0],transparent:true,depthWrite:false}));n.rotation.x=-Math.PI/2;n.renderOrder=3;n.visible=false;scene.add(n);nests.push(n);}return nests[i];}
+  function nestFor(i){while(nests.length<=i){const n=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.9),new THREE.MeshBasicMaterial({map:mkTex(nestTex),transparent:true,depthWrite:false}));n.rotation.x=-Math.PI/2;n.renderOrder=3;n.visible=false;scene.add(n);nests.push(n);}return nests[i];}
   const badges=[];
   function badgeFor(i){while(badges.length<=i){const b=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthWrite:false}));b.scale.set(.5,.5,1);b.visible=false;b.renderOrder=7;scene.add(b);badges.push(b);}return badges[i];}
   const beaconTex=[mkTex(spr('beacon',0)),mkTex(spr('beacon',1)),mkTex(spr('beacon',2))];
-  // v0.25: a lamplighter standing beside every guarded Emberlight
-  const lTex=[mkTex(spr('lamplighter',0)),mkTex(spr('lamplighter',1))],lCards=BEACONS.map(([c,r])=>{const m=card('lamplighter',1.1);m.userData.base.copy(at('s',c,r));m.userData.base.x+=.62;m.userData.base.z+=.12;m.userData.kind='house';m.visible=false;return m;});
   const beacons=BEACONS.map(([c,r])=>{const m=card('beacon',1.25);m.material.map=beaconTex[0];m.userData.base.copy(at('s',c,r));m.userData.kind='house';m.userData.L='s';return m;});
   // v0.21: what Emberfall builds stands on the map: the watchtower, the granary, palisade stakes (stone at level 2)
   const wallTex=[mkTex(spr('stakes',0)),mkTex(spr('stonewall',0))],bldCards=[];
@@ -540,7 +536,7 @@ function buildWorld(){
       else{m.userData.base.copy(p);upd(m,null,ms,.016);if(!still&&Math.random()<.05)emit(new THREE.Vector3(f.c+.5,p.y+.5,f.r+.6),{n:1,colors:['#ffd060','#fff0a0'],up:.5,speed:.2,life:.7,size:.06});}});
   }
   // movement range and threat overlay
-  [sites[0],...hCards,...beacons,...mCards,...lCards,...pCards.map(m=>m.userData.kc).filter(Boolean)].forEach(m=>{m.material.userData.ue.value=1;});[...frags,...sites.filter(m=>m.userData.kind==='wisp')].forEach(m=>{m.material.userData.ue.value=2;}); // dream shards and wisps glow on their own // visuals pass: lit windows and lamps keep their glow at night
+  [sites[0],...hCards,...beacons,...mCards,...pCards.map(m=>m.userData.kc).filter(Boolean)].forEach(m=>{m.material.userData.ue.value=1;});[...frags,...sites.filter(m=>m.userData.kind==='wisp')].forEach(m=>{m.material.userData.ue.value=2;}); // dream shards and wisps glow on their own // visuals pass: lit windows and lamps keep their glow at night
   const ovTex=(()=>{ // visuals pass (19 Dec): tile marks are a framed pixel tile (left half) or a solid fill (right half), so the ground art shows through
     const cv=document.createElement('canvas');cv.width=64;cv.height=32;const x=cv.getContext('2d'),a=(v,i,j,w,h)=>{x.fillStyle='rgba(255,255,255,'+v+')';x.fillRect(i,j,w,h);};
     a(.13,2,2,28,28);a(.95,2,1,28,2);a(.95,2,29,28,2);a(.95,1,2,2,28);a(.95,29,2,2,28);a(.4,4,3,24,1);a(.4,4,28,24,1);a(.4,3,4,1,24);a(.4,28,4,1,24);
@@ -690,7 +686,7 @@ function buildWorld(){
       mCards.forEach(m=>{const [c,r]=m.userData.cr;m.visible=L==='s'&&hasMark(m.userData.mk)&&S.seen.s[kAt(c,r)]==='1';}); // v0.24
       pCards.forEach(m=>{const [c,r]=PEOPLE[m.userData.pk].at;m.visible=L==='s'&&!arena&&S.seen.s[kAt(c,r)]==='1'&&!(S.px===c&&S.pz===r);if(m.userData.kc)m.userData.kc.visible=L==='s'&&!arena&&S.seen.s[kAt(c,r)]==='1';}); // v0.27; v0.37 Orrin's kiln
       cartCard.visible=L==='s'&&!!S.flags&&S.flags.cart!==undefined&&S.turn-S.flags.cart<24&&S.seen.s[kAt(VILLAGE[0]+2,VILLAGE[1]+1)]==='1';
-      beacons.forEach((m,i)=>{m.visible=L==='s'&&S.seen.s[kAt(BEACONS[i][0],BEACONS[i][1])]==='1';m.material.map=beaconTex[S.lit&&S.lit[i]?1:0];lCards[i].visible=m.visible&&posted(i);});
+      beacons.forEach((m,i)=>{m.visible=L==='s'&&S.seen.s[kAt(BEACONS[i][0],BEACONS[i][1])]==='1';m.material.map=beaconTex[S.lit&&S.lit[i]?1:0];});
       hero.userData.die=0;
       if(arena&&isArenaL(L)){const F=foeMesh();if(F)F.visible=true;} // v0.19: the boss came with you into its arena
     }
@@ -1103,7 +1099,7 @@ function buildWorld(){
     {const B=SECRETS.bees;if(B){if(!skep){skep=card('skep',1.05);skep.userData.kind='house';skep.userData.base.copy(at('s',B.at[0],B.at[1]));skep.visible=false;} // v0.38: the old skeps, and their bees by day
       const sv=!!map&&S.L==='s'&&!!(S.flags.finds&&S.flags.finds.bees);skep.visible=sv;if(sv){upd(skep,null,ms,dt);const bp=skep.userData.base,nr=Math.abs(S.px-B.at[0])+Math.abs(S.pz-B.at[1])<=10;
         if(nr&&!still&&beesOut()&&Math.random()<.3){const a=Math.random()*6.283,d=.3+Math.random()*2.6;emit(new THREE.Vector3(bp.x+Math.cos(a)*d,bp.y+.35+Math.random()*.6,bp.z+Math.sin(a)*d*.7),{n:1,colors:['#f0d060','#ffe890','#3a2a10'],speed:.7,up:.25,life:.9,size:.06,spread:.3});}
-        if(nr&&!still&&honeyReady()&&Math.random()<.06)emit(new THREE.Vector3(bp.x+(Math.random()-.5)*.5,bp.y+.55,bp.z+.1),{n:1,colors:['#ffb020','#f0d060'],speed:.05,up:-.4,life:.8,size:.07});}
+        }
       else skep.userData.sh.visible=false;}}
     {const X=SECRETS.warden;if(X){if(!wdoor){wdoor=card('wdoor',1.6);wdoor.userData.kind='house';wdoor.userData.base.copy(at('d',X.at[0],X.at[1]+1));wdoor.userData.base.z-=.08;wdoor.rotation.x=-.2;wdoor.visible=false; // v0.39: a landmark halfway down the long west walk: a door and a kept lamp
         wlamp=new THREE.Sprite(new THREE.SpriteMaterial({map:glintTex,color:0xffa040,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));wlamp.renderOrder=7;scene.add(wlamp);}
@@ -1130,9 +1126,7 @@ function buildWorld(){
     if(cartCard.visible)upd(cartCard,null,ms,dt);else cartCard.userData.sh.visible=false;
     pCards.forEach(m=>{const kc=m.userData.kc;if(!kc)return;if(kc.visible)upd(kc,null,ms,dt);else kc.userData.sh.visible=false;}); // v0.37: Orrin's kiln
     beacons.forEach((m,i)=>{if(!m.visible){m.userData.sh.visible=false;return;}upd(m,null,ms,dt);
-      if(S.lit&&S.lit[i]&&S.gutter&&S.gutter[i]){const k=Math.floor(ms/110+i*3)%5;m.material.map=beaconTex[k<2?0:1+(k%2)];if(!still&&map&&Math.random()<.18){const p=m.userData.base.clone();p.y+=.9;p.x+=(Math.random()-.5)*.5;emit(p,{n:1,colors:['#3a2a4a','#7a48b0','#dc84e6'],speed:.2,up:.7,life:1,size:.1,spread:.3});}} // v0.25: a guttering light flickers and smokes violet
-      else if(S.lit&&S.lit[i]){m.material.map=beaconTex[1+(Math.floor(ms/160+i)%2)];if(!still&&map&&ms-lastEmber>90){lastEmber=ms;const p=m.userData.base.clone();p.y+=1.15;emit(p,{n:1,colors:['#f0d060','#d8782a','#fff6c0'],speed:.15,up:1.1,life:.9,size:.07,spread:.25});}}});
-    lCards.forEach((m,i)=>{if(!m.visible){m.userData.sh.visible=false;return;}upd(m,null,ms,dt);m.material.map=lTex[light()<.9?Math.floor(ms/420+i)%2:0];m.scale.y=1;if(map&&!still&&light()<.9&&Math.random()<.05){const p=m.userData.base.clone();p.x+=.28;p.y+=1.02;emit(p,{n:1,colors:['#ffd860','#fff4c0'],speed:.08,up:.3,life:.7,size:.06,spread:.1});}}); // v0.25
+      if(S.lit&&S.lit[i]){m.material.map=beaconTex[1+(Math.floor(ms/160+i)%2)];if(!still&&map&&ms-lastEmber>90){lastEmber=ms;const p=m.userData.base.clone();p.y+=1.15;emit(p,{n:1,colors:['#f0d060','#d8782a','#fff6c0'],speed:.15,up:1.1,life:.9,size:.07,spread:.25});}}});
     mobs.forEach((m,i)=>{const o=S.mobs[i];if(!o||!m.visible){m.userData.sh.visible=false;if(badges[i])badges[i].visible=false;return;}
       if(!(fight&&m===F)){const t=at(o.L,o.c,o.r);if(m.userData.base.distanceTo(t)>4)m.userData.base.copy(t);else m.userData.base.lerp(t,.35);}
       upd(m,m===F?hero:null,ms,dt);
@@ -1144,7 +1138,7 @@ function buildWorld(){
       F.scale.y*=.88;F.scale.x*=1.05;F.rotation.z+=Math.sin(ms/260)*.08;if(Math.random()<.09)emit(new THREE.Vector3(u.base.x+(Math.random()-.5)*.3*h,u.base.y+h*.78,u.base.z+.05),{n:1,colors:['#f4f0e0','#c8c4bc'],speed:.12,up:.55,life:.7,size:.07,grow:1.6,alpha:.7});
       if(S.c.sag!==S.c.key){S.c.sag=S.c.key;sfx('hurt');number(F,'badly hurt','#e07a6a','tag',-4);}}
     for(let i=S.mobs?S.mobs.length:0;i<badges.length;i++)badges[i].visible=false;
-    {let ni=0;if(S.mobs&&!fight)S.mobs.forEach(o=>{if(!o.nest||!o.alive||o.L!==L||!S.seen[L]||S.seen[L][kAt(o.hc,o.hr)]!=='1')return;const n=nestFor(ni++),p=at(L,o.hc,o.hr);n.position.set(p.x,p.y+.04,p.z-.12);n.visible=true;const eg=Math.min(3,o.eggs||0),tx=nestTexs[eg];if(n.material.map!==tx){n.material.map=tx;n.material.needsUpdate=true;}n.rotation.z=Math.sin(ms/1400+ni)*.12;const ful=eg>=NESTEGGS-1&&(o.hatched||0)<NESTHATCH,ps=ful?1+.07*Math.sin(ms/180):1;n.scale.set(ps,ps,1);if(ful&&!still&&Math.random()<.04)emit(new THREE.Vector3(p.x,p.y+.15,p.z-.1),{n:1,colors:['#f2ead2','#ffd060'],up:.5,speed:.1,life:.7,size:.07}); /* v0.38: a full nest throbs */});for(let i=ni;i<nests.length;i++)nests[i].visible=false;}
+    {let ni=0;if(S.mobs&&!fight)S.mobs.forEach(o=>{if(!o.nest||!o.alive||o.L!==L||!S.seen[L]||S.seen[L][kAt(o.hc,o.hr)]!=='1')return;const n=nestFor(ni++),p=at(L,o.hc,o.hr);n.position.set(p.x,p.y+.04,p.z-.12);n.visible=true;n.rotation.z=Math.sin(ms/1400+ni)*.12;});for(let i=ni;i<nests.length;i++)nests[i].visible=false;}
     if(slash.visible){const su=slash.userData;su.t+=dt/.2;if(su.t>=1||!fight)slash.visible=false;else{slash.rotation.set(-.6,0,su.dir>0?.9-su.t*2.2:-(.9-su.t*2.2)+Math.PI);const s=.8+su.t*.5;slash.scale.set(s,s,1);slash.material.opacity=Math.min(1,(1-su.t)*2.2);}}
     { const g0=map?nextGoal():null,g=g0&&g0.c!==undefined?g0:null;pillar.visible=!!g; // v0.13: the goal pillar breathes
       if(g){const p=at(g.L,g.c,g.r);pillar.position.copy(p);const k=.75+.25*Math.sin(ms/500);pillar.children.forEach(m=>m.material.opacity=k);pillar.scale.set(1+.08*Math.sin(ms/330),1,1);

@@ -24,10 +24,10 @@ const HEAVY={cls:'warrior',cd:3,mult:1.6,open:1.25};
 const heavyOk=()=>{const c=S.c;return !!c&&moveNow()==='might'&&!(c.cd.heavy>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
 const heavyM=()=>S.c&&S.c.hv?HEAVY.mult*(1+gx('move')):S.c&&S.c.pn?PIN.mult*(1+gx('move')):S.c&&S.c.bt?BURST.mult*(hasT('arcanak1')?.67:1)*(1+gx('move')):1; // v0.50: the Ranger's pinning shot is lighter
 const heavyEst=()=>{const c=S.c;if(!c)return 0;const b=c.brace;c.brace=0;const e=Math.round(strikeEst()*HEAVY.mult*(1+gx('move')));c.brace=b;return e;};
-function heavyUp(){const c=S.c;c.cd.heavy=HEAVY.cd+1-(ksOn('grip')?1:0);c.offb=1;fx('mark','hero','heavyup');fxT+=380;
+function heavyUp(){const c=S.c;c.cd.heavy=HEAVY.cd+1;c.offb=1;fx('mark','hero','heavyup');fxT+=380;
   if(c.brace>0){c.brace=0;c.log.push('<span class="gold">Heavy:</span> it goes straight through its guard.');}}
 function heavyAfter(){const c=S.c;if(!c||!c.hv)return;c.hv=0;
-  if(!c.veilMiss&&c.hp>0&&!(c.slow>0)){const y=ksOn('yoke');c.slow=y?2:1;fxT+=200;fx('mark','foe','reels');c.log.push(y?'It reels: 1 tile less on each of its next two moves.':'It reels: 1 tile less next move.');}}
+  if(!c.veilMiss&&c.hp>0&&!(c.slow>0)){c.slow=1;fxT+=200;fx('mark','foe','reels');c.log.push('It reels: 1 tile less next move.');}}
 function offbHit(d){const c=S.c;if(!c||!c.offb||d<=0)return d;c.offb=0;const n=Math.ceil(d*HEAVY.open);fx('mark','hero','offbal');fxT+=160;c.log.push('<span class="bad">Off balance:</span> +'+(n-d)+'.');return n;}
 function heavyBtn(){const c=S.c;if(!c||moveNow()!=='might'||!S.wield[S.style])return '';const cd=c.cd.heavy>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1; // out of reach, it steps in first, like Strike
   return btn('heavy','',ap>=0?'Step in, Heavy':'Heavy',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.heavy:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+heavyEst()+', it reels. You: off balance','k hv',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_heavy?'i_heavy':'i_hammer');}
@@ -48,15 +48,15 @@ const crackM=(st,ty)=>S.c&&S.c.pn&&st==='ranged'&&ty==='arrow'&&fbody()==='stone
 function leapTo(n0){const c=S.c,LP=n0||(hasT('craftk0')?5:PIN.leap),far=S.style==='melee'?99:RANGE[S.style][1];let b=null,bd=dist();const q=[[c.hx,c.hz,0]],was={[kAt(c.hx,c.hz)]:1};while(q.length){const [x,y,n]=q.shift(),d=mdist(x,y,c.fx,c.fz);if(n&&d>bd&&d<=far&&!featAt(x,y)){bd=d;b=[x,y];}if(n<LP)for(const [i,j] of DIRS4){const X=x+i,Y=y+j,k=kAt(X,Y);if(was[k]||X===c.fx&&Y===c.fz||!inArena(X,Y))continue;was[k]=1;q.push([X,Y,n+1]);}}return b;}
 const pinOk=()=>{const c=S.c;return !!c&&moveNow()==='craft'&&!(c.cd.pin>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
 const pinEst=()=>{const c=S.c,o=c.pn;c.pn=1;const e=Math.max(1,Math.round(strikeEst()*PIN.mult*(1+gx('move'))));c.pn=o;return e;};
-function pinUp(){const c=S.c;c.cd.pin=PIN.cd+1-(ksOn('fletch')?1:0);fx('mark','hero','pinup');fxT+=300;}
+function pinUp(){const c=S.c;c.cd.pin=PIN.cd+1;fx('mark','hero','pinup');fxT+=300;}
 function pinAfter(){const c=S.c;if(!c||!c.pn)return;c.pn=0;
-  if(c.veilMiss||c.hp<=0)return;const two=ksOn('line');c.rooted=Math.max(c.rooted||0,two?2:1);c.pinF=1;c.hunt=0;fxT+=220;fx('mark','foe','pinned');
-  c.log.push('<span class="gold">Pinned:</span> it cannot take a step on its next '+(two?'two moves.':'move.'));
-  c.prey=two?3:2;const to=hasT('craftk1')?null:leapTo();if(to){fxT+=160;c.hx=to[0];c.hz=to[1];fx('hmove','hero',to);fxT+=300;c.log.push('You spring back out of its reach. <span class="gold">It is prey now:</span> your next blow lands double.');}else c.log.push('<span class="gold">It is prey now:</span> your next blow lands double.');}
+  if(c.veilMiss||c.hp<=0)return;c.rooted=Math.max(c.rooted||0,1);c.pinF=1;c.hunt=0;fxT+=220;fx('mark','foe','pinned');
+  c.log.push('<span class="gold">Pinned:</span> it cannot take a step on its next move.');
+  c.prey=2;const to=hasT('craftk1')?null:leapTo();if(to){fxT+=160;c.hx=to[0];c.hz=to[1];fx('hmove','hero',to);fxT+=300;c.log.push('You spring back out of its reach. <span class="gold">It is prey now:</span> your next blow lands double.');}else c.log.push('<span class="gold">It is prey now:</span> your next blow lands double.');}
 /* art slot icon/i_pin (32x32 or 64x64): the button shows the old snare drawing until it is in the art list */
 function pinBtn(){const c=S.c;if(!c||moveNow()!=='craft'||!S.wield[S.style])return '';const cd=c.cd.pin>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,w=weapon();
   const t=w.style==='ranged'?'Pinning shot':w.style==='magic'?'Binding bolt':'Hamstring';
-  return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins'+(ksOn('line')?' 2 turns':'')+(hasT('craftk1')?'':', you leap back'),'k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
+  return btn('pin','',ap>=0?'Step in, pin':t,c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.pin:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+pinEst()+'. Pins'+(hasT('craftk1')?'':', you leap back'),'k pn',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_pin?'i_pin':'i_snare');}
 /* ---------- v0.56 (the director, 22 Dec, answers 98 to 101): CLASS SPECIALS, the Mage: SPELLBURST ----------
    The Mage's special is an area spell: the blow lands at ×1.25 in the held weapon's damage type and bursts, so every other foe within
    BURST.r tiles of the target takes BURST.share of it. A brood-mate it catches keeps the wound: called in, stepping in front or met later,
@@ -67,11 +67,11 @@ const BURST={cls:'mage',cd:3,mult:1.25,share:.7,r:2};
 const burstOk=()=>{const c=S.c;return !!c&&moveNow()==='arcana'&&!(c.cd.burst>0)&&!silkHolds('burst')&&!!S.wield[S.style];};
 const burstEst=()=>Math.max(1,Math.round(strikeEst()*BURST.mult*(hasT('arcanak1')?.67:1)*(1+gx('move'))));
 function burstHits(){const c=S.c;if(!c||c.arena)return []; // who else stands in it
-  return S.mobs.map((m,i)=>i).filter(i=>{const m=S.mobs[i];return i!==c.mob&&m.alive&&m.L===S.L&&Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))<=BURST.r+(ksOn('lens')?1:0);});}
+  return S.mobs.map((m,i)=>i).filter(i=>{const m=S.mobs[i];return i!==c.mob&&m.alive&&m.L===S.L&&Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))<=BURST.r;});}
 function burstUp(){const c=S.c;c.cd.burst=BURST.cd+1;fx('mark','hero','burstup');fxT+=340;
   if(c.veil){c.veil=false;c.log.push('<span class="gold">Spellburst:</span> it blows the dust away.');}}
 function burstAfter(){const c=S.c;if(!c||!c.bt)return;c.bt=0;if(c.veilMiss)return;
-  const hs=burstHits(),d=Math.max(1,Math.round(burstLast(c)*(ksOn('phial')?1:BURST.share))),at=[];
+  const hs=burstHits(),d=Math.max(1,Math.round(burstLast(c)*BURST.share)),at=[];
   for(const i of hs){const m=S.mobs[i];if(c.behind&&c.behind.i===i)c.behind.hp=Math.max(1,c.behind.hp-d);else m.hurt=(m.hurt||0)+d;at.push([m.c,m.r,d]);}
   fx('mark','foe','burst');FXQ[FXQ.length-1].at=at;fxT+=240;
   if(hs.length){S.flags.burstHit=(S.flags.burstHit||0)+hs.length;c.log.push('<span class="gold">Spellburst:</span> it catches '+(hs.length===1?'the '+mobName(S.mobs[hs[0]])+' beside it':hs.length+' more')+' for '+d+'.');}}
@@ -94,34 +94,3 @@ function fitFight(){const v=document.getElementById('view'),m=document.getElemen
   if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(110,-over-54));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
   if(over<=0)return;
   const n=Math.max(150,Math.round(v.getBoundingClientRect().height-over));c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}
-/* ---------- v0.76 (review 4 plan item 7, Missing 6): LOOT MOMENTS, the class KEEPSAKES ----------
-   Six Epic keepsakes, two for each class, and each makes that class's own special better (answer 76): no new bonus, no new bar.
-   They ride in your pack (S.keeps), not in a gear slot, so finding one never costs you a piece you chose. One of yours is carried by a
-   grizzled monster: the first brood monster that grows old after you start carries it; it glints on the map (a gold spark over its head,
-   in every light), Emberfall's news says so, and the fight opens with "Something glints on it". The other is carried by the first crowned
-   champion you bring down. Each turns up once a game, only for your own class. The win screen gives it its own beat at the top: a big card
-   in your class's colour, a shine and its own chime. The Kit's Gear tab shows them as rows at the top.
-   The Mage's two only matter when more than one foe stands near (question 19: its boss fights are left alone). */
-const KEEP={
- ks_grip:{cls:'warrior',src:'g',name:"Drover's iron grip",icon:'i_ring',fx:'grip',desc:'Worn smooth by somebody else\'s hand. Your Heavy is ready a turn sooner.'},
- ks_yoke:{cls:'warrior',src:'c',name:'Ox-hide pauldron',icon:'i_shield',fx:'yoke',desc:'Still smells of the yard. After your Heavy it reels for two moves, not one.'},
- ks_fletch:{cls:'ranger',src:'g',name:'Owl-feather fletching',icon:'i_bow',fx:'fletch',desc:'Grey, soft, silent. Your pin is ready a turn sooner.'},
- ks_line:{cls:'ranger',src:'c',name:"Trapper's barbed line",icon:'i_snare',fx:'line',desc:'A coil of wire with a knot nobody taught you. Your pin holds it two moves, not one.'},
- ks_lens:{cls:'mage',src:'g',name:'Cracked star-lens',icon:'i_eye',fx:'lens',desc:'It sees further broken. Your Spellburst reaches 3 tiles round the target, not 2.'},
- ks_phial:{cls:'mage',src:'c',name:'Kiln-glass phial',icon:'i_flame',fx:'phial',desc:'Warm, though nothing is in it. What your Spellburst catches takes the whole blow, not most of it.'}};
-const hasKeep=k=>!!S.keeps&&S.keeps.includes(k);
-const ksOn=f=>!!S.keeps&&S.keeps.some(k=>KEEP[k]&&KEEP[k].fx===f);
-const ksFor=src=>S.cls?Object.keys(KEEP).find(k=>KEEP[k].cls===S.cls&&KEEP[k].src===src&&!hasKeep(k)):null;
-const ksCarried=k=>(S.mobs||[]).some(m=>m.alive&&m.ks===k);
-/* at dawn, when monsters grow grizzled (logic.js ageBroods): the first one on the map gets your keepsake, if nobody alive already has it */
-function ksAge(old){const k=ksFor('g');if(!k||ksCarried(k))return '';const m=old.find(m=>m.L==='s'||m.L==='d');if(!m)return '';m.ks=k;
-  return ' <span class="gold">'+(m===old[0]?'This one':'One of them')+' carries something that glints:</span> a keepsake for a '+CLASS[S.cls].name+'.';}
-const ksFight=m=>m&&m.ks&&!hasKeep(m.ks)?' <span class="gold">Something glints on it.</span>':'';
-/* the win screen's own beat (logic.js win): returns the card, or '' */
-function ksWin(c,e,m){const k=m&&m.ks&&!hasKeep(m.ks)?m.ks:e.champ?ksFor('c'):null;if(!k)return '';if(m)m.ks=null;
-  const K=KEEP[k];(S.keeps=S.keeps||[]).push(k);S.flags.lootfx='keep';S.flags.keeps=(S.flags.keeps||0)+1;deed('keep',K.name);
-  const R=REGION[CLSREG[K.cls]];
-  return '<div class="keep" style="--sc:'+R.col+'"><i class="kshine"></i><img alt="" src="'+url(K.icon)+'"><div><small>'+rarTag('epic')+'Keepsake · '+CLASS[K.cls].name+' ★</small><b>'+K.name+'</b><span>'+K.desc+'</span><em>It rides in your pack: no slot, always with you.</em></div></div>';}
-/* the Kit's Gear tab: one row per keepsake, above the gear (menus.js) */
-const ksRows=()=>(S.keeps||[]).filter(k=>KEEP[k]).map(k=>{const K=KEEP[k];return mrow('k:'+k,{ic:K.icon,name:K.name,line:K.desc,r:'epic',on:true,tag:'<i class="mtag ok">Keepsake</i>',desc:rarTag('epic')+suitPill(K)+' Keepsake: rides in your pack, no slot.<br>'+K.desc,btns:''});}).join('');
-DEEDTXT.keep=[n=>`Benna turned your ${n.charAt(0).toLowerCase()+n.slice(1)} over twice and handed it back. "That was somebody's. Wear it like it still is."`,n=>`Teodor says he knew whoever owned that ${n.charAt(0).toLowerCase()+n.slice(1)}. He names a different person every time he tells it.`];

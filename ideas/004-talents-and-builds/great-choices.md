@@ -1,13 +1,13 @@
 # Great choices at 5, 10 and 15
 
-28 December 2026, written by Claude for ChatGPT and for the build. **Decided by the director:** great choices at 5, 10 and 15 points instead of one at 12 to 14; strong passives or strong spells that fit the class instead of plain numbers. **Being prepared:** how it is done, below. Numbers can still move.
+28 December 2026, written by Claude for ChatGPT and for the build. **Decided by the director:** great choices at 5, 10 and 15 points instead of one at 12 to 14; strong passives or strong spells that fit the class instead of plain numbers. **In the game since v0.98,** as below. Numbers can still move.
 
 ## How it works
 
 - Every side has three great choices. Each is **one or the other**.
 - **5 points on that side:** a strong passive. **10:** a new spell with its own button. **15:** the great talents that are there now, unchanged.
 - About 28 points come in a game: all three choices on one side and two on another.
-- A choice stays for good. Tobit takes out everything else.
+- Tobit takes back any choice for gold: 60 for a great one or a spell, 25 for a strong one, 10 for a small one.
 - The first choice on a neighbour's side still teaches that side's move.
 - A spell works with any weapon in hand, costs a turn and then has to wait. It has no bar and costs nothing.
 - **The tree keeps its look.** The two inner wheels hold the choice at 5, the two outer wheels the choice at 10, the top the choice at 15. No talent moves on the board; some change seats.
@@ -19,7 +19,7 @@ These are talents that are in the game now, made stronger. Their pictures stay w
 
 | Side | One | Or the other |
 |---|---|---|
-| Might | **Follow through:** after a Heavy blow your next strike is an Opening and cannot miss | **Stand and answer:** your Guard answers every blow that lands, at full strength |
+| Might | **Follow through:** after a Heavy blow your next strike is an Opening and cannot miss | **Stand and answer:** your Guard answers every blow that lands, twice as hard |
 | Craft | **Clear line:** from 4 tiles your arrows go through a guard and hit 15% harder | **Hit and gone:** after a shot you may step back 2 tiles |
 | Arcana | **Kindling:** every spell on a burning foe is an Opening | **Spell shield:** your Guard blocks spells, and your next spell hits 30% harder |
 | Guile | **Slow death:** your blows poison, 2 deep at once, up to five | **From the dark:** a foe that has not noticed you loses its first turn, and your first blow hits 50% harder |
@@ -33,10 +33,10 @@ The other twelve strong talents stay in the tree as ordinary talents in the oute
 | Side | Spell | What it does | Wait |
 |---|---|---|---|
 | Might | **Whirlwind** | You spin once: every foe beside you is hit twice | 3 turns |
-| Might | **War cry** | Every foe within 3 tiles reels and drops its guard; you take half damage for 2 turns | 4 |
+| Might | **War cry** | The foe reels and drops its guard; you take half damage for 2 turns | 4 |
 | Craft | **Rain of arrows** | Arrows fall on the foe and the tiles round it, this turn and the next | 3 |
-| Craft | **Bear trap** | You set it on a tile; the first foe that steps there is held for 2 turns and bleeds | 3 |
-| Arcana | **Meteor** | You mark a place; a turn later it falls: a huge hit, and everything there burns | 4 |
+| Craft | **Bear trap** | You set it on a tile; the first foe that comes next to it is held for 2 turns and bleeds | 3 |
+| Arcana | **Meteor** | You mark the place where the foe stands; it falls after the foe's next turn: a huge hit on all within 1 tile of it, and they burn | 4 |
 | Arcana | **Chain lightning** | Cannot miss; jumps to every other foe within 3 tiles; hits a soaked foe harder | 3 |
 | Guile | **Fan of knives** | Every foe within 2 tiles is hit and poisoned | 3 |
 | Guile | **Smoke bomb** | The next two blows against you miss, and your next strike is an Opening | 4 |
@@ -47,4 +47,4 @@ The other twelve strong talents stay in the tree as ordinary talents in the oute
 
 ## What the game needs from the art department
 
-The order with sizes: [`docs/next-art-order.md`](../../docs/next-art-order.md). The hero needs no new sheets: the spells use slash, shoot and cast as they are. Until the art is there, the game borrows effects it already has.
+The order with sizes: [`docs/next-art-order.md`](../../docs/next-art-order.md). The hero needs no new sheets: the spells use slash, shoot and cast as they are. Until the art is in, the game borrows effects it already has (it does so now, in v0.98).

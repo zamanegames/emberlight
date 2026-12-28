@@ -6,7 +6,7 @@
 
 ## What comes next
 
-Great choices at 5, 10 and 15 points: a strong passive, a new spell, then today's great talents: [`great-choices.md`](great-choices.md). The Game Master builds it, ChatGPT draws the spells ([order](../../docs/next-art-order.md)). Then the director plays it and the numbers are set with him.
+Great choices at 5, 10 and 15 points are in since v0.98: a strong passive, a new spell, then the great talents: [`great-choices.md`](great-choices.md). ChatGPT's art for the spells comes next ([order](../../docs/next-art-order.md)). Then the director plays it and the numbers are set with him.
 
 ## Still open
 

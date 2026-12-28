@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**Set by the director; brought up to date on 28 December 2026, v0.97.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 28 December 2026, v0.98.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 
@@ -12,7 +12,7 @@
 
 - Six sides: **Might** (Warrior), **Craft** (Ranger), **Arcana** (Mage), and between them **Guile** (Rogue), **Wrath** (Battlemage), **Vigil** (Sentinel).
 - One great tree, greatly expanded, in the shape of the prototype. The director likes the direction and the look.
-- **Deep in the tree always one or the other:** two great talents that exclude each other, for every class.
+- **Always one or the other:** three great choices on every side, at 5 (a strong passive), 10 (a spell) and 15 points (a great talent). Tobit takes any of them back for gold.
 - The mixed classes get their own development and their own animations.
 - The village's buildings stay. Later each may become a quest, with a lesser boss that is near or fits.
 - **No test games** unless the director asks for them (28 December). Simple before clever: build what he describes and nothing on top.
@@ -27,8 +27,8 @@
 | Who | Now |
 |---|---|
 | Director | Decides |
-| Game Master (Claude) | Builds the great choices at 5, 10 and 15 |
-| Art department (ChatGPT) | **Batch 26:** the twelve new spells, their effects, and Tobit. The 55 gear icons and the Sentinel patch have NOT reached the Game Master yet, so neither is in the game |
+| Game Master (Claude) | Great choices at 5, 10 and 15 are in since v0.98. Next: puts batch 26, the gear icons and the Sentinel patch in when the file reaches him |
+| Art department (ChatGPT) | **Batch 26:** the twelve new spells, their effects, and Tobit. ChatGPT reports it done, in one file with the 55 gear icons and the Sentinel patch (`Emberlight-Batch26-Complete.json`). It has not reached the Game Master yet, so none of it is in the game |
 | Daily run (Claude) | Keeps the newest version sound: quick check, fixes. No test games, no new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks at the tree and the three classes in play |
@@ -45,6 +45,7 @@
 ## Decided on 27 December, 23:29
 
 - **Stay:** brewing; the landmarks and their bonuses; bounties (not developed now); Ysolde's quest; forge marks (idea good; later paid with things you find in the world instead of gold).
+- **Out since v0.98:** keepsakes, nest eggs, lights that go out and the lamplighters who guard them, the daily honey.
 - **Out since v0.89:** weapon wear-in, the Lamplighter's set, the Lamplighter's talents. Setting foes on fire is now one item, Ysolde's lantern, for every class. Later each class may get its own way to do it.
 - **Future, not now:** mining and smithing.
 - The full list of what grew without him: [`notes/ADDITIONS.md`](notes/ADDITIONS.md). **Both AIs: core RPG systems and mechanics. Nothing goes in without his yes, and he hears of every addition.**

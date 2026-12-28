@@ -2,17 +2,18 @@ const REGION={};TSIDE.forEach(s=>{REGION[s.k]={name:s.n,cls:s.cls,col:s.col};});
 REGION.guile.pair=['might','craft'];REGION.wrath.pair=['might','arcana'];REGION.vigil.pair=['craft','arcana'];
 /* what the small talents do: for each side and wheel [plain, when you play for it] */
 const TSMALL={
- might:[[{hp:8},{guard:1}],[{bonus:{melee:1}},{if:'reel'}],[{hp:8},{if:'half'}],[{def:1},{if:'moved'}]],
- wrath:[[{bonus:{melee:1}},{if:'burning'}],[{bonus:{magic:1}},{if:'skill'}],[{pot:.06},{fire:1}],[{hp:8},{take:{magic:.88}}]],
- arcana:[[{bonus:{magic:1}},{fire:1}],[{pot:.06},{if:'soaked'}],[{hp:8},{if:'burning'}],[{take:{magic:.88}},{if:'still'}]],
- vigil:[[{bonus:{ranged:1}},{if:'element'}],[{bonus:{magic:1}},{if:'marked'}],[{hp:8},{if:'closer'}],[{bonus:{ranged:1}},{if:'still'}]],
- craft:[[{bonus:{ranged:1}},{if:'far'}],[{hp:8},{if:'held'}],[{hp:8},{if:'away'}],[{bonus:{ranged:1}},{if:'pinned'}]],
- guile:[[{bonus:{melee:1}},{if:'held'}],[{venom:1},{if:'poisoned'}],[{quiet:1},{if:'missed'}],[{bonus:{melee:1}},{if:'unhurt'}]]};
+ might:[[{hp:12},{guard:1}],[{bonus:{melee:2}},{if:'reel'}],[{hp:12},{if:'half'}],[{def:2},{if:'moved'}]],
+ wrath:[[{bonus:{melee:2}},{if:'burning'}],[{bonus:{magic:2}},{if:'skill'}],[{pot:.1},{fire:2}],[{hp:12},{take:{magic:.85}}]],
+ arcana:[[{bonus:{magic:2}},{fire:2}],[{pot:.1},{if:'soaked'}],[{hp:12},{if:'burning'}],[{take:{magic:.85}},{if:'still'}]],
+ vigil:[[{bonus:{ranged:2}},{if:'element'}],[{bonus:{magic:2}},{if:'marked'}],[{hp:12},{if:'closer'}],[{bonus:{ranged:2}},{if:'still'}]],
+ craft:[[{bonus:{ranged:2}},{if:'far'}],[{hp:12},{if:'held'}],[{hp:12},{if:'away'}],[{bonus:{ranged:2}},{if:'pinned'}]],
+ guile:[[{bonus:{melee:2}},{if:'held'}],[{venom:1},{if:'poisoned'}],[{quiet:1},{if:'missed'}],[{bonus:{melee:2}},{if:'unhurt'}]]};
 const TSTART={might:[{melee:2},'Melee strikes +2.'],craft:[{ranged:2},'Ranged strikes +2.'],arcana:[{magic:2},'Magic strikes +2. Spells hurt you 20% less.'],wrath:[{melee:1,magic:1},'Melee and magic strikes +1.'],vigil:[{ranged:1,magic:1},'Ranged and magic strikes +1.'],guile:[{melee:1,ranged:1},'Melee and ranged strikes +1.']};
 const TALENT={};
-for(const k in TN){const n=TN[k],s=TSIDE[n.side],T={path:s.k,size:n.t==='key'?'keystone':n.t==='notable'?'notable':'small',at:[n.x,n.y],links:n.l,name:n.n,desc:n.d};
-  if(n.t==='key'){T.price=n.p;T.desc=n.d+' The price: '+n.p.charAt(0).toLowerCase()+n.p.slice(1);T.rival=k.slice(0,-1)+(k.slice(-1)==='0'?'1':'0');}
-  else if(n.t==='start'){T.start=true;T.bonus=TSTART[s.k][0];T.desc=n.d=TSTART[s.k][1];}
+for(const k in TN){const n=TN[k],s=TSIDE[n.side],T={path:s.k,size:n.t==='key'?'keystone':n.t==='notable'?'notable':n.t==='strong'?'strong':'small',tier:n.tier||0,at:[n.x,n.y],links:n.l,name:n.n,desc:n.d};
+  if(n.t==='key'){T.price=n.p;T.desc=n.d+' The price: '+n.p.charAt(0).toLowerCase()+n.p.slice(1);}
+  if(n.rv)T.rival=n.rv;
+  if(n.t==='start'){T.start=true;T.bonus=TSTART[s.k][0];T.desc=n.d=TSTART[s.k][1];}
   else if(n.cross){T.cross=true;T.hp=3;}
   else if(n.t==='small')Object.assign(T,TSMALL[s.k][n.wheel][n.cond?1:0]);
   TALENT[k]=T;}
@@ -20,35 +21,37 @@ TALENT.arcana0.take={magic:.8};TALENT.guilek0.hpm=.85; // Shadowstep's price
 const hasT=k=>!!S.tal&&S.tal.includes(k);
 const tcnt=(f,v)=>(S.tal||[]).reduce((n,k)=>n+(TALENT[k]&&(v===undefined?TALENT[k][f]||0:TALENT[k][f]===v?1:0)),0);
 const inPath=p=>(S.tal||[]).filter(k=>TALENT[k].path===p&&!TALENT[k].cross).length;
-/* a side's own talents, starts and crossroads aside: TNEED of them open its two great ones, and only one of the two can be yours */
-const sideN=(H,p)=>{let n=0;H.forEach(k=>{const T=TALENT[k];if(T.path===p&&!T.start&&!T.cross&&T.size!=='keystone')n++;});return n;};
-const tFree=(H,k)=>{const T=TALENT[k];return !!T&&!H.has(k)&&(T.links.some(b=>H.has(b))||!!T.rival&&TALENT[T.rival].links.some(b=>H.has(b)))&&(!T.price||(!H.has(T.rival)&&sideN(H,T.path)>=TNEED));};
+/* a side's own talents, starts and crossroads aside. t: only what stands below that tier. A great choice asks for TNEED[tier] of them, and only one of a pair can be yours */
+const sideN=(H,p,t)=>{let n=0;H.forEach(k=>{const T=TALENT[k];if(T.path===p&&!T.start&&!T.cross&&(!t||T.tier<t))n++;});return n;};
+const tNeed=(H,k)=>!TALENT[k].tier||sideN(H,TALENT[k].path,TALENT[k].tier)>=TNEED[TALENT[k].tier];
+const tFree=(H,k)=>{const T=TALENT[k];return !!T&&!H.has(k)&&(T.links.some(b=>H.has(b))||!!T.rival&&TALENT[T.rival].links.some(b=>H.has(b)))&&(!T.tier||(!H.has(T.rival)&&tNeed(H,k)));};
 const linked=k=>TALENT[k].links.some(hasT);
 const canLearn=k=>(S.tp||0)>0&&tFree(new Set(S.tal||[]),k);
 const tShut=k=>{const r=TALENT[k].rival;return !!r&&hasT(r)&&!hasT(k);};
 /* the shortest way to a talent in the order you learn it; for a great one also the talents its side still asks for, its own wheels first. null: closed */
 function tpath(goal){const T=TALENT[goal],H=new Set(S.tal||[]);if(!T||H.has(goal))return [];if(T.rival&&H.has(T.rival))return null;const prev={},q=[...H],seen=new Set(H);
-  while(q.length){const a=q.shift();if(a===goal)break;for(const b of TALENT[a].links.concat(T.rival&&TALENT[T.rival].links.includes(a)?goal:[]))if(!seen.has(b)&&(!TALENT[b].price||b===goal)){seen.add(b);prev[b]=a;q.push(b);}}
-  if(!seen.has(goal))return null;const p=[];for(let x=goal;x&&!H.has(x);x=prev[x])p.unshift(x);if(!T.price)return p;p.pop();p.forEach(x=>H.add(x));const pref=goal.slice(-1)==='0'?[2,0,3,1]:[3,1,2,0];
-  while(sideN(H,T.path)<TNEED){const c=Object.keys(TALENT).filter(k=>TALENT[k].path===T.path&&!TALENT[k].cross&&!TALENT[k].start&&!TALENT[k].price&&tFree(H,k));if(!c.length)return null;
-    c.sort((a,b)=>pref.indexOf(TN[a].wheel)-pref.indexOf(TN[b].wheel)||(TN[b].t==='notable')-(TN[a].t==='notable'));H.add(c[0]);p.push(c[0]);}
+  while(q.length){const a=q.shift();if(a===goal)break;for(const b of TALENT[a].links.concat(T.rival&&TALENT[T.rival].links.includes(a)?goal:[]))if(!seen.has(b)&&(!TALENT[b].tier||b===goal)){seen.add(b);prev[b]=a;q.push(b);}}
+  if(!seen.has(goal))return null;const p=[];for(let x=goal;x&&!H.has(x);x=prev[x])p.unshift(x);if(!T.tier)return p;p.pop();p.forEach(x=>H.add(x));const pref=T.tier===1?(TN[goal].pos?[1,0,3,2]:[0,1,2,3]):TN[goal].pos===2?[2,0,3,1]:[3,1,2,0];
+  while(!tNeed(H,goal)){const c=Object.keys(TALENT).filter(k=>TALENT[k].path===T.path&&!TALENT[k].cross&&!TALENT[k].start&&!TALENT[k].tier&&tFree(H,k));if(!c.length)return null;
+    c.sort((a,b)=>pref.indexOf(TN[a].pos)-pref.indexOf(TN[b].pos)||(TN[b].t==='strong')-(TN[a].t==='strong'));H.add(c[0]);p.push(c[0]);}
   return p.concat([goal]);}
 function learn(k,free){const T=TALENT[k];if(!T||hasT(k)||(!free&&!canLearn(k)))return false;S.tal.push(k);if(!free)S.tp--;
   S.def+=T.def||0;if(T.hp){S.maxHp+=T.hp;S.hp+=T.hp;}S.move+=T.move||0;if(T.hpm){S.hpCut=Math.round(S.maxHp*(1-T.hpm));S.maxHp-=S.hpCut;S.hp=Math.min(S.hp,S.maxHp);}return true;}
-/* old saves: the 33 talents of the small web come off and every point is there to spend again (one a level, one a broken seal) */
+/* old saves: every talent comes off and every point is there to spend again (one a level, one a broken seal). d.tree: none = the small web, 2 = v0.90 to v0.97, 3 = now */
 const TOLD={m2:{def:1},m4:{hp:12},r4:{move:1},b2:{def:1},s2:{hp:8}},TCLS={warrior:'might',ranger:'craft',mage:'arcana'};
-function treeSave(d){if(!d||!d.cls||d.tree===2)return;(d.tal||[]).forEach(k=>{const o=TOLD[k];if(!o)return;d.def-=o.def||0;d.move-=o.move||0;if(o.hp){d.maxHp-=o.hp;d.hp=Math.max(1,Math.min(d.hp,d.maxHp));}});
-  d.tal=[TCLS[d.cls]+'0'];d.tp=Math.max(0,(d.lvl||1)-1)+SEALS.filter(i=>d.cleared&&d.cleared[i]).length;d.mv=TCLS[d.cls];d.tree=2;if(d.c)d.c.t0=null;}
+const told2=k=>/^[xy]\d$/.test(k)?{hp:3}:/^(might1|might3|wrath4|arcana3|vigil3|craft2|craft3)[02]$/.test(k)?{hp:8}:/^might4[02]$/.test(k)?{def:1}:null;
+function treeSave(d){if(!d||!d.cls||d.tree===3)return;(d.tal||[]).forEach(k=>{const o=d.tree===2?told2(k):TOLD[k];if(k==='guilek0'&&d.tree===2)d.maxHp+=d.hpCut||0;if(!o)return;d.def-=o.def||0;d.move-=o.move||0;if(o.hp){d.maxHp-=o.hp;d.hp=Math.max(1,Math.min(d.hp,d.maxHp));}});
+  d.hpCut=0;d.tal=[TCLS[d.cls]+'0'];d.tp=Math.max(0,(d.lvl||1)-1)+SEALS.filter(i=>d.cleared&&d.cleared[i]).length;d.mv=TCLS[d.cls];d.tree=3;if(d.c)d.c.t0=null;}
 /* your title follows where your points are */
-function titleOf(){const n={};(S.tal||[]).forEach(k=>{const T=TALENT[k];if(!T.cross)n[T.path]=(n[T.path]||0)+(T.price?5:T.size==='notable'?2:1);});
+function titleOf(){const n={};(S.tal||[]).forEach(k=>{const T=TALENT[k];if(!T.cross)n[T.path]=(n[T.path]||0)+([1,3,3,5][T.tier]+(T.size==='strong'?1:0));});
   const b=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];return b||TCLS[S.cls]||'might';}
 const titleName=()=>REGION[titleOf()].cls;
-/* ---------- the move in the special button: your class's own from the start, another side's with its first strong talent ---------- */
-const knowsMove=p=>TCLS[S.cls]===p||(S.tal||[]).some(k=>TALENT[k].path===p&&(TALENT[k].size==='notable'||TALENT[k].price));
+/* ---------- the move in the special button: your class's own from the start, another side's with its first great choice ---------- */
+const knowsMove=p=>TCLS[S.cls]===p||(S.tal||[]).some(k=>TALENT[k].path===p&&TALENT[k].tier);
 const movesKnown=()=>TSIDE.filter(s=>knowsMove(s.k));
 const moveNow=()=>S.mv&&knowsMove(S.mv)?S.mv:TCLS[S.cls]||'might';
 const MOVEA={might:'heavy',craft:'pin',arcana:'burst',guile:'vanish',wrath:'flame',vigil:'triseal'};
-const isMove=a=>['vanish','flame','triseal'].includes(a);
+const isMove=a=>['vanish','flame','triseal'].includes(a)||!!SPELL[a]; // the twelve spells: spells.js
 /* ---------- in a fight ---------- */
 const comboGear=t=>{let n=gx('move');if(S.gear)for(const k of Object.values(S.gear)){const cb=k&&ITEM[k].cb;if(cb)for(const j in cb)if(TALENT[j].path===t)n+=cb[j];}return n;}; // bridge gear sharpens its side's move
 const held=()=>{const c=S.c;return c.slow>0||c.snared>0||c.rooted>0;};
@@ -57,9 +60,10 @@ const CONDT={reel:c=>c.slow>0,half:(c,st)=>st==='melee'&&S.hp<S.maxHp/2,moved:c=
   marked:c=>!!c.sigil,closer:c=>!!c.came,far:c=>dist()>=4,held:c=>held(),away:c=>!!c.t0&&dist()>c.t0[2],pinned:c=>!!c.quar||c.rooted>0&&!!c.pinF,poisoned:c=>c.poi>0,missed:c=>!!c.mis,unhurt:c=>c.hp>=c.maxHp};
 const ELTY=['fire','water','air','earth'];
 /* everything the tree does to one blow: the small talents' conditions add up, the rules multiply */
-function treeMult(st,ty){const c=S.c;if(!c)return 1;let n=0;(S.tal||[]).forEach(k=>{const f=TALENT[k].if;if(f&&CONDT[f](c,st,ty))n++;});let m=1+.08*n;
+function treeMult(st,ty){const c=S.c;if(!c)return 1;let n=0;(S.tal||[]).forEach(k=>{const f=TALENT[k].if;if(f&&CONDT[f](c,st,ty))n++;});let m=1+.12*n;
   if(hasT('might3n')&&S.hp<S.maxHp/2)m*=1.3;if(st==='melee'&&c.over)m*=1.3;if(st==='melee'&&hasT('guile1n')&&held())m*=1.5;if(c.sigil&&st==='magic')m*=1.3;
   if(hasT('arcana2n')&&c.soaked>0&&ELTY.includes(ty))m*=1.15;
+  if(st==='ranged'&&hasT('craft1n')&&dist()>=4)m*=1.15;if(c.fd&&!c.struck)m*=1.5;if(st==='magic'&&c.shl)m*=1.3;if(c.bb>0)m*=1.3;if(spIn())m*=1.3;
   if(hasT('craftk0')&&st==='ranged')m*=dist()>=4?1.5:dist()<=2?.7:1;if(c.quar)m*=1.25;if(hasT('arcanak0')&&!(c.burn>0))m*=.8;if(hasT('vigilk1')&&st==='ranged'&&!c.vol)m*=.85;return m*gearMult(st,ty);}
 const ribs=()=>!!S.c&&S.c.held1&&hasT('guile1n');
 /* one blow of a move: like a strike with this style, but worth m, and it may go through a guard */
@@ -74,20 +78,20 @@ const flaMult=()=>FLAME.mult*(1+.4*(hasT('wrathk0')?S.c.heat||0:0))*(1+comboGear
 const moveSt=a=>a==='triseal'?mvStyle('ranged'):a==='flame'&&S.wield.magic&&(!S.wield.melee||blow('magic','fire',1,{pos:true})>blow('melee','fire',1,{pos:true}))?'magic':mvStyle('melee');
 const moveEst=a=>a==='vanish'?blow(moveSt(a),wtype(WPN[S.wield[moveSt(a)]],fbody()),vanMult(),{pierce:true,pos:true}):a==='flame'?blow(moveSt(a),'fire',flaMult(),{pos:true}):['fire','water','air'].reduce((n,t)=>n+blow(moveSt(a),t,SEALS3.mult*(1+comboGear('vigil'))),0);
 const mvCost=a=>a==='flame'&&hasT('wrathk1')?Math.max(1,Math.round(S.maxHp*.05)):0;
-function moveWhy(a){const c=S.c,d=dist();if(!S.wield[moveSt(a)])return 'No weapon for it';if(silkHolds(a))return 'Bound by silk';if(c.cd[a]>0)return 'Ready in '+c.cd[a];if(mvCost(a)&&S.hp<=mvCost(a))return 'Too little health';
+function moveWhy(a){if(SPELL[a])return spWhy(a);const c=S.c,d=dist();if(!S.wield[moveSt(a)])return 'No weapon for it';if(silkHolds(a))return 'Bound by silk';if(c.cd[a]>0)return 'Ready in '+c.cd[a];if(mvCost(a)&&S.hp<=mvCost(a))return 'Too little health';
   if(a==='triseal'&&hasT('vigilk0')&&mvd())return 'You moved this turn';const r={vanish:VANISH.r,flame:FLAME.r,triseal:SEALS3.r}[a];if(d>r)return 'Out of reach';if(d>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz))return 'No clear line';if(a==='vanish'&&!behind()&&d>1)return 'No room behind it';return '';}
-const ownsMove=a=>MOVEA[moveNow()]===a;
-function treeBtn(){const a=MOVEA[moveNow()];if(!S.c||!isMove(a))return '';const why=moveWhy(a),e=why?0:moveEst(a);
+const ownsMove=a=>SPELL[a]?hasT(SPELL[a].t):MOVEA[moveNow()]===a;
+function treeBtn(){const a=MOVEA[moveNow()];if(!S.c||!isMove(a))return spBtns();const why=moveWhy(a),e=why?0:moveEst(a);
   const T={vanish:['Vanish','mv25:guile:i_cloak','About '+e+', from behind'],flame:['Flame cut','mv25:wrath:i_mkeen','About '+e+', and it burns'+(mvCost(a)?'. Costs '+mvCost(a)+' health':'')],triseal:['Three seals','mv25:vigil:i_scroll','About '+e+' in three shots']}[a];
-  return btn(a,'',T[0],why||T[2],'k',!!why,T[1]);}
+  return btn(a,'',T[0],why||T[2],'k',!!why,T[1])+spBtns();}
 /* fire burns silk (answer 133): a web holds your skills for a turn, but not a fire one (Kindle, Flame cut, Spellburst from a fire wand), and any fire blow burns it off */
-const fiery=a=>a==='flame'||!!POW[a]&&POW[a].type==='fire'||a==='burst'&&!!S.wield[S.style]&&strikeType(weapon())==='fire';
+const fiery=a=>a==='flame'||!!SPELL[a]&&!!SPELL[a].fire||!!POW[a]&&POW[a].type==='fire'||a==='burst'&&!!S.wield[S.style]&&strikeType(weapon())==='fire';
 const silkHolds=a=>S.c.webbed>0&&!fiery(a);
 function burnSilk(){const c=S.c;if(!(c.webbed>0))return;c.webbed=0;c.log.push('<span class="gold">Fire burns silk:</span> the web is gone.');fx('mark','hero','unbound');}
 function setBurn(n){const c=S.c;if(c.hp<=0)return;c.kdl=0;c.burn=Math.max(c.burn,n);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');}
 function hurtNear(r,d,dead){let n=0;const c=S.c;if(c.arena)return 0;S.mobs.forEach((m,i)=>{if(i===c.mob||!m.alive||m.L!==S.L||Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))>r)return;if(c.behind&&c.behind.i===i)c.behind.hp=Math.max(1,c.behind.hp-d);else m.hurt=(m.hurt||0)+d;n++;});return n;}
 /* the three new moves. Each ends your turn like a strike */
-function doMove(a){const c=S.c,st=moveSt(a),w=WPN[S.wield[st]],cost=mvCost(a),quick=c.struck;if(moveWhy(a))return false;if(cost){S.hp-=cost;c.log.push('<span class="bad">Blood magic:</span> '+cost+' health.');fx('hit','hero',cost);fxT+=160;}
+function doMove(a){if(SPELL[a])return spCast(a);const c=S.c,st=moveSt(a),w=WPN[S.wield[st]],cost=mvCost(a),quick=c.struck;if(moveWhy(a))return false;if(cost){S.hp-=cost;c.log.push('<span class="bad">Blood magic:</span> '+cost+' health.');fx('hit','hero',cost);fxT+=160;}
   c.cd[a]=({vanish:VANISH,flame:FLAME,triseal:SEALS3}[a].cd)+1;c.charge0=c.charge;
   if(a==='vanish'){const d=moveEst(a),to=behind();if(hasT('guilek0'))c.cd[a]=2;fx('mark','hero','vanish');fxT+=240;if(to){c.hx=to[0];c.hz=to[1];fx('hmove','hero',to);fxT+=260;}
     strikeFoe(d,'You are gone, and then you are behind it: #.'+(hasT('guilek1')&&!quick?' <span class="gold">Cutthroat: three times as hard.</span>':''),{touch:true,tag:'backstab',opened:true});
@@ -101,19 +105,20 @@ function doMove(a){const c=S.c,st=moveSt(a),w=WPN[S.wield[st]],cost=mvCost(a),qu
 function volley(own){const c=S.c,st=mvStyle('ranged');c.vol=1;if(own){fx('mark','hero','seals');fxT+=190;}fxT+=160;let n=0;
   for(const t of ['fire','water','air']){if(c.hp<=0)break;const d=blow(st,t,SEALS3.mult*(1+comboGear('vigil')));learnBody(c.key,t);fx('shoot','hero',t);fxT+=200;strikeFoe(d,({fire:'A seal of fire: #.',water:'A seal of water: #.',air:'A seal of storm: #.'})[t],{ranged:true,sure:n>0,tag:'sigil',opened:n>0});c.ambush=false;n++;}
   c.vol=0;if(c.hp>0){c.soaked=Math.max(c.soaked,2);setBurn(2);}}
-function poisonIt(){const c=S.c;if(!hasT('guile2n')||c.veilMiss||c.hp<=0)return;c.poi=Math.min(5,(c.poi||0)+1);c.poiT=3;c.log.push('<span class="gold">Poison:</span> '+c.poi+' deep.');fx('mark','foe','poison');}
+function poisonIt(){const c=S.c;if(!hasT('guile2n')||c.veilMiss||c.hp<=0)return;c.poi=Math.min(5,(c.poi||0)+2);c.poiT=3;c.log.push('<span class="gold">Poison:</span> '+c.poi+' deep.');fx('mark','foe','poison');}
 /* after a plain strike or a class move has landed (logic.js playerAct) */
 function treeStruck(w,ty,ranged,was){const c=S.c;if(!c)return;const st=w.style,hit=!c.veilMiss&&c.hp>0;
   if(st==='melee'){c.over=0;if(was.burn&&hit&&hasT('wrath3n')){let n=0;for(const k in c.cd)if(POW[k]&&c.cd[k]>1){c.cd[k]--;n++;}if(n)c.log.push('<span class="gold">Kindled steel:</span> your skills come back a turn sooner.');}poisonIt();}
   if(was.hv||was.pn||was.bt)gearMove(was.hv?'heavy':was.pn?'pin':'burst');
   if(ty==='fire')burnSilk();
+  if(st==='magic')c.shl=0;if(hit&&c.bb>0){setBurn(2);}
   c.skl=0;c.mis=0;c.lastTy=ty;if(was.op==='follow')c.fol=0;if(was.op==='kindling')c.kdl=1;if(was.op==='step')c.osa=0;if(was.op==='finish')c.fin=1;
   if(was.hv&&hasT('might2n')){c.fol=1;c.log.push('<span class="gold">Follow through:</span> your next melee strike is an Opening.');}
   if(was.hv&&hasT('mightk1')&&hit){const n=hurtNear(1,c.burstD||1);fx('mark','foe','burst');if(n)c.log.push('<span class="gold">Juggernaut:</span> the ground breaks under '+n+' more.');}
   if(was.bt&&hit){if(hasT('arcanak0'))setBurn(2);if(hasT('arcanak1')){c.stm={c:c.fx,r:c.fz,n:2,d:Math.max(1,Math.round((c.burstD||1)*.5))};c.log.push('<span class="gold">Standing storm:</span> it stays over that place for two turns.');}}
   if(was.pn&&hit&&hasT('craftk1')){c.quar=1;c.log.push('<span class="gold">The quarry:</span> it is yours. All you do to it is a quarter stronger, until the fight is over.');}
   if(st==='ranged'&&hit){if(!was.pn&&hasT('vigilk1')){c.sh3=(c.sh3||0)+1;if(c.sh3>=3){c.sh3=0;c.log.push('<span class="gold">Storm of seals:</span> the third shot lets them go.');volley(false);}}
-    if(c.hp>0&&!was.pn&&hasT('craft3n')&&dist()<4){const to=leapTo(1);if(to){c.hx=to[0];c.hz=to[1];fxT+=140;fx('hmove','hero',to);fxT+=220;c.log.push('<span class="gold">Hit and gone:</span> you step back.');}}}}
+    if(c.hp>0&&!was.pn&&hasT('craft3n')&&dist()<4){const to=leapTo(2);if(to){c.hx=to[0];c.hz=to[1];fxT+=140;fx('hmove','hero',to);fxT+=220;c.log.push('<span class="gold">Hit and gone:</span> you step back.');}}}}
 /* a skill was used */
 function treeSkill(a){const c=S.c;gearSkill();if(fiery(a))burnSilk();c.skl=1;if(a==='kindle')c.kdl=0;if(hasT('wrath2n'))c.over=1;if(hasT('arcana4n')&&c.cd[a]>1)c.cd[a]--;if(hasT('wrathk1')){const n=Math.max(1,Math.round(S.maxHp*.05));c.cd[a]=0;S.hp=Math.max(1,S.hp-n);c.log.push('<span class="bad">Blood magic:</span> '+n+' health.');fx('hit','hero',n);}
   if(hasT('wrathk0')&&(c.heat||0)<3){c.heat=(c.heat||0)+1;c.log.push('<span class="gold">Living forge:</span> your blade is '+['','warm','hot','white-hot'][c.heat]+'.');fx('mark','hero','forge');}}
@@ -121,6 +126,7 @@ function treeSkill(a){const c=S.c;gearSkill();if(fiery(a))burnSilk();c.skl=1;if(
 function treeStep(){const c=S.c;if(c&&hasT('might4n')&&c.t0&&c.t0[2]>1&&dist()<=1&&!(c.slow>0)&&!c.shf){c.shf=1;c.slow=1;c.log.push('<span class="gold">Shoulder first:</span> it reels.');fx('mark','foe','reels');}}
 /* the foe's turn begins: poison, a standing storm. True: it fell */
 function treeFoe(){const c=S.c;if(gearFoe())return true;if(c.poi>0){const d=c.poi*(1+tcnt('venom'))+gx('venom');c.hp=Math.max(0,c.hp-d);c.log.push('The poison takes '+d+'.');fx('hit','foe',d);FXQ[FXQ.length-1].tag='poison';fxT+=180;if(--c.poiT<=0)c.poi=0;if(c.hp<=0)return true;}
+  if(spFoe())return true;
   if(c.stm){if(Math.max(Math.abs(c.fx-c.stm.c),Math.abs(c.fz-c.stm.r))<=1){const d=c.stm.d;c.hp=Math.max(0,c.hp-d);c.log.push('The storm still stands there: '+d+'.');fx('storm','foe',d);fx('hit','foe',d);fxT+=220;}if(--c.stm.n<=0)c.stm=null;if(c.hp<=0)return true;}
   return false;}
 /* the foe has moved: did it come closer? True: it fell to Overwatch */
@@ -136,7 +142,7 @@ const treeFirm=()=>hasT('mightk1');
 const treeStart=()=>{const c=S.c;if(!c)return;c.t0=[c.hx,c.hz,dist()];c.shf=0;c.ghit=0;c.gcast=0;};
 /* ---------- the screen: one canvas you can move and zoom, and a card (painted by ChatGPT, batch 25A; without its sheet the first simple look) ---------- */
 const TV={x:1000,y:1000,z:.2,W:0,H:0,sel:null,rt:[],fit:0,go:null,im:{},dirty:true,cv:null,bg:null,run:false};
-const TSZ={small:17,start:40,notable:31,key:42},T25={small:[60,36,'small'],notable:[86,52,'strong'],key:[112,66,'great'],start:[106,62,'start']}; // painted: cell of the rim, icon, kind
+const TSZ={small:17,strong:21,start:40,notable:31,key:42},T25={small:[60,36,'small'],notable:[86,52,'strong'],key:[112,66,'great'],strong:[70,42,'strong'],start:[106,62,'start']}; // painted: cell of the rim, icon, kind
 function treeBg(){const B=document.createElement('canvas');B.width=B.height=1000;const b=B.getContext('2d');let R=7;const rn=()=>{R=(R*16807)%2147483647;return R/2147483647;};b.scale(.5,.5);b.fillStyle='#0d0908';b.fillRect(0,0,2000,2000);
   TSIDE.forEach((s,i)=>{const [x,y]=TP((-90+60*i)*TD,560),G=b.createRadialGradient(x,y,0,x,y,430);G.addColorStop(0,s.col+'3a');G.addColorStop(.6,s.col+'16');G.addColorStop(1,s.col+'00');b.fillStyle=G;b.fillRect(0,0,2000,2000);});
   for(let i=0;i<2600;i++){const a=rn()*6.283,r=Math.sqrt(rn())*980;b.fillStyle=rn()<.5?'rgba(255,220,170,.035)':'rgba(0,0,0,.16)';b.fillRect(1000+Math.cos(a)*r,1000+Math.sin(a)*r,2+rn()*5,2+rn()*3);}
@@ -155,13 +161,13 @@ function treeBoard(art,H){const B=document.createElement('canvas');B.width=B.hei
 function treeNode(g,art,k,n,on,sh,op,c,S1,road,lose){const [cell,q,kind]=T25[n.t],put=(slot,z)=>{const R=A25[slot];g.drawImage(art,R[0],R[1],R[2],R[3],n.x-z/2,n.y-z/2,z,z);},r=cell*.4;
   if(on||S1||road){const G=g.createRadialGradient(n.x,n.y,r*.6,n.x,n.y,r*1.75),t=S1||road?'#fff0c4':c;G.addColorStop(0,t+(S1?'cc':'99'));G.addColorStop(1,t+'00');g.fillStyle=G;g.beginPath();g.arc(n.x,n.y,r*1.75,0,7);g.fill();}
   g.fillStyle=on?'#2a1710':'#120a07';g.beginPath();g.arc(n.x,n.y,r,0,7);g.fill();
-  g.globalAlpha=on?1:sh?.2:op?.95:.7;const s=n.t==='key'?'great/'+k:n.t==='start'?'move/'+TSIDE[n.side].k:n.cross?null:'wheel/'+k.slice(0,-1)+'n';
+  g.globalAlpha=on?1:sh?.2:op?.95:.7;const s=n.t==='key'?'great/'+k:n.t==='start'?'move/'+TSIDE[n.side].k:n.cross||n.tier===2?null:'wheel/'+k.slice(0,-1)+'n';
   if(s)put(s,q);else{let im=TV.im[n.icon];if(!im){im=TV.im[n.icon]=new Image();im.onload=()=>{TV.dirty=true;treeRun();};im.src=url(n.icon);}if(im.complete&&im.naturalWidth)g.drawImage(im,n.x-q/2,n.y-q/2,q,q);}
   g.globalAlpha=1;put('rim/'+kind+'/'+(on?'owned':sh?'closed':op?'available':'unreachable'),cell);
   if(lose&&!on&&!sh){g.setLineDash([7,7]);g.lineWidth=4;g.strokeStyle='#d0664e';g.beginPath();g.arc(n.x,n.y,r+13,0,7);g.stroke();g.setLineDash([]);}
   if(n.cond){g.fillStyle=on?'#ffe2a0':c;g.beginPath();g.arc(n.x+r*.8,n.y-r*.8,4.8,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#0a0605';g.stroke();}
   if(sh){const X=()=>{g.beginPath();g.moveTo(n.x-15,n.y-15);g.lineTo(n.x+15,n.y+15);g.moveTo(n.x+15,n.y-15);g.lineTo(n.x-15,n.y+15);g.stroke();};g.strokeStyle='#0a0605';g.lineWidth=10;X();g.strokeStyle='#8a4a3a';g.lineWidth=4;X();}}
-function treeCurve(a,b){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ring=a.wheel!==undefined&&a.wheel===b.wheel&&a.side===b.side&&a.t==='small'&&b.t==='small';if(ring){const c=TN[a.id.slice(0,-1)+'n'],d=Math.hypot(mx-c.x,my-c.y)||1;return [mx+(mx-c.x)/d*20,my+(my-c.y)/d*20];}const g=Math.hypot(mx-1000,my-1000)||1,l=Math.hypot(a.x-b.x,a.y-b.y)*.06;return [mx+(mx-1000)/g*l,my+(my-1000)/g*l];}
+function treeCurve(a,b){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ring=a.ring&&b.ring&&a.wheel===b.wheel&&a.side===b.side;if(ring){const [x,y]=a.ring,d=Math.hypot(mx-x,my-y)||1;return [mx+(mx-x)/d*20,my+(my-y)/d*20];}const g=Math.hypot(mx-1000,my-1000)||1,l=Math.hypot(a.x-b.x,a.y-b.y)*.06;return [mx+(mx-1000)/g*l,my+(my-1000)/g*l];}
 function treeDraw(){const V=TV,cv=V.cv,g=cv.getContext('2d'),d=Math.min(2,window.devicePixelRatio||1),W=V.W,Hh=V.H,H=new Set(S.tal||[]);V.dirty=false;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(Hh*d)){cv.width=Math.round(W*d);cv.height=Math.round(Hh*d);}
   const art=sheet25('a'),key=(art?'a':'')+(S.tal||[]).join();if(V.key!==key){V.key=key;V.bg=art?treeBoard(art,H):treeBg();}
   g.setTransform(d,0,0,d,0,0);g.fillStyle=art?'#0b0504':'#0d0908';g.fillRect(0,0,W,Hh);g.translate(W/2-V.x*V.z,Hh/2-V.y*V.z);g.scale(V.z,V.z);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(V.bg,0,0,2000,2000);g.lineCap='round';
@@ -176,10 +182,10 @@ function treeDraw(){const V=TV,cv=V.cv,g=cv.getContext('2d'),d=Math.min(2,window
     if(k===wc&&!sh)g.setLineDash([7,7]);g.lineWidth=n.t==='small'?3:4.5;g.strokeStyle=S1?'#fff':k===wc&&!on?'#d0664e':RT.has(k)?'#fff0c4':on?'#ffd27a':op?'#c99a58':n.t==='small'?'#6a4b32':'#8a6238';shape(r+2);g.stroke();g.setLineDash([]);
     if(n.cond){g.fillStyle=on?'#ffe2a0':c;g.beginPath();g.arc(n.x+(r+2)*.72,n.y-(r+2)*.72,4.6,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#0a0605';g.stroke();}
     if(n.t!=='small'){g.lineWidth=1.5;g.strokeStyle=on?'#fff0c4':c+(op?'cc':'88');shape(r-4);g.stroke();}
-    let im=V.im[n.icon];if(!im){im=V.im[n.icon]=new Image();im.onload=()=>{V.dirty=true;treeRun();};im.src=url(n.icon);}const q=n.t==='small'?22:n.t==='notable'?40:n.t==='start'?52:50;if(im.complete&&im.naturalWidth){g.imageSmoothingEnabled=false;g.globalAlpha=on?1:sh?.16:op?.85:.5;g.drawImage(im,n.x-q/2,n.y-q/2,q,q);}
+    let im=V.im[n.icon];if(!im){im=V.im[n.icon]=new Image();im.onload=()=>{V.dirty=true;treeRun();};im.src=url(n.icon);}const q=n.t==='small'?22:n.t==='strong'?28:n.t==='notable'?40:n.t==='start'?52:50;if(im.complete&&im.naturalWidth){g.imageSmoothingEnabled=false;g.globalAlpha=on?1:sh?.16:op?.85:.5;g.drawImage(im,n.x-q/2,n.y-q/2,q,q);}
     if(sh){g.globalAlpha=1;const X=()=>{g.beginPath();g.moveTo(n.x-15,n.y-15);g.lineTo(n.x+15,n.y+15);g.moveTo(n.x+15,n.y-15);g.lineTo(n.x-15,n.y+15);g.stroke();};g.strokeStyle='#0a0605';g.lineWidth=10;X();g.strokeStyle='#8a4a3a';g.lineWidth=4;X();}g.restore();}
   g.textAlign='center';TSIDE.forEach((s,i)=>{const sm=V.z<.3,[x,y]=TP((-90+60*i)*TD,sm?970:292);g.font='bold '+(sm?46:30)+'px EFHead,Georgia,serif';g.lineWidth=8;g.strokeStyle='#0d0908';const Y=y+(sm&&i===3?14:10);g.strokeText(s.n.toUpperCase(),x,Y);g.fillStyle=s.col;g.fillText(s.n.toUpperCase(),x,Y);
-    const n=Math.min(TNEED,sideN(H,s.k)),A=(-90+60*i)*TD;for(let q=0;q<TNEED;q++){const [u,v]=TP(A+(q-(TNEED-1)/2)*1.55*TD,742);g.beginPath();g.arc(u,v,7,0,7);g.fillStyle='#0a0605';g.fill();g.beginPath();g.arc(u,v,4.6,0,7);g.fillStyle=q<n?s.col:'#3a291d';g.fill();}});}
+    const n=Math.min(15,sideN(H,s.k)),A=(-90+60*i)*TD;for(let q=0;q<15;q++){const w=q%5===4?1.75:1,[u,v]=TP(A+(q-7)*1.35*TD,742);g.beginPath();g.arc(u,v,6.4*w,0,7);g.fillStyle='#0a0605';g.fill();g.beginPath();g.arc(u,v,4.2*w,0,7);g.fillStyle=q<n?s.col:w>1?'#6a4b32':'#3a291d';g.fill();}});}
 function treeRun(){if(TV.run)return;TV.run=true;const f=()=>{const V=TV;if(!V.cv||!V.cv.isConnected){V.run=false;return;}if(V.go){const k=.2;V.x+=(V.go.x-V.x)*k;V.y+=(V.go.y-V.y)*k;V.z+=(V.go.z-V.z)*k;V.dirty=true;if(Math.abs(V.go.x-V.x)<.5&&Math.abs(V.go.z-V.z)<.002)V.go=null;}if(V.dirty)treeDraw();if(V.go||V.dirty)requestAnimationFrame(f);else V.run=false;};requestAnimationFrame(f);}
 const treeStill=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function treeGo(x,y,z){if(treeStill())Object.assign(TV,{x,y,z,go:null});else TV.go={x,y,z};TV.dirty=true;treeRun();}
@@ -189,11 +195,11 @@ function treePair(k){const a=TN[k],b=TN[TALENT[k].rival],z=Math.max(.42,Math.min
 const tpts=n=>n+(n===1?' point':' points');
 function treeCard(){const V=TV,k=V.sel,el=$('tcard');if(!el)return;const left=S.tp||0;V.rt=k&&!hasT(k)?tpath(k)||[]:[];
   if(!k){const p=moveNow(),s=TSIDE.find(s=>s.k===p),kk=['0','1'].map(q=>p+'k'+q).find(hasT),M=movesKnown();
-    el.innerHTML=face25(76)+`<small style="color:${s.col}">Your move in a fight</small><b>${s.move[0]}${kk?' · '+TALENT[kk].name:''}</b><span>${kk?TN[kk].d:s.move[1].charAt(0).toUpperCase()+s.move[1].slice(1)+'.'}</span>${M.length>1?`<em>You know ${M.length} moves. Carry one; change it here, outside a fight.</em><div>${M.map(m=>`<button data-t="mv:${m.k}" class="${m.k===p?'on':''}">${m.move[0]}</button>`).join('')}</div>`:''}${unpHere()?`<em class="gold">Tobit waits. Tap a talent of yours to take it out.</em>`:''}`;return;}
+    el.innerHTML=face25(76)+`<small style="color:${s.col}">Your move in a fight</small><b>${s.move[0]}${kk?' · '+TALENT[kk].name:''}</b><span>${kk?TN[kk].d:s.move[1].charAt(0).toUpperCase()+s.move[1].slice(1)+'.'}</span>${M.length>1?`<em>You know ${M.length} moves. Carry one; change it here, outside a fight.</em><div>${M.map(m=>`<button data-t="mv:${m.k}" class="${m.k===p?'on':''}">${m.move[0]}</button>`).join('')}</div>`:''}${unpHere()?`<em class="gold">Tobit holds out a cup. Tap a talent of yours to forget it.</em>`:''}`;return;}
   const n=TN[k],s=TSIDE[n.side],T=TALENT[k],on=hasT(k),far=V.rt.length>left,b=tShut(k)?'<button disabled>Closed</button>':on?(unpHere()?unpBtn(k):'<button disabled>Yours</button>'):V.rt.length===1&&left?`<button class="go" data-t="learn:${k}">Learn</button>`:`<button class="go" data-t="way:${k}"${far?' disabled':''}>${far?tpts(V.rt.length)+' away':'Take the way: '+tpts(V.rt.length)}</button>`;
-  if(T.price){const a=k.slice(0,-1)+'0',z=k.slice(0,-1)+'1',h=Math.min(TNEED,sideN(new Set(S.tal),T.path)),box=j=>`<section data-t="sel:${j}" class="${j===k?'on':''}${tShut(j)?' no':''}"><b>${TALENT[j].name}</b><span>${TN[j].d}</span><i>Price: ${TN[j].p}</i></section>`;
-    el.innerHTML=`<small style="color:${s.col}">${s.n} · one or the other, for good${hasT(a)||hasT(z)?'':' · '+h+' of '+TNEED+' talents'}</small><div class="two">${box(a)}${box(z)}</div><div>${b}<button data-t="sel:">Close</button></div>`;return;}
-  el.innerHTML=`<small style="color:${s.col}">${s.n}${n.c?' · '+n.c:''}${n.cond?' · when you play for it':''}</small><b>${n.n}</b><span>${n.d}</span>${n.t==='notable'&&!on&&!knowsMove(s.k)?`<em>Also teaches you <strong style="color:${s.col}">${s.move[0]}</strong>: ${s.move[1]}.</em>`:''}<div>${b}<button data-t="sel:">Close</button></div>`;}
+  if(T.tier){const [a,z]=[k,T.rival].sort((x,y)=>TN[x].pos-TN[y].pos),need=TNEED[T.tier],h=Math.min(need,sideN(new Set(S.tal),T.path,T.tier)),box=j=>`<section data-t="sel:${j}" class="${j===k?'on':''}${tShut(j)?' no':''}"><b>${TALENT[j].name}</b><span>${TN[j].d}</span>${TN[j].p?`<i>Price: ${TN[j].p}</i>`:spOf(j)?`<i>Then wait ${SPELL[spOf(j)].cd} turns</i>`:''}</section>`;
+    el.innerHTML=`<small style="color:${s.col}">${s.n} · ${T.tier===2?'a new spell, ':''}one or the other${hasT(a)||hasT(z)?'':' · '+h+' of '+need+' talents'}</small><div class="two">${box(a)}${box(z)}</div>${T.tier===1&&!on&&!knowsMove(s.k)?`<em>Also teaches you <strong style="color:${s.col}">${s.move[0]}</strong>: ${s.move[1]}.</em>`:''}<div>${b}<button data-t="sel:">Close</button></div>`;return;}
+  el.innerHTML=`<small style="color:${s.col}">${s.n}${n.c?' · '+n.c:''}${n.cond?' · when you play for it':''}</small><b>${n.n}</b><span>${n.d}</span><div>${b}<button data-t="sel:">Close</button></div>`;}
 function treeTap(t){const [a,v]=t.split(':');if(a==='sel')TV.sel=v||null;else if(a==='mv'){S.mv=v;sfx('ui');}else if(a==='fly'){TV.sel=null;treeCard();v==='all'?treeWhole():treeFly(+v);TV.dirty=true;treeRun();return;}
   else if(a==='learn'){if(learn(v))sfx('learn');}else if(a==='way'){const p=tpath(v);if(p&&p.length<=(S.tp||0)){p.forEach(k=>learn(k));sfx('learn');}}
   else if(a==='unp'){if(unpick(v))sfx('learn');}
@@ -205,5 +211,5 @@ function treeMount(){const el=$('tw');if(!el)return;const V=TV;if(!V.cv){V.cv=do
 function treeHands(cv){const PT=new Map();let mv=0,pd=0;const V=TV,zoom=(f,x,y)=>{const z=Math.max(.15,Math.min(1.6,V.z*f)),wx=V.x+(x-V.W/2)/V.z,wy=V.y+(y-V.H/2)/V.z;V.x=wx-(x-V.W/2)/z;V.y=wy-(y-V.H/2)/z;V.z=z;},at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
   cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);PT.set(e.pointerId,at(e));mv=0;pd=0;V.go=null;};
   cv.onpointermove=e=>{const o=PT.get(e.pointerId);if(!o)return;const n=at(e),dx=n[0]-o[0],dy=n[1]-o[1];PT.set(e.pointerId,n);mv+=Math.abs(dx)+Math.abs(dy);if(PT.size===1){V.x-=dx/V.z;V.y-=dy/V.z;}else{const [a,b]=[...PT.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(q/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=q;}V.x=Math.max(0,Math.min(2000,V.x));V.y=Math.max(0,Math.min(2400,V.y));V.dirty=true;treeRun();};
-  cv.onpointerup=cv.onpointercancel=e=>{if(e.type==='pointerup'&&PT.size===1&&mv<9){const n=at(e),x=V.x+(n[0]-V.W/2)/V.z,y=V.y+(n[1]-V.H/2)/V.z;let b=null,bd=Math.max(34,24/V.z);for(const k in TN){const q=Math.hypot(TN[k].x-x,TN[k].y-y);if(q<bd){bd=q;b=k;}}V.sel=b;sfx('tsel');treeCard();if(b&&TALENT[b].price)treePair(b);V.dirty=true;treeRun();}PT.delete(e.pointerId);pd=0;};
+  cv.onpointerup=cv.onpointercancel=e=>{if(e.type==='pointerup'&&PT.size===1&&mv<9){const n=at(e),x=V.x+(n[0]-V.W/2)/V.z,y=V.y+(n[1]-V.H/2)/V.z;let b=null,bd=Math.max(34,24/V.z);for(const k in TN){const q=Math.hypot(TN[k].x-x,TN[k].y-y);if(q<bd){bd=q;b=k;}}V.sel=b;sfx('tsel');treeCard();if(b&&TALENT[b].tier)treePair(b);V.dirty=true;treeRun();}PT.delete(e.pointerId);pd=0;};
   cv.onwheel=e=>{e.preventDefault();V.go=null;const n=at(e);zoom(Math.exp(-e.deltaY*.0012),n[0],n[1]);V.dirty=true;treeRun();};}

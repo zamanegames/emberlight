@@ -28,7 +28,7 @@ If you can run the code, run the tests and say what you ran. If you only read it
 
 ## Worth a look now (28 December 2026)
 
-**The new talent tree and its art, v0.90 to v0.92:** `talents-rules.js` (rules, three moves, tree screen; `talents.js` is built from it), `art25-rules.js`, the hero in `px.js`. Do all 150 talents do what they say, together too? What of a fight, a save or a move survives where it should not? Does an old save come through?
+**The talent tree, v0.90 to v0.98:** `spells.js` (the twelve spells, new in v0.98), `unpick.js` (taking talents back), `talents-rules.js` (rules, three moves, tree screen; `talents.js` is built from it), `art25-rules.js`, the hero in `px.js`. Do all 150 talents do what they say, together too? What of a fight, a save or a move survives where it should not? Does an old save come through?
 
 ## How to report
 

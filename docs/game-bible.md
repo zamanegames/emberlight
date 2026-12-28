@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.97 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.98 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -15,7 +15,7 @@ Every rule, number and text the game uses, exported from the source data of prot
 
 ## The Stir: the one clock (v0.20, answer 40)
 - One bar, 0 to 100, in five steps: Quiet 0-19 (Oruun sleeps deep. The Nightmares are few.); Restless 20-39 (He turns in his sleep. More Nightmares climb out of the dream.); Waking 40-59 (His children grow bolder: tougher broods, Nightmares more often.); Rising 60-79 (The dream runs fast. Broods and demigods hit hard; Nightmares come every few hours.); Oruun stirs 80-99 (He is nearly awake. At 100 Emberfall falls asleep for good.). At 100 Emberfall falls asleep (the game is lost). The old dream tide and the village ward are gone.
-- Settings: snuff 2, start 10, seal 6, night 5, nightUnlit 3, nightStep 2, fence 1, hearth 1, perLight 0.25, wardstone 2, firstNm 20, every 16/12/9/7/5, cap 1/2/3/4/5.
+- Settings: start 10, seal 6, night 5, nightUnlit 3, nightStep 2, fence 1, hearth 1, perLight 0.25, wardstone 2, firstNm 20, every 16/12/9/7/5, cap 1/2/3/4/5.
 - Raises it: each broken seal +6 plus 1 per two seals broken, so +6 at the first and +12 at the last (× difficulty; v0.74); every night at 21:00 +(5 + 1 per 3 unlit Emberlights + 1 per 2 steps) × difficulty (Aldous's lullaby bell: 1 less); each hour a Nightmare stands within 3 tiles of Emberfall, +1. Player choices: the waking word at the shrine +10, some events +8 to +12, the Gravedigger's lamp +3, the Waking eye +1 a fight.
 - Holds it back: every dawn (7:00) Emberfall's Hearth pushes it back: Emberfall 1, +1 per 4 lit Emberlights, each Palisade and Granary level +1, each guard on the watch +1 (v0.22), Hearth wardstone +2. Shrine offering (20 gold, +10 gold each time after) -10, Ash candle -6, calmer event choices -6 to -10. The last seals (v0.74): from the ninth broken seal the dawn cannot push the Stir below 5 per broken seal (45, 50, 55, 60; × difficulty); the shrine, the candle and event choices still lower it. The Stir bar shows that held ground hatched.
 - Steps: Nightmares climb out of the edge of the dream every 16/12/9/7/5 hours, at most 1/2/3/4/5 alive (Quiet to Oruun stirs), from turn 20. From Waking and Rising: broods +1 attack and ×1.15 health, demigods +2 attack; at Oruun stirs: broods +2 and ×1.3, demigods +3; brood gold ×1.5 / ×2. Oruun: +30 health and +1 attack per step.
@@ -30,7 +30,7 @@ Each level costs Salvage and Provisions and adds its Hearth to the Stir pushed b
 | wall | Palisade → Stone wall | 30 / 0, 70 / 10 | 1 | Stakes round the fields. A Nightmare at the fences raises the Stir 1 less each hour. / Quarry stone over the stakes. Nightmares at the fences raise the Stir 2 less each hour. | -1,35 13,43 -7,47 9,47 |
 | tower | Watchtower → Watchtower II → Watchtower III | 35 / 5, 55 / 10, 85 / 15 | 1 | One guard walks the fields with a spear and a lantern, and goes for Nightmares near Emberfall. Militia: 2 wounds and they fall. Eats 1 Provision a dawn. / A second guard, and the watch train as Spearmen: 3 wounds each. Two eat 2 Provisions a dawn. / A third guard, and the watch are Wardens: 4 wounds each. Three eat 3 Provisions a dawn. | 3,33 |
 | granary | Granary → Great granary | 20 / 10, 50 / 20 | 1 | People come back to the fields: +2 Provisions every dawn. / The barns are full again: +4 Provisions every dawn. | -8,40 |
-| hall | Lamp hall → Great lamp hall | 40 / 15, 70 / 25 | 1 | Ysolde's guild comes back. Post lamplighters at 2 lit Emberlights: Nightmares cannot snuff them, and their light reaches 1 tile further. Each eats 1 Provision a dawn. / Four lamplighters out at the Emberlights. | -7,39 |
+| hall | Lamp hall → Great lamp hall | 40 / 15, 70 / 25 | 1 | A hall full of lamps. It helps the Hearth push the Stir back at dawn. / Twice the lamps, twice the help. | -7,39 |
 | forge | Forge → Great forge → Master forge | 25 / 5, 70 / 20, 115 / 30 | 1 | Benna gets her own fire back. She will work a mark into any weapon you carry and one into your armour: your choice of three each, for Salvage, changed whenever you like. / Her rare shelf opens: the bridge-class gear at two thirds the gold. / Benna's best: two Epic pieces on the shelf, and every mark costs half the gold. | 9,39 |
 
 
@@ -49,15 +49,15 @@ Every demigod leaves its seal relic. In the Hearth panel Emberfall raises it as 
 | Skarn Stormcrow | A storm feather | Stormcrow vane | 12,36 | It turns before the dark does: the Stir rises 1 less at nightfall. | Skarn used to tell the farmers when to cut the hay. The vane still turns before the rain does, and nobody argues with it. |
 | The Rust Knight | The Rust Knight's helm | The old knight's post | -2,37 | The watch touch the helm: every guard takes 1 more wound before falling. | He stood guard for a war nobody remembers. The watch touch the helm on their way out, and on their way back. |
 | Corve the Huntsman | Corve's arrowhead | Huntsman's stone | 5,39 | The hunters follow you out: +1 Provisions for every brood monster you bring down. | Corve taught Emberfall to hunt, and then when to stop. The stone marks how far into the fields the deer may come. |
-| The Twin in the Quarry | An echo stone | Echo stone | 5,43 | It calls the lamplighters: a guttering Emberlight holds 1 hour longer. | Speak to the stone and it answers a moment late, in your own voice. The children ask it whether (the hero) will come home. It always says yes. |
+| The Twin in the Quarry | An echo stone | Echo stone | 5,43 |  | Speak to the stone and it answers a moment late, in your own voice. The children ask it whether (the hero) will come home. It always says yes. |
 | Mother Silk | Mother Silk's spindle | Silk spindle | -2,39 | The weavers bandage the watch: every wound closes at dawn, not just one. | Every shawl in the valley started on her spindle, long before the wells. The weavers touch it for luck and then wash their hands. |
 | Gorm the Root-King | A root-crown shard | Root throne | -6,40 | Roots hold the fences: a Nightmare there raises the Stir 1 less. | Gorm held the soil together through the flood year. The old men sit on his throne in the evenings and argue about it. |
 | Nhal | A glass tear | Glass font | 2,39 | Wenna fills your flasks at the font: potions heal 5 more. | Nhal showed people their faces before there were mirrors. The font still does, slightly wrong, and everyone looks kinder in it. |
 
 
-## Lamplighters and snuffed Emberlights (v0.25, village step 6)
-The Lamp hall (Ysolde's guild) lets Emberfall post lamplighters at lit Emberlights: 2 per hall level, chosen in the Hearth panel. A guarded Emberlight cannot be snuffed and keeps Nightmares 4 tiles off instead of 3. Each lamplighter eats 1 Provision a dawn; with no food they come home and their lights stand unguarded until a fed dawn. From Waking (Stir 40) half the Nightmares that climb out of the dream go for the nearest lit, unguarded Emberlight instead of Emberfall. A Nightmare at the edge of a light (within 4 tiles) makes it gutter (a warning in the log, a flicker on the map and a red Emberfall pill); after 2 hours of guttering the light goes out: the Stir rises 2 and the dream comes back. Walk to it to light it again (a light lit again does not count twice for Ysolde's quest).
-The Emberfall pill on the map (under the goal pill) shows one thing at a time and walks you there when tapped: an Emberlight guttering, a seal relic Emberfall can raise now, or a building it can afford.
+## The Lamp hall (v0.25; v0.98: no posts)
+It adds to the Hearth and does nothing else. Lamplighters are no longer posted and no Emberlight can be put out.
+The Emberfall pill on the map (under the goal pill) shows one thing at a time and walks you there when tapped: a seal relic Emberfall can raise now, or a building it can afford.
 
 ## The watch (v0.22, village step 3)
 Each Watchtower level posts one guard on the map. A guard walks a ring 3 tiles out from Emberfall; when a Nightmare is within 6 tiles of Emberfall the nearest guard walks 2 tiles an hour toward it and strikes it once an hour from beside it (3 blows bring one down). A struck Nightmare may wound the guard back (v0.31: wounds, tiers and deaths below). Every guard on the watch eats 1 Provision a dawn and adds 1 to the Hearth; with no food the watch stays home (no guards, no Hearth from the tower).
@@ -129,7 +129,7 @@ Three villagers stand in Emberfall and Orrin at his kiln west of the reeds (his 
 | Hild | -3,43 | Hunting bow | "Tracks on the east road. Too many legs. Stay sharp, #." / "Shoot first, #. Apologise to nobody." / "I heard it die from here. Clean work." / "I dragged you back in. Next time, move your feet." / "Nothing sings out there tonight. Something is hunting." / "Save one arrow for the lake, #." |
 | Pell | 5,42 | Kiln-ember rod | "Eat first. Nobody kills a god on an empty stomach." / "The bread is hot and the road is not. Take some, #." / "A big one down? Then tonight we eat like it." / "You look like something I burned. Sit." / "I bake with a knife on the table now." / "Come back alive, #, and you never pay for bread again." |
 | Orrin | 1,17 | nothing | "Fire does not care who you are, #. That is why I trust it." / "Power is easy. Stopping is the hard part." / "I felt it go out. One less thing burning in the dark." / "You burned too fast. Learn to smoulder." / "The flames lean toward the lake. He is turning over." / "When he wakes, give him everything, #. Keep nothing." |
-| Tobit | -4,45 | nothing | "I can make you forget, #. A blow, a trick, a whole way of fighting. Then you learn a better one." |
+| Tobit | -4,45 | nothing | "I brew the finest drink in Emberfall, #. Nobody remembers it." |
 
 ## Class quests in three steps (v0.28, answer 16)
 Step 1 is the old "kill three" and still pays the class weapon. Step 2: walk to a marked place (a gold mark and a pillar of light on the map) and read who the hero was before the dream: why you, why now. Step 3: a small boss waits nearby, fought on the map tiles with its own full intro ("Your own story"); the class's own weapon style beats its style. It pays 30 gold and a potion. The villager who gave the quest (Bram, Hild, or Orrin at his kiln since v0.37) talks you through steps 2 and 3; Orrin also gives the Mage the quest itself. # is the hero's name.
@@ -139,18 +139,34 @@ Step 1 is the old "kill three" and still pays the class weapon. Step 2: walk to 
 | Aske's bow | Kill three Mothlings / Find Aske's last camp, south of the mill / Put down the Lamp-eater | Aske's last camp (8,28) | A cold fire ring, a bedroll the moths have been at, and a book in a tin. Most of it is tracks and weather. The last page is in a hurry:   "They are not eating the lamps. They are carrying the light down to HIM, under the lake, to keep him warm while he sleeps. Only one person in Emberfall hears them when they go: the quiet one, #. Somebody must tell Hild to—"   Something huge and bright is coming over the barley toward the camp. | The Lamp-eater (17,29), 42 health, attack 6. A moth as wide as a cart, still glowing with somebody else's lamplight. It hides in its own dust, then comes in with its light. | wing, magic; hit veil heavy hit | The Lamp-eater folds up like a lantern somebody has blown out, and a small, ordinary light goes up out of it and away. Hild reads the book on her doorstep all night. In the morning she says: "He said you would hear them. That is why you, #. Nobody else was listening." |
 | The cold kiln | Kill three Bog-spawn / Find the flooded drain behind the reeds / Put down the Drain-mouth | The flooded drain (6,15) | Under the water, the drain stones are cut with kiln-marks, one for every firing for a hundred years. The newest ones are Orrin's. The very last is not a kiln-mark at all. It is your name, cut the day you came to him, and under it:  "Hears the dream. Keep near the fire."   He knew. He has always known what you are. The water bulges, and opens a mouth. | The Drain-mouth (9,12), 50 health, attack 6. A mouth in the reeds the size of a well, with an arm of black water. It grabs what stands beside it and pulls. | fluid, melee; hit undertow heavy hit | The Drain-mouth goes down the drain it came up, all at once, with a sound like a bath. That night the kiln draws properly for the first time since the dream began. Orrin says it to the fire, not to you:  "Yes, I knew. You hear him because the fire never let you sleep through it. That is why it is you, #. Keep near the fire."  |
 
-## The great talent tree (v0.90)
-One wheel with six sides: Might (Warrior), Wrath (Battlemage), Arcana (Mage), Vigil (Sentinel), Craft (Ranger), Guile (Rogue). One point a level and one a broken seal, about 28 in a game. You may learn any talent joined to one you hold. A side opens its two great talents when you hold 11 talents there: one or the other, for good. You carry one move: your class's own, or that of a side where you hold a strong talent; change it in the tree, outside a fight.
+## The great talent tree (v0.90, rebuilt in v0.98)
+One wheel with six sides: Might (Warrior), Wrath (Battlemage), Arcana (Mage), Vigil (Sentinel), Craft (Ranger), Guile (Rogue). One point a level and one a broken seal, about 28 in a game. You may learn any talent joined to one you hold. Every side has three great choices, one or the other: your 5th, 10th and 15th talent there (they open at 4, 9, 14 talents held). The first is a strong passive, the second a new spell with its own button, the third changes how your class plays. Tobit takes any of them back for gold. You carry one move: your class's own, or that of a side where you took a first choice; change it in the tree, outside a fight.
+
+| Spell | Side | What it does | Waits (turns) | Strength (x a blow) | Reach |
+|---|---|---|---|---|---|
+| Whirlwind | might | You spin once: every foe beside you is hit twice. | 3 | 0.9 | 1 |
+| War cry | might | The foe reels and drops its guard. You take half damage for 2 turns. | 4 |  | 3 |
+| Wave of fire | wrath | Fire rolls out 2 tiles on all sides. It pushes the foe back and sets it alight. | 3 | 1.1 | 2 |
+| Burning blade | wrath | For 3 turns every strike burns and hits 30% harder. | 4 |  |  |
+| Meteor | arcana | You mark the place where the foe stands. It falls after the foe's next turn: a huge hit on all within 1 tile of it, and they burn. | 4 | 2.6 | 6 |
+| Chain lightning | arcana | It cannot miss, it jumps to every other foe within 3 tiles, and it hits a soaked foe half as hard again. | 3 | 1.4 | 6 |
+| Lightning arrow | vigil | It goes through a guard and through everything behind it in a line. | 3 | 1.5 | 6 |
+| Magic circle | vigil | Stand in it, for 3 turns: you hit 30% harder and spells do half to you. | 5 |  |  |
+| Rain of arrows | craft | Arrows fall on the foe and the tiles round it, this turn and the next. | 3 | 0.9 | 6 |
+| Bear trap | craft | You set it in front of you. The first foe that comes next to it is caught for 2 turns, and it bleeds. | 3 | 0.5 |  |
+| Fan of knives | guile | Every foe within 2 tiles is hit and poisoned. | 3 | 1 | 2 |
+| Smoke bomb | guile | The next two blows against you miss, and your next strike is an Opening. | 4 |  |  |
+
 
 ### Might (Warrior): Heavy blow
 A long wind-up, then a blow that goes through any guard and makes the foe reel.
 
 | Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
-| Bulwark | +8 health | Your Guard blocks 4% more | Stand and answer | Your Guard answers every blow that lands, not only the ones up close. |
-| Heavy hand | Melee +1 | +8% on a reeling foe | Follow through | After a Heavy blow, your next melee strike is an Opening. |
-| Blood up | +8 health | +8% melee under half health | No step back | Under half health you hit 30% harder and cannot be staggered. |
-| Iron stride | +1 defense | +8% if you moved before you struck | Shoulder first | A foe you step up to reels. |
+| Bulwark | +12 health | Your Guard blocks 6% more | Stand and answer | Your Guard answers every blow that lands, up close or not, and twice as hard. |
+| Heavy hand | Melee +2 | +12% on a reeling foe | Follow through | After a Heavy blow, your next melee strike is an Opening and cannot miss. |
+| Blood up | +12 health | +12% melee under half health | No step back | Under half health you hit 30% harder and cannot be staggered. |
+| Iron stride | +2 defense | +12% if you moved before you struck | Shoulder first | A foe you step up to reels. |
 
 
 | Great talent | What it changes | Price |
@@ -164,10 +180,10 @@ A burning cut that flies on in a line.
 
 | Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
-| Burning blade | Melee +1 | +8% on a burning foe | Ember edge | Your blade also counts as fire: the better of the two finds the weak spot. |
-| Fed by fire | Magic +1 | +8% on the strike after a skill | Overflow | Every skill makes your next melee strike 30% harder. |
-| Hot iron | Skills +6% | Burning +1 a turn | Kindled steel | Strike a burning foe and your skills come back a turn sooner. |
-| Ash skin | +8 health | Spells hurt you 12% less | Do not touch | Whoever hits you up close catches fire. |
+| Hot edge | Melee +2 | +12% on a burning foe | Ember edge | Your blade also counts as fire: the better of the two finds the weak spot. What you set alight burns for 2 more a turn. |
+| Fed by fire | Magic +2 | +12% on the strike after a skill | Overflow | Every skill makes your next melee strike 30% harder. |
+| Hot iron | Skills +10% | Burning +2 a turn | Kindled steel | Strike a burning foe and your skills come back a turn sooner. |
+| Ash skin | +12 health | Spells hurt you 15% less | Do not touch | Whoever hits you up close takes 3 and catches fire. |
 
 
 | Great talent | What it changes | Price |
@@ -181,10 +197,10 @@ A spell that hits the foe and everything beside it.
 
 | Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
-| Fire | Magic +1 | Burning +1 a turn | Kindling | Your next spell on a burning foe is an Opening. |
-| Deep water | Skills +6% | +8% on a soaked foe | Soaked through | A soaked foe moves 1 tile less and takes 15% more from every element. |
-| Ember rain | +8 health | +8% on a burning foe | Spell shield | Your Guard also blocks spells, even lightning. |
-| Open mind | Spells hurt you 12% less | +8% if you did not move | Quick thought | Your skills come back a turn sooner. |
+| Fire | Magic +2 | Burning +2 a turn | Kindling | Every cast on a burning foe is an Opening. |
+| Deep water | Skills +10% | +12% on a soaked foe | Soaked through | A soaked foe moves 1 tile less and takes 15% more from every element. |
+| Ember rain | +12 health | +12% on a burning foe | Spell shield | Your Guard also blocks spells, even lightning, and your next cast hits 30% harder. |
+| Open mind | Spells hurt you 15% less | +12% if you did not move | Quick thought | Your skills come back a turn sooner. |
 
 
 | Great talent | What it changes | Price |
@@ -198,10 +214,10 @@ Three arrows at once, each with another element.
 
 | Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
-| Elements | Ranged +1 | +8% when you change the element | Spell arrow | Your arrows carry the element of your magic weapon. |
-| Sigils | Magic +1 | +8% on a marked foe | First seal | Your first arrow marks the foe: magic on it lands 30% harder. |
-| The line | +8 health | +8% on a foe that just came closer | One more step | A foe that comes toward you is marked, and your next shot at it is an Opening. |
-| Planted | Ranged +1 | +8% if you did not move | Steady hands | If you did not move, Three seals comes back a turn sooner. |
+| Elements | Ranged +2 | +12% when you change the element | Spell arrow | Your arrows carry the element of your magic weapon. |
+| Sigils | Magic +2 | +12% on a marked foe | First seal | Your first arrow marks the foe for the whole fight: magic on it lands 30% harder. |
+| The line | +12 health | +12% on a foe that just came closer | One more step | A foe that comes toward you is marked, and your next shot at it is an Opening. |
+| Planted | Ranged +2 | +12% if you did not move | Steady hands | If you did not move, Three seals comes back a turn sooner. |
 
 
 | Great talent | What it changes | Price |
@@ -215,10 +231,10 @@ Pins the foe and carries you 3 tiles back; the next shot hits twice as hard.
 
 | Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
-| Long shot | Ranged +1 | +8% from 4 or more tiles | Clear line | From 4 tiles away your arrows go through bracing. |
-| Trapper | +8 health | +8% on a held foe | No way out | What you pin or snare stays held a turn longer. |
-| Fleet foot | +8 health | +8% if you stepped away first | Hit and gone | After a shot you may step back 1 tile. |
-| The hunt | Ranged +1 | +8% on a foe you have pinned | Finish it | Your first shot at a foe under half health is an Opening. |
+| Long shot | Ranged +2 | +12% from 4 or more tiles | Clear line | From 4 tiles away your arrows go through a guard and hit 15% harder. |
+| Trapper | +12 health | +12% on a held foe | No way out | What you pin or snare stays held a turn longer. |
+| Fleet foot | +12 health | +12% if you stepped away first | Hit and gone | After a shot you step back up to 2 tiles. |
+| The hunt | Ranged +2 | +12% on a foe you have pinned | Finish it | Your first shot at a foe under half health is an Opening. |
 
 
 | Great talent | What it changes | Price |
@@ -232,10 +248,10 @@ Step behind the foe and stab.
 
 | Wheel | Small | Small, when you play for it | Strong talent | What it does |
 |---|---|---|---|---|
-| Backstab | Melee +1 | +8% on a held foe | Between the ribs | Strikes on a staggered, snared or pinned foe hit 50% harder. |
-| Venom | Poison +1 a turn | +8% on a poisoned foe | Slow death | Your blows poison. It adds up, five times over. |
-| Smoke | Monsters notice you later | +8% after a blow missed you | First miss | The first blow against you in every fight misses. |
-| First blood | Melee +1 | +8% on an unhurt foe | From the dark | A monster that has not noticed you loses its first turn. |
+| Backstab | Melee +2 | +12% on a held foe | Between the ribs | Strikes on a staggered, snared or pinned foe hit 50% harder. |
+| Venom | Poison +1 a turn | +12% on a poisoned foe | Slow death | Your blows poison, 2 deep each time. It adds up to five. |
+| Smoke | Monsters notice you later | +12% after a blow missed you | First miss | The first blow against you in every fight misses. |
+| First blood | Melee +2 | +12% on an unhurt foe | From the dark | A monster that has not noticed you loses its first turn, and your first blow hits it 50% harder. |
 
 
 | Great talent | What it changes | Price |
@@ -247,8 +263,8 @@ Step behind the foe and stab.
 ## Arena features (v0.15)
 Brood monster and champion fights (not demigods) place: one coals tile between you and the foe (a second in wide arenas), a high rock (70%) 1 to 3 tiles from you, an ember shard (50%) 2 to 4 tiles from you. Water and marsh are features too.
 
-## Tobit (v0.96)
-In Emberfall, before the blue cottage. His quest: one item each from three ordinary monsters, which drop it every time: Moth wing (Mothling), Bog tooth (Bog-spawn), Stone heart (Stone-kin). When it is done he resets talents for gold: 10 for a small one, 25 for a strong one, one by one or all together. Your class's start and the great choice stay for good. Items left over are sold at the smith for 2 gold each.
+## Tobit (v0.98)
+In Emberfall, before the blue cottage. His quest: one item each from three ordinary monsters, which drop it every time: Moth wing (Mothling), Bog tooth (Bog-spawn), Stone heart (Stone-kin); with them his pot of brew never runs dry. A cup makes you forget a talent and gives the point back: 10 gold for a small one, 25 for a strong one, 60 for a great one or a spell, one by one or all together. Only your class's own start stays. Items left over are sold at the smith for 2 gold each.
 
 ## Boss arenas (v0.19)
 A fight with a demigod, a crowned champion or Oruun loads that boss's own arena: a separate small place with its own layout, ground, props and light, not the map tiles around the boss. Hero and boss start 4 tiles apart. When the fight ends (won, lost or left) the closing notice puts you back on the map where you stood (a fall: Emberfall). Ordinary brood monsters and Nightmares still fight on the map tiles. Raised ledges (=) are high ground: ranged and magic +20% from them. Bosses without an arena of their own yet use the one for their kind (surface demigods: the Standing Stones; deep demigods: the Deep Hall; champions: a champion's den).
@@ -343,15 +359,11 @@ Emberfall shows one line reacting to your last deed (within 2 days) or a mood li
 - watch: <name> put a Nightmare on the stakes last night and finished the shift.
 - watch: "It came up to the stakes," says <name>. "It did not go back."
 - mark: The moth lantern stands in the square now. Before she turned, Vessa gave the lamplighters their coals. The lantern still lights itself at dusk, and the moths keep a polite distance.
-- snuff: The Emberlight at <name> is out. Something is standing where the light was.
-- post: A lamplighter walks out to <name> with a pole and a knife. "It stays lit."
 - guardfell: <name> fell on the fence line, facing out. The lantern stays lit.
 - guardfell: They buried <name> with the spear. "We held," says Wenna.
 - recruit: <name> has taken up the spear. No speech. Just the spear.
 - mill: The flour is safe. The miller has nailed a moth to his door as a warning.
 - widow: Nothing knocks under the chapel any more. The sexton's widow sleeps again.
-- keep: Benna turned your <name> over twice and handed it back. "That was somebody's. Wear it like it still is."
-- keep: Teodor says he knew whoever owned that <name>. He names a different person every time he tells it.
 
 | Feature | Rule |
 |---|---|
@@ -390,18 +402,6 @@ Smith weapons (v0.18): Quarry hammer, Fowler's sling, Rain-glass wand. You hold 
 | Echo | any |  | 2 | The Twin | Works in any style. Use the last skill you used again, straight away, whatever its cooldown. | Doubles up any other skill. |
 | Silk Snare | ranged |  | 2 | Mother Silk | The foe is snared for three turns (every hit +3) and loses any veil or bracing. | A Toll on a snared foe stuns it. |
 | Quake | magic | earth | 3 | Gorm | Earth. Heavy damage that tears down bracing and thorns, doubled against a braced foe. Out in the world, it breaks rubble. | Doubled against a braced foe. |
-
-## Keepsakes (v0.76, loot moments)
-Two Epic keepsakes per class, each making that class's own special better. They ride in the pack (no gear slot). One is carried by the first brood monster that grows grizzled (it glints on the map), one by the first crowned champion you beat; once each a game, only for your class. Their own card at the top of the win screen and their own chime.
-| Keepsake | Class | Carried by | Effect |
-|---|---|---|---|
-| Drover's iron grip | Warrior | a grizzled monster | Worn smooth by somebody else's hand. Your Heavy is ready a turn sooner. |
-| Ox-hide pauldron | Warrior | the first champion | Still smells of the yard. After your Heavy it reels for two moves, not one. |
-| Owl-feather fletching | Ranger | a grizzled monster | Grey, soft, silent. Your pin is ready a turn sooner. |
-| Trapper's barbed line | Ranger | the first champion | A coil of wire with a knot nobody taught you. Your pin holds it two moves, not one. |
-| Cracked star-lens | Mage | a grizzled monster | It sees further broken. Your Spellburst reaches 3 tiles round the target, not 2. |
-| Kiln-glass phial | Mage | the first champion | Warm, though nothing is in it. What your Spellburst catches takes the whole blow, not most of it. |
-
 
 ## Item sets (v0.18)
 | Set | Pieces | Bonus with all pieces worn |
@@ -670,7 +670,7 @@ Quests marked with a class are that class's own: taken from the start, shown fir
 | The cold kiln | Mage | Orrin | "Marsh water came up the drain the night the dream started and put my kiln out. Thirty years it never went out. Something in the reeds east of here is pushing the water. Kill three and I will fire you a proper rod." | 3 Bog-spawn | the Kiln-heart rod (+2 magic) |
 | The last lamplighter |  | Ysolde | "Forty years I lit those braziers, every dusk, lake shore to quarry. We were the Moth-Mother's once, before she turned: she gave us the coals. The night the god lay down they all went cold at once, and the guild went with them. I am too old for the hills. Light them again. Bring the first one back and you carry my lantern. Three, and its old flame is yours as well. It knows the way." | 3 Emberlights | Ysolde's lantern, then the flame in it |
 | The quarrymen stopped coming home |  | A quarryman's daughter | "Six of them went up to the old quarry. We hear them some nights, all saying the same thing a moment apart." | 4 Stone-kin | (story) |
-| Wing, tooth and stone |  | Tobit | "Bring me a moth wing, a bog tooth and a stone heart. Mothlings, Bog-spawn, Stone-kin. Kill one of each. After that I reset your talents whenever you like, for gold." | one item each from a Mothling, a Bog-spawn and a Stone-kin; they always drop it | he resets your talents for gold |
+| The pot that never runs dry |  | Tobit | "It wants three things: a moth wing, a bog tooth and a stone heart. Mothlings, Bog-spawn, Stone-kin, one of each. Then the pot never runs dry again. Do not ask me how. I used to know. Then I tasted it. Bring me all three and you get a cup whenever you want to forget a talent." | one item each from a Mothling, a Bog-spawn and a Stone-kin; they always drop it | a cup of his brew, for gold: it makes you forget talents |
 
 Find (v0.30): the washerwoman's quest: three glints in the reeds at 4,12 / 7,17 / 3,20; walk onto one to search it; the ring is always in the second searched; pays 2 potions and 15 gold. Bounties (v0.30, answer 17): Hild keeps Aske's bounty book, names a grown monster (a temper or grizzled), and pays in Emberfall when it is down: its gold, 6 + 2 per broken seal Salvage, 2 of its material, and every second bounty a ring for your style (flint, feather, coal) or a potion. Mother Silk's well-bottom (v0.30): four shafts of daylight; her web on a hero in a shaft lands at 60% and binds nothing, then that shaft is spun shut. First-time fight tips show for two turns; a boss arena's own key line shows all fight.
 Protect (v0.75): the miller's moths. Once the job is taken, at 18:00 on the surface a flight of up to 3 Mothlings (3 minus those already stopped) appears 9 to 12 steps by land from Emberfall and flies 2 tiles a turn for the village (no leash), a dashed ember line from each to Emberfall on the map. They turn on you like any monster once you are in sight. One within 3 tiles of Emberfall spoils a sack (3 sacks). Stop 3: 10 gold + 5 a sack and 4 Provisions a sack; lose all 3 sacks: 10 gold. Choice (v0.75): the third Crypt ghoul of the widow's quest is her husband; after the fight you choose: his ring (Sexton's ring) or she sits with him (the Stir -8, +1 potion, no ring).
@@ -742,8 +742,8 @@ The twelve demigods are his children, and he fights with their tricks woven toge
 When a brood monster (not a champion, a story boss or a Nightmare, never in your first fight) drops to 40% health or less and another of its own kind stands within 3 tiles of you (or the one it called is already beside you), that one steps in front of it, once a fight ("steps in front!", footfalls and a scrape, chip "Guards its hurt mate"). The hurt one limps back, grey, onto the tile its brood-mate left; the brood-mate fights you fresh (stepping in is its turn). When it falls, the hurt one is cornered and fights on with the health it had (it cannot run). A net or a snare on the hurt one keeps it in front. The foe bar shows a small mark for each of its kind within 7 tiles (red: coming to help; grey: the hurt one behind).
 ## Hild's sling for the Ranger (v0.36, answer 68)
 After your first kill, Hild in Emberfall lends a Ranger the fowler's sling (ranged, crush), so stone need not wait for the smith: Hild takes it off the nail by the door. "Aske's. Arrows skip off stone, [hero]. A stone does not."
-## The watch meets them (v0.37, answer 74)
-From Waking, only 25% of new Nightmares are sent to snuff an unguarded Emberlight; the rest march on Emberfall itself. A marching Nightmare keeps 2 tiles off a lit brazier (one more if a lamplighter guards it), so it skirts the edge of a light and comes in by the roads; one sent for a light stops at the light's edge (3 tiles) and only that one can snuff it. The first hour a Nightmare comes within the watch's reach of Emberfall, a horn sounds on the watchtower, the log says where it came from, a red burst and "the watch!" mark it, and the guards go out.
+## The watch meets them (v0.37; v0.98: a lit Emberlight stays lit)
+Every Nightmare marches on Emberfall. It keeps 2 tiles off a lit Emberlight, so it skirts the light and comes in by the roads. Nothing can put an Emberlight out any more, and none needs a guard. The first hour a Nightmare comes within the watch's reach of Emberfall, a horn sounds, the log says where it came from, and the guards go out.
 
 ## The Journal (v0.37, review 3 cut 4)
 One line per quest (icon, name, next step); tap to open the giver's words and every step. Finished quests share one line. The Twelve Seals and the Stir card stay; Lullaby shards, Crowned ones, Bestiary, Tips are four tiles that open under them.
@@ -757,11 +757,8 @@ Every weapon, skill and piece of gear in the Kit and at the smith names the clas
 ## Smarter monsters (v0.34)
 Runs for its brood: a brood monster (not a champion, a story boss, a Nightmare or a Frenzied one) at 30% health or less turns and runs once a fight, two tiles at most, away from you and toward home (never your very first monster) ("runs for its brood!", chip "Running: catch it"). On its next turn, if you stand beside it or it is netted or snared, it is cornered and fights on; otherwise it gets away: the fight ends, nothing is won, and it is home and whole. Walls: a foe that cannot reach you walks the real path round walls (answer 69). Aldous (answer 79): after a plain blow in his belfry he hacks at the bell rope nearest you within 2; the tiles round it go red; on his next turn its bell falls there (his attack +8 to you if you stay, 60% through a guard; 8% of his health if he stands in it), and that rope is gone.
 
-## A nest grows (v0.38, review 3 plan item 7)
-Every dawn a nest nobody has broken lays an egg; the eggs show on its twig ring on the map (one to three), and a full ring throbs. At 3 eggs it hatches: a young one of its brood (a plain monster, its own temper roll) crawls out on a free tile beside it, at most 2 times a nest. The evening before, Emberfall says it is full and hatches at dawn. The one on the nest never runs: below 30% health it stands over its eggs instead ("guards its eggs", a growl, chip "On its nest: will not run"). Breaking it crushes the eggs: each pays one of the brood's material and 2 Salvage, on top of the nest's 3.
-
-## The old skeps (v0.38, living world)
-A secret in the orchard ([1,23]): Straw hives in the nettles. Wenna's mother's bees, still working. Once found, the skeps stand there; by day bees work the orchard round them, and once a day (a new day) walking up beside them gives a comb: +10 health (a hum, a sweet note, "+N honey"). Honey drips from the skeps while a comb is waiting. The square talks about it.
+## The old skeps (v0.38)
+A secret in the orchard ([1,23]): Straw hives in the nettles. Wenna's mother's bees. A story and a picture; since v0.98 it gives no daily honey.
 
 ## The Gate-warden's cell (v0.39, builds and loot)
 A secret in the deep's long west walk ([12,9]): A door in the corridor wall. An iron door with a kept lamp above it marks the place before you find it. You take your own class's Epic ring: warrior Warden's axe-ring (Stand fast answers 3 harder. Iron, worn smooth on the inside.); ranger Warden's bow-ring (An aimed shot also staggers: the foe moves 1 tile less next turn. Horn, with a groove for the string.); mage Warden's eye-ring (Guard against a big move you heard coming and it blocks 80%, not 60%. Glass, and something moves in it.). Each strengthens only its own class's way (answer 76); a tag and a chime when it wakes.

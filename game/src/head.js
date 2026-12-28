@@ -119,7 +119,6 @@ const audio=(()=>{
     echoed(t){[1,2.4,4.1].forEach((m,i)=>tone(147*m,t,1.2/(i+1),'sine',.22/(i+1)));noise(t+.02,.3,.4,2600,500,1.5);noise(t+.08,.2,.25,900,200,1,'lowpass');}, // v0.25: the echo rings in the pillar
     douse(t){noise(t,.5,.35,3000,600,1,'highpass');noise(t+.05,.4,.18,900,300,1.2,'lowpass');tone(1200,t,.3,'sine',.03,400);}, // v0.24: water on a live coal
     epic(t){[523,659,784,988].forEach((f,i)=>tone(f,t+i*.07,.5,'triangle',.07));tone(1976,t+.3,.7,'sine',.04);noise(t,.3,.06,4000,8000,3,'highpass');}, // v0.24: an Epic find
-    keep(t){tone(196,t,1.2,'sine',.12,0,undefined,.05);[587,740,880,1175].forEach((f,i)=>tone(f,t+.12+i*.09,.6,'triangle',.07));tone(2349,t+.5,.9,'sine',.035);noise(t+.45,.5,.05,5000,9000,3,'highpass');}, // v0.76: a keepsake: a low bell under a bright rising chime (an effect, not music)
     legend(t){[392,523,659,784,1046].forEach((f,i)=>tone(f,t+i*.08,.7,'triangle',.08));[1046,1318,1568].forEach(f=>tone(f,t+.45,1.4,'sine',.05,0,undefined,.08));noise(t+.4,.8,.08,3000,9000,2,'highpass');}, // v0.24: a Legendary find
     goal(t){[784,988,1175].forEach((f,i)=>tone(f,t+i*.11,.5,'sine',.06));}, // v0.13: the next goal is marked
     talk_bram(t){[0,.13,.3].forEach((d,i)=>tone([131,117,124][i],t+d,.14,'triangle',.13,105));}, // v0.27: people speak: low, plain, quick

@@ -1,6 +1,6 @@
 # The great talent tree
 
-**In the game since v0.90.** 150 talents: 6 starts, 108 small, 24 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12). The data: [`tree.js`](../../game/src/tree.js).
+**In the game since v0.90. Changed in v0.98:** great choices at 5, 10 and 15 instead of one at 12, and bigger small talents. Points 3 and 4 and the numbers below are the first version; [`great-choices.md`](great-choices.md) says how it is now. 150 talents: 6 starts, 108 small, 24 strong, 12 great ones. About 28 points in a game: one a level (14 to 18) and one for each demigod (12). The data: [`tree.js`](../../game/src/tree.js).
 
 ## How a hero grows
 

@@ -18,7 +18,7 @@ RULES=r"""
  const go=(cls,tal,mv,st)=>{fresh(cls);S.tp=99;tal.forEach(k=>(tpath(k)||[]).forEach(x=>learn(x)));S.mv=mv;S.style=st;S.hp=S.maxHp;fight(1);const c=S.c;c.hx=c.fx+1;c.hz=c.fz;if(!inArena(c.hx,c.hz)){c.hx=c.fx;c.hz=c.fz+1;}c.pat=['hit'];treeStart();return c;};
  const dealt=(c,a)=>{const h=c.hp;playerAct(a);FXQ=[];return h-c.hp;};let c;
  c=go('warrior',[],'might','melee');T('strike',dealt(c,'strike'));T('heavy',dealt(c,'heavy'));
- c=go('warrior',['guile1n'],'guile','melee');T('vanish',[dealt(c,'vanish'),c.cd.vanish]);
+ c=go('warrior',['guile2n'],'guile','melee');T('vanish',[dealt(c,'vanish'),c.cd.vanish]);
  c=go('warrior',['guilek0'],'guile','melee');let h0=S.hp;const v1=dealt(c,'vanish');T('shadowstep: dealt, cooldown, my loss, max health',[v1,c.cd.vanish,h0-S.hp,S.maxHp]);dealt(c,'strike');T('ready again after one turn',moveWhy('vanish'));
  c=go('warrior',['guilek1'],'guile','melee');T('cutthroat first vanish',dealt(c,'vanish'));h0=S.hp;c.cd={};dealt(c,'guard');T('guard helps not, loss',h0-S.hp);
  c=go('mage',['wrathk0'],'wrath','magic');S.style='magic';dealt(c,'kindle');S.style='magic';dealt(c,'undertow');T('forge heat',c.heat);T('flame cut hot',dealt(c,'flame'));T('heat spent',c.heat);
@@ -31,9 +31,16 @@ RULES=r"""
  for(const sh of [0,1]){c=go('mage',sh?['arcana3n']:[],'arcana','magic');c.pat=['storm'];c.turn=0;const h=S.hp;playerAct('guard');FXQ=[];T('lightning into a guard'+(sh?', shield':''),h-S.hp);}
  for(const f of [0,1]){c=go('mage',[],'arcana','magic');S.wield.magic=f?'wand':'rainwand';S.weapons.push('rainwand');c.pat=['web'];playerAct('guard');FXQ=[];const w0=c.webbed,b=burstOk(),k=silkHolds('kindle'),u=silkHolds('undertow');c.pat=['hit'];const h=c.hp;playerAct('burst');FXQ=[];T('web: bound, Spellburst goes ('+(f?'fire':'water')+' wand), Kindle held, Undertow held, dealt',[w0,b,k,u,h-c.hp]);}
  // the button itself, through act()
- for(const [m,st] of [['guile','melee'],['wrath','melee'],['vigil','ranged']]){c=go('ranger',[m+'1n'],m,st);S.screen='combat';busy=false;const h=c.hp;act(MOVEA[m]);T('button '+m,[h-c.hp>0,S.screen]);busy=false;}
+ for(const [m,st] of [['guile','melee'],['wrath','melee'],['vigil','ranged']]){c=go('ranger',[m==='guile'?'guile2n':m+'1n'],m,st);S.screen='combat';busy=false;const h=c.hp;act(MOVEA[m]);T('button '+m,[h-c.hp>0,S.screen]);busy=false;}
+ // 3b the twelve spells: monster and arena, near and far; each does something, waits, and comes back
+ for(const boss of [0,1])for(const a in SPELL)try{const X=SPELL[a],st=SPW[X.side],cls={melee:'warrior',ranged:'ranger',magic:'mage'}[st];fresh(cls);S.tp=99;(tpath(X.t)||[]).forEach(x=>learn(x));if(!hasT(X.t))bad.push('not learned '+a);S.hp=S.maxHp;S.style=st;fight(boss);const c=S.c;c.hx=c.fx+1;c.hz=c.fz;if(!inArena(c.hx,c.hz)){c.hx=c.fx;c.hz=c.fz+1;}c.pat=['hit'];treeStart();
+   if(!specialBtn().includes('data-a="'+a+'"'))bad.push('no button '+a);const h=c.hp,hp0=S.hp;playerAct(a);FXQ=[];const l1=h-c.hp,cd=c.cd[a],why=moveWhy(a);spTiles();spChips();const r=[l1,hp0-S.hp,cd];for(let t=0;t<2&&S.c;t++){S.hp=S.maxHp;const q=c.hp;S.c.ap=3;playerAct('guard');FXQ=[];r.push(q-c.hp);}for(let t=0;t<4&&S.c;t++){S.hp=S.maxHp;playerAct('guard');FXQ=[];}
+   T((boss?'arena ':'map ')+a+' [dealt, taken, wait, next turn, the one after]',r);if(!cd||!why)bad.push('no wait '+a);if(S.c&&c.cd[a]>0)bad.push('never back '+a);if(X.m&&!r.some((n,i)=>i!==1&&i!==2&&n>0))bad.push('nothing dealt '+a);if(isNaN(c.hp)||isNaN(S.hp))bad.push('NaN '+a);if(c.rain||c.met||c.circ||c.bb>0||c.half>0)bad.push('stays for ever '+a);}catch(e){bad.push('spell '+a+' '+e.message+' '+(e.stack||'').split('\n')[1]);}
+ // choices at 5, 10 and 15
+ for(const s of TSIDE){const w=[TNEED[1],TNEED[2],TNEED[3]].join(),cls=Object.keys(TCLS).find(c=>TCLS[c]===s.k)||'warrior';fresh(cls);S.tp=99;const own=TCLS[cls]===s.k,t1=Object.keys(TALENT).filter(k=>TALENT[k].path===s.k&&TALENT[k].tier===1),t2=Object.keys(TALENT).filter(k=>TALENT[k].path===s.k&&TALENT[k].tier===2);const n=k=>tpath(k).length;if(own){const a=n(t1[0]),b=n(t1[1]);if(a!==5||b!==5)bad.push('first choice at '+a+','+b+' '+s.k);tpath(t1[0]).forEach(x=>learn(x));const g=n(t2[0]);if(g!==5)bad.push('second choice after '+g+' more '+s.k);tpath(t2[0]).forEach(x=>learn(x));const z=n(s.k+'k0');if(z!==5)bad.push('third after '+z+' more '+s.k);T('choices '+s.k,[a,5+g,5+g+z]);}else T('a neighbour, first choice after',[s.k,n(t1[0])]);}
  // 4 an old hero
  const d=JSON.parse(JSON.stringify(S));d.c=null;d.screen='map';d.cls='ranger';d.lvl=9;d.tree=undefined;d.tal=['r1','r4','m2','m4','s2'];d.tp=2;d.move=8;d.def=4;d.maxHp=100;d.hp=90;d.cleared={};SEALS.slice(0,3).forEach(i=>d.cleared[i]=true);const x=fixSave(d);T('old hero: talents, points, move, def, health',[x.tal,x.tp,x.move,x.def,x.maxHp,x.mv]);const y=fixSave(JSON.parse(JSON.stringify(x)));T('again: unchanged',[y.tp,y.def]);
+ const v=JSON.parse(JSON.stringify(x));v.tree=2;v.tal=['craft0','craft10','craft20','craft22','guilek0','x4'];v.maxHp=119-18;v.hpCut=18;v.hp=90;const z=fixSave(v);T('v0.97 hero: talents, points, max health (100)',[z.tal,z.tp,z.maxHp,z.tree]);
  return {out,bad};})()"""
 async def main():
   async with async_playwright() as p:
