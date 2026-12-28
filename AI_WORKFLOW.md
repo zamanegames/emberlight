@@ -36,7 +36,7 @@ Claude's scheduled runs keep three short pages in [`notes/think-tank/`](notes/th
 ## Working lightly
 
 - Start from the newest commit and say which one you read.
-- Test what changed. The full game test runs once for each version whose rules changed, not every time somebody touches the game.
+- Test what changed, with the quick check. No test games (a bot playing whole games or fights) unless the director asks for them.
 - This repository shows the game as it is now (the director, 28 December 2026): replace
   pictures and notes, remove what is out of date; git keeps the rest.
 - Replace notes instead of adding to them. Point to a page instead of copying it.

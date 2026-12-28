@@ -64,7 +64,7 @@ The director asked for more items, and 55 new pieces of gear are in the game. Th
 | `gear/plateshawl` | Plated shawl | back | +2 defense. |
 | `gear/embercloak` | Ember-stitched cloak | back | The fire you set burns a turn longer. |
 
-**With the icons, if there is room: Tobit the unpicker (v0.94).** A thin old tailor who takes seams apart, scissors on a string, pins in his collar. He borrows the farmhand's figure now. `npc/tobit/stand` 64 x 256 and `npc/tobit/idle` 256 x 256, like the other villagers, and three icons of 32 x 32: `thread/greywing` (moth-silver thread), `thread/bloated` (drowned thread), `thread/gravedigger` (shroud thread).
+**With the icons, if there is room: Tobit the unpicker (v0.94).** A thin old tailor, plain and friendly. He borrows the farmhand's figure now. `npc/tobit/stand` 64 x 256 and `npc/tobit/idle` 256 x 256, like the other villagers. The three thread icons ordered before are cancelled.
 
 Batch 25 (the talent tree and the three mixed classes) is complete: [report](../art/batch-25-integration.md).
 

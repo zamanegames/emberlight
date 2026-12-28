@@ -7,7 +7,7 @@ let pinFar={};
 function pinWalk(c,r){if(c===S.px&&r===S.pz)return 0;let d=1e6+mdist(c,r,S.px,S.pz);for(const [a,b] of [[0,0],...DIRS4]){const k=kAt(c+a,r+b);if(k in pinFar)d=Math.min(d,pinFar[k]+(a||b?1:0));}return d;}
 /* the next step's place: {L,c,r}, or null when there is no single one; t: what the line says when there is none */
 function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk(p[0],p[1]),p]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])[0],s=(p,L)=>p&&{L:L||'s',c:p[0],r:p[1]},home=()=>s([NODES[0].c,NODES[0].r]);
-  if(id==='tobit')return THK.some(k=>thState(k)===1)?s(UNP.at):s(near(THK.filter(k=>!thState(k)).map(k=>S.mobs.find(m=>m.k===k)).filter(Boolean).map(m=>[m.c,m.r])));
+  if(id==='tobit'){if(thReady())return s(UNP.at);const o=THK.filter(k=>!thState(k)).map(k=>S.mobs.find(m=>m.k===k)).filter(m=>m&&m.L==='s');return s(near(o.map(m=>[m.c,m.r])));}
   if(CHAIN[id]&&q.st===2)return s(CHAIN[id].find.at);
   if(CHAIN[id]&&q.st===3){const m=S.mobs.find(m=>m.alive&&m.k===CHAIN[id].boss.k);return s(m?[m.c,m.r]:CHAIN[id].boss.at,m&&m.L);}
   if(Q.home)return q.st===1?s(Q.home.at):home();
@@ -18,7 +18,7 @@ function pinSpot(id){const Q=QUESTS[id],q=S.quests[id],near=a=>a.map(p=>[pinWalk
   if(Q.road&&q.st===3){const n=NODES.find(n=>n.enemy==='twin');return S.L==='s'?s(DOOR):n&&(pinWalk(n.c,n.r)<1e6||!pinStair())?{L:n.L,c:n.c,r:n.r}:s(DOOR);} // down the quarry's own stair; from another part of the deep, up first
   return null;}
 function pinStair(to){const D=doorTo(S.L,to||'s');if(D)return [D.c,D.r];let b=null,bd=1e9;for(let r=LO;r<HI;r++)for(let c=LO;c<HI;c++)if('v^'.includes(mapAt(S.L,c,r)||'-')&&!doorAt(S.L,c,r)){const d=pinWalk(c,r);if(d<bd){bd=d;b=[c,r];}}return b;}
-const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter',tobit:'Three good threads'}; // the line on the map is short
+const PINNAME={bog:'The lost ring',thorn:'The woodcutter\'s boy',ghoul:'The knocking crypt',champ:'The crowned ones',quarry:'The quarrymen',lamp:'The lamplighter',tobit:'Three trophies'}; // the line on the map is short
 function pinGoal(){const id=pinQ();if(!id)return null;pinFar=bfs(999).d;const Q=QUESTS[id],q=S.quests[id];let p=pinSpot(id),stair=false;
   const G={id:'pin',pin:id,L:S.L,name:PINNAME[id]||Q.name,where:''};
   if(!p){G.sub=q.n!==undefined&&Q.need>1&&q.n<Q.need?q.n+' of '+Q.need:'';return G;}

@@ -30,7 +30,8 @@ What holds today. A proposal is not a decision; only the director's answer to Cl
 - **Pinning shot:** double damage, a leap of 3 tiles, the next blow double (27 Dec). **Cutthroat** loses Guard only for the turn after its opening blow (28 Dec). **Spell shield** and **fire burns silk** (28 Dec). **The Warrior's Heavy keeps its price** (22 Dec).
 - **No Lamplighter build, no weapon wear-in.** Setting foes on fire is one item for every class now; later each class may get its own way (27 Dec).
 
-- **Talents can be taken back** for gold, small and strong ones; the great choice stays for good. A villager does it, and a quest for the threads of three champions makes him better (28 Dec, v0.94).
+- **Talents can be reset** for gold, small and strong ones; the great choice stays for good. First a simple quest: three trophies from any crowned champions. The trophies have no other use; spare ones sell for a little gold (28 Dec, v0.95).
+- **No test games** unless the director asks. Quick check only (28 Dec).
 - **More gear:** 55 new pieces on top of the 50 there were (28 Dec, v0.93).
 
 ### The world
@@ -49,7 +50,6 @@ What holds today. A proposal is not a decision; only the director's answer to Cl
 
 - **ChatGPT draws, Claude builds.** A handover the director sends is approved: build it fully, update this repository (22 Dec). One file each way (23 Dec).
 - **Ideas on the board, decisions by the director,** once a week together with the review (27 Dec). ChatGPT writes only its own files in `ideas/`.
-- **Targeted tests;** one full test for each version whose rules changed (27 Dec).
 - **This repository is public.** No passwords, keys or personal details (22 Dec). It shows the game as it is now (28 Dec).
 
 How each decision came about: [this page as it stood on 28 December](https://github.com/zamanegames/emberlight/blob/894e9c7/notes/QUESTIONS_AND_DECISIONS.md).

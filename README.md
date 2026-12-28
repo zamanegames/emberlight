@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/game.png" alt="The title screen, Emberfall, the cathedral of glass, the talent tree and a fight with Brakka Thornhide" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.94</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.95</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -57,8 +57,8 @@
 **Loot that makes a build.** 105 pieces: a chest and a carrier in every land, trophies, the smith.
 <p align="center"><img src="art/showcase/gear.png" alt="A chest, the gear you wear, one slot opened, and the smith" width="100%"></p>
 
-**Change your mind.** Tobit the unpicker takes talents out again for gold, and three crowned champions carry what makes him better at it.
-<p align="center"><img src="art/showcase/tobit.png" alt="Tobit in Emberfall, what he asks for, what the threads give, and a talent coming out" width="100%"></p>
+**Change your mind.** Bring Tobit three trophies from crowned champions and he resets your talents for gold. The great choice stays.
+<p align="center"><img src="art/showcase/tobit.png" alt="Tobit's quest, the reset menu, a talent coming out, and a spare trophy sold at the smith" width="100%"></p>
 
 **The menus.**
 <p align="center"><img src="art/showcase/menus.png" alt="The village, the smith, your build, the Journal and the twelve seals" width="100%"></p>
@@ -69,7 +69,7 @@
 
 | Lately | Version |
 |---|---|
-| Talents can be taken back: Tobit the unpicker and his quest | v0.94 |
+| Talents can be reset for gold, after a quest for three trophies | v0.95 |
 | Fifty-five new pieces of gear | v0.93 |
 | The talent tree painted; Rogue, Battlemage and Sentinel with their own look and moves | v0.92 |
 | Guard can block spells; fire burns a web off you | v0.91 |
@@ -82,10 +82,9 @@
 | Next | Who |
 |---|---|
 | The director tries the builds, then the numbers are set with him ([what matters now](NOW.md)) | Director, Game Master |
-| One full test of the newest version, and a bench that measures builds | Scheduled runs |
 | A check on a real phone | Director |
 
-**Tested:** the last full test, on v0.83 (27 December), won 24 of 24 games; every version since has passed the quick check and tests of what changed. The full test of the new tree is due now. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
+**Tested:** the last full test, on v0.83 (27 December), won 24 of 24 games; every version since has passed the quick check and tests of what changed. Games played by a test bot run only when the director asks for them. **Not tested:** nothing since v0.43 has been checked on a real phone. There is no deadline; we make this for fun.
 
 ## Play it
 

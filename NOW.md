@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**Set by the director; brought up to date on 28 December 2026, v0.94.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 28 December 2026, v0.95.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 
@@ -15,11 +15,12 @@
 - **Deep in the tree always one or the other:** two great talents that exclude each other, for every class.
 - The mixed classes get their own development and their own animations.
 - The village's buildings stay. Later each may become a quest, with a lesser boss that is near or fits.
+- **No test games** unless the director asks for them (28 December). Simple before clever: build what he describes and nothing on top.
 - No Lamplighter build. **Nothing new that the director has not asked for:** no new system, resource, set, title or character.
 
 ## Open, in topic 004
 
-**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** The final art (batch 25) is in since v0.92. Now: the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Loot for the builds is in since v0.93: 55 new pieces of gear, asked for by the director. Talents can be taken back since v0.94 (Tobit the unpicker). Six new weapons are proposed, not decided.
+**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** The final art (batch 25) is in since v0.92. Now: the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Loot for the builds is in since v0.93: 55 new pieces of gear, asked for by the director. Talents can be reset for gold since v0.95, after a simple quest for three trophies. Six new weapons are proposed, not decided.
 
 ## Who does what now
 
@@ -28,7 +29,7 @@
 | Director | Decides |
 | Game Master (Claude) | Sets the numbers with the director after he has tried the builds |
 | Art department (ChatGPT) | Batch 25 is delivered and in the game. A look at it in play; no new order until the director has tried the builds |
-| Daily run (Claude) | Keeps the newest version sound; builds the measuring bench for builds. No new content |
+| Daily run (Claude) | Keeps the newest version sound: quick check, fixes. No test games, no new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks at the tree and the three classes in play |
 | Game Audit (ChatGPT) | Reviews the code that talents, class specials and fights stand on |

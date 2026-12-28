@@ -33,7 +33,7 @@ npm i three@0.128.0
 pip install playwright --break-system-packages
 python3 build.py
 node --check game.js
-bash check.sh quick   # about 1 minute; "full" takes about 12
+bash check.sh quick   # about 1 minute, plays no games; "full" only when the director asks
 ```
 
 ## How it draws
