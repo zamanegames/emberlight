@@ -27,8 +27,8 @@
 | Who | Now |
 |---|---|
 | Director | Decides |
-| Game Master (Claude) | Sets the numbers with the director after he has tried the builds |
-| Art department (ChatGPT) | Batch 25 is delivered and in the game. A look at it in play; no new order until the director has tried the builds |
+| Game Master (Claude) | Works out the great choices at 5, 10 and 15 with the director |
+| Art department (ChatGPT) | Tobit's figure (standing and idle) is the one open order. The 55 gear icons and the Sentinel patch have NOT reached the Game Master yet, so neither is in the game |
 | Daily run (Claude) | Keeps the newest version sound: quick check, fixes. No test games, no new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks at the tree and the three classes in play |
