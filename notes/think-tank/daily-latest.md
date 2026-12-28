@@ -32,6 +32,11 @@
 - **Fact:** quick check, check-tree.py and smoke.py PASS. About 60 games, no full test. Falls a game: Warrior about 1, Ranger 1.5 to 2.3, Mage 0.3 with Three seals, about 3 pure (Skarn, the Weaver).
 - **Observation:** Blood magic is the weakest great talent in the bot's hands.
 
+## Added by the Game Master, 28 December, 03:00: v0.91
+- **Decided and built:** Spell shield (Arcana, in place of Catching): Guard also blocks spells. Fire burns silk: fire skills work through a web, and fire burns it off.
+- **Fact:** the bot never cast at Skarn and never guarded; corrected. Pure Mage, 6 games each: 1.3 falls with the new rules, 0.5 without. Too few to tell apart. The 3 falls of v0.90 were the bot.
+- **Observation:** the same may be true of Blood magic; measure again before changing it.
+
 ## Done since the last run
 - **Fact:** the first full test of the new world (v0.81 to v0.83), run on v0.83. Settles O-14.
 - **Fact:** v0.84 plays as v0.83. Only the test bot and the browser tests changed (agreed list, job 1).
@@ -57,7 +62,7 @@
 - **Fact:** the first-play test never reaches Bram or Hild from where its first fight ends; it walks too little. A test fault.
 
 ## Next on the agreed list
-See [`NOW.md`](../../NOW.md): one full test of v0.90, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
+See [`NOW.md`](../../NOW.md): one full test of v0.91, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
 
 ## Waiting for the director
 Topic 004; the open lines in `notes/ADDITIONS.md`.

@@ -74,12 +74,16 @@ const flaMult=()=>FLAME.mult*(1+.4*(hasT('wrathk0')?S.c.heat||0:0))*(1+comboGear
 const moveSt=a=>a==='triseal'?mvStyle('ranged'):a==='flame'&&S.wield.magic&&(!S.wield.melee||blow('magic','fire',1,{pos:true})>blow('melee','fire',1,{pos:true}))?'magic':mvStyle('melee');
 const moveEst=a=>a==='vanish'?blow(moveSt(a),wtype(WPN[S.wield[moveSt(a)]],fbody()),vanMult(),{pierce:true,pos:true}):a==='flame'?blow(moveSt(a),'fire',flaMult(),{pos:true}):['fire','water','air'].reduce((n,t)=>n+blow(moveSt(a),t,SEALS3.mult*(1+comboGear('vigil'))),0);
 const mvCost=a=>a==='flame'&&hasT('wrathk1')?Math.max(1,Math.round(S.maxHp*.05)):0;
-function moveWhy(a){const c=S.c,d=dist();if(!S.wield[moveSt(a)])return 'No weapon for it';if(c.webbed>0)return 'Bound by silk';if(c.cd[a]>0)return 'Ready in '+c.cd[a];if(mvCost(a)&&S.hp<=mvCost(a))return 'Too little health';
+function moveWhy(a){const c=S.c,d=dist();if(!S.wield[moveSt(a)])return 'No weapon for it';if(silkHolds(a))return 'Bound by silk';if(c.cd[a]>0)return 'Ready in '+c.cd[a];if(mvCost(a)&&S.hp<=mvCost(a))return 'Too little health';
   if(a==='triseal'&&hasT('vigilk0')&&mvd())return 'You moved this turn';const r={vanish:VANISH.r,flame:FLAME.r,triseal:SEALS3.r}[a];if(d>r)return 'Out of reach';if(d>1&&!sight(S.L,c.hx,c.hz,c.fx,c.fz))return 'No clear line';if(a==='vanish'&&!behind()&&d>1)return 'No room behind it';return '';}
 const ownsMove=a=>MOVEA[moveNow()]===a;
 function treeBtn(){const a=MOVEA[moveNow()];if(!S.c||!isMove(a))return '';const why=moveWhy(a),e=why?0:moveEst(a);
   const T={vanish:['Vanish','i_cloak','About '+e+', from behind'],flame:['Flame cut','i_mkeen','About '+e+', and it burns'+(mvCost(a)?'. Costs '+mvCost(a)+' health':'')],triseal:['Three seals','i_scroll','About '+e+' in three shots']}[a];
   return btn(a,'',T[0],why||T[2],'k',!!why,T[1]);}
+/* fire burns silk (answer 133): a web holds your skills for a turn, but not a fire one (Kindle, Flame cut, Spellburst from a fire wand), and any fire blow burns it off */
+const fiery=a=>a==='flame'||!!POW[a]&&POW[a].type==='fire'||a==='burst'&&!!S.wield[S.style]&&strikeType(weapon())==='fire';
+const silkHolds=a=>S.c.webbed>0&&!fiery(a);
+function burnSilk(){const c=S.c;if(!(c.webbed>0))return;c.webbed=0;c.log.push('<span class="gold">Fire burns silk:</span> the web is gone.');fx('mark','hero','unbound');}
 function setBurn(n){const c=S.c;if(c.hp<=0)return;c.kdl=0;c.burn=Math.max(c.burn,n);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');}
 function hurtNear(r,d,dead){let n=0;const c=S.c;if(c.arena)return 0;S.mobs.forEach((m,i)=>{if(i===c.mob||!m.alive||m.L!==S.L||Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))>r)return;if(c.behind&&c.behind.i===i)c.behind.hp=Math.max(1,c.behind.hp-d);else m.hurt=(m.hurt||0)+d;n++;});return n;}
 /* the three new moves. Each ends your turn like a strike */
@@ -89,7 +93,7 @@ function doMove(a){const c=S.c,st=moveSt(a),w=WPN[S.wield[st]],cost=mvCost(a),qu
     strikeFoe(d,'You are gone, and then you are behind it: #.'+(hasT('guilek1')&&!quick?' <span class="gold">Cutthroat: three times as hard.</span>':''),{touch:true,tag:'backstab',opened:true});
     if(hasT('guilek1')&&!quick){c.noG=2;c.log.push('<span class="bad">You are wide open:</span> your Guard does nothing next turn.');}
     if(hasT('guilek0')){c.slip=1;c.log.push('<span class="gold">Shadowstep:</span> the next blow against you misses.');}}
-  else if(a==='flame'){const d=moveEst(a),dx=Math.sign(c.fx-c.hx),dz=Math.sign(c.fz-c.hz),h=c.heat||0;if(hasT('wrathk1'))c.cd[a]=0;if(hasT('wrathk0'))c.heat=0;fx('mark','hero','flame');fx('windup','hero','melee');fxT+=200;fx('shoot','hero','fire');fxT+=230;
+  else if(a==='flame'){const d=moveEst(a),dx=Math.sign(c.fx-c.hx),dz=Math.sign(c.fz-c.hz),h=c.heat||0;if(hasT('wrathk1'))c.cd[a]=0;if(hasT('wrathk0'))c.heat=0;burnSilk();fx('mark','hero','flame');fx('windup','hero','melee');fxT+=200;fx('shoot','hero','fire');fxT+=230;
     strikeFoe(d,'A burning cut flies at it for #.'+(hasT('wrathk0')&&h?' <span class="gold">The blade spends its heat: '+h+'.</span>':''),{sure:true,ranged:true,tag:'forge',opened:true});if(!c.veilMiss)setBurn(2);if(c.hp>0)burnHedge();
     if(!c.arena){let n=0;for(let i=1;i<=FLAME.line;i++){const x=c.fx+dx*i,z=c.fz+dz*i;S.mobs.forEach((m,j)=>{if(j!==c.mob&&m.alive&&m.L===S.L&&m.c===x&&m.r===z){m.hurt=(m.hurt||0)+Math.round(d*.7);n++;}});}if(n)c.log.push('<span class="gold">Flame cut:</span> it flies on and catches '+n+' more.');}}
   else volley(true);
@@ -101,6 +105,7 @@ function poisonIt(){const c=S.c;if(!hasT('guile2n')||c.veilMiss||c.hp<=0)return;
 /* after a plain strike or a class move has landed (logic.js playerAct) */
 function treeStruck(w,ty,ranged,was){const c=S.c;if(!c)return;const st=w.style,hit=!c.veilMiss&&c.hp>0;
   if(st==='melee'){c.over=0;if(was.burn&&hit&&hasT('wrath3n')){let n=0;for(const k in c.cd)if(POW[k]&&c.cd[k]>1){c.cd[k]--;n++;}if(n)c.log.push('<span class="gold">Kindled steel:</span> your skills come back a turn sooner.');}poisonIt();}
+  if(ty==='fire')burnSilk();
   c.skl=0;c.mis=0;c.lastTy=ty;if(was.op==='follow')c.fol=0;if(was.op==='kindling')c.kdl=1;if(was.op==='step')c.osa=0;if(was.op==='finish')c.fin=1;
   if(was.hv&&hasT('might2n')){c.fol=1;c.log.push('<span class="gold">Follow through:</span> your next melee strike is an Opening.');}
   if(was.hv&&hasT('mightk1')&&hit){const n=hurtNear(1,c.burstD||1);fx('mark','foe','burst');if(n)c.log.push('<span class="gold">Juggernaut:</span> the ground breaks under '+n+' more.');}
@@ -109,13 +114,12 @@ function treeStruck(w,ty,ranged,was){const c=S.c;if(!c)return;const st=w.style,h
   if(st==='ranged'&&hit){if(!was.pn&&hasT('vigilk1')){c.sh3=(c.sh3||0)+1;if(c.sh3>=3){c.sh3=0;c.log.push('<span class="gold">Storm of seals:</span> the third shot lets them go.');volley(false);}}
     if(c.hp>0&&!was.pn&&hasT('craft3n')&&dist()<4){const to=leapTo(1);if(to){c.hx=to[0];c.hz=to[1];fxT+=140;fx('hmove','hero',to);fxT+=220;c.log.push('<span class="gold">Hit and gone:</span> you step back.');}}}}
 /* a skill was used */
-function treeSkill(a){const c=S.c;c.skl=1;if(a==='kindle')c.kdl=0;if(hasT('wrath2n'))c.over=1;if(hasT('arcana4n')&&c.cd[a]>1)c.cd[a]--;if(hasT('wrathk1')){const n=Math.max(1,Math.round(S.maxHp*.05));c.cd[a]=0;S.hp=Math.max(1,S.hp-n);c.log.push('<span class="bad">Blood magic:</span> '+n+' health.');fx('hit','hero',n);}
+function treeSkill(a){const c=S.c;if(fiery(a))burnSilk();c.skl=1;if(a==='kindle')c.kdl=0;if(hasT('wrath2n'))c.over=1;if(hasT('arcana4n')&&c.cd[a]>1)c.cd[a]--;if(hasT('wrathk1')){const n=Math.max(1,Math.round(S.maxHp*.05));c.cd[a]=0;S.hp=Math.max(1,S.hp-n);c.log.push('<span class="bad">Blood magic:</span> '+n+' health.');fx('hit','hero',n);}
   if(hasT('wrathk0')&&(c.heat||0)<3){c.heat=(c.heat||0)+1;c.log.push('<span class="gold">Living forge:</span> your blade is '+['','warm','hot','white-hot'][c.heat]+'.');fx('mark','hero','forge');}}
 /* the hero stepped up to the foe (arrive) */
 function treeStep(){const c=S.c;if(c&&hasT('might4n')&&c.t0&&c.t0[2]>1&&dist()<=1&&!(c.slow>0)&&!c.shf){c.shf=1;c.slow=1;c.log.push('<span class="gold">Shoulder first:</span> it reels.');fx('mark','foe','reels');}}
 /* the foe's turn begins: poison, a standing storm. True: it fell */
 function treeFoe(){const c=S.c;if(c.poi>0){const d=c.poi*(1+tcnt('venom'));c.hp=Math.max(0,c.hp-d);c.log.push('The poison takes '+d+'.');fx('hit','foe',d);FXQ[FXQ.length-1].tag='poison';fxT+=180;if(--c.poiT<=0)c.poi=0;if(c.hp<=0)return true;}
-  if(c.burn>0&&hasT('arcana3n')){const n=hurtNear(1,c.burnDmg||1);if(n)c.log.push('<span class="gold">Catching:</span> the fire jumps to '+n+' more.');}
   if(c.stm){if(Math.max(Math.abs(c.fx-c.stm.c),Math.abs(c.fz-c.stm.r))<=1){const d=c.stm.d;c.hp=Math.max(0,c.hp-d);c.log.push('The storm still stands there: '+d+'.');fx('storm','foe',d);fx('hit','foe',d);fxT+=220;}if(--c.stm.n<=0)c.stm=null;if(c.hp<=0)return true;}
   return false;}
 /* the foe has moved: did it come closer? True: it fell to Overwatch */

@@ -27,6 +27,9 @@ RULES=r"""
  c=go('ranger',['craftk1'],'craft','ranged');const hx=c.hx;T('quarry pin, stays, mark',[dealt(c,'pin'),c.hx===hx,c.quar]);
  c=go('mage',['arcanak1'],'arcana','magic');T('standing storm first',[dealt(c,'burst'),c.stm]);c=go('mage',['arcanak0'],'arcana','magic');dealt(c,'burst');const b0=c.burn;dealt(c,'guard');dealt(c,'guard');T('wildfire keeps burning',[b0,c.burn]);
  c=go('warrior',['mightk0'],'might','melee');S.hp=1;c.pat=['heavy'];playerAct('strike');FXQ=[];T('unbroken',[!!S.c,S.hp,S.c&&S.c.unb,S.c&&S.c.rally]);
+ // spell shield and silk
+ for(const sh of [0,1]){c=go('mage',sh?['arcana3n']:[],'arcana','magic');c.pat=['storm'];c.turn=0;const h=S.hp;playerAct('guard');FXQ=[];T('lightning into a guard'+(sh?', shield':''),h-S.hp);}
+ for(const f of [0,1]){c=go('mage',[],'arcana','magic');S.wield.magic=f?'wand':'rainwand';S.weapons.push('rainwand');c.pat=['web'];playerAct('guard');FXQ=[];const w0=c.webbed,b=burstOk(),k=silkHolds('kindle'),u=silkHolds('undertow');c.pat=['hit'];const h=c.hp;playerAct('burst');FXQ=[];T('web: bound, Spellburst goes ('+(f?'fire':'water')+' wand), Kindle held, Undertow held, dealt',[w0,b,k,u,h-c.hp]);}
  // the button itself, through act()
  for(const [m,st] of [['guile','melee'],['wrath','melee'],['vigil','ranged']]){c=go('ranger',[m+'1n'],m,st);S.screen='combat';busy=false;const h=c.hp;act(MOVEA[m]);T('button '+m,[h-c.hp>0,S.screen]);busy=false;}
  // 4 an old hero

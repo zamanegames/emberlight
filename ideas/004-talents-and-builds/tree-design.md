@@ -57,7 +57,7 @@ Half of the small talents have a condition you play for, marked with a dot. In e
 |---|---|---|---|
 | Fire | Magic +1 | Burning +1 a turn | **Kindling.** Your next spell on a burning foe is an Opening. |
 | Deep water | Skills +6% | +8% on a soaked foe | **Soaked through.** A soaked foe moves 1 tile less and takes 15% more from every element. |
-| Ember rain | +8 health | +8% on a burning foe | **Catching.** Fire jumps from a burning foe to everything beside it. |
+| Ember rain | +8 health | +8% on a burning foe | **Spell shield.** Your Guard also blocks spells, even lightning. |
 | Open mind | Spells hurt you 12% less | +8% if you did not move | **Quick thought.** Your skills come back a turn sooner. |
 
 | Great talent, one or the other | What it changes | The price |

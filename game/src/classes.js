@@ -63,7 +63,7 @@ function pinBtn(){const c=S.c;if(!c||moveNow()!=='craft'||!S.wield[S.style])retu
    never misses into one. The button says how many it will catch, and those foes wear a violet ring while it is ready. Ready again 3 turns later.
    Inside a boss's arena there is nobody else to catch; there it is the bigger blow and the end of the dust. */
 const BURST={cls:'mage',cd:3,mult:1.25,share:.7,r:2};
-const burstOk=()=>{const c=S.c;return !!c&&moveNow()==='arcana'&&!(c.cd.burst>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
+const burstOk=()=>{const c=S.c;return !!c&&moveNow()==='arcana'&&!(c.cd.burst>0)&&!silkHolds('burst')&&!!S.wield[S.style];};
 const burstEst=()=>Math.max(1,Math.round(strikeEst()*BURST.mult*(hasT('arcanak1')?.67:1)));
 function burstHits(){const c=S.c;if(!c||c.arena)return []; // who else stands in it
   return S.mobs.map((m,i)=>i).filter(i=>{const m=S.mobs[i];return i!==c.mob&&m.alive&&m.L===S.L&&Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))<=BURST.r+(ksOn('lens')?1:0);});}
@@ -78,7 +78,7 @@ const burstLast=c=>c.burstD||1; // what the blow itself did (set by strikeFoe's 
 const hurtOf=m=>m&&m.hurt>0?m.hurt:0;
 /* art slot icon/i_burst (32x32 or 64x64): the button shows this class's flame until it is in the art list */
 function burstBtn(){const c=S.c;if(!c||moveNow()!=='arcana'||!S.wield[S.style])return '';const cd=c.cd.burst>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,n=burstHits().length;
-  return btn('burst','',ap>=0?'Step in, burst':'Spellburst',c.webbed>0?'Bound by silk':cd?'Ready in '+c.cd.burst:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+burstEst()+(n?', and '+n+' more near it':'. Hits all near it'),'k bt',cd||(!!why&&ap<0)||c.webbed>0,window.ART&&ART.map.i_burst?'i_burst':'i_flame');}
+  return btn('burst','',ap>=0?'Step in, burst':'Spellburst',silkHolds('burst')?'Bound by silk':cd?'Ready in '+c.cd.burst:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+burstEst()+(n?', and '+n+' more near it':'. Hits all near it'),'k bt',cd||(!!why&&ap<0)||silkHolds('burst'),window.ART&&ART.map.i_burst?'i_burst':'i_flame');}
 /* One hook for every class's special, so logic.js calls one function per place. */
 function specialBtn(){return heavyBtn()+pinBtn()+burstBtn()+treeBtn();}
 /* v0.50: THE FIGHT PANEL ALWAYS FITS (hard rule: every fight button on a 390x800 screen). A class special, a demigod gift or two and

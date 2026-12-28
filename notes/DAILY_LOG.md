@@ -332,3 +332,4 @@ The "Emberlight Game Master" chat now builds requested changes and art, and copi
 
 - **Topic 004:** the new tree works inside a copy of the game with three new moves first; then approved.
 - **v0.90:** the great talent tree is in the game. ChatGPT's look approved; the final art is ordered.
+- **v0.91:** Spell shield and fire burns silk, both approved by the director; the test bot learned to cast and guard against Skarn.

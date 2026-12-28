@@ -274,7 +274,7 @@ const EN={
   tell:'Solid quarry stone. Whatever one face does, the other does again, harder.',fall:'"Quiet now." "...quiet."'},
  silk:{name:'Mother Silk',kind:'Demigod of the deep wells',spr:'silk',style:'ranged',body:'chitin',hp:84,atk:10,def:2,pat:['web','hit','heavy','web'],xp:26,gold:32,gift:'snare',
   say:['Something very large has been knitting in the dark for a very long time.','"Every well in Emberfall ends in my lap, sweetling. I hear all their wishes."'],
-  tell:'Her webs bind your gifts: for two turns you can only strike or guard.',fall:'"Keep the thread. Pull it tight and anything stays where you put it."'},
+  tell:'Her webs bind your gifts: for a turn you can only strike, guard or use fire.',fall:'"Keep the thread. Pull it tight and anything stays where you put it."'},
  gorm:{name:'Gorm the Root-King',kind:'Demigod of the under-soil',spr:'gorm',style:'magic',ms:{hit:'melee'},body:'root',hp:76,atk:10,def:2,pat:['quake','hit','brace','hit'],xp:28,gold:34,gift:'quake',
   say:['The roots of every tree in the valley meet here, in a crown.','"Above, they cut. Below, I hold. Stand still while the ground decides about you."'],
   tell:'When he quakes, the ground comes up under you: dust will not save you from that, but a raised guard will.',fall:'"The ground will listen to you now. Not forever. Long enough."'},
@@ -879,10 +879,10 @@ function intent(){
   else if(t==='prism'){label=prismReads()?'Mirror: half your blow back, and your <b>'+STYLE[prismSt()].name.toLowerCase()+'</b> caught'+(paneBy()?' <span class="good">· glass takes it</span>':' · Guard: none back'):'Prism: your magic will be thrown back at you for two turns';if(prismReads()&&!paneBy())dmg=Math.max(1,Math.round((strikeBase()+1)*.5));}
   else if(t==='undertow')label='Undertow for '+D+', and he heals half as much again';
   else if(t==='toll')label=(e.words?'The spade falls for ':'Toll for ')+D+(tollFar()?(ropeBy()?(byLamp(ropeBy(),c.fx,c.fz)?'. <span class="bad">He holds the rope by you</span>':c.rung?'. <span class="gold">Rope by you: he will go for it</span>':'. <span class="good">The rope by you answers it</span>'):'. It carries 2 tiles here'):'. A guard barely slows it');
-  else if(t==='storm')label='Stormcall for '+D+'. It goes straight through a guard';
+  else if(t==='storm')label='Stormcall for '+D+(hasT('arcana3n')?'. <span class="good">Your spell shield holds it: guard</span>':'. It goes straight through a guard');
   else if(t==='kindle')label='Kindle for '+D+', and you burn for '+burnOnYou()+' a turn';
   else if(t==='pin')label='Pinning shot for '+D+': no style change next turn'+(reedsIn()&&S.c.key==='corve'?' <span class="good">· reeds hide you</span>':''); // v0.26
-  else if(t==='web')label='Web for '+D+(shaftIn()?' <span class="good">· the daylight burns it</span>':': your skills are bound for two turns'); // v0.30
+  else if(t==='web')label='Web for '+D+(shaftIn()?' <span class="good">· the daylight burns it</span>':': your skills are bound next turn, all but fire'); // v0.30
   else if(t==='quake')label='Quake for '+D+'. Dust will not save you; a guard will'+(flagIn()?(S.c.rootwise?' <span class="bad">· his roots reach round the stone</span>':' <span class="good">· the stone holds</span>'):''); // v0.31
   else if(t==='heavy')label='Heavy blow for '+D+(hedgeBy(c.hx,c.hz)?' <span class="good">· the hedge takes half</span>':'');
   else label='Attack for '+D;
@@ -1044,7 +1044,7 @@ function playerAct(a,v){
   if(a==='potion'&&(S.potions<1||S.hp>=S.maxHp&&!(c.pburn>0||c.webbed>0||c.pinned>0)))return; // v0.21: a potion also puts out fire and shakes off silk
   if(a==='name'){if(c.named||fragsFound()<6||!EN[c.key].boss)return;}
   const P=POW[a];
-  if(P){if(c.webbed>0||!S.equip.includes(a)||c.cd[a]>0||(a==='toll'&&c.bell)||(P.style&&P.style!==S.style))return;
+  if(P){if(silkHolds(a)||!S.equip.includes(a)||c.cd[a]>0||(a==='toll'&&c.bell)||(P.style&&P.style!==S.style))return;
     if(a==='echo'&&(!c.last||(c.last==='toll'&&c.bell)))return;}
   else if(a==='brew'){const B=BREW[v];if(!B||!B.fight||!(S.brews[v]>0)||(B.range&&canHit(v)))return;}
   else if(!['strike','guard','potion','name'].includes(a)&&!isMove(a))return;
@@ -1151,7 +1151,7 @@ function enemyAct(again){
     else if(c.pripo){c.pripo=false;const back=riposteDmg();c.hp=Math.max(0,c.hp-back);fx('block','hero',0);fxT+=180;fx('lunge','hero');fx('hit','foe',back);
       c.log.push('You turn the blow aside and answer it for '+back+'.');if(WPN[S.wield.melee].snare)c.snared=Math.max(c.snared,2);}
     else{
-      const blocked=c.guard&&t!=='storm'&&!(c.noG>0);
+      const blocked=c.guard&&(t!=='storm'||hasT('arcana3n'))&&!(c.noG>0);
       if(blocked)d=Math.ceil(d*((t==='toll'?.8:.4)-.04*tcnt('guard'))*wardBlock(t)); // v0.39: the warden's eye-ring
       const rb=c.key==='corve'&&(t==='pin'||it.style==='ranged')?reedsIn():null; // v0.26: the reeds on his isle
       if(rb){d=Math.round(d*.6);rb.k='trodden';c.log.push('<span class="gold">The reeds take it.</span> He shoots at a shape that is mostly reed, and poles round for the angle: that stand is trodden flat.');fx('miss','hero');sfx('st_marsh');}
@@ -1177,7 +1177,7 @@ function enemyAct(again){
       else if(t==='pin'&&rb){c.log.push('Nothing pins you: the shot is in the reeds.');}
       else if(t==='pin'){c.pinned=2;c.log.push('You are pinned: you cannot change style next turn.');}
       else if(t==='web'&&sh){}
-      else if(t==='web'){c.webbed=2;c.log.push('Silk binds your gifts for two turns.');fx('web','hero');}
+      else if(t==='web'){c.webbed=2;c.log.push('Silk binds your skills for a turn. Only fire gets through it.');fx('web','hero');}
     }
   }
   if(it.raw!=='echo')omenSet(t); // v0.60
@@ -1752,7 +1752,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.90.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.91.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1885,7 +1885,7 @@ const r=rarOf(k);
     return `<button data-a="style" data-v="${s}" class="tab ${S.style===s?'on':''}${prismHits(s)&&!paneBy()?' mirr':''}"${c.pinned>0&&S.style!==s?' disabled':''}>${prismHits(s)&&!paneBy()?'<i class="badge pr" title="Thrown back">↩</i>':''}<img class="ic" alt="" src="${url(X.icon)}"><span class="tx"><b>${window.B4?`<img class="b4i" alt="" src="${B4.icon(s,24)}">`:''}${STYLE[s].name} <span class="rch ${dist()<=rg?'':'bad'}" title="reach ${rg}">↔${rg}</span></b><small class="${kn==='w'?'good':kn==='r'?'bad':''}">${cap(ty)}${kn==='w'?': weak spot':kn==='r'?': resisted':kn==='n'?': plain':' · ?'}${ownW(s).length>1?`<i class="sw${S.style===s&&bestW(s)!==S.wield[s]&&wsc(bestW(s))>wsc(S.wield[s])?' go':''}" title="Tap again to swap weapon">×${ownW(s).length}</i>`:''}</small></span></button>`;}).join('');
   const pw=S.equip.filter(p=>!POW[p].style||POW[p].style===S.style).map(p=>{const P=POW[p],cd=c.cd[p]>0,up=p==='toll'&&c.bell,noecho=p==='echo'&&(!c.last||(c.last==='toll'&&c.bell));
     const what=p==='undertow'?tideDmg()+' damage, '+P.short:p==='toll'?(up?'The bell is raised':bellDmg()+' damage, '+P.short):p==='storm'?stormDmg()+' damage, '+P.short+(c.soaked>0?', doubled: soaked':''):p==='quake'?quakeDmg()+' damage, '+P.short:p==='kindle'?burnDmg()+' a turn. '+P.short:p==='echo'?(c.last?'Repeat '+POW[c.last].name:'Nothing to repeat yet'):p==='riposte'?'Answer for about '+riposteDmg():p==='veil'&&c.burn>0?'Dodge, and ignite for '+boomDmg():P.short;
-    const why=canHit(p);return btn(p,'',P.name,(c.webbed>0?'Bound by silk. ':cd?'Ready in '+c.cd[p]+'. ':why?why+'. ':'')+what+'.','k',cd||up||noecho||c.webbed>0||!!why,P.icon);}).join('');
+    const why=canHit(p);return btn(p,'',P.name,(silkHolds(p)?'Bound by silk. ':cd?'Ready in '+c.cd[p]+'. ':why?why+'. ':'')+what+'.','k',cd||up||noecho||silkHolds(p)||!!why,P.icon);}).join('');
   const other=S.equip.filter(p=>POW[p].style&&POW[p].style!==S.style).map(p=>POW[p].name+' ('+STYLE[POW[p].style].name.toLowerCase()+')');
   // v0.31: what is on the foe and on you shows as coloured chips on the fight picture, not a sentence under it. b = good for the foe, g = good for you, n = neither
   const chips=[c.veil&&['Veiled: you miss','b'],c.briar>0&&['Thorns: melee costs '+c.thorn,'b'],c.brace&&['Braced +4','b'],c.riposte&&['Riposte: no melee','b'],c.prism>0&&['Prism: '+(prismReads()?STYLE[c.prismSt||'magic'].name.toLowerCase():'magic')+' returns','b'],c.prism>0&&prismReads()&&paneBy()&&['Glass beside you','g'],c.soaked>0&&['Soaked','g'],c.snared>0&&['Snared +3','g'],c.burn>0&&['Burning '+c.burn,'g'],c.stun&&['Stunned','g'],c.rooted>0&&[c.pinF?'Pinned: no step':'Netted','g'],c.blind&&['Blinded','g'],

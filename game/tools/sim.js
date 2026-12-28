@@ -4,7 +4,7 @@ const els={};
 global.document={getElementById:id=>els[id]||(els[id]=el()),addEventListener(){},createElement(){throw new Error('no dom')}};
 global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 let src=fs.readFileSync(require('path').join(__dirname,'game.js'),'utf8');if(process.env.NOKEEP==='1')src=src.replace('const ksFor=src=>S.cls?','const ksFor=src=>false?'); // v0.76: NOKEEP=1 is the control without keepsakes
-const G=new Function(src+';return {walkN,STRIDE,VILLAGE,doorAt,cMove,omenZone,fireAt,foeReach,foeSpd,heavyOk,heavyEst,HEAVY,burstOk,burstEst,burstHits,BURST,pinOk,pinEst,PIN,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,tpath,knowsMove,moveNow,MOVEA,isMove,moveWhy,moveEst,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,kAt,kC,kR,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
+const G=new Function(src+';return {potHeal,silkHolds,walkN,STRIDE,VILLAGE,doorAt,cMove,omenZone,fireAt,foeReach,foeSpd,heavyOk,heavyEst,HEAVY,burstOk,burstEst,burstHits,BURST,pinOk,pinEst,PIN,SETS,colourIn,guardWay,paneBy,prismHits,prismReads,TALENT,CLASS,canLearn,tpath,knowsMove,moveNow,MOVEA,isMove,moveWhy,moveEst,act,get S(){return S},set S(v){S=v},fresh,intent,POW,EN,NODES,CHESTS,FRAGS,has,startFight,pot,tapTile,passable,MAPS,W,HH,kAt,kC,kR,tileAt,SITE,sealsDone,fragsFound,cReach,canHit,foeReach,foeSpd,needsRange,dist,foeCanHit,dreamCount,villageThreat,BEACONS,lightBeacon,mobAt,tri,bodyMult,wtype,WPN,BREW,canBrew,flaskDmg,STYLE,strikeEst,tideDmg,stormDmg,quakeDmg,bellDmg,riposteDmg,weapon,fbody,mult,worldTurn,reachable,QUESTS,regionName,night,ITEM,SMITH,worn,ownItem,CHAMPS,featAt,WSMITH,setOn,STIRLOG,BUILD,bld,canBuild,hearth,STIRR,shrineCost,MARK,canRaise,marksUp,canRecruit,posted,togglePost,pillarBy,reedsIn,myQuest,CHAIN,ropeBy,ropeAt,tollFar,postCap,MARKGOLD,wmarkOf,WMARK,AMARK,marksOn,PEOPLE,canLend,hedgeBy,bellZone,SECRETS};')();
 process.argv.filter(a=>/^\w+=[\d.]+$/.test(a)).forEach(a=>{const [k,v]=a.split('=');G.STIRR[k]=+v;}); // v0.21: try Stir numbers from the command line, e.g. seal=6 night=4
 const PREF={armour:['runemail','mail','cairnplate','glass','brigandine','boghide','barkhide','leathers','silkvest','jerkin','robe'],talisman:['gravelamp','lantern','lullaby','focus','wardstone','emberheart'],back:['warcloak','dustcloak','weavershawl','stormmantle','quiver','ashmantle','bogwrap','travcloak','huntcloak'],
  ring:['r_root','r_bramble','r_stone','r_grey','r_tide','r_bone','r_flint','r_coal','r_feather','r_iron','r_grit','r_moth','r_salt','r_thorn']};
@@ -51,7 +51,7 @@ function bestStyle(){
     if(s==='melee'&&(c.riposte||(c.briar>0&&S.hp<20)))continue;
     if(G.prismHits(s)&&!G.paneBy())continue; // v0.33: in her cathedral Nhal's prism catches any style
     const old=S.style;S.style=s;let v=G.strikeEst();
-    for(const p of S.equip){const P=G.POW[p];if(P.style!==s||c.cd[p]>0||c.webbed>0)continue;
+    for(const p of S.equip){const P=G.POW[p];if(P.style!==s||c.cd[p]>0||G.silkHolds(p))continue;
       v=Math.max(v,p==='quake'?G.quakeDmg():p==='storm'?G.stormDmg():p==='undertow'?G.tideDmg()*1.3:p==='toll'?G.bellDmg()/2:0);}
     v*= G.tri(s,it.style)>1?1.15:1; // being strong in stance also cuts what you take
     S.style=old;if(v>bv){bv=v;best=s;}
@@ -75,7 +75,7 @@ function tactical(){
     const oldS=S.style;S.style=s;
     for(const [k] of tiles){const x=G.kC(k),z=G.kR(k),ox=c.hx,oz=c.hz;if(s==='melee'&&c.riposte&&!fool(x,z))continue;if(G.prismHits(s)&&!G.paneBy(x,z))continue; /* v0.33: a caught style only from beside a pane */c.hx=x;c.hz=z;
       let v=-1;if(!G.canHit('strike'))v=G.strikeEst();
-      for(const p of S.equip){const P=G.POW[p];if(!P||P.style!==s||c.cd[p]>0||c.webbed>0||G.canHit(p))continue;
+      for(const p of S.equip){const P=G.POW[p];if(!P||P.style!==s||c.cd[p]>0||G.silkHolds(p)||G.canHit(p))continue;
         v=Math.max(v,p==='quake'?G.quakeDmg():p==='storm'?G.stormDmg():p==='undertow'?G.tideDmg()*1.3:p==='toll'?G.bellDmg()/2:0);}
       const dF=Math.abs(x-c.fx)+Math.abs(z-c.fz),exposed=G.needsRange(it.t)&&dF<=G.foeReach(it.style)+(it.t==='toll'&&G.tollFar()?1:0)+G.foeSpd();
       const opp=G.dist()===1&&(x!==ox||z!==oz)&&it.style==='melee'&&!c.opp&&!c.stun;
@@ -91,19 +91,21 @@ function tactical(){
 function policy(){
   tactical();
   if(!G.S.c||G.S.screen!=='combat')return 'noop';
-  const S=G.S,c=S.c,it=G.intent(),rdy=p=>S.equip.includes(p)&&!(c.cd[p]>0)&&c.webbed<=0&&(!G.POW[p].style||G.POW[p].style===S.style)&&!G.canHit(p)&&!(S.tal.includes('wrathk1')&&S.hp<S.maxHp*.5);
+  const S=G.S,c=S.c,it=G.intent(),rdy=p=>S.equip.includes(p)&&!(c.cd[p]>0)&&!G.silkHolds(p)&&(!G.POW[p].style||G.POW[p].style===S.style)&&!G.canHit(p)&&!(S.tal.includes('wrathk1')&&S.hp<S.maxHp*.5);
   const big=(it.dmg>=Math.max(10,S.maxHp*.22)||it.t==='undertow')&&!c.stun&&!(c.key==='twin'&&it.raw==='echo'&&G.pillarBy())&&!(c.key==='corve'&&it.t==='pin'&&G.reedsIn())&&!(c.key==='aldous'&&it.t==='toll'&&G.ropeBy()); // v0.25: a pillar takes the echo; v0.26: the reeds take Corve's shot
   const B=k=>G.S.brews[k]>0&&(!G.BREW[k].range||!G.canHit(k));
   if(S.potions>0&&(c.pburn>1&&S.hp<S.maxHp-10||c.webbed>1))return 'potion'; // v0.21: the tonic is a potion now
+  // v0.91: a blow the guard holds, when guarding saves more than a potion gives back
+  if(big&&(it.t!=='storm'||S.tal.includes('arcana3n'))&&!c.pveil&&!c.pripo&&!rdy('veil')&&!rdy('riposte')&&it.dmg*.6>G.potHeal()&&S.hp>it.dmg*.4+1&&S.hp<=it.dmg+20&&!/moves to reach you|cannot reach you/.test(c.log[c.log.length-1]||''))return 'guard';
   if(S.hp<=Math.max(it.dmg+4,S.maxHp*.3)&&S.potions>0&&S.hp<S.maxHp)return 'potion';
   if(B('grit')&&big&&it.t!=='quake'&&!c.pveil&&!c.blind&&!c.pripo)return ['brew','grit'];
   if(B('net')&&!G.EN[c.key].mob&&it.style==='melee'&&S.style!=='melee'&&G.dist()>=2&&c.rooted<=0)return ['brew','net'];
-  if(B('flask')&&(G.bodyMult('fire',G.fbody())>1&&!G.EN[c.key].mob||c.hp<=G.flaskDmg()&&G.canHit('strike')))return ['brew','flask'];
+  if(B('flask')&&(G.bodyMult('fire',G.fbody())>1&&!G.EN[c.key].mob&&(G.canHit('strike')||G.flaskDmg()>G.strikeEst())||c.hp<=G.flaskDmg()&&G.canHit('strike')))return ['brew','flask'];
   if(G.EN[c.key].boss&&G.fragsFound()===6&&!c.named&&c.hp<c.maxHp*.7)return 'name';
   if((big||it.t==='sleep'||it.t==='web'||it.t==='pin')&&!c.pveil&&!c.pripo){
     if(rdy('riposte'))return 'riposte';
     if(rdy('veil')&&it.t!=='quake')return 'veil';
-    if(it.t!=='storm'&&big&&!/moves to reach you|cannot reach you/.test(c.log[c.log.length-1]||''))return 'guard'; // v0.13: a slow Hulking foe may never arrive: do not guard forever
+    if((it.t!=='storm'||S.tal.includes('arcana3n'))&&big&&!/moves to reach you|cannot reach you/.test(c.log[c.log.length-1]||''))return 'guard'; // v0.13: a slow Hulking foe may never arrive: do not guard forever
   }
   if(rdy('snare')&&c.snared<=0&&(c.veil||c.brace))return 'snare';
   if(rdy('quake')&&(c.brace||c.hp>15))return 'quake';

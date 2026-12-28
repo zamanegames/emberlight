@@ -19,7 +19,7 @@
 
 ## Open, in topic 004
 
-**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** Now: the final art (`docs/next-art-order.md`), the director tries the builds, then the numbers. Known weak spot: the pure Mage against Skarn and the Weaver. Still open: how loot serves a build.
+**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** Now: the final art (`docs/next-art-order.md`), the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Still open: how loot serves a build.
 
 ## Who does what now
 

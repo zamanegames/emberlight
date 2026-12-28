@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.90 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.91 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -183,7 +183,7 @@ A spell that hits the foe and everything beside it.
 |---|---|---|---|---|
 | Fire | Magic +1 | Burning +1 a turn | Kindling | Your next spell on a burning foe is an Opening. |
 | Deep water | Skills +6% | +8% on a soaked foe | Soaked through | A soaked foe moves 1 tile less and takes 15% more from every element. |
-| Ember rain | Magic +1 | +8% on a burning foe | Catching | Fire jumps from a burning foe to everything beside it. |
+| Ember rain | +8 health | +8% on a burning foe | Spell shield | Your Guard also blocks spells, even lightning. |
 | Open mind | Spells hurt you 12% less | +8% if you did not move | Quick thought | Your skills come back a turn sooner. |
 
 
@@ -541,7 +541,7 @@ Demigods grow with every broken seal: +22% health and +1.35 attack per seal, plu
 - **The Rust Knight** (Demigod of the last war). Rust flakes off him with every breath. He has been standing guard on this field since the war ended, and nobody told him. "Strike, then. I have answered every blade this valley ever raised." Tell: When he settles his guard, he answers any blade that touches him, twice over, and his shield turns arrows and spells. Falls: "Relieved. At last. Take the answer. I am tired of giving it."
 - **Corve the Huntsman** (Demigod of the chase). A hooded man on an island nobody can reach, stringing a bow taller than he is. "You crossed the water. Good. Prey that swims is prey that thinks." Tell: His pinning shots nail you in place: you cannot change how you fight for a turn. Get close and he is only leather. Falls: "Fair hunt. Take the bow. Aim lower than you think."
 - **The Twin in the Quarry** (Demigod of echoes). "You found the way in." "The way in." "Whatever you do here, you do twice." "Twice." Tell: Solid quarry stone. Whatever one face does, the other does again, harder. Falls: "Quiet now." "...quiet."
-- **Mother Silk** (Demigod of the deep wells). Something very large has been knitting in the dark for a very long time. "Every well in Emberfall ends in my lap, sweetling. I hear all their wishes." Tell: Her webs bind your gifts: for two turns you can only strike or guard. Falls: "Keep the thread. Pull it tight and anything stays where you put it."
+- **Mother Silk** (Demigod of the deep wells). Something very large has been knitting in the dark for a very long time. "Every well in Emberfall ends in my lap, sweetling. I hear all their wishes." Tell: Her webs bind your gifts: for a turn you can only strike, guard or use fire. Falls: "Keep the thread. Pull it tight and anything stays where you put it."
 - **Gorm the Root-King** (Demigod of the under-soil). The roots of every tree in the valley meet here, in a crown. "Above, they cut. Below, I hold. Stand still while the ground decides about you." Tell: When he quakes, the ground comes up under you: dust will not save you from that, but a raised guard will. Falls: "The ground will listen to you now. Not forever. Long enough."
 - **Nhal, the Glass Saint** (Demigod of reflections). A cathedral grown out of crystal, and in it something that shows you yourself, slightly wrong. "Cast at me. Please. I love to see a spell from the inside." Tell: Her prism catches whatever you strike with and throws it back at you for two turns. Falls: "Look at that. A crack all the way through. Take the light; it was only borrowed."
 - **Oruun, the Sleeper** (God of dreams). The lake stands up. It has a face, and the face is asleep, and it is turned toward you anyway. "Whose dream are you?" Tell: He dreams at you first. Then he wakes into his children: first the ones that fight up close, then the ones that fight from afar, then the ones that fight with spells. Each time he weaves their tricks into one of his own. You learned every one of them already; he does them all at once.
