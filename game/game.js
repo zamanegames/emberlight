@@ -1997,7 +1997,7 @@ const bldBlock=(c,r)=>{if(!S.bld)return false;for(const k in BLDAT)if(S.bld[k]&&
 const need=()=>8+6*S.lvl;
 const has=p=>S.powers.includes(p);
 const pot=()=>(1+.08*(stepOf()+1))*(worn('wakeeye')?1.2:1)*(1+potBonus());
-const potHeal=()=>(worn('r_tide')?30:20)+(hasMark('nhal')?5:0); // v0.31: the Glass font
+const potHeal=()=>(worn('r_tide')?30:20)+gx('potion')+(hasMark('nhal')?5:0); // v0.31: the Glass font
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const sealsDone=()=>SEALS.filter(i=>S.cleared[i]).length;
 const fragsFound=()=>Object.keys(S.frags||{}).length;
@@ -2046,7 +2046,7 @@ function startFight(key,node,mob,charge){
   else if(grow)S.c.log.push(grow+' of '+(grow>1?'its siblings have':'its siblings has')+' fallen. It has taken their strength.');
   S.c.ax=Math.round((S.c.hx+S.c.fx)/2);S.c.az=Math.round((S.c.hz+S.c.fz)/2);
   if(!e.mob||e.champ)enterArena();
-  placeFeats();
+  placeFeats();gearStart();
   if(hasT('guile4n')&&m&&!e.champ&&charge!=='foe'){S.c.stun=true;S.c.log.push('<span class="gold">From the dark:</span> it has not seen you yet. It loses its first turn.');}
   treeStart();S.scene=null;S.screen='combat';S.pendingWorld=false;
 }
@@ -2206,7 +2206,7 @@ function sight(L,x0,y0,x1,y1){ // Bresenham line; the two end tiles never block
   for(let n=0;n<64;n++){const e2=2*err;if(e2>=dy){err+=dy;x+=sx;}if(e2<=dx){err+=dx;y+=sy;}if(x===x1&&y===y1)return true;const f=featAt(x,y);if(BLOCKS_SIGHT.includes(tileAt(L,x,y))||f==='pillar'||f==='hedge'||f==='cairn'&&tileAt(L,x0,y0)!=='='&&tileAt(L,x1,y1)!=='=')return false;} // v0.29: from a ledge you see over a storm cairn
   return true;
 }
-const cMove=()=>3+(worn('stormmantle')?1:0)-(worn('cairnplate')?1:0)-(hasT('mightk1')?1:0);
+const cMove=()=>3+(worn('stormmantle')?1:0)-(worn('cairnplate')?1:0)-(hasT('mightk1')?1:0)+gearLegs();
 const foeSpd=()=>{const e=EN[S.c.key],h=(S.c.hunt||0)-(S.c.slow>0?1:0)-(S.c.soaked>0&&hasT('arcana2n')?1:0);if(e.mob)return Math.max(1,e.spd+(S.c.tr?TEMPER[S.c.tr].spd:0)+h);const st=e.boss?PHASE[S.c.phase].style:e.style;return Math.max(1,(st==='melee'?4:e.boss?2:3)+h);}; // v0.18: a sling stagger costs it a tile
 const hunts=()=>!!EN[S.c.key].champ; // v0.16: crowned champions will not be kited (v0.19: champions only; demigods fight in their own way)
 const dist=()=>mdist(S.c.hx,S.c.hz,S.c.fx,S.c.fz);
@@ -2319,6 +2319,7 @@ function strikeFoe(d,msg,o){
     if(c.ambush){c.ambush=false;if(!o.opened){d=Math.round(d*OPEN);c.log.push('<span class="gold">Opening: +50%</span>, out of the dust.');tag='opening';}} // v0.23: a skill can spend the Opening too
     if(c.snared>0)d+=3;
     c.hp=Math.max(0,c.hp-d);c.lastBlow=(c.lastBlow||0)+d/(c.xtra||1);c.log.push(msg.replace('#',d));fx(o.fx||'hit','foe',d);if(tag)FXQ[FXQ.length-1].tag=tag;
+    gearHit();
     if(c.shell>0&&c.hp>0){c.shell--;c.def--;c.log.push(c.shell?'A plate cracks off its shell: '+c.shell+' left.':'The last plate falls. Its shell is gone.');fxT+=320;fx('crack','foe',c.shell);}
   }
   if(c.briar>0&&o.touch){S.hp-=c.thorn;c.log.push('The thorns tear you for '+c.thorn+'.');fx('hit','hero',c.thorn);}
@@ -2385,7 +2386,7 @@ function playerAct(a,v){
     if(gw==='aim'){c.aim=2;c.log.push('You raise your guard and draw a bead. Your next shot is an Opening.');fx('guard','hero');fx('mark','hero','aim');
       if(S.cls==='ranger'&&setOn('hunt')){const h=Math.min(3,S.maxHp-S.hp);if(h>0){S.hp+=h;c.log.push('<span class="gold">Still hunter:</span> you breathe, and mend '+h+'.');fx('heal','hero',h);}}} // v0.32: the Ranger aims. v0.33: the Huntsman's set
     else{c.poise=true;c.stand=gw==='stand';c.log.push(gw==='stand'?'You plant your feet, axe up. A blow that lands gets an answer; your next strike +4.':'You raise your guard. Your next strike gains +4.');fx('guard','hero');if(gw==='stand')fx('mark','hero','plant');}}
-  else if(a==='potion'){c.lastSt=null;S.potions--;const h=Math.min(Math.round(potHeal()*(hasT('mightk0')?.5:1)),S.maxHp-S.hp);S.hp+=h;const cl=c.pburn>0||c.webbed>0||c.pinned>0;c.pburn=0;c.webbed=0;c.pinned=0;c.log.push('You drink a potion and recover '+h+'.'+(cl?' Everything burning or clinging to you lets go.':''));fx('heal','hero',h);}
+  else if(a==='potion'){c.lastSt=null;S.potions--;const h=Math.min(Math.round(potHeal()*(hasT('mightk0')?.5:1)),S.maxHp-S.hp);S.hp+=h;const cl=c.pburn>0||c.webbed>0||c.pinned>0;c.pburn=0;c.webbed=0;c.pinned=0;if(gx('potward'))c.gpot=1;c.log.push('You drink a potion and recover '+h+'.'+(cl?' Everything burning or clinging to you lets go.':''));fx('heal','hero',h);}
   else if(a==='brew'){c.lastSt=null;S.brews[v]--;
     {fx('shoot','hero',v==='flask'?'fire':v==='net'?'silk':'earth');fxT+=230;
       if(v==='flask'){const d=flaskDmg();c.hp=Math.max(0,c.hp-d);c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');fx('hit','foe',d);c.log.push('The flask bursts over it for '+d+'. It is burning.');}
@@ -2407,7 +2408,7 @@ function playerAct(a,v){
 }
 function enemyAct(again){
   const c=S.c,e=EN[c.key];
-  if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(hasT('arcanak0'))c.burn++;if(c.hp<=0)return win();fxT+=200;}
+  if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(hasT('arcanak0'))c.burn++;else if(gx('longburn')){if(c.burn===0&&!c.glong){c.glong=1;c.burn=1;}else if(c.burn===0)c.glong=0;}if(c.hp<=0)return win();fxT+=200;}
   if(!again&&treeFoe())return win();
   if(c.bellAt){bellFall();if(S.hp<=0){defeat();if(!S.c)return;}if(c.hp<=0)return win();} // v0.34 (answer 79): the bell he cut comes down
   if(c.omen){omenFall();if(S.hp<=0){defeat();if(!S.c)return;}} // v0.60: what it warned you of
@@ -2466,10 +2467,11 @@ function enemyAct(again){
       const fl=c.key==='gorm'&&t==='quake'&&c.arena?flagIn():null; // v0.31: the old stone holds once; then his roots drag you off it (answer 50)
       if(fl&&!c.rootwise){d=Math.ceil(d*.5);c.rootwise=true;c.log.push('<span class="gold">The old stone holds.</span> The ground heaves all round it, and his roots break on cut stone. He goes very still, and thinks about it.');fx('stonehold','hero',[fl.c,fl.r]);fxT+=320;}
       else if(fl){const to=dragTo();d=Math.ceil(d*.75);if(to){c.hx=to[0];c.hz=to[1];fx('rootdrag','hero',[fl.c,fl.r,to[0],to[1]]);fxT+=200;fx('hmove','hero',to);fxT+=300;}c.log.push('<span class="bad">His roots come up round the stone</span> and drag you off it, toward him.');}
-      d=offbHit(d);S.hp-=d;fx(blocked?'block':'hit','hero',d);
+      d=gearTaken(offbHit(d),it);S.hp-=d;fx(blocked?'block':'hit','hero',d);gearHurt(it,blocked);
       const sf=blocked&&(c.stand&&dist()<=1||hasT('might1n')&&!!S.wield.melee)&&S.hp>0&&c.hp>0; // v0.32: the Warrior stands fast and answers
       c.log.push(c.name+(t==='heavy'?' lands a heavy blow for ':t==='toll'?(e.words?e.words.toll:' brings the bell down for '):t==='undertow'?' pulls you under for ':t==='storm'?' calls lightning down for ':t==='kindle'?' throws a coal for ':t==='pin'?' pins you with a shot for ':t==='web'?' throws a web over you for ':t==='quake'?' shakes the ground for ':' hits you for ')+d+(blocked?' through your guard.':'.'));
       if(sf){const back=standDmg();c.hp=Math.max(0,c.hp-back);fxT+=160;fx('lunge','hero');fx('mark','hero','stand');fx('hit','foe',back);c.log.push('<span class="gold">Stand fast:</span> you take it on the haft and answer for '+back+'.');if(c.hp<=0){c.lastT=t;return win();}}
+      if(c.hp<=0){c.lastT=t;return win();}
       if((worn('r_thorn')||worn('r_bramble'))&&it.style==='melee'&&dist()<=1&&c.hp>0){c.hp=Math.max(0,c.hp-2);c.log.push('Your '+(worn('r_thorn')?'thorn':'bramble')+' ring bites back for 2.');fx('hit','foe',2);if(c.hp<=0){c.lastT=t;return win();}}
       if(c.tr==='swift'&&dist()<=1&&S.hp>0&&c.hp>0&&!(c.rooted>0)&&!(c.snared>0))dartOff(); // v0.33 (review 2 Fix: tempers, second pass): a Swift one bites and darts off
       if(t==='undertow'){const h=Math.min(c.maxHp-c.hp,Math.round(d*1.5));if(h>0){c.hp+=h;c.log.push('He swells with what he took: +'+h+'.');fx('tide','foe');fx('heal','foe',h);}}
@@ -2504,7 +2506,7 @@ function endTurn(){
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0&&!nwo('snared'))c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!nwo('rooted')&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
-  if(c.pburn>0&&S.hp>0){const b=burnOnYou();c.pburn--;S.hp-=b;c.log.push('You burn for '+b+'.');fxT+=200;fx('burn','hero',b);}
+  if(c.pburn>0&&S.hp>0){const b=burnOnYou();c.pburn--;if(gx('douse'))c.pburn=0;S.hp-=b;c.log.push('You burn for '+b+'.');fxT+=200;fx('burn','hero',b);}
   if(S.hp<=0){defeat();if(!S.c)return;}
   if(c.hp<=0)return win();
   treeStart(); // where you and it stand as your turn begins
@@ -2537,7 +2539,8 @@ function win(){
   if(GEARDROP[c.key]){const k=GEARDROP[c.key],had=ownItem(k);gainItem(k);if(!had&&ITEM[k]){const I=ITEM[k];card(I.icon,'New gear · '+GSLOT[slotFor(k)].name,rarTag(rarOf(k))+I.name,I.desc,worn(k)?'You put it on.':'In your Kit.','relic');}}
   if(e.champ){const mk=MATOF(e.champ);S.mats[mk]=(S.mats[mk]||0)+3;lines.push('<span class="gold">A crowned champion is gone for good.</span> <span class="calm">You take 3 pieces of '+MAT[mk].name.toLowerCase()+'</span> ('+S.mats[mk]+' carried).<br>');if(e.loot&&!ownItem(e.loot)){gainItem(e.loot);const I=ITEM[e.loot],r=rarOf(e.loot);card(I.icon,rarTag(r)+'Trophy · '+GSLOT[slotFor(e.loot)].name,I.name,I.desc,worn(e.loot)?'You put it on.':'In your Kit.','r-'+r);}} // v0.24: a champion's trophy is an Epic card
   if(e.mob&&!e.champ){const mk=MATOF(c.key);if(mk){const n=c.key==='nightmare'?1:(Math.random()<.35?2:1)+(c.tr==='grizzled'||c.tr==='hulking'?1:0);S.mats[mk]=(S.mats[mk]||0)+n;chips.push([MAT[mk].icon,MAT[mk].name+' ×'+n,S.mats[mk]+' carried']);if(!S.flags.mathint){S.flags.mathint=true;lines.push('<span class="calm">Every monster leaves something.</span> Wenna in Emberfall brews it into flasks, nets and potions.');}}}
-  if(e.mob){const dk=Object.keys(ITEM).find(k=>ITEM[k].drop===c.key);if(dk&&!ownItem(dk)&&Math.random()<(c.tr==='grizzled'?.6:c.tr?.35:.25))lines.push(gainItem(dk));}
+  if(e.mob){const dk=Object.keys(ITEM).find(k=>ITEM[k].drop===c.key&&!ownItem(k));if(dk&&Math.random()<(c.tr==='grizzled'?.6:c.tr?.35:.25))lines.push(gainItem(dk));}
+  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);
   chips.unshift(['i_coin','+'+gold+' gold',S.gold+gold+' in your purse'],['i_xp','+'+xpG+' experience','']);
   if(!e.mob)haul(20,40,chips);else if(e.champ)haul(10,16,chips);else if(c.key!=='nightmare'){const m0=S.mobs[c.mob];haul(hasMark('corve')?1:0,rnd(1,3)+(m0&&m0.nest?3:0),chips);} /* v0.31: the Huntsman's stone */ // v0.20: beating things pays the village
   if(c.tr==='grizzled')lines.push('<span class="calm">Emberfall will be telling this one for a week: the old '+EN[c.key].name+' is gone.</span>');
@@ -3056,7 +3059,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.92.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.93.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3348,7 +3351,7 @@ const moveNow=()=>S.mv&&knowsMove(S.mv)?S.mv:TCLS[S.cls]||'might';
 const MOVEA={might:'heavy',craft:'pin',arcana:'burst',guile:'vanish',wrath:'flame',vigil:'triseal'};
 const isMove=a=>['vanish','flame','triseal'].includes(a);
 /* ---------- in a fight ---------- */
-const comboGear=t=>{let n=0;if(S.gear)for(const k of Object.values(S.gear)){const cb=k&&ITEM[k].cb;if(cb)for(const j in cb)if(TALENT[j].path===t)n+=cb[j];}return n;}; // bridge gear sharpens its side's move
+const comboGear=t=>{let n=gx('move');if(S.gear)for(const k of Object.values(S.gear)){const cb=k&&ITEM[k].cb;if(cb)for(const j in cb)if(TALENT[j].path===t)n+=cb[j];}return n;}; // bridge gear sharpens its side's move
 const held=()=>{const c=S.c;return c.slow>0||c.snared>0||c.rooted>0;};
 const mvd=(x,z)=>{const c=S.c;x=x??c.hx;z=z??c.hz;return !!c.t0&&(x!==c.t0[0]||z!==c.t0[1]);};
 const CONDT={reel:c=>c.slow>0,half:(c,st)=>st==='melee'&&S.hp<S.maxHp/2,moved:c=>mvd(),burning:c=>c.burn>0,skill:c=>!!c.skl,soaked:c=>c.soaked>0,still:c=>!mvd(),element:(c,st,ty)=>!!c.lastTy&&!!ty&&ty!==c.lastTy,
@@ -3358,7 +3361,7 @@ const ELTY=['fire','water','air','earth'];
 function treeMult(st,ty){const c=S.c;if(!c)return 1;let n=0;(S.tal||[]).forEach(k=>{const f=TALENT[k].if;if(f&&CONDT[f](c,st,ty))n++;});let m=1+.08*n;
   if(hasT('might3n')&&S.hp<S.maxHp/2)m*=1.3;if(st==='melee'&&c.over)m*=1.3;if(st==='melee'&&hasT('guile1n')&&held())m*=1.5;if(c.sigil&&st==='magic')m*=1.3;
   if(hasT('arcana2n')&&c.soaked>0&&ELTY.includes(ty))m*=1.15;
-  if(hasT('craftk0')&&st==='ranged')m*=dist()>=4?1.5:dist()<=2?.7:1;if(c.quar)m*=1.25;if(hasT('arcanak0')&&!(c.burn>0))m*=.8;if(hasT('vigilk1')&&st==='ranged'&&!c.vol)m*=.85;return m;}
+  if(hasT('craftk0')&&st==='ranged')m*=dist()>=4?1.5:dist()<=2?.7:1;if(c.quar)m*=1.25;if(hasT('arcanak0')&&!(c.burn>0))m*=.8;if(hasT('vigilk1')&&st==='ranged'&&!c.vol)m*=.85;return m*gearMult(st,ty);}
 const ribs=()=>!!S.c&&S.c.held1&&hasT('guile1n');
 /* one blow of a move: like a strike with this style, but worth m, and it may go through a guard */
 function blow(st,ty,m,o){const c=S.c,w=WPN[S.wield[st]];if(!w)return 1;o=o||{};const op=opening(st)?openMult(st):1;
@@ -3395,7 +3398,7 @@ function doMove(a){const c=S.c,st=moveSt(a),w=WPN[S.wield[st]],cost=mvCost(a),qu
     strikeFoe(d,'A burning cut flies at it for #.'+(hasT('wrathk0')&&h?' <span class="gold">The blade spends its heat: '+h+'.</span>':''),{sure:true,ranged:true,tag:'forge',opened:true});if(!c.veilMiss)setBurn(2);if(c.hp>0)burnHedge();
     if(!c.arena){let n=0;for(let i=1;i<=FLAME.line;i++){const x=c.fx+dx*i,z=c.fz+dz*i;S.mobs.forEach((m,j)=>{if(j!==c.mob&&m.alive&&m.L===S.L&&m.c===x&&m.r===z){m.hurt=(m.hurt||0)+Math.round(d*.7);n++;}});}if(n)c.log.push('<span class="gold">Flame cut:</span> it flies on and catches '+n+' more.');}}
   else volley(true);
-  if(hasT('vigil4n')&&a==='triseal'&&!mvd())c.cd[a]--;c.struck=true;c.charge=false;c.poise=false;c.over=0;c.skl=0;c.mis=0;c.lastSt=st;if(c.prey>0)c.prey=0;if(c.aim>0)c.aim=0;if(a!=='triseal')c.fol=0;if(st==='melee')poisonIt();return true;}
+  if(hasT('vigil4n')&&a==='triseal'&&!mvd())c.cd[a]--;c.struck=true;c.charge=false;c.poise=false;c.over=0;c.skl=0;c.mis=0;c.lastSt=st;if(c.prey>0)c.prey=0;if(c.aim>0)c.aim=0;if(a!=='triseal')c.fol=0;if(st==='melee')poisonIt();gearMove(a);return true;}
 function volley(own){const c=S.c,st=mvStyle('ranged');c.vol=1;if(own){fx('mark','hero','seals');fxT+=190;}fxT+=160;let n=0;
   for(const t of ['fire','water','air']){if(c.hp<=0)break;const d=blow(st,t,SEALS3.mult*(1+comboGear('vigil')));learnBody(c.key,t);fx('shoot','hero',t);fxT+=200;strikeFoe(d,({fire:'A seal of fire: #.',water:'A seal of water: #.',air:'A seal of storm: #.'})[t],{ranged:true,sure:n>0,tag:'sigil',opened:n>0});c.ambush=false;n++;}
   c.vol=0;if(c.hp>0){c.soaked=Math.max(c.soaked,2);setBurn(2);}}
@@ -3403,6 +3406,7 @@ function poisonIt(){const c=S.c;if(!hasT('guile2n')||c.veilMiss||c.hp<=0)return;
 /* after a plain strike or a class move has landed (logic.js playerAct) */
 function treeStruck(w,ty,ranged,was){const c=S.c;if(!c)return;const st=w.style,hit=!c.veilMiss&&c.hp>0;
   if(st==='melee'){c.over=0;if(was.burn&&hit&&hasT('wrath3n')){let n=0;for(const k in c.cd)if(POW[k]&&c.cd[k]>1){c.cd[k]--;n++;}if(n)c.log.push('<span class="gold">Kindled steel:</span> your skills come back a turn sooner.');}poisonIt();}
+  if(was.hv||was.pn||was.bt)gearMove(was.hv?'heavy':was.pn?'pin':'burst');
   if(ty==='fire')burnSilk();
   c.skl=0;c.mis=0;c.lastTy=ty;if(was.op==='follow')c.fol=0;if(was.op==='kindling')c.kdl=1;if(was.op==='step')c.osa=0;if(was.op==='finish')c.fin=1;
   if(was.hv&&hasT('might2n')){c.fol=1;c.log.push('<span class="gold">Follow through:</span> your next melee strike is an Opening.');}
@@ -3412,12 +3416,12 @@ function treeStruck(w,ty,ranged,was){const c=S.c;if(!c)return;const st=w.style,h
   if(st==='ranged'&&hit){if(!was.pn&&hasT('vigilk1')){c.sh3=(c.sh3||0)+1;if(c.sh3>=3){c.sh3=0;c.log.push('<span class="gold">Storm of seals:</span> the third shot lets them go.');volley(false);}}
     if(c.hp>0&&!was.pn&&hasT('craft3n')&&dist()<4){const to=leapTo(1);if(to){c.hx=to[0];c.hz=to[1];fxT+=140;fx('hmove','hero',to);fxT+=220;c.log.push('<span class="gold">Hit and gone:</span> you step back.');}}}}
 /* a skill was used */
-function treeSkill(a){const c=S.c;if(fiery(a))burnSilk();c.skl=1;if(a==='kindle')c.kdl=0;if(hasT('wrath2n'))c.over=1;if(hasT('arcana4n')&&c.cd[a]>1)c.cd[a]--;if(hasT('wrathk1')){const n=Math.max(1,Math.round(S.maxHp*.05));c.cd[a]=0;S.hp=Math.max(1,S.hp-n);c.log.push('<span class="bad">Blood magic:</span> '+n+' health.');fx('hit','hero',n);}
+function treeSkill(a){const c=S.c;gearSkill();if(fiery(a))burnSilk();c.skl=1;if(a==='kindle')c.kdl=0;if(hasT('wrath2n'))c.over=1;if(hasT('arcana4n')&&c.cd[a]>1)c.cd[a]--;if(hasT('wrathk1')){const n=Math.max(1,Math.round(S.maxHp*.05));c.cd[a]=0;S.hp=Math.max(1,S.hp-n);c.log.push('<span class="bad">Blood magic:</span> '+n+' health.');fx('hit','hero',n);}
   if(hasT('wrathk0')&&(c.heat||0)<3){c.heat=(c.heat||0)+1;c.log.push('<span class="gold">Living forge:</span> your blade is '+['','warm','hot','white-hot'][c.heat]+'.');fx('mark','hero','forge');}}
 /* the hero stepped up to the foe (arrive) */
 function treeStep(){const c=S.c;if(c&&hasT('might4n')&&c.t0&&c.t0[2]>1&&dist()<=1&&!(c.slow>0)&&!c.shf){c.shf=1;c.slow=1;c.log.push('<span class="gold">Shoulder first:</span> it reels.');fx('mark','foe','reels');}}
 /* the foe's turn begins: poison, a standing storm. True: it fell */
-function treeFoe(){const c=S.c;if(c.poi>0){const d=c.poi*(1+tcnt('venom'));c.hp=Math.max(0,c.hp-d);c.log.push('The poison takes '+d+'.');fx('hit','foe',d);FXQ[FXQ.length-1].tag='poison';fxT+=180;if(--c.poiT<=0)c.poi=0;if(c.hp<=0)return true;}
+function treeFoe(){const c=S.c;if(gearFoe())return true;if(c.poi>0){const d=c.poi*(1+tcnt('venom'))+gx('venom');c.hp=Math.max(0,c.hp-d);c.log.push('The poison takes '+d+'.');fx('hit','foe',d);FXQ[FXQ.length-1].tag='poison';fxT+=180;if(--c.poiT<=0)c.poi=0;if(c.hp<=0)return true;}
   if(c.stm){if(Math.max(Math.abs(c.fx-c.stm.c),Math.abs(c.fz-c.stm.r))<=1){const d=c.stm.d;c.hp=Math.max(0,c.hp-d);c.log.push('The storm still stands there: '+d+'.');fx('storm','foe',d);fx('hit','foe',d);fxT+=220;}if(--c.stm.n<=0)c.stm=null;if(c.hp<=0)return true;}
   return false;}
 /* the foe has moved: did it come closer? True: it fell to Overwatch */
@@ -3430,7 +3434,7 @@ function treeLast(){const c=S.c;if(!c||!hasT('mightk0')||c.unb)return false;c.un
 /* No way out: what you hold stays held one turn longer */
 function nwo(f){const c=S.c;if(!hasT('craft2n')||c[f]!==1)return false;const k='nw'+f;if(c[k]){c[k]=0;return false;}c[k]=1;return true;}
 const treeFirm=()=>hasT('mightk1');
-const treeStart=()=>{const c=S.c;if(!c)return;c.t0=[c.hx,c.hz,dist()];c.shf=0;};
+const treeStart=()=>{const c=S.c;if(!c)return;c.t0=[c.hx,c.hz,dist()];c.shf=0;c.ghit=0;c.gcast=0;};
 /* ---------- the screen: one canvas you can move and zoom, and a card (painted by ChatGPT, batch 25A; without its sheet the first simple look) ---------- */
 const TV={x:1000,y:1000,z:.2,W:0,H:0,sel:null,rt:[],fit:0,go:null,im:{},dirty:true,cv:null,bg:null,run:false};
 const TSZ={small:17,start:40,notable:31,key:42},T25={small:[60,36,'small'],notable:[86,52,'strong'],key:[112,66,'great'],start:[106,62,'start']}; // painted: cell of the rim, icon, kind
@@ -3503,6 +3507,135 @@ function treeHands(cv){const PT=new Map();let mv=0,pd=0;const V=TV,zoom=(f,x,y)=
   cv.onpointermove=e=>{const o=PT.get(e.pointerId);if(!o)return;const n=at(e),dx=n[0]-o[0],dy=n[1]-o[1];PT.set(e.pointerId,n);mv+=Math.abs(dx)+Math.abs(dy);if(PT.size===1){V.x-=dx/V.z;V.y-=dy/V.z;}else{const [a,b]=[...PT.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(q/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=q;}V.x=Math.max(0,Math.min(2000,V.x));V.y=Math.max(0,Math.min(2400,V.y));V.dirty=true;treeRun();};
   cv.onpointerup=cv.onpointercancel=e=>{if(e.type==='pointerup'&&PT.size===1&&mv<9){const n=at(e),x=V.x+(n[0]-V.W/2)/V.z,y=V.y+(n[1]-V.H/2)/V.z;let b=null,bd=Math.max(34,24/V.z);for(const k in TN){const q=Math.hypot(TN[k].x-x,TN[k].y-y);if(q<bd){bd=q;b=k;}}V.sel=b;sfx('tsel');treeCard();if(b&&TALENT[b].price)treePair(b);V.dirty=true;treeRun();}PT.delete(e.pointerId);pd=0;};
   cv.onwheel=e=>{e.preventDefault();V.go=null;const n=at(e);zoom(Math.exp(-e.deltaY*.0012),n[0],n[1]);V.dirty=true;treeRun();};}
+
+/* ---------- v0.93 (the director, 28 Dec 2026, answer 136): FIFTY-FIVE NEW PIECES OF GEAR, a hundred in all ----------
+   Data here, rules below. A piece may carry the old fields (def, hp, bonus, pot, take) and an fx:
+     if:{condition:share}   your blows land harder while it holds (GIF below; shares of worn gear add up)
+     less:{condition:x}     the foe's blow on you is multiplied by x while it holds
+     heal:{condition:n}     your first blow of a turn that lands mends n
+     the rest are named in the rules. side: which build it suits (the pill in the Kit), nothing else depends on it.
+   Where they come from: two in every demigod's land (a chest; the second monster you beat there), one more from each champion,
+   ten at the smith, three at the Master forge, one more from each brood, one from each temper. */
+const G55={
+ /* the lands: chest, then monster */
+ millapron:['vessa',0,{slot:'armour',name:"Miller's apron",icon:'i_shield',def:1,side:'guile',fx:{if:{missed:.25}},desc:'+1 defense. After a blow has missed you, your next one hits 25% harder.'}],
+ mothlamp:['vessa',1,{slot:'talisman',name:'Moth-lamp',icon:'i_lantern',side:'vigil',fx:{if:{marked:.12}},desc:'You hit 12% harder on a marked foe, with every weapon.'}],
+ eelcoat:['hob',0,{slot:'armour',name:'Eel-skin coat',icon:'i_shield',def:1,side:'arcana',fx:{less:{soaked:.8}},desc:'+1 defense. A soaked foe hits you 20% weaker.'}],
+ reedwhistle:['hob',1,{slot:'talisman',name:'Reed whistle',icon:'i_tali',side:'arcana',fx:{soak:3},desc:'Rain follows you: every foe starts the fight soaked.'}],
+ kilncoat:['cinder',0,{slot:'armour',name:'Kiln coat',icon:'i_cloak',def:1,take:{fire:.7},side:'wrath',fx:{if:{fury:.3},fury:1},desc:'+1 defense, fire hurts you 30% less. After a spell has hit you, your next blow lands 30% harder.'}],
+ r_ash:['cinder',1,{slot:'ring',name:'Ash ring',icon:'i_ring',side:'wrath',fx:{killburn:8},desc:'A foe that falls while it burns mends you 8.'}],
+ briarcollar:['brakka',0,{slot:'talisman',name:'Briar collar',icon:'i_tali',side:'guile',fx:{poisonback:1},desc:'Whoever hits you up close is poisoned.'}],
+ r_hook:['brakka',1,{slot:'ring',name:'Barbed hook ring',icon:'i_snare',side:'craft',fx:{bleed:3},desc:'A foe that is pinned, netted or snared bleeds for 3 every turn.'}],
+ r_rope:['aldous',0,{slot:'ring',name:'Bell-rope ring',icon:'i_ring',side:'might',fx:{blockreel:1},desc:'A blow you block makes the foe reel: it moves 1 tile less.'}],
+ shroud:['aldous',1,{slot:'back',name:'Burial shroud',icon:'i_cloak',fx:{less:{half:.75}},desc:'Under half health, everything hits you 25% weaker.'}],
+ silksash:['silk',0,{slot:'back',name:'Spider-silk sash',icon:'i_cloak',side:'guile',fx:{movesnare:2},desc:'Your class move also snares the foe: hits on it land +3.'}],
+ r_thimble:['silk',1,{slot:'ring',name:"Widow's thimble",icon:'i_ring',side:'guile',fx:{if:{held:.15}},desc:'You hit 15% harder on a foe that reels or is pinned, netted or snared.'}],
+ featherm:['skarn',0,{slot:'back',name:'Feather mantle',icon:'i_cloak',side:'craft',fx:{legs1:2},desc:'On the first turn of a fight you move 2 tiles further.'}],
+ stormglass:['skarn',1,{slot:'talisman',name:'Lightning glass',icon:'i_eye',side:'arcana',fx:{if:{air:.2}},desc:'Everything you do with storm hits 20% harder.'}],
+ oxplate:['rust',0,{slot:'armour',name:'Oxblood plate',icon:'i_mail',def:2,side:'might',fx:{oak:3},desc:'+2 defense. Every blow that hits you hardens it: 1 less from the next, up to 3, until the fight ends.'}],
+ buckle:['rust',1,{slot:'talisman',name:"Soldier's buckle",icon:'i_shield',side:'might',fx:{if:{guarded:.25}},desc:'Your strike after a guard hits 25% harder.'}],
+ reedcloak:['corve',0,{slot:'back',name:'Reed cloak',icon:'i_cloak',side:'craft',fx:{less:{moved:.8}},desc:'If you moved this turn, the foe hits you 20% weaker.'}],
+ r_falcon:['corve',1,{slot:'ring',name:'Falcon ring',icon:'i_ring',side:'craft',fx:{if:{firstshot:.4}},desc:'Your first shot in every fight hits 40% harder.'}],
+ echobell:['twin',0,{slot:'talisman',name:'Echo bell',icon:'bell',rar:'epic',fx:{echo:1},desc:'Once in every fight your class move echoes: it is ready again at once.'}],
+ r_split:['twin',1,{slot:'ring',name:'Split ring',icon:'i_ring',fx:{if:{third:.4},count:1},desc:'Every third blow you land hits 40% harder.'}],
+ rootvest:['gorm',0,{slot:'armour',name:'Root-woven vest',icon:'i_shield',def:1,side:'vigil',fx:{mendstill:2},desc:'+1 defense. A turn in which you did not move mends 2.'}],
+ toadstool:['gorm',1,{slot:'talisman',name:'Toadstool charm',icon:'i_tali',side:'guile',fx:{venom:3},desc:'Your poison takes 3 more every turn.'}],
+ r_three:['nhal',0,{slot:'ring',name:'Three-colour ring',icon:'i_ring',side:'vigil',fx:{if:{element:.18}},desc:'Change the element from one blow to the next and it hits 18% harder.'}],
+ glassrobe:['nhal',1,{slot:'armour',name:'Robe of splinters',icon:'i_cloak',bonus:{magic:1},fx:{less:{castmagic:.6}},desc:'Magic strikes +1. In a turn in which you used a skill, spells hurt you 40% less.'}],
+ /* the crowned champions: a second trophy */
+ mothmantle:['greywing',2,{slot:'back',name:"Moth-king's mantle",icon:'i_cloak',fx:{if:{night:.12}},desc:'At night and in the Deep you hit 12% harder.'}],
+ gourd:['bloated',2,{slot:'talisman',name:'Swollen gourd',icon:'i_potion',fx:{potward:1},desc:'After you drink a potion in a fight, the next blow on you lands at half.'}],
+ thorncrown:['bramblejack',2,{slot:'talisman',name:'Crown of thorns',icon:'i_tali',side:'might',fx:{thorns:4},desc:'Anything that hits you in melee takes 4.'}],
+ gravecoat:['gravedigger',2,{slot:'back',name:"Gravedigger's coat",icon:'i_cloak',fx:{killpct:.1},desc:'Every foe you kill mends a tenth of your health.'}],
+ keystone:['cairn',2,{slot:'talisman',name:'Keystone',icon:'idol',side:'vigil',fx:{less:{still:.8}},desc:'If you did not move this turn, the foe hits you 20% weaker.'}],
+ r_weaver:['weaver',2,{slot:'ring',name:"Weaver's ring",icon:'i_ring',side:'craft',fx:{heal:{held:3}},desc:'Hitting a foe that reels or is pinned, netted or snared mends 3.'}],
+ /* old Benna's shelf */
+ gambeson:['smith',45,{slot:'armour',name:'Padded gambeson',icon:'i_shield',def:1,hp:8,desc:'+1 defense, +8 max health.'}],
+ duelcoat:['smith',60,{slot:'armour',name:"Duelist's coat",icon:'i_shield',def:1,bonus:{melee:1},fx:{if:{first:.15}},desc:'+1 defense, melee strikes +1. Your first blow in a fight hits 15% harder.'}],
+ scoutcoat:['smith',60,{slot:'armour',name:"Scout's jacket",icon:'i_shield',def:1,bonus:{ranged:1},fx:{if:{far:.1}},desc:'+1 defense, ranged strikes +1. From 4 or more tiles you hit 10% harder.'}],
+ kilnrobe:['smith',60,{slot:'armour',name:"Kiln-worker's robe",icon:'i_cloak',bonus:{magic:2},fx:{if:{burning:.1}},desc:'Magic strikes +2. You hit 10% harder on a burning foe.'}],
+ drovercoat:['smith',40,{slot:'back',name:"Drover's cloak",icon:'i_cloak',bonus:{melee:2},desc:'Melee strikes +2.'}],
+ whetcharm:['smith',50,{slot:'talisman',name:'Whetstone charm',icon:'i_mkeen',bonus:{melee:2},desc:'Melee strikes +2.'}],
+ fletchcharm:['smith',50,{slot:'talisman',name:"Fletcher's charm",icon:'i_bow',bonus:{ranged:2},desc:'Ranged strikes +2.'}],
+ candlecharm:['smith',50,{slot:'talisman',name:'Candle charm',icon:'i_candle',bonus:{magic:2},desc:'Magic strikes +2.'}],
+ r_runner:['smith',55,{slot:'ring',name:"Runner's ring",icon:'i_ring',fx:{legs1:1},hp:4,desc:'+4 max health. On the first turn of a fight you move 1 tile further.'}],
+ r_healer:['smith',45,{slot:'ring',name:"Healer's ring",icon:'i_ring',fx:{potion:6},desc:'Potions heal 6 more.'}],
+ /* the broods: a second find each */
+ dustpouch:['drop','mothling',{slot:'talisman',name:'Dust pouch',icon:'i_tali',side:'guile',fx:{halfmiss:1},desc:'The first time you drop under half health in a fight, the next blow on you misses.'}],
+ slimecoat:['drop','bogspawn',{slot:'armour',name:'Slime-slick coat',icon:'i_shield',hp:8,fx:{douse:1},desc:'+8 max health. Fire on you goes out after one turn.'}],
+ r_gravel:['drop','stonekin',{slot:'ring',name:'Gravel ring',icon:'i_ring',side:'might',fx:{if:{crush:.15}},desc:'Everything that crushes hits 15% harder.'}],
+ sapvial:['drop','thornling',{slot:'talisman',name:'Thorn-sap vial',icon:'i_potion',side:'guile',fx:{sap:2},desc:'Your first blow in every fight poisons the foe, two deep. You need no talent for it.'}],
+ r_wax:['drop','ghoul',{slot:'ring',name:'Grave-wax ring',icon:'i_ring',fx:{kill:4},desc:'Every foe you kill mends 4.'}],
+ r_wound:['drop','silkling',{slot:'ring',name:'Silk-wound ring',icon:'i_ring',side:'craft',fx:{reel1:1},desc:'Your first blow in every fight makes the foe reel: it moves 1 tile less.'}],
+ nightpend:['drop','nightmare',{slot:'talisman',name:'Nightmare pendant',icon:'i_moon',side:'arcana',fx:{skillheal:2},desc:'Every skill you use mends 2.'}],
+ /* the Master forge */
+ tempermail:['forge',160,{slot:'armour',name:'Tempered mail',icon:'i_mail',def:2,rar:'epic',fx:{move:.15},desc:'+2 defense. Your class move hits 15% harder, whichever you carry.'}],
+ bellows:['forge',150,{slot:'talisman',name:'Bellows charm',icon:'i_flame',rar:'epic',side:'wrath',fx:{skillmove:1},desc:'Every skill you use makes your class move ready a turn sooner.'}],
+ r_butcher:['forge',140,{slot:'ring',name:"Butcher's ring",icon:'i_ring',rar:'epic',side:'might',fx:{heal:{reel:4}},desc:'Hitting a foe that reels mends 4.'}],
+ /* the tempers */
+ r_quick:['temper','swift',{slot:'ring',name:'Quicksilver ring',icon:'i_ring',side:'craft',fx:{legsfull:1},desc:'At full health you move 1 tile further in a fight.'}],
+ gianthide:['temper','hulking',{slot:'armour',name:"Giant's hide",icon:'i_shield',hp:18,desc:'+18 max health.'}],
+ redscarf:['temper','frenzied',{slot:'back',name:'Red scarf',icon:'i_cloak',side:'might',fx:{if:{half:.18}},desc:'Under half health you hit 18% harder.'}],
+ plateshawl:['temper','shelled',{slot:'back',name:'Plated shawl',icon:'i_mail',def:2,desc:'+2 defense.'}],
+ embercloak:['temper','ember',{slot:'back',name:'Ember-stitched cloak',icon:'i_cloak',side:'wrath',fx:{longburn:1},desc:'The fire you set burns a turn longer.'}]
+};
+const LANDNAME={vessa:'the Mill Road',hob:'the Reed Marsh',cinder:'the Ashlands',brakka:'the Thornwood',aldous:'the Sunken Chapel',silk:'the Webwood',skarn:"Stormcrow's Perch",rust:'the Rustfield',corve:"the Huntsman's Mere",twin:'the Echo Quarry',gorm:'the Rootwood',nhal:'the Glass Fields'};
+/* the chests: quiet corners off the road, each reached on foot from the start of the game */
+const CHEST55={vessa:['s',13,33,"Behind the last sheaves, where the millers ate their bread: a chest nobody came back for."],hob:['s',-1,18,"Half sunk, tied to a root with good rope. Somebody meant to come back at low water."],cinder:['s',-13,36,"Under a skin of ash, still warm on one side. The lock has melted open."],
+ brakka:['s',33,14,"The thorns have grown round it and not into it. You find the way they left."],aldous:['s',8,-2,"A verger's chest. The hymn book on top has been read to pieces."],silk:['s',-15,-9,"Wrapped, and hung low. It takes a while to cut it down."],skarn:['s',1,-15,"Wedged under a cairn, out of the wind. Three black feathers keep the lid."],
+ rust:['s',31,9,"A quartermaster's box. The list inside the lid is long, and every line but one is crossed out."],corve:['s',-15,15,"A hunter's cache, dry as a bone under turf and reeds."],twin:['s',46,7,"The lid falls shut behind your hand, and a moment later you hear it again."],gorm:['s',47,34,"The roots hold it up to you like a tray."],nhal:['L_nhal',37,7,"You see what is in it before you open it."]};
+const LANDS55=Object.keys(CHEST55),SLOT55=Object.keys(G55),BENNA55=[];
+for(const k of SLOT55){const [a,b,I]=G55[k];ITEM[k]=I;I.g55=1;
+  if(a==='smith'||a==='forge'){I.price=b;I.from=a==='smith'?'the Emberfall smith':'the Emberfall forge';(a==='smith'?SMITH:SMITH3).push(k);}
+  else if(a==='drop'){I.drop=b;I.from=EN[b].name+' (sometimes)';}
+  else if(a==='temper'){I.temper=b;I.from='monsters that are '+({swift:'Swift',hulking:'Hulking',frenzied:'Frenzied',shelled:'Shelled',ember:'Ember-touched'})[b]+' (sometimes)';}
+  else if(b===2){I.champ2=a;I.from=EN[a].name+' (champion)';}
+  else{I.land=a;I.from=(b?'a monster in ':'a chest in ')+LANDNAME[a];if(b)I.guard=1;}}
+for(const z of LANDS55){const [L,c,r,t]=CHEST55[z],k=SLOT55.find(k=>G55[k][0]===z&&G55[k][1]===0);CHESTS.push([L,c,r]);LOOT.push({text:t,run(){return gainItem(k);}});}
+
+/* ---- the rules ---- */
+const gx=f=>{let n=0;if(S.gear)for(const k of Object.values(S.gear)){const x=k&&ITEM[k].fx;if(x&&x[f])n+=x[f];}return n;};
+const gtab=f=>S.gear?Object.values(S.gear).map(k=>k&&ITEM[k].fx&&ITEM[k].fx[f]).filter(Boolean):[];
+const GIF={missed:c=>!!c.mis,marked:c=>!!c.sigil,fury:c=>!!c.gfury,held:()=>held(),reel:c=>c.slow>0,guarded:c=>!!c.poise,first:c=>!c.struck,firstshot:(c,st)=>!c.struck&&st==='ranged',third:c=>c.g3===2,night:()=>night()||S.L==='d',far:()=>dist()>=4,
+  burning:c=>c.burn>0,element:(c,st,ty)=>!!c.lastTy&&!!ty&&ty!==c.lastTy,air:(c,st,ty)=>ty==='air',crush:(c,st,ty)=>ty==='crush',half:()=>S.hp<S.maxHp/2,soaked:c=>c.soaked>0,moved:()=>mvd(),still:()=>!mvd(),castmagic:(c,st)=>!!c.gcast&&st==='magic'};
+/* your blow (called by treeMult, so every strike, move and skill and every "about N" on a button knows it) */
+function gearMult(st,ty){const c=S.c;if(!c)return 1;let n=0;for(const t of gtab('if'))for(const k in t)if(GIF[k](c,st,ty))n+=t[k];return 1+n;}
+const gmend=(n,why)=>{const h=Math.min(n,S.maxHp-S.hp);if(h<=0||S.hp<=0)return;S.hp+=h;S.c.log.push('<span class="gold">'+why+':</span> you mend '+h+'.');fx('heal','hero',h);};
+const gname=f=>{const k=Object.values(S.gear||{}).find(k=>k&&ITEM[k].fx&&ITEM[k].fx[f]);return k?ITEM[k].name:'';};
+/* a blow of yours has landed (strikeFoe). Once a turn, so three seals do not count as three */
+function gearHit(){const c=S.c;if(!c||c.ghit)return;c.ghit=1;c.gfury=0;const first=!c.gfirst;c.gfirst=1;
+  if(gx('count'))c.g3=c.g3===2?0:(c.g3||0)+1;
+  for(const k of Object.values(S.gear||{})){const t=k&&ITEM[k].fx&&ITEM[k].fx.heal;if(t)for(const q in t)if(GIF[q](c))gmend(t[q],ITEM[k].name);}
+  if(c.hp<=0||!first)return;
+  if(gx('sap')){c.poi=Math.min(5,(c.poi||0)+gx('sap'));c.poiT=3;c.log.push('<span class="gold">Thorn-sap:</span> it is poisoned.');fx('mark','foe','poison');}
+  if(gx('reel1')&&!(c.slow>0)){c.slow=1;c.log.push('<span class="gold">Silk-wound ring:</span> it reels.');fx('mark','foe','reels');}}
+/* the foe's blow on you: how much gets through, and what it costs him */
+function gearTaken(d,it){const c=S.c;for(const t of gtab('less'))for(const k in t)if(GIF[k](c,it.style))d*=t[k];if(c.gpot){c.gpot=0;d*=.5;c.log.push('<span class="gold">Swollen gourd:</span> the blow lands at half.');}
+  return Math.max(1,Math.round(d)-(gx('oak')?c.goak||0:0));}
+function gearHurt(it,blocked){const c=S.c,near=it.style==='melee'&&dist()<=1;if(gx('oak'))c.goak=Math.min(gx('oak'),(c.goak||0)+1);if(gx('fury')&&it.style==='magic')c.gfury=1;
+  if(blocked&&gx('blockreel')&&c.hp>0){c.slow=Math.max(c.slow||0,2);c.log.push('<span class="gold">Bell-rope ring:</span> it reels.');fx('mark','foe','reels');}
+  if(near&&gx('poisonback')&&c.hp>0){c.poi=Math.min(5,(c.poi||0)+1);c.poiT=3;c.log.push('<span class="gold">Briar collar:</span> it is poisoned.');fx('mark','foe','poison');}
+  if(gx('halfmiss')&&!c.ghalf&&S.hp>0&&S.hp<S.maxHp/2){c.ghalf=1;c.slip=1;c.log.push('<span class="gold">Dust pouch:</span> it bursts. The next blow will miss.');}
+  if(near&&gx('thorns')&&c.hp>0){const n=gx('thorns');c.hp=Math.max(0,c.hp-n);c.log.push('Your crown of thorns bites back for '+n+'.');fx('hit','foe',n);}}
+/* the foe's turn begins. True: it fell */
+function gearFoe(){const c=S.c;if(gx('mendstill')&&!mvd())gmend(gx('mendstill'),gname('mendstill'));
+  if(gx('bleed')&&(c.rooted>0||c.snared>0)){const n=gx('bleed');c.hp=Math.max(0,c.hp-n);c.log.push('The hook tears at it: '+n+'.');fx('hit','foe',n);fxT+=160;return c.hp<=0;}return false;}
+function gearSkill(){const c=S.c;if(!c)return;c.gcast=1;if(gx('skillheal'))gmend(gx('skillheal'),gname('skillheal'));if(gx('skillmove')){const m=MOVEA[moveNow()],k=m==='pin'?'pin':m;if(c.cd[k]>1){c.cd[k]--;c.log.push('<span class="gold">Bellows charm:</span> your move is ready a turn sooner.');}}}
+/* your class move has been used and has landed */
+function gearMove(a){const c=S.c;if(!c)return;if(gx('echo')&&!c.gecho){c.gecho=1;c.cd[a]=0;c.log.push('<span class="gold">Echo bell:</span> it rings back. Your move is ready again.');fx('echo','hero');}
+  if(gx('movesnare')&&!c.veilMiss&&c.hp>0){c.snared=Math.max(c.snared||0,gx('movesnare'));c.log.push('<span class="gold">Spider-silk:</span> it is snared.');fx('web','foe');}}
+const gearLegs=()=>{const c=S.c;return (!c||!c.rounds?gx('legs1'):0)+(gx('legsfull')&&S.hp>=S.maxHp?gx('legsfull'):0);};
+function gearStart(){const c=S.c;if(gx('soak')){c.soaked=Math.max(c.soaked,gx('soak'));c.log.push('<span class="gold">Reed whistle:</span> it stands there soaked.');}}
+/* the spoils: what a foe leaves of the new gear. Runs after win() has taken the foe away, c is the finished fight */
+function gearWin(c,e,m,lines,card){
+  if(c.burn>0&&gx('killburn')){const h=Math.min(gx('killburn'),S.maxHp-S.hp);if(h>0){S.hp+=h;lines.push('Your ash ring mends '+h+'.');}}
+  {const n=gx('kill')+Math.round(S.maxHp*gx('killpct')),h=Math.min(n,S.maxHp-S.hp);if(h>0){S.hp+=h;lines.push('What you wear mends '+h+'.');}}
+  const give=k=>{gainItem(k);const I=ITEM[k],r=rarOf(k);card(I.icon,rarTag(r)+'New gear · '+GSLOT[slotFor(k)].name,I.name,I.desc,worn(k)?'You put it on.':'In your Kit.','r-'+r);};
+  if(e.champ){const k=SLOT55.find(k=>ITEM[k].champ2===c.key&&!ownItem(k));if(k)give(k);return;}
+  if(!e.mob||!m)return;
+  const L=c.retL&&c.retL!=='s'?c.retL:m.L,z=L==='s'?zoneOf(m.hc??m.c,m.hr??m.r):LANDS[L]?(LANDS[L].z||'nhal'):'',k=z&&SLOT55.find(k=>ITEM[k].land===z&&ITEM[k].guard&&!ownItem(k));
+  if(k){const n=(S.flags.land55=S.flags.land55||{});n[z]=(n[z]||0)+1;if(n[z]>=2)give(k);else lines.push('<span class="calm">Something else in '+LANDNAME[z]+' carries a thing worth having.</span>');}
+  const t=c.tr&&SLOT55.find(k=>ITEM[k].temper===c.tr&&!ownItem(k));if(t&&Math.random()<.35)give(t);}
 
 /* ---------- v0.27 (weekly review 2, plan items 1 and 9; answers 34, 44): the people of Emberfall, on the map.
    Tap one and you walk up to them. Each uses the hero's name, asks ONE thing, and remembers what you said (S.folk[id]): it changes what
@@ -4416,6 +4549,7 @@ function land2(g,p,x,y,pu){const k=p.k;
    (the Huntsman's set is the Ranger's, answer 76). Gear that strengthens no one style says "Any class". Loaded after finds.js. */
 const STYLECLS={melee:'warrior',ranged:'ranger',magic:'mage'},CLSREG={warrior:'might',ranger:'craft',mage:'arcana'},SETCLS={hunt:'ranger'};
 function suitOf(o){if(!o||o.any)return null;
+  if(o.side){const R=REGION[o.side],own=Object.keys(CLSREG).find(k=>CLSREG[k]===o.side);return own?{k:own,name:CLASS[own].name,col:R.col}:{k:o.side,name:R.cls,col:R.col,pair:R.pair};}
   if(o.cb){const t=TALENT[Object.keys(o.cb)[0]],R=t&&REGION[t.path];return R?{k:t.path,name:R.cls,col:R.col,pair:R.pair}:null;}
   let ck=o.cls||o.set&&SETCLS[o.set];
   if(!ck){let st=o.style||null;if(!st){const b=Object.keys(o.bonus||{}).concat(o.ring?[o.ring]:[]);st=b.length===1?b[0]:o.pot&&!b.length?'magic':null;}ck=st&&STYLECLS[st];}
@@ -4432,8 +4566,8 @@ const suitPill=o=>{const s=suitOf(o);if(!s)return ' <i class="suit any">Any clas
    The Ranger's archer skills and the Mage's area spells come in the next runs (one class a run). */
 const HEAVY={cls:'warrior',cd:3,mult:1.6,open:1.25};
 const heavyOk=()=>{const c=S.c;return !!c&&moveNow()==='might'&&!(c.cd.heavy>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
-const heavyM=()=>S.c&&S.c.hv?HEAVY.mult:S.c&&S.c.pn?PIN.mult:S.c&&S.c.bt?BURST.mult*(hasT('arcanak1')?.67:1):1; // v0.50: the Ranger's pinning shot is lighter
-const heavyEst=()=>{const c=S.c;if(!c)return 0;const b=c.brace;c.brace=0;const e=Math.round(strikeEst()*HEAVY.mult);c.brace=b;return e;};
+const heavyM=()=>S.c&&S.c.hv?HEAVY.mult*(1+gx('move')):S.c&&S.c.pn?PIN.mult*(1+gx('move')):S.c&&S.c.bt?BURST.mult*(hasT('arcanak1')?.67:1)*(1+gx('move')):1; // v0.50: the Ranger's pinning shot is lighter
+const heavyEst=()=>{const c=S.c;if(!c)return 0;const b=c.brace;c.brace=0;const e=Math.round(strikeEst()*HEAVY.mult*(1+gx('move')));c.brace=b;return e;};
 function heavyUp(){const c=S.c;c.cd.heavy=HEAVY.cd+1-(ksOn('grip')?1:0);c.offb=1;fx('mark','hero','heavyup');fxT+=380;
   if(c.brace>0){c.brace=0;c.log.push('<span class="gold">Heavy:</span> it goes straight through its guard.');}}
 function heavyAfter(){const c=S.c;if(!c||!c.hv)return;c.hv=0;
@@ -4457,7 +4591,7 @@ const crackM=(st,ty)=>S.c&&S.c.pn&&st==='ranged'&&ty==='arrow'&&fbody()==='stone
 /* where the leap ends: the free tile, at most PIN.leap steps away, that is furthest from the foe but still in range of the bow or rod in hand; ground with something on it is left alone */
 function leapTo(n0){const c=S.c,LP=n0||(hasT('craftk0')?5:PIN.leap),far=S.style==='melee'?99:RANGE[S.style][1];let b=null,bd=dist();const q=[[c.hx,c.hz,0]],was={[kAt(c.hx,c.hz)]:1};while(q.length){const [x,y,n]=q.shift(),d=mdist(x,y,c.fx,c.fz);if(n&&d>bd&&d<=far&&!featAt(x,y)){bd=d;b=[x,y];}if(n<LP)for(const [i,j] of DIRS4){const X=x+i,Y=y+j,k=kAt(X,Y);if(was[k]||X===c.fx&&Y===c.fz||!inArena(X,Y))continue;was[k]=1;q.push([X,Y,n+1]);}}return b;}
 const pinOk=()=>{const c=S.c;return !!c&&moveNow()==='craft'&&!(c.cd.pin>0)&&!(c.webbed>0)&&!!S.wield[S.style];};
-const pinEst=()=>{const c=S.c,o=c.pn;c.pn=1;const e=Math.max(1,Math.round(strikeEst()*PIN.mult));c.pn=o;return e;};
+const pinEst=()=>{const c=S.c,o=c.pn;c.pn=1;const e=Math.max(1,Math.round(strikeEst()*PIN.mult*(1+gx('move'))));c.pn=o;return e;};
 function pinUp(){const c=S.c;c.cd.pin=PIN.cd+1-(ksOn('fletch')?1:0);fx('mark','hero','pinup');fxT+=300;}
 function pinAfter(){const c=S.c;if(!c||!c.pn)return;c.pn=0;
   if(c.veilMiss||c.hp<=0)return;const two=ksOn('line');c.rooted=Math.max(c.rooted||0,two?2:1);c.pinF=1;c.hunt=0;fxT+=220;fx('mark','foe','pinned');
@@ -4475,7 +4609,7 @@ function pinBtn(){const c=S.c;if(!c||moveNow()!=='craft'||!S.wield[S.style])retu
    Inside a boss's arena there is nobody else to catch; there it is the bigger blow and the end of the dust. */
 const BURST={cls:'mage',cd:3,mult:1.25,share:.7,r:2};
 const burstOk=()=>{const c=S.c;return !!c&&moveNow()==='arcana'&&!(c.cd.burst>0)&&!silkHolds('burst')&&!!S.wield[S.style];};
-const burstEst=()=>Math.max(1,Math.round(strikeEst()*BURST.mult*(hasT('arcanak1')?.67:1)));
+const burstEst=()=>Math.max(1,Math.round(strikeEst()*BURST.mult*(hasT('arcanak1')?.67:1)*(1+gx('move'))));
 function burstHits(){const c=S.c;if(!c||c.arena)return []; // who else stands in it
   return S.mobs.map((m,i)=>i).filter(i=>{const m=S.mobs[i];return i!==c.mob&&m.alive&&m.L===S.L&&Math.max(Math.abs(m.c-c.fx),Math.abs(m.r-c.fz))<=BURST.r+(ksOn('lens')?1:0);});}
 function burstUp(){const c=S.c;c.cd.burst=BURST.cd+1;fx('mark','hero','burstup');fxT+=340;
@@ -4680,13 +4814,13 @@ const menuKey=()=>S.screen+'|'+JSON.stringify(S.mt||0)+'|'+(JSEC.some(x=>x[0]===
 V.gifts=()=>{const k=mtab('kit'),burnOk=S.back==='map'||S.back==='village';
   const wp=['melee','ranged','magic'].map(s=>S.weapons.filter(w=>WPN[w].style===s).map(w=>{const X=WPN[w],on=S.wield[s]===w,r=wrarOf(w);
     return mrow('w:'+w,{ic:X.icon,name:mstar(X)+X.name,line:STYLE[s].name+' · '+cap(X.type),r,on,tag:on?'<i class="mtag ok">In hand</i>':'',desc:rarTag(r)+suitPill(X)+'<br>'+X.desc,btns:on?'':btn('wield',w,'Take in hand','','go')});}).join('')||`<div class="mr mempty"><img alt="" src="${url(STYLE[s].icon)}"><span><b>${STYLE[s].name}</b>${styleNote(s)||'<em>no weapon yet</em>'}</span></div>`).join('');
-  const slots=`<div class="mslots">${Object.keys(GSLOT).map(s=>{const g=S.gear[s],I=g&&ITEM[g];return `<span class="${g?'r-'+rarOf(g):'no'}"><img alt="" src="${url(I?I.icon:GSLOT[s].icon)}"><small>${GSLOT[s].name}</small></span>`;}).join('')}</div>`;
-  const gear=S.items.slice().sort((a,b)=>worn(b)-worn(a)).map(g=>{const I=ITEM[g],on=worn(g),r=rarOf(g);
+  const gs=S.mt&&S.mt.gs||'',gk=s=>s.replace(/\d/,''),slots=`<div class="mslots">${Object.keys(GSLOT).map(s=>{const g=S.gear[s],I=g&&ITEM[g],n=S.items.filter(k=>ITEM[k].slot===gk(s)&&!worn(k)).length;return `<button data-a="mtab" data-v="gs:${gs===gk(s)?'':gk(s)}" aria-pressed="${gs===gk(s)}" class="${g?'r-'+rarOf(g):'no'}${gs===gk(s)?' on':''}">${n&&s!=='ring2'?`<i>+${n}</i>`:''}<img alt="" src="${url(I?I.icon:GSLOT[s].icon)}"><small>${GSLOT[s].name}</small></button>`;}).join('')}</div>`+(gs?'':'<p class="mhint">Worn now. Tap a slot to see what else you have for it.</p>');
+  const gear=S.items.filter(g=>gs?ITEM[g].slot===gs:worn(g)).map((g,i)=>[g,i]).sort((a,b)=>suitMine(suitOf(ITEM[b[0]]))-suitMine(suitOf(ITEM[a[0]]))||b[1]-a[1]).map(x=>x[0]).sort((a,b)=>worn(b)-worn(a)).map(g=>{const I=ITEM[g],on=worn(g),r=rarOf(g);
     return mrow('g:'+g,{ic:I.icon,name:mstar(I)+I.name,line:I.desc,r,on,tag:on?'<i class="mtag ok">Worn</i>':'',desc:rarTag(r)+suitPill(I)+' '+(I.slot==='ring'?'Ring':GSLOT[I.slot].name)+'.<br>'+I.desc+(on?'':' '+cmpLine(g,1))+setLine(g),btns:btn('wear',g,on?'Take off':'Put on','',on?'':'go')});}).join('');
   const full=S.equip.length>=SLOTS,sk=S.powers.filter(p=>POW[p].cd!==undefined).sort((a,b)=>S.equip.includes(b)-S.equip.includes(a)).map(p=>{const P=POW[p],on=S.equip.includes(p);
     return mrow('p:'+p,{ic:P.icon,name:mstar(P)+P.name,line:(P.style?STYLE[P.style].name:'Any style')+' · '+P.short,on,tag:on?'<i class="mtag ok">Carried</i>':'',desc:suitPill(P)+'<br>'+P.desc+' <span class="calm">'+P.combo+'</span> <span class="dim">Taken from '+P.from+'.</span>',btns:btn('equip',p,on?'Leave behind':full?'All '+SLOTS+' places are full':'Carry','',on||full?'':'go',!on&&full)});}).join('');
   const br=Object.keys(BREW).filter(b=>S.brews[b]>0).map(b=>{const B=BREW[b],burn=b==='candle'&&burnOk;return mrow('b:'+b,{ic:B.icon,name:B.name,line:burn?'Burn it now: the Stir falls by 6':B.desc,tag:'<i class="mtag">×'+S.brews[b]+'</i>',desc:(burn?'The Stir falls by 6, and the dream around you burns back.':B.desc)+(B.fight?' <span class="dim">Used in a fight, from your satchel.</span>':''),btns:burn?btn('candle',b,'Burn it','','go'):''});}).join('');
-  const P={wpn:()=>`<p class="mhint">One in hand for each style. Swapping is free, even in a fight.</p>`+wp,gear:()=>slots+(typeof ksRows==='function'?ksRows():'')+(gear||mnone('Nothing yet. Demigods, some monsters, chests, quests and the smith have gear.')),
+  const P={wpn:()=>`<p class="mhint">One in hand for each style. Swapping is free, even in a fight.</p>`+wp,gear:()=>slots+(typeof ksRows==='function'?ksRows():'')+(gear||mnone(S.items.length?'Nothing for this slot yet.':'Nothing yet. Demigods, some monsters, chests, quests and the smith have gear.')),
     skill:()=>`<p class="mhint">${S.equip.length} of ${SLOTS} carried. A skill works only in its own style.</p>`+(sk||mnone('None yet. Demigods carry them.')),
     bag:()=>mrow('b:potion',{ic:'i_potion',name:'Potion',line:'Heals '+potHeal()+', puts out fire',tag:'<i class="mtag">×'+S.potions+'</i>',desc:'Heals '+potHeal()+' and shakes off fire, silk and pins. Drink it in a fight.'})+(br||mnone('No brews. Wenna in Emberfall makes them from what monsters leave behind.')),
     you:()=>buildCard()+landCardK()};

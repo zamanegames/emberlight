@@ -1,6 +1,6 @@
 # Oruun Sleeps: Emberlight, game bible
 
-Every rule, number and text the game uses, exported from the source data of prototype version 0.92 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
+Every rule, number and text the game uses, exported from the source data of prototype version 0.93 by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.
 
 ## Core
 - Premise: the gods sleep. Twelve demigods keep twelve seals on the Gate under the lake. Beat a demigod and take what it fought with (a skill, a weapon or a gear piece). When all twelve seals are broken, face Oruun, the Sleeper, in four stages.
@@ -97,7 +97,7 @@ The plain +1 whetstone, padded coat and courier's boots are gone. The Forge is b
 | Quilted | +15 max health. |
 | Light | +1 defense, and you walk 1 tile further every turn. |
 
-The Great forge (level 2) sells the three bridge-class pieces at two thirds the gold. The Master forge (level 3) halves the price of every mark and puts two Epic pieces on the shelf: Ember-welded plate (150 gold, +3 defense, +8 max health. Nothing that burns can make it any hotter: fire on you loses 30%.); Mothglass lens (140 gold, Your skills hit 20% harder, and a foe's veil of dust never hides it from you.).
+The Great forge (level 2) sells the three bridge-class pieces at two thirds the gold. The Master forge (level 3) halves the price of every mark and puts two Epic pieces on the shelf: Ember-welded plate (150 gold, +3 defense, +8 max health. Nothing that burns can make it any hotter: fire on you loses 30%.); Mothglass lens (140 gold, Your skills hit 20% harder, and a foe's veil of dust never hides it from you.); Tempered mail (160 gold, +2 defense. Your class move hits 15% harder, whichever you carry.); Bellows charm (150 gold, Every skill you use makes your class move ready a turn sooner.); Butcher's ring (140 gold, Hitting a foe that reels mends 4.).
 
 ## Difficulty (v0.14)
 Chosen on the "Who are you?" screen. Monster and demigod health and attack are scaled after every other bonus; the Stir multiplier scales seals, nights and fences.
@@ -418,7 +418,7 @@ Two Epic keepsakes per class, each making that class's own special better. They 
 
 
 ## Gear
-Five slots: armour, talisman, back, two rings. Smith stock: Quilted jerkin, Ranger's leathers, Hedge-witch robe, Riveted brigandine, Traveller's cloak, Deep quiver, Ash-grey mantle, Hearth wardstone, Ember focus, Flint ring, Feather ring, Coal ring, Iron band, Runed hauberk, Rogue's cloak, Starglass ring.
+Five slots: armour, talisman, back, two rings. Smith stock: Quilted jerkin, Ranger's leathers, Hedge-witch robe, Riveted brigandine, Traveller's cloak, Deep quiver, Ash-grey mantle, Hearth wardstone, Ember focus, Flint ring, Feather ring, Coal ring, Iron band, Runed hauberk, Rogue's cloak, Starglass ring, Padded gambeson, Duelist's coat, Scout's jacket, Kiln-worker's robe, Drover's cloak, Whetstone charm, Fletcher's charm, Candle charm, Runner's ring, Healer's ring.
 
 Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green = smith build gear; Rare blue = drops, chests, quests and the bridge-class pieces; Epic purple = champion trophies; Legendary amber = Ysolde's lantern; gold Relic = demigod gear. Weapons: starting = Common, class-quest = Rare, demigod = Relic. Bridge gear makes its own side's move 15% stronger.
 
@@ -427,12 +427,12 @@ Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green =
 | Quilted jerkin | Common | armour | +1 defense. | 30 | smith |
 | Barkhide vest | Relic | armour | +1 defense, +8 max health. |  | Brakka Thornhide |
 | Rust Knight's mail | Relic | armour | +2 defense. Melee blows on you lose 30%. Iron draws lightning: air hits you 50% harder. |  | The Rust Knight |
-| Silkweave vest | Rare | armour | +1 defense. Arrows and spit lose 25% in the silk. |  |  |
+| Silkweave vest | Rare | armour | +1 defense. Arrows and spit lose 25% in the silk. |  | a chest under the Silk Hollows |
 | Mirror-glass plate | Relic | armour | +1 defense. Spells on you lose 30%. Glass hates weight: crushing blows hit 30% harder. |  | Nhal |
 | Aldous's lullaby bell | Relic | talisman | While you wear it, every night raises the Stir 1 less: the saint's bell still rings him back to sleep. |  | Saint Aldous the Hollow |
 | Ember heart | Relic | talisman | Dream ground costs you 1 step instead of 2, and the dream cannot gnaw at you. |  | Maudie Cinder |
 | Hearth wardstone | Common | talisman | While you wear it, Emberfall's Hearth holds back 2 more Stir every dawn. | 55 | smith |
-| Waking eye | Rare | talisman | Your skills hit 20% harder. But the eye is his: every fight you start raises the Stir by 1. |  |  |
+| Waking eye | Rare | talisman | Your skills hit 20% harder. But the eye is his: every fight you start raises the Stir by 1. |  | a pilgrim's purse |
 | Moth-dust cloak | Relic | back | The first attack against you in every fight passes through dust and misses. |  | Vessa |
 | Stormcrow's mantle | Relic | back | In a fight you move 4 tiles a turn instead of 3. |  | Skarn Stormcrow |
 | Huntsman's hood | Relic | back | Monsters on the map notice you 2 tiles later. |  | Corve the Huntsman |
@@ -442,7 +442,7 @@ Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green =
 | Feather ring | Fine | ring | Ranged strikes +2. | 40 | smith |
 | Coal ring | Fine | ring | Magic strikes +2. | 40 | smith |
 | Drowned ring | Relic | ring | Potions heal 10 more. |  | Hob Mire |
-| Sexton's ring | Rare | ring | After every fight you win, mend 5 health. |  |  |
+| Sexton's ring | Rare | ring | After every fight you win, mend 5 health. |  | the sexton's widow (quest) |
 | Thorn ring | Rare | ring | Anything that hits you in melee takes 2. |  | Thornling drop (25%) |
 | Echo stone ring | Relic | ring | +1 defense. |  | The Twin in the Quarry |
 | Root-crown ring | Relic | ring | +10 max health. |  | Gorm the Root-King |
@@ -464,16 +464,71 @@ Rarity (v0.17, v0.24 answers 9 and 26): Common grey = smith basics; Fine green =
 | Runed hauberk | Rare | armour | +1 defense, melee and magic strikes +1. Battlemage gear: your Flame cut hits 15% harder. | 70 | smith |
 | Rogue's cloak | Rare | back | +4 max health, melee and ranged strikes +1. Rogue gear: your Vanish hits 15% harder. | 70 | smith |
 | Starglass ring | Rare | ring | Ranged and magic strikes +1. Sentinel gear: your Three seals hit 15% harder. | 65 | smith |
-| Ysolde's lantern | Legendary | talisman | Skills hit 10% harder, magic strikes +1. Once you have lit three Emberlights for Ysolde, your first blow in every fight sets the foe on fire, whatever your class. |  |  |
-| Ember-welded plate | Epic | armour | +3 defense, +8 max health. Nothing that burns can make it any hotter: fire on you loses 30%. | 150 |  |
-| Mothglass lens | Epic | talisman | Your skills hit 20% harder, and a foe's veil of dust never hides it from you. | 140 |  |
+| Ysolde's lantern | Legendary | talisman | Skills hit 10% harder, magic strikes +1. Once you have lit three Emberlights for Ysolde, your first blow in every fight sets the foe on fire, whatever your class. |  | Ysolde the lamplighter (quest) |
+| Ember-welded plate | Epic | armour | +3 defense, +8 max health. Nothing that burns can make it any hotter: fire on you loses 30%. | 150 | the Emberfall forge |
+| Mothglass lens | Epic | talisman | Your skills hit 20% harder, and a foe's veil of dust never hides it from you. | 140 | the Emberfall forge |
 | Weaver's shawl | Epic | back | Webs and pinning shots cannot hold you: your skills stay free and you can always change style. |  | The Weaver |
-| Lamp-miner's harness | Epic | back | +8 max health, melee strikes +1. Leather and iron rings, made to carry a pick all day. |  |  |
-| Lamp-miner's sling-bag | Epic | back | +1 defense, ranged strikes +2. They hunted rats down here, and never missed one. |  |  |
-| Lamp-miner's candle | Epic | talisman | Your skills hit 15% harder, +4 max health. It has been burning in the dark for forty years and is no shorter. |  |  |
-| Warden's axe-ring | Epic | ring | Stand fast answers 3 harder. Iron, worn smooth on the inside. |  |  |
-| Warden's bow-ring | Epic | ring | An aimed shot also staggers: the foe moves 1 tile less next turn. Horn, with a groove for the string. |  |  |
-| Warden's eye-ring | Epic | ring | Guard against a big move you heard coming and it blocks 80%, not 60%. Glass, and something moves in it. |  |  |
+| Miller's apron | Rare | armour | +1 defense. After a blow has missed you, your next one hits 25% harder. |  | a chest in the Mill Road |
+| Moth-lamp | Rare | talisman | You hit 12% harder on a marked foe, with every weapon. |  | a monster in the Mill Road |
+| Eel-skin coat | Rare | armour | +1 defense. A soaked foe hits you 20% weaker. |  | a chest in the Reed Marsh |
+| Reed whistle | Rare | talisman | Rain follows you: every foe starts the fight soaked. |  | a monster in the Reed Marsh |
+| Kiln coat | Rare | armour | +1 defense, fire hurts you 30% less. After a spell has hit you, your next blow lands 30% harder. |  | a chest in the Ashlands |
+| Ash ring | Rare | ring | A foe that falls while it burns mends you 8. |  | a monster in the Ashlands |
+| Briar collar | Rare | talisman | Whoever hits you up close is poisoned. |  | a chest in the Thornwood |
+| Barbed hook ring | Rare | ring | A foe that is pinned, netted or snared bleeds for 3 every turn. |  | a monster in the Thornwood |
+| Bell-rope ring | Rare | ring | A blow you block makes the foe reel: it moves 1 tile less. |  | a chest in the Sunken Chapel |
+| Burial shroud | Rare | back | Under half health, everything hits you 25% weaker. |  | a monster in the Sunken Chapel |
+| Spider-silk sash | Rare | back | Your class move also snares the foe: hits on it land +3. |  | a chest in the Webwood |
+| Widow's thimble | Rare | ring | You hit 15% harder on a foe that reels or is pinned, netted or snared. |  | a monster in the Webwood |
+| Feather mantle | Rare | back | On the first turn of a fight you move 2 tiles further. |  | a chest in Stormcrow's Perch |
+| Lightning glass | Rare | talisman | Everything you do with storm hits 20% harder. |  | a monster in Stormcrow's Perch |
+| Oxblood plate | Rare | armour | +2 defense. Every blow that hits you hardens it: 1 less from the next, up to 3, until the fight ends. |  | a chest in the Rustfield |
+| Soldier's buckle | Rare | talisman | Your strike after a guard hits 25% harder. |  | a monster in the Rustfield |
+| Reed cloak | Rare | back | If you moved this turn, the foe hits you 20% weaker. |  | a chest in the Huntsman's Mere |
+| Falcon ring | Rare | ring | Your first shot in every fight hits 40% harder. |  | a monster in the Huntsman's Mere |
+| Echo bell | Epic | talisman | Once in every fight your class move echoes: it is ready again at once. |  | a chest in the Echo Quarry |
+| Split ring | Rare | ring | Every third blow you land hits 40% harder. |  | a monster in the Echo Quarry |
+| Root-woven vest | Rare | armour | +1 defense. A turn in which you did not move mends 2. |  | a chest in the Rootwood |
+| Toadstool charm | Rare | talisman | Your poison takes 3 more every turn. |  | a monster in the Rootwood |
+| Three-colour ring | Rare | ring | Change the element from one blow to the next and it hits 18% harder. |  | a chest in the Glass Fields |
+| Robe of splinters | Rare | armour | Magic strikes +1. In a turn in which you used a skill, spells hurt you 40% less. |  | a monster in the Glass Fields |
+| Moth-king's mantle | Epic | back | At night and in the Deep you hit 12% harder. |  | Old Greywing (champion) |
+| Swollen gourd | Epic | talisman | After you drink a potion in a fight, the next blow on you lands at half. |  | The Bloated One (champion) |
+| Crown of thorns | Epic | talisman | Anything that hits you in melee takes 4. |  | Bramblejack (champion) |
+| Gravedigger's coat | Epic | back | Every foe you kill mends a tenth of your health. |  | The Gravedigger (champion) |
+| Keystone | Epic | talisman | If you did not move this turn, the foe hits you 20% weaker. |  | Old Cairn (champion) |
+| Weaver's ring | Epic | ring | Hitting a foe that reels or is pinned, netted or snared mends 3. |  | The Weaver (champion) |
+| Padded gambeson | Common | armour | +1 defense, +8 max health. | 45 | smith |
+| Duelist's coat | Fine | armour | +1 defense, melee strikes +1. Your first blow in a fight hits 15% harder. | 60 | smith |
+| Scout's jacket | Fine | armour | +1 defense, ranged strikes +1. From 4 or more tiles you hit 10% harder. | 60 | smith |
+| Kiln-worker's robe | Fine | armour | Magic strikes +2. You hit 10% harder on a burning foe. | 60 | smith |
+| Drover's cloak | Fine | back | Melee strikes +2. | 40 | smith |
+| Whetstone charm | Fine | talisman | Melee strikes +2. | 50 | smith |
+| Fletcher's charm | Fine | talisman | Ranged strikes +2. | 50 | smith |
+| Candle charm | Fine | talisman | Magic strikes +2. | 50 | smith |
+| Runner's ring | Common | ring | +4 max health. On the first turn of a fight you move 1 tile further. | 55 | smith |
+| Healer's ring | Common | ring | Potions heal 6 more. | 45 | smith |
+| Dust pouch | Rare | talisman | The first time you drop under half health in a fight, the next blow on you misses. |  | Mothling drop (25%) |
+| Slime-slick coat | Rare | armour | +8 max health. Fire on you goes out after one turn. |  | Bog-spawn drop (25%) |
+| Gravel ring | Rare | ring | Everything that crushes hits 15% harder. |  | Stone-kin drop (25%) |
+| Thorn-sap vial | Rare | talisman | Your first blow in every fight poisons the foe, two deep. You need no talent for it. |  | Thornling drop (25%) |
+| Grave-wax ring | Rare | ring | Every foe you kill mends 4. |  | Crypt Ghoul drop (25%) |
+| Silk-wound ring | Rare | ring | Your first blow in every fight makes the foe reel: it moves 1 tile less. |  | Silkling drop (25%) |
+| Nightmare pendant | Rare | talisman | Every skill you use mends 2. |  | Nightmare drop (25%) |
+| Tempered mail | Epic | armour | +2 defense. Your class move hits 15% harder, whichever you carry. | 160 | the Emberfall forge |
+| Bellows charm | Epic | talisman | Every skill you use makes your class move ready a turn sooner. | 150 | the Emberfall forge |
+| Butcher's ring | Epic | ring | Hitting a foe that reels mends 4. | 140 | the Emberfall forge |
+| Quicksilver ring | Rare | ring | At full health you move 1 tile further in a fight. |  | monsters that are Swift (sometimes) |
+| Giant's hide | Rare | armour | +18 max health. |  | monsters that are Hulking (sometimes) |
+| Red scarf | Rare | back | Under half health you hit 18% harder. |  | monsters that are Frenzied (sometimes) |
+| Plated shawl | Rare | back | +2 defense. |  | monsters that are Shelled (sometimes) |
+| Ember-stitched cloak | Rare | back | The fire you set burns a turn longer. |  | monsters that are Ember-touched (sometimes) |
+| Lamp-miner's harness | Epic | back | +8 max health, melee strikes +1. Leather and iron rings, made to carry a pick all day. |  | The lamp-miners' side room (a secret, Warrior) |
+| Lamp-miner's sling-bag | Epic | back | +1 defense, ranged strikes +2. They hunted rats down here, and never missed one. |  | The lamp-miners' side room (a secret, Ranger) |
+| Lamp-miner's candle | Epic | talisman | Your skills hit 15% harder, +4 max health. It has been burning in the dark for forty years and is no shorter. |  | The lamp-miners' side room (a secret, Mage) |
+| Warden's axe-ring | Epic | ring | Stand fast answers 3 harder. Iron, worn smooth on the inside. |  | The Gate-warden's cell (a secret, Warrior) |
+| Warden's bow-ring | Epic | ring | An aimed shot also staggers: the foe moves 1 tile less next turn. Horn, with a groove for the string. |  | The Gate-warden's cell (a secret, Ranger) |
+| Warden's eye-ring | Epic | ring | Guard against a big move you heard coming and it blocks 80%, not 60%. Glass, and something moves in it. |  | The Gate-warden's cell (a secret, Mage) |
 
 ## Materials and brews
 Every brood kill leaves its material (1, sometimes 2). Wenna in Emberfall brews them; you carry up to 3 of each brew.
@@ -605,7 +660,7 @@ Brood monsters are not all alike. On spawn and respawn, 55% get a temper (the fi
 | Pilgrim's Stair | surface | 16,11 | event: The pilgrim on the stair |
 | Dream Spring | surface | 13,18 | event: The dream spring |
 
-Chests: 8. Dream shards: 6.
+Chests: 20. Dream shards: 6.
 
 ## Quests
 Quests marked with a class are that class's own: taken from the start, shown first in the Journal, hidden for other classes.
@@ -656,6 +711,18 @@ Bring someone home (v0.29): the woodcutter's quest is taken at the board; Tam wa
 - Under Mother Silk's dripping roof: a vest woven from her old thread.
 - A pilgrim's purse, long abandoned. 60 gold, and a glass bead with a pupil in it that follows you.
 - Among the roots: a sliver of root-iron that takes an edge. +2 attack.
+- Behind the last sheaves, where the millers ate their bread: a chest nobody came back for.
+- Half sunk, tied to a root with good rope. Somebody meant to come back at low water.
+- Under a skin of ash, still warm on one side. The lock has melted open.
+- The thorns have grown round it and not into it. You find the way they left.
+- A verger's chest. The hymn book on top has been read to pieces.
+- Wrapped, and hung low. It takes a while to cut it down.
+- Wedged under a cairn, out of the wind. Three black feathers keep the lid.
+- A quartermaster's box. The list inside the lid is long, and every line but one is crossed out.
+- A hunter's cache, dry as a bone under turf and reeds.
+- The lid falls shut behind your hand, and a moment later you hear it again.
+- The roots hold it up to you like a tray.
+- You see what is in it before you open it.
 
 ## Secrets (v0.34)
 Hidden until found: when you walk within 4 tiles motes rise from the spot; walk up beside it (1 tile) and it is yours, with a short find, 6 experience and a reward; a gold star marks it on the map after (v0.35: larger, and a soft shimmer sounds the first time you come within 4). The charcoal-burners' gap (v0.35) opens the living thorns at [[28,16],[28,15]] without fire.

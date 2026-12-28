@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/game.png" alt="The title screen, Emberfall, the cathedral of glass, the talent tree and a fight with Brakka Thornhide" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v0.92</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.93</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -26,6 +26,7 @@
 | **Classes** | Warrior, Ranger and Mage, growing into Rogue, Battlemage and Sentinel on one tree. Six moves: Heavy blow, Pinning shot, Spellburst, Vanish, Flame cut, Three seals |
 | **Talents** | 150 on six sides: Might, Wrath, Arcana, Vigil, Craft, Guile. Deep in each side stand two great talents: one or the other, for good |
 | **Fights** | Melee beats ranged, ranged beats magic, magic beats melee. Every big move is warned one turn before. Read the enemy and choose |
+| **Loot** | 105 pieces of gear and 12 weapons. Many change how you fight, and every land hides two |
 | **The one clock** | **The Stir** (0 to 100) rises every night and with every broken seal. At 100, Emberfall falls asleep |
 | **The land** | 65 x 65 tiles: Emberfall in the south-west, Oruun in the far north-east, a land of its own for every demigod. Some lands are maps you enter; the Deep lies below. Quiet places nothing points to |
 | **Look** | **Lantern Gothic**: flat top-down pixel art, slate roofs, warm windows, autumn trees, a creeping violet dream |
@@ -53,6 +54,9 @@
 **Four quiet places.** No quest leads here and nothing marks them; you find them by walking.
 <p align="center"><img src="art/showcase/quiet-places.png" alt="Pinefall and the room behind its waterfall, the Empty Landing at night, the Broken Court, Orchard Spring" width="100%"></p>
 
+**Loot that makes a build.** 105 pieces: a chest and a carrier in every land, trophies, the smith.
+<p align="center"><img src="art/showcase/gear.png" alt="A chest, the gear you wear, one slot opened, and the smith" width="100%"></p>
+
 **The menus.**
 <p align="center"><img src="art/showcase/menus.png" alt="The village, the smith, your build, the Journal and the twelve seals" width="100%"></p>
 
@@ -62,6 +66,7 @@
 
 | Lately | Version |
 |---|---|
+| Fifty-five new pieces of gear | v0.93 |
 | The talent tree painted; Rogue, Battlemage and Sentinel with their own look and moves | v0.92 |
 | Guard can block spells; fire burns a web off you | v0.91 |
 | The great talent tree: 150 talents, three new moves, great talents that exclude each other | v0.90 |

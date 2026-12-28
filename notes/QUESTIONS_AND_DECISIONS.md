@@ -30,6 +30,8 @@ What holds today. A proposal is not a decision; only the director's answer to Cl
 - **Pinning shot:** double damage, a leap of 3 tiles, the next blow double (27 Dec). **Cutthroat** loses Guard only for the turn after its opening blow (28 Dec). **Spell shield** and **fire burns silk** (28 Dec). **The Warrior's Heavy keeps its price** (22 Dec).
 - **No Lamplighter build, no weapon wear-in.** Setting foes on fire is one item for every class now; later each class may get its own way (27 Dec).
 
+- **More gear:** 55 new pieces on top of the 50 there were (28 Dec, v0.93).
+
 ### The world
 
 - **A land of its own for every demigod;** Emberfall and Oruun at opposite ends; meeting a demigod is meeting a boss (27 Dec).

@@ -693,7 +693,7 @@ const bldBlock=(c,r)=>{if(!S.bld)return false;for(const k in BLDAT)if(S.bld[k]&&
 const need=()=>8+6*S.lvl;
 const has=p=>S.powers.includes(p);
 const pot=()=>(1+.08*(stepOf()+1))*(worn('wakeeye')?1.2:1)*(1+potBonus());
-const potHeal=()=>(worn('r_tide')?30:20)+(hasMark('nhal')?5:0); // v0.31: the Glass font
+const potHeal=()=>(worn('r_tide')?30:20)+gx('potion')+(hasMark('nhal')?5:0); // v0.31: the Glass font
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const sealsDone=()=>SEALS.filter(i=>S.cleared[i]).length;
 const fragsFound=()=>Object.keys(S.frags||{}).length;
@@ -742,7 +742,7 @@ function startFight(key,node,mob,charge){
   else if(grow)S.c.log.push(grow+' of '+(grow>1?'its siblings have':'its siblings has')+' fallen. It has taken their strength.');
   S.c.ax=Math.round((S.c.hx+S.c.fx)/2);S.c.az=Math.round((S.c.hz+S.c.fz)/2);
   if(!e.mob||e.champ)enterArena();
-  placeFeats();
+  placeFeats();gearStart();
   if(hasT('guile4n')&&m&&!e.champ&&charge!=='foe'){S.c.stun=true;S.c.log.push('<span class="gold">From the dark:</span> it has not seen you yet. It loses its first turn.');}
   treeStart();S.scene=null;S.screen='combat';S.pendingWorld=false;
 }
@@ -902,7 +902,7 @@ function sight(L,x0,y0,x1,y1){ // Bresenham line; the two end tiles never block
   for(let n=0;n<64;n++){const e2=2*err;if(e2>=dy){err+=dy;x+=sx;}if(e2<=dx){err+=dx;y+=sy;}if(x===x1&&y===y1)return true;const f=featAt(x,y);if(BLOCKS_SIGHT.includes(tileAt(L,x,y))||f==='pillar'||f==='hedge'||f==='cairn'&&tileAt(L,x0,y0)!=='='&&tileAt(L,x1,y1)!=='=')return false;} // v0.29: from a ledge you see over a storm cairn
   return true;
 }
-const cMove=()=>3+(worn('stormmantle')?1:0)-(worn('cairnplate')?1:0)-(hasT('mightk1')?1:0);
+const cMove=()=>3+(worn('stormmantle')?1:0)-(worn('cairnplate')?1:0)-(hasT('mightk1')?1:0)+gearLegs();
 const foeSpd=()=>{const e=EN[S.c.key],h=(S.c.hunt||0)-(S.c.slow>0?1:0)-(S.c.soaked>0&&hasT('arcana2n')?1:0);if(e.mob)return Math.max(1,e.spd+(S.c.tr?TEMPER[S.c.tr].spd:0)+h);const st=e.boss?PHASE[S.c.phase].style:e.style;return Math.max(1,(st==='melee'?4:e.boss?2:3)+h);}; // v0.18: a sling stagger costs it a tile
 const hunts=()=>!!EN[S.c.key].champ; // v0.16: crowned champions will not be kited (v0.19: champions only; demigods fight in their own way)
 const dist=()=>mdist(S.c.hx,S.c.hz,S.c.fx,S.c.fz);
@@ -1015,6 +1015,7 @@ function strikeFoe(d,msg,o){
     if(c.ambush){c.ambush=false;if(!o.opened){d=Math.round(d*OPEN);c.log.push('<span class="gold">Opening: +50%</span>, out of the dust.');tag='opening';}} // v0.23: a skill can spend the Opening too
     if(c.snared>0)d+=3;
     c.hp=Math.max(0,c.hp-d);c.lastBlow=(c.lastBlow||0)+d/(c.xtra||1);c.log.push(msg.replace('#',d));fx(o.fx||'hit','foe',d);if(tag)FXQ[FXQ.length-1].tag=tag;
+    gearHit();
     if(c.shell>0&&c.hp>0){c.shell--;c.def--;c.log.push(c.shell?'A plate cracks off its shell: '+c.shell+' left.':'The last plate falls. Its shell is gone.');fxT+=320;fx('crack','foe',c.shell);}
   }
   if(c.briar>0&&o.touch){S.hp-=c.thorn;c.log.push('The thorns tear you for '+c.thorn+'.');fx('hit','hero',c.thorn);}
@@ -1081,7 +1082,7 @@ function playerAct(a,v){
     if(gw==='aim'){c.aim=2;c.log.push('You raise your guard and draw a bead. Your next shot is an Opening.');fx('guard','hero');fx('mark','hero','aim');
       if(S.cls==='ranger'&&setOn('hunt')){const h=Math.min(3,S.maxHp-S.hp);if(h>0){S.hp+=h;c.log.push('<span class="gold">Still hunter:</span> you breathe, and mend '+h+'.');fx('heal','hero',h);}}} // v0.32: the Ranger aims. v0.33: the Huntsman's set
     else{c.poise=true;c.stand=gw==='stand';c.log.push(gw==='stand'?'You plant your feet, axe up. A blow that lands gets an answer; your next strike +4.':'You raise your guard. Your next strike gains +4.');fx('guard','hero');if(gw==='stand')fx('mark','hero','plant');}}
-  else if(a==='potion'){c.lastSt=null;S.potions--;const h=Math.min(Math.round(potHeal()*(hasT('mightk0')?.5:1)),S.maxHp-S.hp);S.hp+=h;const cl=c.pburn>0||c.webbed>0||c.pinned>0;c.pburn=0;c.webbed=0;c.pinned=0;c.log.push('You drink a potion and recover '+h+'.'+(cl?' Everything burning or clinging to you lets go.':''));fx('heal','hero',h);}
+  else if(a==='potion'){c.lastSt=null;S.potions--;const h=Math.min(Math.round(potHeal()*(hasT('mightk0')?.5:1)),S.maxHp-S.hp);S.hp+=h;const cl=c.pburn>0||c.webbed>0||c.pinned>0;c.pburn=0;c.webbed=0;c.pinned=0;if(gx('potward'))c.gpot=1;c.log.push('You drink a potion and recover '+h+'.'+(cl?' Everything burning or clinging to you lets go.':''));fx('heal','hero',h);}
   else if(a==='brew'){c.lastSt=null;S.brews[v]--;
     {fx('shoot','hero',v==='flask'?'fire':v==='net'?'silk':'earth');fxT+=230;
       if(v==='flask'){const d=flaskDmg();c.hp=Math.max(0,c.hp-d);c.burn=Math.max(c.burn,2);c.burnDmg=Math.max(c.burnDmg||0,burnDmg());fx('kindle','foe');fx('hit','foe',d);c.log.push('The flask bursts over it for '+d+'. It is burning.');}
@@ -1103,7 +1104,7 @@ function playerAct(a,v){
 }
 function enemyAct(again){
   const c=S.c,e=EN[c.key];
-  if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(hasT('arcanak0'))c.burn++;if(c.hp<=0)return win();fxT+=200;}
+  if(c.burn>0){burnHedge();if(c.hp<=0)return win();const b=c.burnDmg;c.burn--;c.hp=Math.max(0,c.hp-b);c.log.push('It burns for '+b+'.');fx('burn','foe',b);if(hasT('arcanak0'))c.burn++;else if(gx('longburn')){if(c.burn===0&&!c.glong){c.glong=1;c.burn=1;}else if(c.burn===0)c.glong=0;}if(c.hp<=0)return win();fxT+=200;}
   if(!again&&treeFoe())return win();
   if(c.bellAt){bellFall();if(S.hp<=0){defeat();if(!S.c)return;}if(c.hp<=0)return win();} // v0.34 (answer 79): the bell he cut comes down
   if(c.omen){omenFall();if(S.hp<=0){defeat();if(!S.c)return;}} // v0.60: what it warned you of
@@ -1162,10 +1163,11 @@ function enemyAct(again){
       const fl=c.key==='gorm'&&t==='quake'&&c.arena?flagIn():null; // v0.31: the old stone holds once; then his roots drag you off it (answer 50)
       if(fl&&!c.rootwise){d=Math.ceil(d*.5);c.rootwise=true;c.log.push('<span class="gold">The old stone holds.</span> The ground heaves all round it, and his roots break on cut stone. He goes very still, and thinks about it.');fx('stonehold','hero',[fl.c,fl.r]);fxT+=320;}
       else if(fl){const to=dragTo();d=Math.ceil(d*.75);if(to){c.hx=to[0];c.hz=to[1];fx('rootdrag','hero',[fl.c,fl.r,to[0],to[1]]);fxT+=200;fx('hmove','hero',to);fxT+=300;}c.log.push('<span class="bad">His roots come up round the stone</span> and drag you off it, toward him.');}
-      d=offbHit(d);S.hp-=d;fx(blocked?'block':'hit','hero',d);
+      d=gearTaken(offbHit(d),it);S.hp-=d;fx(blocked?'block':'hit','hero',d);gearHurt(it,blocked);
       const sf=blocked&&(c.stand&&dist()<=1||hasT('might1n')&&!!S.wield.melee)&&S.hp>0&&c.hp>0; // v0.32: the Warrior stands fast and answers
       c.log.push(c.name+(t==='heavy'?' lands a heavy blow for ':t==='toll'?(e.words?e.words.toll:' brings the bell down for '):t==='undertow'?' pulls you under for ':t==='storm'?' calls lightning down for ':t==='kindle'?' throws a coal for ':t==='pin'?' pins you with a shot for ':t==='web'?' throws a web over you for ':t==='quake'?' shakes the ground for ':' hits you for ')+d+(blocked?' through your guard.':'.'));
       if(sf){const back=standDmg();c.hp=Math.max(0,c.hp-back);fxT+=160;fx('lunge','hero');fx('mark','hero','stand');fx('hit','foe',back);c.log.push('<span class="gold">Stand fast:</span> you take it on the haft and answer for '+back+'.');if(c.hp<=0){c.lastT=t;return win();}}
+      if(c.hp<=0){c.lastT=t;return win();}
       if((worn('r_thorn')||worn('r_bramble'))&&it.style==='melee'&&dist()<=1&&c.hp>0){c.hp=Math.max(0,c.hp-2);c.log.push('Your '+(worn('r_thorn')?'thorn':'bramble')+' ring bites back for 2.');fx('hit','foe',2);if(c.hp<=0){c.lastT=t;return win();}}
       if(c.tr==='swift'&&dist()<=1&&S.hp>0&&c.hp>0&&!(c.rooted>0)&&!(c.snared>0))dartOff(); // v0.33 (review 2 Fix: tempers, second pass): a Swift one bites and darts off
       if(t==='undertow'){const h=Math.min(c.maxHp-c.hp,Math.round(d*1.5));if(h>0){c.hp+=h;c.log.push('He swells with what he took: +'+h+'.');fx('tide','foe');fx('heal','foe',h);}}
@@ -1200,7 +1202,7 @@ function endTurn(){
   for(const k in c.cd)if(c.cd[k]>0)c.cd[k]--;
   if(c.soaked>0)c.soaked--;if(c.slow>0)c.slow--;if(c.snared>0&&!nwo('snared'))c.snared--;if(c.pinned>0)c.pinned--;if(c.webbed>0)c.webbed--;if(c.rooted>0&&!nwo('rooted')&&!--c.rooted)c.pinF=0;
   groundTurn();if(c.hp<=0)return win();
-  if(c.pburn>0&&S.hp>0){const b=burnOnYou();c.pburn--;S.hp-=b;c.log.push('You burn for '+b+'.');fxT+=200;fx('burn','hero',b);}
+  if(c.pburn>0&&S.hp>0){const b=burnOnYou();c.pburn--;if(gx('douse'))c.pburn=0;S.hp-=b;c.log.push('You burn for '+b+'.');fxT+=200;fx('burn','hero',b);}
   if(S.hp<=0){defeat();if(!S.c)return;}
   if(c.hp<=0)return win();
   treeStart(); // where you and it stand as your turn begins
@@ -1233,7 +1235,8 @@ function win(){
   if(GEARDROP[c.key]){const k=GEARDROP[c.key],had=ownItem(k);gainItem(k);if(!had&&ITEM[k]){const I=ITEM[k];card(I.icon,'New gear · '+GSLOT[slotFor(k)].name,rarTag(rarOf(k))+I.name,I.desc,worn(k)?'You put it on.':'In your Kit.','relic');}}
   if(e.champ){const mk=MATOF(e.champ);S.mats[mk]=(S.mats[mk]||0)+3;lines.push('<span class="gold">A crowned champion is gone for good.</span> <span class="calm">You take 3 pieces of '+MAT[mk].name.toLowerCase()+'</span> ('+S.mats[mk]+' carried).<br>');if(e.loot&&!ownItem(e.loot)){gainItem(e.loot);const I=ITEM[e.loot],r=rarOf(e.loot);card(I.icon,rarTag(r)+'Trophy · '+GSLOT[slotFor(e.loot)].name,I.name,I.desc,worn(e.loot)?'You put it on.':'In your Kit.','r-'+r);}} // v0.24: a champion's trophy is an Epic card
   if(e.mob&&!e.champ){const mk=MATOF(c.key);if(mk){const n=c.key==='nightmare'?1:(Math.random()<.35?2:1)+(c.tr==='grizzled'||c.tr==='hulking'?1:0);S.mats[mk]=(S.mats[mk]||0)+n;chips.push([MAT[mk].icon,MAT[mk].name+' ×'+n,S.mats[mk]+' carried']);if(!S.flags.mathint){S.flags.mathint=true;lines.push('<span class="calm">Every monster leaves something.</span> Wenna in Emberfall brews it into flasks, nets and potions.');}}}
-  if(e.mob){const dk=Object.keys(ITEM).find(k=>ITEM[k].drop===c.key);if(dk&&!ownItem(dk)&&Math.random()<(c.tr==='grizzled'?.6:c.tr?.35:.25))lines.push(gainItem(dk));}
+  if(e.mob){const dk=Object.keys(ITEM).find(k=>ITEM[k].drop===c.key&&!ownItem(k));if(dk&&Math.random()<(c.tr==='grizzled'?.6:c.tr?.35:.25))lines.push(gainItem(dk));}
+  gearWin(c,e,e.mob?S.mobs[c.mob]:null,lines,card);
   chips.unshift(['i_coin','+'+gold+' gold',S.gold+gold+' in your purse'],['i_xp','+'+xpG+' experience','']);
   if(!e.mob)haul(20,40,chips);else if(e.champ)haul(10,16,chips);else if(c.key!=='nightmare'){const m0=S.mobs[c.mob];haul(hasMark('corve')?1:0,rnd(1,3)+(m0&&m0.nest?3:0),chips);} /* v0.31: the Huntsman's stone */ // v0.20: beating things pays the village
   if(c.tr==='grizzled')lines.push('<span class="calm">Emberfall will be telling this one for a week: the old '+EN[c.key].name+' is gone.</span>');
@@ -1752,7 +1755,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.92.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.93.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

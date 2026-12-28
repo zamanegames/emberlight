@@ -32,6 +32,11 @@
 - **Fact:** quick check, check-tree.py and smoke.py PASS. About 60 games, no full test. Falls a game: Warrior about 1, Ranger 1.5 to 2.3, Mage 0.3 with Three seals, about 3 pure (Skarn, the Weaver).
 - **Observation:** Blood magic is the weakest great talent in the bot's hands.
 
+## Added by the Game Master, 28 December, 04:30: v0.93
+- **Decided and built:** 55 new pieces of gear (the director: "we simply need more items"). Rules changed.
+- **Fact:** check-gear.js: all 55 can be found, all 55 do what they say. Quick check and check-tree.py PASS. The full test is owed for v0.85 to v0.93.
+- **Observation:** 8 bot games for a class are too few to say whether a piece is too strong.
+
 ## Added by the Game Master, 28 December, 03:30: v0.92
 - **Built:** batch 25, the painted tree and the three mixed classes. You look like the move you carry. No rule changed.
 - **Fact:** quick check and check-tree.py PASS. The full test is owed for v0.85 to v0.92.
@@ -66,7 +71,7 @@
 - **Fact:** the first-play test never reaches Bram or Hild from where its first fight ends; it walks too little. A test fault.
 
 ## Next on the agreed list
-See [`NOW.md`](../../NOW.md): one full test of v0.92, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
+See [`NOW.md`](../../NOW.md): one full test of v0.93, then the measuring bench for builds. The earlier list (tricks, tempers, gold) is put aside.
 
 ## Waiting for the director
 Topic 004; the open lines in `notes/ADDITIONS.md`.

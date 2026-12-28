@@ -30,7 +30,12 @@ function forgeWork(){
   return false;}
 function spend(){const S=G.S;while(S.tp>0){let k=null;for(const g of goals(S.cls)){const p=G.tpath(g);if(p&&p.length){k=p[0];break;}}k=k||Object.keys(G.TALENT).find(G.canLearn);if(!k||!G.canLearn(k))break;G.act('learn',k);}
   const want=G.TALENT[goals(S.cls)[1]].path;if(G.knowsMove(want))S.mv=want;}
+/* v0.93: `node sim.js 12 mage newgear`: each class wears the new gear that fits it, else the old order */
+const WANT55={warrior:['tempermail','oxplate','duelcoat','mail','runemail','brigandine','jerkin','r_butcher','r_gravel','r_split','r_thimble','r_rope','thorncrown','buckle','whetcharm','redscarf','drovercoat','silksash','shroud'],ranger:['tempermail','scoutcoat','rootvest','leathers','r_falcon','r_hook','r_weaver','r_split','r_quick','echobell','fletchcharm','reedcloak','featherm','quiver','travcloak'],mage:['kilnrobe','glassrobe','eelcoat','robe','r_three','r_split','r_wax','r_healer','stormglass','bellows','candlecharm','reedwhistle','shroud','mothmantle','ashmantle']};
+function dress55(){const S=G.S,by={armour:[],talisman:[],back:[],ring:[]};WANT55[S.cls].concat(Object.values(PREF).flat()).forEach(k=>{if(G.ownItem(k)&&!by[G.ITEM[k].slot].includes(k))by[G.ITEM[k].slot].push(k);});
+  for(const s of ['armour','talisman','back']){const k=by[s][0];if(k&&!G.worn(k))G.act('wear',k);}const w=by.ring.slice(0,2);for(const s of ['ring1','ring2']){const k=S.gear[s];if(k&&!w.includes(k))G.act('wear',k);}for(const k of w)if(!G.worn(k))G.act('wear',k);}
 function dress(){ // wear the best gear we own
+  if(process.argv.includes('newgear'))return dress55();
   const S=G.S;
   const hunt=!process.argv.includes('nohunt')&&S.cls==='ranger'&&G.SETS.hunt.pieces.every(G.ownItem); // v0.33: a Ranger who owns the whole Huntsman's set wears it
   for(const s of ['armour','talisman','back']){const k=(hunt&&G.SETS.hunt.pieces.find(x=>G.ITEM[x].slot===s))||PREF[s].find(G.ownItem);if(k&&!G.worn(k))G.act('wear',k);}

@@ -7,6 +7,7 @@ The last days, newest on top, one line for each thing that matters. Every versio
 - **v0.90:** the great talent tree is in the game: 150 talents, three new moves. ChatGPT's look approved.
 - **v0.91:** Spell shield and fire burns silk, both approved by the director; the test bot learned to cast and guard against Skarn.
 - **v0.92:** ChatGPT's final art (batch 25): the painted tree, the three mixed classes, their moves and portraits ([report](../art/batch-25-integration.md)).
+- **v0.93:** fifty-five new pieces of gear, asked for by the director.
 - **The repository tidied up:** only what is true of v0.92, with new pictures of the whole game. Everything older: [the state before](https://github.com/zamanegames/emberlight/tree/894e9c7).
 - **Fixed on the way:** a new spark on the map could be one large pale square for its first picture.
 
