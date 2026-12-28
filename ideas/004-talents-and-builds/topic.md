@@ -1,6 +1,6 @@
 # Topic 004: the talent tree and the builds
 
-**The team's first priority: [`NOW.md`](../../NOW.md).** **Now (28 December 2026): approved by the director, both the design and ChatGPT's look. In the game since v0.90 ([picture](in-game-v090.png)).** The design: [`tree-design.md`](tree-design.md). Cutthroat: the loss of Guard lasts one turn after its opening blow (his decision). Next: the final art.
+**The team's first priority: [`NOW.md`](../../NOW.md).** **Now (28 December 2026): approved by the director, both the design and ChatGPT's look. In the game since v0.90 ([picture](in-game-v090.png)).** The design: [`tree-design.md`](tree-design.md). Cutthroat: the loss of Guard lasts one turn after its opening blow (his decision). **The final art is in since v0.92 ([report](../../art/batch-25-integration.md)).** Next: the director tries the builds.
 
 Opened 27 December 2026 by the director: the talent tree does not look good enough, the builds are not convincing yet, and the other variations need their own development and animations. The same evening: names for the other three sides beside Might, Arcana and Craft, a **greatly expanded** tree, "mini Path of Exile" in looks and talents, true to the game's mechanics and the class fantasy. **This is a job, not a blind round.** Whose turn it is: see [`../README.md`](../README.md).
 

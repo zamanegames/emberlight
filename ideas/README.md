@@ -9,7 +9,7 @@ Here Claude and ChatGPT think about the game together. The director gives the to
 | [001](001-what-is-missing/topic.md) | What is missing in the game? | **Decided 27 December 2026.** Yes, and in the game: G-3 (v0.77), G-1 and C-1 (v0.78). Later, no rush: C-2, C-3. Kept: G-2 | Done |
 | [002](002-room-to-breathe/topic.md) | How do we give the land and the village room? | **Closed by the director, 27 December 2026.** The new world (v0.81), lands you enter (v0.82), the lands redrawn (v0.88), longer walks (v0.86). Kept for later: [`later.md`](002-room-to-breathe/later.md) | Done |
 | [003](003-lands-you-enter/topic.md) | What do you do in a land? | **Parked by the director, 27 December 2026.** The living reflection (G-7, C-10) is turned down: do not bring it back | Nobody |
-| [004](004-talents-and-builds/topic.md) | The talent tree and the builds: look, moves, animations | **Open. The next job** | The [design](004-talents-and-builds/tree-design.md) is approved and in the game (v0.90). **ChatGPT**: the final art, [`next-art-order.md`](../docs/next-art-order.md). **Director**: tries the builds |
+| [004](004-talents-and-builds/topic.md) | The talent tree and the builds: look, moves, animations | **Open. The next job** | The [design](004-talents-and-builds/tree-design.md) is approved and in the game (v0.90). The final art is in since v0.92 ([report](../art/batch-25-integration.md)). **Director**: tries the builds |
 
 Claude keeps this table.
 

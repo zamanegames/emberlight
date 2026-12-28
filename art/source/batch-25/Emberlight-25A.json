@@ -1,0 +1,1700 @@
+{
+  "batch": "25A",
+  "name": "Emberlight-25A.png",
+  "bytes": 1555783,
+  "sha256": "2b452cd5ca35ec92658e6c8b988ee76909705793f894299b8db1ccc6058062dc",
+  "width": 1024,
+  "height": 1408,
+  "sprites": [
+    {
+      "slot": "board",
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 1024,
+      "foot_x": 0,
+      "foot_y": 0,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Background only. Map to 2000 by 2000 world units.",
+      "rgba_sha256": "dd75dbd64c99f4cdb8244c6ce338f5db9e2caa1c24d4af2ca9d9dfaf3ba36fe9",
+      "name": "Background only. Map to 2000 by 2000 world units."
+    },
+    {
+      "slot": "rim/small/unreachable",
+      "x": 0,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "f1078f1aea0e796eff0d4160f9e62cec70cb2983db1ed3f0e750f05f60d84f4e",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/small/available",
+      "x": 96,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "dc750ed3eb96e981375cbd884e01ac1c62ac1bbdbefff36cdbb09e407145022b",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/small/owned",
+      "x": 192,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "f17e616940a8b700884eca5e5b57e197b788b056ffb028973cc5bd89dc9bf090",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/small/closed",
+      "x": 288,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "42e1a40a3dcf4f23013c01db1f8f7ec368f5d787c64af9bbdcb1909bcbf33a40",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/strong/unreachable",
+      "x": 384,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "dc94fe99ea402964409d44a4e61a3673ca731527f9fdfa38e045eb04e8cb834c",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/strong/available",
+      "x": 480,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "1862ed63d3a043c7551e1c6f9f382036b0228f86029621c34de258f22f1ab7ac",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/strong/owned",
+      "x": 576,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "29172e393142fcd1f2445c45ca32559ba8c1410cc35db4b22f80c5d9820db120",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/strong/closed",
+      "x": 672,
+      "y": 1024,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "205d67f8302ea8fc4eb52f2e4ce8ef50ba5f5760ed62e33bd91edd88ce016090",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/great/unreachable",
+      "x": 0,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "7eb842a162950578efa5e98e66248987587f1d271c097679495e356807cfa715",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/great/available",
+      "x": 96,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "3f19d77952cbc9ee3a03fc925f7080fbc47ae5e8ab066c0706accbb02ebd2c39",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/great/owned",
+      "x": 192,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "8d2872aa7b6a387f4c2874a3e0163a2d219c61f4d2d24deb29dafa271e1d6fbb",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/great/closed",
+      "x": 288,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "37c8091ea1f57d9bcedd84dd21c8c4e633494fa056d14d5c924ad2a3251e824e",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/start/unreachable",
+      "x": 384,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "b33fc8c0bf572b69ce3a5df7d82f444510f8e724237efc8cc84ff9d114e5c226",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/start/available",
+      "x": 480,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "d56142d41390bc17bbd595ccda8172e0128f1aed4b6847214c3a096765450791",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/start/owned",
+      "x": 576,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "285b8c4d04e043f2897d4b42275f281b6a38b691f04d9ded6766d7fc8731aa05",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "rim/start/closed",
+      "x": 672,
+      "y": 1120,
+      "width": 96,
+      "height": 96,
+      "foot_x": 48,
+      "foot_y": 48,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Draw centred on talent. Closed uses corner clamps.",
+      "rgba_sha256": "ad40b3e23806380f5608ffc975240d2fd29ce9ed0f3a62c70e0aaaf65d8bddfc",
+      "name": "Draw centred on talent. Closed uses corner clamps."
+    },
+    {
+      "slot": "link/dark",
+      "x": 768,
+      "y": 1184,
+      "width": 64,
+      "height": 16,
+      "foot_x": 0,
+      "foot_y": 8,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Horizontal repeating strip. Crop first, curve in game.",
+      "rgba_sha256": "572f7b03a3d4ffa966c98c511fd32916c7cb8e4c006cf1c605addb742a50fef7",
+      "name": "Horizontal repeating strip. Crop first, curve in game."
+    },
+    {
+      "slot": "link/lit",
+      "x": 832,
+      "y": 1184,
+      "width": 64,
+      "height": 16,
+      "foot_x": 0,
+      "foot_y": 8,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Horizontal repeating strip. Crop first, curve in game.",
+      "rgba_sha256": "9b325a7e830509628185a3b62b48f21795c6ffe07c6a1a9648a84af14ec9290d",
+      "name": "Horizontal repeating strip. Crop first, curve in game."
+    },
+    {
+      "slot": "wheel/might1n",
+      "x": 0,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Bulwark / Stand and answer",
+      "rgba_sha256": "3f17e7ee0f1d801389159c1805043274f3b8f1914f5d3075894270b6f27083f5",
+      "name": "Bulwark"
+    },
+    {
+      "slot": "wheel/might2n",
+      "x": 64,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Heavy hand / Follow through",
+      "rgba_sha256": "d6f5339ec2741acf624ed76df6b0868c50d7bec65c76a7db538305968627e088",
+      "name": "Heavy hand"
+    },
+    {
+      "slot": "wheel/might3n",
+      "x": 128,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Blood up / No step back",
+      "rgba_sha256": "23a9163b9a54000f4cd86b3f8bb40db188158c41ffed70b3d564a17656807368",
+      "name": "Blood up"
+    },
+    {
+      "slot": "wheel/might4n",
+      "x": 192,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Iron stride / Shoulder first",
+      "rgba_sha256": "73684435bd4f8944f1691402a88969449c08d3980299ad3ad6a311527211b806",
+      "name": "Iron stride"
+    },
+    {
+      "slot": "great/mightk0",
+      "x": 256,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Unbroken",
+      "rgba_sha256": "f8a273c8af76e0c89c47e9a01b1f344f60cef105fa5cfa91a830c4832a8b4781",
+      "name": "Unbroken"
+    },
+    {
+      "slot": "great/mightk1",
+      "x": 320,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Juggernaut",
+      "rgba_sha256": "c940928c02f10054db27e66ee1207dabb56619eb26e2e495c24e0600ff0cfe76",
+      "name": "Juggernaut"
+    },
+    {
+      "slot": "move/might",
+      "x": 512,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Heavy blow",
+      "rgba_sha256": "6a40750ce31e13821ecdaa5941231af4ec88a400629d3b19960c9eea81fe64fb",
+      "name": "Heavy blow"
+    },
+    {
+      "slot": "wheel/wrath1n",
+      "x": 384,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Burning blade / Ember edge",
+      "rgba_sha256": "b19e76c2b085306087fbef015823b88fb7c3a25a1d78be9cf530e12d4ac15f3d",
+      "name": "Burning blade"
+    },
+    {
+      "slot": "wheel/wrath2n",
+      "x": 448,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Fed by fire / Overflow",
+      "rgba_sha256": "82ed340e7cbc008b6baf3aba2ddc6a1bd3b27917b641e2d6de2d3bdd3f7ffbc4",
+      "name": "Fed by fire"
+    },
+    {
+      "slot": "wheel/wrath3n",
+      "x": 512,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Hot iron / Kindled steel",
+      "rgba_sha256": "a039f1181afd771bf447e3a039c49e48fcb0995b27c69287e8cea3bc059d7e4c",
+      "name": "Hot iron"
+    },
+    {
+      "slot": "wheel/wrath4n",
+      "x": 576,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Ash skin / Do not touch",
+      "rgba_sha256": "605e02bcb087e3808255c136ff46705af0096bfa9a847ad6c9f61c6616dc2311",
+      "name": "Ash skin"
+    },
+    {
+      "slot": "great/wrathk0",
+      "x": 640,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Living forge",
+      "rgba_sha256": "540ad5438d0423bf4b9c6e8982b2e9e14bed338cfd6df8e8baf3846ac0677153",
+      "name": "Living forge"
+    },
+    {
+      "slot": "great/wrathk1",
+      "x": 704,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Blood magic",
+      "rgba_sha256": "ce50d7d0a001e0d314f49566995998a6013c06ed3bf865db0f84fccb55888e36",
+      "name": "Blood magic"
+    },
+    {
+      "slot": "move/wrath",
+      "x": 576,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Flame cut",
+      "rgba_sha256": "2807b55169886761eed4a7606ea5dbbd43079bd710865bdc6082df0ef0f84709",
+      "name": "Flame cut"
+    },
+    {
+      "slot": "wheel/arcana1n",
+      "x": 768,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Fire / Kindling",
+      "rgba_sha256": "33bf7195266b15171be0a6aad2044720a1145e30628813b2b1597aabe7558cca",
+      "name": "Fire"
+    },
+    {
+      "slot": "wheel/arcana2n",
+      "x": 832,
+      "y": 1216,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Deep water / Soaked through",
+      "rgba_sha256": "3133a7a539b7ce23f283c6516fd8aa9fe302169e185e340b6fb6a4f43c4376c4",
+      "name": "Deep water"
+    },
+    {
+      "slot": "wheel/arcana3n",
+      "x": 0,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Ember rain / Catching",
+      "rgba_sha256": "495a42e8e72a3e17da47213b720a0440dc72c84c3675b2890ccfe4b1026f5742",
+      "name": "Ember rain"
+    },
+    {
+      "slot": "wheel/arcana4n",
+      "x": 64,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Open mind / Quick thought",
+      "rgba_sha256": "699e5858bd09e47b1df7e730c3fb1f400afc712f1ee6fe068c378b4e4781520b",
+      "name": "Open mind"
+    },
+    {
+      "slot": "great/arcanak0",
+      "x": 128,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Wildfire",
+      "rgba_sha256": "58429ca2e673c1a558effc5103169849050f2b4bf641c9aee8a49b97c34bf3f6",
+      "name": "Wildfire"
+    },
+    {
+      "slot": "great/arcanak1",
+      "x": 192,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Standing storm",
+      "rgba_sha256": "134f42c54051c7b3e3082e51e349b4d8ceb14dda3a535ff4994bdae699d3d59c",
+      "name": "Standing storm"
+    },
+    {
+      "slot": "move/arcana",
+      "x": 640,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Spellburst",
+      "rgba_sha256": "e87762dcac4a1fca4b331abe35199e31e051f477fa7ff5cab8052c64603fee05",
+      "name": "Spellburst"
+    },
+    {
+      "slot": "wheel/vigil1n",
+      "x": 256,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Elements / Spell arrow",
+      "rgba_sha256": "e5e35d23325c3c4b3b5228c7712ebf88cabd8403f7f7c126df20e102b8f8fdf6",
+      "name": "Elements"
+    },
+    {
+      "slot": "wheel/vigil2n",
+      "x": 320,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Sigils / First seal",
+      "rgba_sha256": "8a5be5276257b30007a070a143c184ee981d900e82fd13d518fba5037f4f5cbe",
+      "name": "Sigils"
+    },
+    {
+      "slot": "wheel/vigil3n",
+      "x": 384,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "The line / One more step",
+      "rgba_sha256": "da590cbda18c4dc61a0ba1c48814d5ecb7f1cdcb74c223b7970075b15e08f306",
+      "name": "The line"
+    },
+    {
+      "slot": "wheel/vigil4n",
+      "x": 448,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Planted / Steady hands",
+      "rgba_sha256": "559b67845b425bc58f1c076c24e5bd7e92b4897407de9e9cc1eba0958a9fa493",
+      "name": "Planted"
+    },
+    {
+      "slot": "great/vigilk0",
+      "x": 512,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Overwatch",
+      "rgba_sha256": "77f3051c14b41ecaf3fcfcd9370c784f9e97aad6ec58836b45cba45dae16397a",
+      "name": "Overwatch"
+    },
+    {
+      "slot": "great/vigilk1",
+      "x": 576,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Storm of seals",
+      "rgba_sha256": "6ba2d74d8f0d3719a81c031662f45227df7e0284ad949e0e602e023ab61c4f96",
+      "name": "Storm of seals"
+    },
+    {
+      "slot": "move/vigil",
+      "x": 704,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Three seals",
+      "rgba_sha256": "3cbd266c9053d86853ecc9a80e37073ba511c1a9c3a712b21ca809c9268185c4",
+      "name": "Three seals"
+    },
+    {
+      "slot": "wheel/craft1n",
+      "x": 640,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Long shot / Clear line",
+      "rgba_sha256": "7262238f63ea5de3cbc53dd7501949c3e1ef405582d19c874366c6acdc6e6930",
+      "name": "Long shot"
+    },
+    {
+      "slot": "wheel/craft2n",
+      "x": 704,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Trapper / No way out",
+      "rgba_sha256": "c669a3d033664acaea99cb255e6b5ec1682576766c00e88999e0001b7a4de9a9",
+      "name": "Trapper"
+    },
+    {
+      "slot": "wheel/craft3n",
+      "x": 768,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Fleet foot / Hit and gone",
+      "rgba_sha256": "beb31898981b2c007578d65134d10f9c7763ea8b4951a32cc24a6435aebd062c",
+      "name": "Fleet foot"
+    },
+    {
+      "slot": "wheel/craft4n",
+      "x": 832,
+      "y": 1280,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "The hunt / Finish it",
+      "rgba_sha256": "9047bc54526ca1490540cd09bcc7fbd187c6dcff47b0606fd5ea609c57b5e9e4",
+      "name": "The hunt"
+    },
+    {
+      "slot": "great/craftk0",
+      "x": 0,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Deadeye",
+      "rgba_sha256": "e025649acd9b713e70ea2a1f70836a6eeaf156bb6d2f6ad8023f1a80a3093002",
+      "name": "Deadeye"
+    },
+    {
+      "slot": "great/craftk1",
+      "x": 64,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "The quarry",
+      "rgba_sha256": "af468375c249d2de055fb9f560eb5e6c82f63e1af5297a0d9a3eafc159b8dc43",
+      "name": "The quarry"
+    },
+    {
+      "slot": "move/craft",
+      "x": 768,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Pinning shot",
+      "rgba_sha256": "7b5dc0f78e9523123d6600380af29a37f1a780ad603f603fa7f6bef54e6d84e0",
+      "name": "Pinning shot"
+    },
+    {
+      "slot": "wheel/guile1n",
+      "x": 128,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Backstab / Between the ribs",
+      "rgba_sha256": "28dcfb181fa3c76d41b89a46dce48c7a4525873e63e4e8ab68b556c588cbbb67",
+      "name": "Backstab"
+    },
+    {
+      "slot": "wheel/guile2n",
+      "x": 192,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Venom / Slow death",
+      "rgba_sha256": "652311bbe127b05904db8130687c3de1055269b5a5dfa27d222ed15ee4f7f3da",
+      "name": "Venom"
+    },
+    {
+      "slot": "wheel/guile3n",
+      "x": 256,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Smoke / First miss",
+      "rgba_sha256": "5e0690f92ee601b2c832260c8a708956ae8013d79d1e9e8599896fde62ed4c52",
+      "name": "Smoke"
+    },
+    {
+      "slot": "wheel/guile4n",
+      "x": 320,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "First blood / From the dark",
+      "rgba_sha256": "b5305bda458778144e7cd4c2f6c4696dae96d1db106a1624785d060c6b19bab9",
+      "name": "First blood"
+    },
+    {
+      "slot": "great/guilek0",
+      "x": 384,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Shadowstep",
+      "rgba_sha256": "6b2d1539c415964ac70ae9aab98992c7e9ecc6f81ad65a615829e8797084c7f5",
+      "name": "Shadowstep"
+    },
+    {
+      "slot": "great/guilek1",
+      "x": 448,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Cutthroat",
+      "rgba_sha256": "d8f41c49fdde7754eb2aa1780334bfdb591236f95d11fadb6bae8afe3c1b2a1e",
+      "name": "Cutthroat"
+    },
+    {
+      "slot": "move/guile",
+      "x": 832,
+      "y": 1344,
+      "width": 64,
+      "height": 64,
+      "foot_x": 32,
+      "foot_y": 32,
+      "frames": 1,
+      "frame_ms": 0,
+      "still_frame": 0,
+      "usage": "Vanish",
+      "rgba_sha256": "6455eb1122b22ca82cbc10b46bd07d65e651bcac43c58185f13ced679943df54",
+      "name": "Vanish"
+    }
+  ],
+  "nodes": {
+    "might0": {
+      "rim": "start",
+      "icon": "move/might",
+      "existing_icon": null
+    },
+    "might1n": {
+      "rim": "strong",
+      "icon": "wheel/might1n",
+      "existing_icon": null
+    },
+    "might10": {
+      "rim": "small",
+      "icon": "wheel/might1n",
+      "existing_icon": null
+    },
+    "might11": {
+      "rim": "small",
+      "icon": "wheel/might1n",
+      "existing_icon": null
+    },
+    "might12": {
+      "rim": "small",
+      "icon": "wheel/might1n",
+      "existing_icon": null
+    },
+    "might13": {
+      "rim": "small",
+      "icon": "wheel/might1n",
+      "existing_icon": null
+    },
+    "might2n": {
+      "rim": "strong",
+      "icon": "wheel/might2n",
+      "existing_icon": null
+    },
+    "might20": {
+      "rim": "small",
+      "icon": "wheel/might2n",
+      "existing_icon": null
+    },
+    "might21": {
+      "rim": "small",
+      "icon": "wheel/might2n",
+      "existing_icon": null
+    },
+    "might22": {
+      "rim": "small",
+      "icon": "wheel/might2n",
+      "existing_icon": null
+    },
+    "might23": {
+      "rim": "small",
+      "icon": "wheel/might2n",
+      "existing_icon": null
+    },
+    "might3n": {
+      "rim": "strong",
+      "icon": "wheel/might3n",
+      "existing_icon": null
+    },
+    "might30": {
+      "rim": "small",
+      "icon": "wheel/might3n",
+      "existing_icon": null
+    },
+    "might31": {
+      "rim": "small",
+      "icon": "wheel/might3n",
+      "existing_icon": null
+    },
+    "might32": {
+      "rim": "small",
+      "icon": "wheel/might3n",
+      "existing_icon": null
+    },
+    "might33": {
+      "rim": "small",
+      "icon": "wheel/might3n",
+      "existing_icon": null
+    },
+    "might4n": {
+      "rim": "strong",
+      "icon": "wheel/might4n",
+      "existing_icon": null
+    },
+    "might40": {
+      "rim": "small",
+      "icon": "wheel/might4n",
+      "existing_icon": null
+    },
+    "might41": {
+      "rim": "small",
+      "icon": "wheel/might4n",
+      "existing_icon": null
+    },
+    "might42": {
+      "rim": "small",
+      "icon": "wheel/might4n",
+      "existing_icon": null
+    },
+    "might43": {
+      "rim": "small",
+      "icon": "wheel/might4n",
+      "existing_icon": null
+    },
+    "mightk0": {
+      "rim": "great",
+      "icon": "great/mightk0",
+      "existing_icon": null
+    },
+    "mightk1": {
+      "rim": "great",
+      "icon": "great/mightk1",
+      "existing_icon": null
+    },
+    "wrath0": {
+      "rim": "start",
+      "icon": "move/wrath",
+      "existing_icon": null
+    },
+    "wrath1n": {
+      "rim": "strong",
+      "icon": "wheel/wrath1n",
+      "existing_icon": null
+    },
+    "wrath10": {
+      "rim": "small",
+      "icon": "wheel/wrath1n",
+      "existing_icon": null
+    },
+    "wrath11": {
+      "rim": "small",
+      "icon": "wheel/wrath1n",
+      "existing_icon": null
+    },
+    "wrath12": {
+      "rim": "small",
+      "icon": "wheel/wrath1n",
+      "existing_icon": null
+    },
+    "wrath13": {
+      "rim": "small",
+      "icon": "wheel/wrath1n",
+      "existing_icon": null
+    },
+    "wrath2n": {
+      "rim": "strong",
+      "icon": "wheel/wrath2n",
+      "existing_icon": null
+    },
+    "wrath20": {
+      "rim": "small",
+      "icon": "wheel/wrath2n",
+      "existing_icon": null
+    },
+    "wrath21": {
+      "rim": "small",
+      "icon": "wheel/wrath2n",
+      "existing_icon": null
+    },
+    "wrath22": {
+      "rim": "small",
+      "icon": "wheel/wrath2n",
+      "existing_icon": null
+    },
+    "wrath23": {
+      "rim": "small",
+      "icon": "wheel/wrath2n",
+      "existing_icon": null
+    },
+    "wrath3n": {
+      "rim": "strong",
+      "icon": "wheel/wrath3n",
+      "existing_icon": null
+    },
+    "wrath30": {
+      "rim": "small",
+      "icon": "wheel/wrath3n",
+      "existing_icon": null
+    },
+    "wrath31": {
+      "rim": "small",
+      "icon": "wheel/wrath3n",
+      "existing_icon": null
+    },
+    "wrath32": {
+      "rim": "small",
+      "icon": "wheel/wrath3n",
+      "existing_icon": null
+    },
+    "wrath33": {
+      "rim": "small",
+      "icon": "wheel/wrath3n",
+      "existing_icon": null
+    },
+    "wrath4n": {
+      "rim": "strong",
+      "icon": "wheel/wrath4n",
+      "existing_icon": null
+    },
+    "wrath40": {
+      "rim": "small",
+      "icon": "wheel/wrath4n",
+      "existing_icon": null
+    },
+    "wrath41": {
+      "rim": "small",
+      "icon": "wheel/wrath4n",
+      "existing_icon": null
+    },
+    "wrath42": {
+      "rim": "small",
+      "icon": "wheel/wrath4n",
+      "existing_icon": null
+    },
+    "wrath43": {
+      "rim": "small",
+      "icon": "wheel/wrath4n",
+      "existing_icon": null
+    },
+    "wrathk0": {
+      "rim": "great",
+      "icon": "great/wrathk0",
+      "existing_icon": null
+    },
+    "wrathk1": {
+      "rim": "great",
+      "icon": "great/wrathk1",
+      "existing_icon": null
+    },
+    "arcana0": {
+      "rim": "start",
+      "icon": "move/arcana",
+      "existing_icon": null
+    },
+    "arcana1n": {
+      "rim": "strong",
+      "icon": "wheel/arcana1n",
+      "existing_icon": null
+    },
+    "arcana10": {
+      "rim": "small",
+      "icon": "wheel/arcana1n",
+      "existing_icon": null
+    },
+    "arcana11": {
+      "rim": "small",
+      "icon": "wheel/arcana1n",
+      "existing_icon": null
+    },
+    "arcana12": {
+      "rim": "small",
+      "icon": "wheel/arcana1n",
+      "existing_icon": null
+    },
+    "arcana13": {
+      "rim": "small",
+      "icon": "wheel/arcana1n",
+      "existing_icon": null
+    },
+    "arcana2n": {
+      "rim": "strong",
+      "icon": "wheel/arcana2n",
+      "existing_icon": null
+    },
+    "arcana20": {
+      "rim": "small",
+      "icon": "wheel/arcana2n",
+      "existing_icon": null
+    },
+    "arcana21": {
+      "rim": "small",
+      "icon": "wheel/arcana2n",
+      "existing_icon": null
+    },
+    "arcana22": {
+      "rim": "small",
+      "icon": "wheel/arcana2n",
+      "existing_icon": null
+    },
+    "arcana23": {
+      "rim": "small",
+      "icon": "wheel/arcana2n",
+      "existing_icon": null
+    },
+    "arcana3n": {
+      "rim": "strong",
+      "icon": "wheel/arcana3n",
+      "existing_icon": null
+    },
+    "arcana30": {
+      "rim": "small",
+      "icon": "wheel/arcana3n",
+      "existing_icon": null
+    },
+    "arcana31": {
+      "rim": "small",
+      "icon": "wheel/arcana3n",
+      "existing_icon": null
+    },
+    "arcana32": {
+      "rim": "small",
+      "icon": "wheel/arcana3n",
+      "existing_icon": null
+    },
+    "arcana33": {
+      "rim": "small",
+      "icon": "wheel/arcana3n",
+      "existing_icon": null
+    },
+    "arcana4n": {
+      "rim": "strong",
+      "icon": "wheel/arcana4n",
+      "existing_icon": null
+    },
+    "arcana40": {
+      "rim": "small",
+      "icon": "wheel/arcana4n",
+      "existing_icon": null
+    },
+    "arcana41": {
+      "rim": "small",
+      "icon": "wheel/arcana4n",
+      "existing_icon": null
+    },
+    "arcana42": {
+      "rim": "small",
+      "icon": "wheel/arcana4n",
+      "existing_icon": null
+    },
+    "arcana43": {
+      "rim": "small",
+      "icon": "wheel/arcana4n",
+      "existing_icon": null
+    },
+    "arcanak0": {
+      "rim": "great",
+      "icon": "great/arcanak0",
+      "existing_icon": null
+    },
+    "arcanak1": {
+      "rim": "great",
+      "icon": "great/arcanak1",
+      "existing_icon": null
+    },
+    "vigil0": {
+      "rim": "start",
+      "icon": "move/vigil",
+      "existing_icon": null
+    },
+    "vigil1n": {
+      "rim": "strong",
+      "icon": "wheel/vigil1n",
+      "existing_icon": null
+    },
+    "vigil10": {
+      "rim": "small",
+      "icon": "wheel/vigil1n",
+      "existing_icon": null
+    },
+    "vigil11": {
+      "rim": "small",
+      "icon": "wheel/vigil1n",
+      "existing_icon": null
+    },
+    "vigil12": {
+      "rim": "small",
+      "icon": "wheel/vigil1n",
+      "existing_icon": null
+    },
+    "vigil13": {
+      "rim": "small",
+      "icon": "wheel/vigil1n",
+      "existing_icon": null
+    },
+    "vigil2n": {
+      "rim": "strong",
+      "icon": "wheel/vigil2n",
+      "existing_icon": null
+    },
+    "vigil20": {
+      "rim": "small",
+      "icon": "wheel/vigil2n",
+      "existing_icon": null
+    },
+    "vigil21": {
+      "rim": "small",
+      "icon": "wheel/vigil2n",
+      "existing_icon": null
+    },
+    "vigil22": {
+      "rim": "small",
+      "icon": "wheel/vigil2n",
+      "existing_icon": null
+    },
+    "vigil23": {
+      "rim": "small",
+      "icon": "wheel/vigil2n",
+      "existing_icon": null
+    },
+    "vigil3n": {
+      "rim": "strong",
+      "icon": "wheel/vigil3n",
+      "existing_icon": null
+    },
+    "vigil30": {
+      "rim": "small",
+      "icon": "wheel/vigil3n",
+      "existing_icon": null
+    },
+    "vigil31": {
+      "rim": "small",
+      "icon": "wheel/vigil3n",
+      "existing_icon": null
+    },
+    "vigil32": {
+      "rim": "small",
+      "icon": "wheel/vigil3n",
+      "existing_icon": null
+    },
+    "vigil33": {
+      "rim": "small",
+      "icon": "wheel/vigil3n",
+      "existing_icon": null
+    },
+    "vigil4n": {
+      "rim": "strong",
+      "icon": "wheel/vigil4n",
+      "existing_icon": null
+    },
+    "vigil40": {
+      "rim": "small",
+      "icon": "wheel/vigil4n",
+      "existing_icon": null
+    },
+    "vigil41": {
+      "rim": "small",
+      "icon": "wheel/vigil4n",
+      "existing_icon": null
+    },
+    "vigil42": {
+      "rim": "small",
+      "icon": "wheel/vigil4n",
+      "existing_icon": null
+    },
+    "vigil43": {
+      "rim": "small",
+      "icon": "wheel/vigil4n",
+      "existing_icon": null
+    },
+    "vigilk0": {
+      "rim": "great",
+      "icon": "great/vigilk0",
+      "existing_icon": null
+    },
+    "vigilk1": {
+      "rim": "great",
+      "icon": "great/vigilk1",
+      "existing_icon": null
+    },
+    "craft0": {
+      "rim": "start",
+      "icon": "move/craft",
+      "existing_icon": null
+    },
+    "craft1n": {
+      "rim": "strong",
+      "icon": "wheel/craft1n",
+      "existing_icon": null
+    },
+    "craft10": {
+      "rim": "small",
+      "icon": "wheel/craft1n",
+      "existing_icon": null
+    },
+    "craft11": {
+      "rim": "small",
+      "icon": "wheel/craft1n",
+      "existing_icon": null
+    },
+    "craft12": {
+      "rim": "small",
+      "icon": "wheel/craft1n",
+      "existing_icon": null
+    },
+    "craft13": {
+      "rim": "small",
+      "icon": "wheel/craft1n",
+      "existing_icon": null
+    },
+    "craft2n": {
+      "rim": "strong",
+      "icon": "wheel/craft2n",
+      "existing_icon": null
+    },
+    "craft20": {
+      "rim": "small",
+      "icon": "wheel/craft2n",
+      "existing_icon": null
+    },
+    "craft21": {
+      "rim": "small",
+      "icon": "wheel/craft2n",
+      "existing_icon": null
+    },
+    "craft22": {
+      "rim": "small",
+      "icon": "wheel/craft2n",
+      "existing_icon": null
+    },
+    "craft23": {
+      "rim": "small",
+      "icon": "wheel/craft2n",
+      "existing_icon": null
+    },
+    "craft3n": {
+      "rim": "strong",
+      "icon": "wheel/craft3n",
+      "existing_icon": null
+    },
+    "craft30": {
+      "rim": "small",
+      "icon": "wheel/craft3n",
+      "existing_icon": null
+    },
+    "craft31": {
+      "rim": "small",
+      "icon": "wheel/craft3n",
+      "existing_icon": null
+    },
+    "craft32": {
+      "rim": "small",
+      "icon": "wheel/craft3n",
+      "existing_icon": null
+    },
+    "craft33": {
+      "rim": "small",
+      "icon": "wheel/craft3n",
+      "existing_icon": null
+    },
+    "craft4n": {
+      "rim": "strong",
+      "icon": "wheel/craft4n",
+      "existing_icon": null
+    },
+    "craft40": {
+      "rim": "small",
+      "icon": "wheel/craft4n",
+      "existing_icon": null
+    },
+    "craft41": {
+      "rim": "small",
+      "icon": "wheel/craft4n",
+      "existing_icon": null
+    },
+    "craft42": {
+      "rim": "small",
+      "icon": "wheel/craft4n",
+      "existing_icon": null
+    },
+    "craft43": {
+      "rim": "small",
+      "icon": "wheel/craft4n",
+      "existing_icon": null
+    },
+    "craftk0": {
+      "rim": "great",
+      "icon": "great/craftk0",
+      "existing_icon": null
+    },
+    "craftk1": {
+      "rim": "great",
+      "icon": "great/craftk1",
+      "existing_icon": null
+    },
+    "guile0": {
+      "rim": "start",
+      "icon": "move/guile",
+      "existing_icon": null
+    },
+    "guile1n": {
+      "rim": "strong",
+      "icon": "wheel/guile1n",
+      "existing_icon": null
+    },
+    "guile10": {
+      "rim": "small",
+      "icon": "wheel/guile1n",
+      "existing_icon": null
+    },
+    "guile11": {
+      "rim": "small",
+      "icon": "wheel/guile1n",
+      "existing_icon": null
+    },
+    "guile12": {
+      "rim": "small",
+      "icon": "wheel/guile1n",
+      "existing_icon": null
+    },
+    "guile13": {
+      "rim": "small",
+      "icon": "wheel/guile1n",
+      "existing_icon": null
+    },
+    "guile2n": {
+      "rim": "strong",
+      "icon": "wheel/guile2n",
+      "existing_icon": null
+    },
+    "guile20": {
+      "rim": "small",
+      "icon": "wheel/guile2n",
+      "existing_icon": null
+    },
+    "guile21": {
+      "rim": "small",
+      "icon": "wheel/guile2n",
+      "existing_icon": null
+    },
+    "guile22": {
+      "rim": "small",
+      "icon": "wheel/guile2n",
+      "existing_icon": null
+    },
+    "guile23": {
+      "rim": "small",
+      "icon": "wheel/guile2n",
+      "existing_icon": null
+    },
+    "guile3n": {
+      "rim": "strong",
+      "icon": "wheel/guile3n",
+      "existing_icon": null
+    },
+    "guile30": {
+      "rim": "small",
+      "icon": "wheel/guile3n",
+      "existing_icon": null
+    },
+    "guile31": {
+      "rim": "small",
+      "icon": "wheel/guile3n",
+      "existing_icon": null
+    },
+    "guile32": {
+      "rim": "small",
+      "icon": "wheel/guile3n",
+      "existing_icon": null
+    },
+    "guile33": {
+      "rim": "small",
+      "icon": "wheel/guile3n",
+      "existing_icon": null
+    },
+    "guile4n": {
+      "rim": "strong",
+      "icon": "wheel/guile4n",
+      "existing_icon": null
+    },
+    "guile40": {
+      "rim": "small",
+      "icon": "wheel/guile4n",
+      "existing_icon": null
+    },
+    "guile41": {
+      "rim": "small",
+      "icon": "wheel/guile4n",
+      "existing_icon": null
+    },
+    "guile42": {
+      "rim": "small",
+      "icon": "wheel/guile4n",
+      "existing_icon": null
+    },
+    "guile43": {
+      "rim": "small",
+      "icon": "wheel/guile4n",
+      "existing_icon": null
+    },
+    "guilek0": {
+      "rim": "great",
+      "icon": "great/guilek0",
+      "existing_icon": null
+    },
+    "guilek1": {
+      "rim": "great",
+      "icon": "great/guilek1",
+      "existing_icon": null
+    },
+    "x0": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "y0": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "x1": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "y1": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "x2": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "y2": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "x3": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "y3": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "x4": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "y4": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "x5": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    },
+    "y5": {
+      "rim": "small",
+      "icon": null,
+      "existing_icon": "i_xp"
+    }
+  },
+  "moves": {
+    "might": "move/might",
+    "wrath": "move/wrath",
+    "arcana": "move/arcana",
+    "vigil": "move/vigil",
+    "craft": "move/craft",
+    "guile": "move/guile"
+  },
+  "states": [
+    "unreachable",
+    "available",
+    "owned",
+    "closed"
+  ],
+  "side_order": [
+    "might",
+    "wrath",
+    "arcana",
+    "vigil",
+    "craft",
+    "guile"
+  ],
+  "message_to_claude": "25A supersedes the earlier 004 tree atlas. Pair with the named PNG. Check sha256 of the PNG bytes. Crop sprites using top-left x,y and width,height. All static. The per-crop digest is SHA-256 of row-major straight RGBA bytes. Save source unchanged and wire art to the v0.90 talent renderer. Reference the approved 01–03 pictures. No logic, text, costs, layout or progression changes. Board is first 1024 square mapped to 2000 square, centre empty. Draw side tint, animated glow, curves, 11 marks, condition dots, costs and preview in code. Repeat the cropped dark or lit link along arc length. Index sprites by slot. nodes maps every tree.js id to rim kind and picture, with existing_icon for crossroads. Moves are keyed by TSIDE. Use rim/{kind}/{state} over a dark backing, icons centred at about half rim width. Closed has clamps and a clear centre. Dim the icon and add the existing closed mark only after rival purchase. Do not equate inaccessible with permanently closed. Use existing live fork, Guard and move behaviour. Keep phone targets at least 44 CSS px when spending. Check at 32 px and 64 px, focused UI capture only, no repeated runs. Report changed slots, omissions and screenshots. 25B is independent.\n"
+}

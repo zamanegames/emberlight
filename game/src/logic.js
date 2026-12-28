@@ -1680,7 +1680,7 @@ function buildCard(){
   const regs=Object.keys(REGION).filter(g=>inPath(g)),paths=regs.map(g=>`<div class="bp"><b style="color:${REGION[g].col};width:96px">${REGION[g].name}</b><span class="pips">${(S.tal||[]).filter(k=>TALENT[k].path===g).map(k=>'<i class="on'+(TALENT[k].size==='keystone'?' cap':'')+'" style="background:'+REGION[g].col+';border-color:'+REGION[g].col+'"></i>').join('')}</span></div>`).join('');
   const tiles=sts.map((st,i)=>`<div class="bs${pw[i]===top?' top':''}"><small>${STYLE[st].name}</small><b>${pw[i]||'–'}</b><em>${!pw[i]?'no weapon':pw[i]===top?'strongest':WPN[S.wield[st]].name.replace(/^(The |Old )/,'')}</em>${styleNote(st)}</div>` /* v0.39: who lends the next weapon, and wear-in pips (people.js) */).join('');
   const rules=(S.tal||[]).filter(k=>TALENT[k].size!=='small'),hl=rules.length?rules.map(k=>'<span class="hy" style="color:'+REGION[TALENT[k].path].col+'">'+TALENT[k].name+'</span>').join(' · '):'<span class="dim">No rules yet: take a strong talent in the tree.</span>';
-  return `<div class="panel bcard"><h2>Your build</h2><p class="dim">${S.name?S.name+', ':''}<b style="color:${REGION[titleOf()].col}">${titleName()}</b> · level ${S.lvl} · ${dif().name}</p>
+  return `<div class="panel bcard">${face25(64)}<h2>Your build</h2><p class="dim">${S.name?S.name+', ':''}<b style="color:${REGION[titleOf()].col}">${titleName()}</b> · level ${S.lvl} · ${dif().name}</p>
   ${S.cls&&CLASS[S.cls]?wayRow(S.cls):''}<div class="bpaths">${paths}</div><div class="bstyles">${tiles}</div><p class="bhy">${hl}</p>
   <p class="dim">Health ${S.maxHp} · Defense ${S.def} · Walk ${walkN()} · Skills ×${pot().toFixed(2)}</p></div>`;
 }
@@ -1752,7 +1752,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.91.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.92.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;

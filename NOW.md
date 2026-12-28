@@ -19,7 +19,7 @@
 
 ## Open, in topic 004
 
-**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** Now: the final art (`docs/next-art-order.md`), the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Still open: how loot serves a build.
+**The tree is in the game since v0.90, approved by the director; so is ChatGPT's look.** The final art (batch 25) is in since v0.92. Now: the director tries the builds, then the numbers. The pure Mage's weakness reported for v0.90 was mostly the test bot (v0.91). Still open: how loot serves a build.
 
 ## Who does what now
 
@@ -27,7 +27,7 @@
 |---|---|
 | Director | Decides |
 | Game Master (Claude) | The design and the building of topic 004 |
-| Art department (ChatGPT) | Its view of the system; two concept pictures: the tree on a phone, the three mixed classes in their move |
+| Art department (ChatGPT) | Batch 25 is delivered and in the game. A look at it in play; no new order until the director has tried the builds |
 | Daily run (Claude) | Keeps the newest version sound; builds the measuring bench for builds. No new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks only at what topic 004 needs |

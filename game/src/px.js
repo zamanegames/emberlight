@@ -197,7 +197,7 @@
     function shapeOf(e,t){const k=itemKey(e),v_=e[1]===3&&P19?homeOf(e[2])[1]:0;let s=SHAPE.get(k);if(s&&s.v===v_&&s.till>clock&&s.till-clock<60)return s;if(shapeN>=5)return s||null;shapeN++;
       const [x,y]=itemAt(e),X0=Math.round(x-camX)-144,Y0=Math.round(y-camY)-216;inBuffer(MX,X0,Y0,()=>drawItem(e,t));const m=inkOf(MX,288,240,128);
       s={till:clock+(clock<12?1:25+10*hsh(Math.round(x),Math.round(y),102)),m,v:v_};if(m){m.x-=144;m.y-=216;}SHAPE.set(k,s);return s;} // read again now and then: gates open, homes are built up
-    function heroShape(t,hu){const w=weapon(S.style||'melee'),k=[S.cls,S.look&&S.look.sex,S.style,w&&w.id,H.dir,hu.die>0?Math.floor(hu.die*8):'',H.act>=0?Math.round(H.act*24):H.walkT>0?1+Math.floor(t*11)%8:0].join();let s=POSE.get(k);if(s)return s;
+    function heroShape(t,hu){const w=weapon(S.style||'melee'),k=[look25()||S.cls,S.look&&S.look.sex,S.style,w&&w.id,H.dir,hu.die>0?Math.floor(hu.die*8):'',H.act>=0?Math.round(H.act*24):H.walkT>0?1+Math.floor(t*11)%8:0].join();let s=POSE.get(k);if(s)return s;
       inBuffer(HX,Math.round(H.x-camX)-48,Math.round(H.y-camY)-76,()=>heroDraw(t,0,hu,true));s=inkOf(HX,96,96,64);if(!s)return null;s.x-=48;s.y-=76;if(POSE.size>90)POSE.clear();if(clock>12)POSE.set(k,s);return s;}
     function covers(m,x,y,q,hx,hy){const X0=Math.max(m.x+x,q.x+hx),Y0=Math.max(m.y+y,q.y+hy),X1=Math.min(m.x+x+m.w,q.x+hx+q.w),Y1=Math.min(m.y+y+m.h,q.y+hy+q.h);if(X0>=X1||Y0>=Y1)return false;let n=0;
       for(let b=Y0;b<Y1;b++)for(let a=X0;a<X1;a++)if(m.b[(b-m.y-y)*m.w+a-m.x-x]&&q.b[(b-q.y-hy)*q.w+a-q.x-hx]&&++n>=8)return true;return false;}
@@ -620,8 +620,17 @@
       g.lineCap='round';for(let i=1;i<pts.length;i++){const u=i/pts.length;g.strokeStyle=`rgba(255,244,214,${(u*.7).toFixed(2)})`;g.lineWidth=1+u*3;g.beginPath();g.moveTo(pts[i-1][0],pts[i-1][1]);g.lineTo(pts[i][0],pts[i][1]);g.stroke();}g.lineWidth=1;g.lineCap='butt';}
     function nock(x,y,row){const v=[[0,-1],[-1,0],[0,1],[1,0]][row];g.fillStyle='#6b4a2a';for(let i=-4;i<9;i++)g.fillRect(Math.round(x+v[0]*i),Math.round(y+v[1]*i),1,1);
       g.fillStyle='#e8e8f0';g.fillRect(Math.round(x+v[0]*9-1),Math.round(y+v[1]*9-1),3,3);}
+    /* batch 25B: Vanish, Flame cut and Three seals each have a picture sequence of their own, weapon and smoke, fire or arrows included: 8 frames of 128 x 128, played once.
+       Vanish: gone at frame 3, and there again behind the foe; the other two strike at frames 4 and 5 */
+    const SIG={n:null,t:0,look:null},SIGMS={vanish:82,flame:84,seals:84};
+    function sigStart(n){const l=look25();if(!l||!sheet25('b')||{vanish:'rogue',flame:'battlemage',seals:'sentinel'}[n]!==l)return;SIG.n=n;SIG.t=0;SIG.look=l;H.act=-1;const F=foeMesh&&foeMesh();if(F)sigFace(F);}
+    function sigFace(F){const dx=F.userData.base.x*TS-H.x,dy=(F.userData.base.z+.1)*TS-H.y;H.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2);}
+    function sigDraw(sx,sy,dt,hu,ghost){if(!SIG.n)return false;if(hu.die>0){SIG.n=null;return false;}const im=sheet25('b'),R=B25['hero/'+SIG.look+'/'+sex25()+'/sig'],f=Math.floor(SIG.t*1000/SIGMS[SIG.n]);if(f>7||!im||!R){SIG.n=null;H.act=-1;return false;}
+      if(!ghost)SIG.t+=dt;const k=HERO_SCALE,x=Math.round(sx-64*k),y=Math.round(sy-90*k),z=Math.round(128*k);g.drawImage(im,R[0]+f*128,R[1]+H.dir*128,128,128,x,y,z,z);
+      if(!ghost){if(H.hurt>0){tint(im,R[0]+f*128,R[1]+H.dir*128,128,'#ff3a2a');g.globalAlpha=Math.min(1,H.hurt*2);g.drawImage(tc,0,0,128,128,x,y,z,z);g.globalAlpha=1;}H.hurt=Math.max(0,H.hurt-dt);H.tip=null;}return true;}
     function heroDraw(t,dt,hu,ghost){const st=S.style||'melee';let sx=H.x-camX,sy=H.y-camY;if(ghost)dt=0;
       if(!ghost){g.fillStyle='rgba(16,8,12,.4)';g.beginPath();g.ellipse(sx,sy,11,4,0,0,7);g.fill();}
+      if(sigDraw(sx,sy,dt,hu,ghost))return;
       const cls=['warrior','ranger','mage'].includes(S.cls)?S.cls:CLS[st],sex=S.look&&S.look.sex==='f'?'f':'m';
       let anim='walk',fr=0,p=0,row=H.dir;
       if(hu.die>0){anim='hurt';fr=Math.min(5,Math.floor(hu.die*8));row=0;}
@@ -630,14 +639,15 @@
         H.act+=dt;if(H.act>=A.d&&!ghost)H.act=-1;}
       else{fr=H.walkT>0?1+Math.floor(t*11)%8:0;p=fr;
         if(!ghost&&H.walkT>0&&(H.dust-=dt)<=0){H.dust=.16;ps.push({x:H.x+(Math.random()-.5)*8,y:H.y,vx:(Math.random()-.5)*14,vy:-12,c:'#c8ac84',life:.35,age:0,s:2});}}
-      const own=cls==='warrior'&&sex==='m'&&!heroSlot(anim)&&B6['warrior-m-'+anim],hands_=handsOf(anim);
-      const body=own||lz('b_'+cls+'_'+sex+'_'+anim);if(!body)return;
+      const l25=look25(),mix=l25&&sheet25('b')?B25['hero/'+l25+'/'+sex+'/'+anim]:null,bx=mix?mix[0]:0,by=mix?mix[1]:0;
+      const own=!mix&&cls==='warrior'&&sex==='m'&&!heroSlot(anim)&&B6['warrior-m-'+anim],hands_=mix?HANDS25[anim]:handsOf(anim);
+      const body=mix?sheet25('b'):own||lz('b_'+cls+'_'+sex+'_'+anim);if(!body)return;
       const k=HERO_SCALE,ox=sx-32*k,oy=sy-58*k,W=anim==='hurt'?null:weapon(st),P=W&&W.im&&pose(st,anim,row,p);
       let behind_=row===0;if(P&&hands_){const h=hands_[row],a=h[Math.max(0,Math.min(h.length-1,p|0))];P.x=a[0];P.y=a[1];behind_=!!a[2];}
       const flip=W&&(st==='ranged'?row===3:row===1),behind=behind_;let tip=null;
       if(P&&behind)tip=held(W,P,ox,oy,flip,k);
-      g.drawImage(body,fr*64,(anim==='hurt'?0:row)*64,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));
-      if(!ghost&&(hu.white>0||H.hurt>0)){tint(body,fr*64,(anim==='hurt'?0:row)*64,64,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));g.globalAlpha=1;}
+      g.drawImage(body,bx+fr*64,by+(anim==='hurt'?0:row)*64,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));
+      if(!ghost&&(hu.white>0||H.hurt>0)){tint(body,bx+fr*64,by+(anim==='hurt'?0:row)*64,64,H.hurt>0?'#ff3a2a':'#ffffff');g.globalAlpha=Math.min(1,Math.max(hu.white,H.hurt*2));g.drawImage(tc,0,0,64,64,Math.round(ox),Math.round(oy),Math.round(64*k),Math.round(64*k));g.globalAlpha=1;}
       if(P&&!behind)tip=held(W,P,ox,oy,flip,k);
       if(ghost)return;
       H.hurt=Math.max(0,H.hurt-dt);H.tip=null;
@@ -728,7 +738,7 @@
         g.drawImage(im,i*w,0,w,h,Math.round(o.x-camX-w/2),Math.round(o.y-camY-h),w,h);}onces=onces.filter(o=>!o.end);}
     function drawBolts(dt){drawOnce(dt);if(!bolts.length)return;g.globalCompositeOperation='lighter';for(const b of bolts){b.t+=dt/.5;if(b.t<0||b.t>=1||Math.floor(b.t*9)%3===2)continue;const x=b.x-camX,y=b.y-camY;let px=x+(hsh(b.x,b.y,1)-.5)*30,py=y-170;g.strokeStyle=`rgba(190,235,255,${(1-b.t).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.moveTo(px,py);for(let i=1;i<=8;i++){px=i===8?x:x+(hsh(b.x+i,b.y,Math.floor(b.t*9))-.5)*26;py=y-170+i*21.2;g.lineTo(px,py);}g.stroke();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();glow(g,x,y,26,'170,225,255',(1-b.t));}
       g.globalCompositeOperation='source-over';g.lineWidth=1;bolts=bolts.filter(b=>b.t<1);}
-    function ev(f){if(!on)return;const F=fpos();ev13(f);
+    function ev(f){if(!on)return;const F=fpos();ev13(f);if(f.type==='mark'&&f.who==='hero'&&SIGMS[f.val])sigStart(f.val);
       if(f.type==='omenfall'&&f.val[2]==='reeds'&&amb)projs.push({k:'firearrow',x0:F[0],y0:F[1]-F[2]*20,x1:(f.val[0]+.5)*TS,y1:(f.val[1]+.5)*TS,t:0,d:.26}); // v0.66: Corve's own drawn fire arrow
       if(f.type==='weavefall'){const k=f.val.k;shake=Math.max(shake,k==='lull'?5:11);flash=Math.max(flash,k==='flood'||k==='spill'?.4:.2);if((k==='flood'||k==='spill')&&onceArt('dream-bolt'))(k==='flood'&&f.val.from||f.val.t.filter((_,i)=>i%4===0)).slice(0,6).forEach((p,i)=>playOnce('dream-bolt',p[0],p[1],i*.07));else if(k==='flood'||k==='spill')f.val.t.forEach((p,i)=>{if(i%2===0)bolts.push({x:(p[0]+.5)*TS,y:(p[1]+.6)*TS,t:-(i%5)*.12});});
         else if(k==='bell'||k==='echo'){playOnce('dream-bell',f.val.at[0],f.val.at[1]);const x=(f.val.at[0]+.5)*TS,y=(f.val.at[1]+.6)*TS;rings.push({x,y,t:-.4,d:.55,r:60,col:k==='echo'?'232,216,255':'255,210,110'});rings.push({x,y,t:-.6,d:.55,r:38,col:'255,255,255'});}
@@ -780,6 +790,7 @@
       if(cv.width!==vw*Math.min(2,devicePixelRatio||1)|0){cv.width=Math.round(vw*Math.min(2,devicePixelRatio||1));cv.height=Math.round(vh*Math.min(2,devicePixelRatio||1));}
       // where things are
       const tx_=hu.base.x*TS,ty_=(hu.base.z+.1)*TS;if(lastHX===null||Math.hypot(tx_-H.x,ty_-H.y)>200){H.x=tx_;H.y=ty_;}
+      if(SIG.n==='vanish'&&Math.hypot(tx_-H.x,ty_-H.y)>TS*.6&&fight&&F){H.x=tx_;H.y=ty_;sigFace(F);} // he is there at once, out of the smoke
       const ox=H.x,oy=H.y;H.x+=(tx_-H.x)*Math.min(1,dt*12);H.y+=(ty_-H.y)*Math.min(1,dt*12);const mv=Math.hypot(H.x-ox,H.y-oy);
       if(mv>.15){H.walkT=.12;if(!fight)H.dir=Math.abs(H.x-ox)>Math.abs(H.y-oy)?(H.x<ox?1:3):(H.y<oy?0:2);}else H.walkT=Math.max(0,H.walkT-dt);
       if(fight&&F&&H.act<0&&H.walkT<=0){const dx=F.userData.base.x*TS-H.x,dy=(F.userData.base.z+.1)*TS-H.y;H.dir=Math.abs(dx)>Math.abs(dy)*1.2?(dx<0?1:3):(dy<0?0:2);}
