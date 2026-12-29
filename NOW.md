@@ -1,6 +1,6 @@
 # Now: the one page everybody starts from
 
-**Set by the director; brought up to date on 28 December 2026, v1.00.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
+**Set by the director; brought up to date on 30 December 2026, v0.1.02.** Claude, ChatGPT and all four scheduled agents work from this page. If another page says something else about what comes first, this one wins. The Game Master keeps it, one page long.
 
 ## Where we go
 
@@ -12,6 +12,8 @@
 
 - Six sides: **Might** (Warrior), **Craft** (Ranger), **Arcana** (Mage), and between them **Guile** (Rogue), **Wrath** (Battlemage), **Vigil** (Sentinel).
 - One great tree, greatly expanded, in the shape of the prototype. The director likes the direction and the look.
+- **The version is counted 0.1.xx;** the game is not at 1.0.
+- **The fight screen shows only** the picture, the health bars, the buttons and the last two log lines. Everything about the foe stands on its card: tap its name (v0.1.02).
 - **The weapon in your hand decides (v0.99):** a fight shows only the moves, spells and skills made for it. It is changed in the Kit, never in a fight. Few buttons.
 - **Always one or the other:** three great choices on every side, at 5 (a strong passive), 10 (a spell) and 15 points (a great talent). Tobit takes any of them back for gold.
 - The mixed classes get their own development and their own animations.

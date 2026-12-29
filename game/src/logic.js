@@ -825,7 +825,7 @@ function groundTurn(){ // v0.15: what the ground does at the end of a round
 /* v0.15: first-time tips. Each shows once, the first time you meet the thing it explains: in a fight as a line in the panel, on the map as a toast. */
 const dreamNear=()=>{for(let r=S.pz-3;r<=S.pz+3;r++)for(let c=S.px-3;c<=S.px+3;c++)if(inMap(c,r)&&dreamAt(c,r))return true;return false;};
 const TIPS={
- step:{on:'combat',when:()=>true,text:()=>'Tap a <b>blue tile</b> to step. If you step away from a melee foe, it hits you once for free.'}, // v1.00: once, instead of a line on the picture all the time
+ step:{on:'combat',when:()=>true,text:()=>'Tap a <b>blue tile</b> to step. If you step away from a melee foe, it hits you once for free.'}, // v0.1.00: once, instead of a line on the picture all the time
  read:{on:'combat',when:()=>EN[S.c.key].mob&&!EN[S.c.key].champ,text:()=>'<b>Read it:</b> what hurts it goes in your <b>Bestiary</b>.'},
  swap:{on:'combat',when:()=>S.weapons.length>1,text:()=>'The weapon in your hand decides what you can do. Change it in your <b>Kit</b>, before a fight.'}, // v0.99
  arena:{on:'combat',when:()=>S.c.feat&&S.c.feat.length,text:()=>FEATKEY[S.c.key]?FEATKEY[S.c.key].all:'The ground fights: '+[...new Set(S.c.feat.map(f=>f.k))].map(k=>FEAT[k].tip).join(' ')},
@@ -1726,7 +1726,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 1.00.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.1.02.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -1869,10 +1869,9 @@ const r=rarOf(k);
    ${pw}
    ${btn('bag','','Satchel',S.potions+' potion'+(S.potions===1?'':'s')+(nb?', '+nb+' brew'+(nb===1?'':'s'):''),'',S.potions<1&&!nb,'i_potion')}
    ${e.boss?'':btn('retreat','','Retreat',foeCanHit(it.style,c.fx,c.fz)&&it.dmg?'One free hit':'You get clear','',false,'i_back')}`;
-  return `<div class="fi"><p class="intent ${it.sig?'sig':''}"><span class="${it.sig?'gold':'dim'}">${c.stun?'Stunned':it.sig?'Signature':'Next'}${c.stun?'':' ('+STYLE[fs].name.toLowerCase()+')'}:</span> ${c.stun?'it will lose this move':it.label+(thenMove()?'. <span class="dim">Then '+(THENN[thenMove()]||thenMove())+'</span>':'')}.${reachTxt}${it.sig&&(e.gift||e.weapon)&&!e.boss&&!c.stun?' <span class="dim">Win: it is yours.</span>':''}${e.boss?' <span class="dim">Stage '+c.phase+' of 4.</span>':''}</p>
-   ${(c.rounds||0)<1?`<p class="dim sm">${bodyLine(c.key,'-')}</p>`:''}</div>${chips.length?`<p class="fchips">${chips.map(([t,k])=>`<i class="fc ${k}">${t}</i>`).join('')}</p>`:''}
-  <div class="log" aria-live="polite">${c.log.filter(Boolean).slice(tip?-1:-2).map(l=>`<p>${l}</p>`).join('')}</div>
-  ${c.bag?'':tip}
+  FCARD={chips,akey,next:`<p class="intent ${it.sig?'sig':''}"><span class="${it.sig?'gold':'dim'}">${c.stun?'Stunned':it.sig?'Signature':'Next'}${c.stun?'':' ('+STYLE[fs].name.toLowerCase()+')'}:</span> ${c.stun?'it will lose this move':it.label+(thenMove()?'. <span class="dim">Then '+(THENN[thenMove()]||thenMove())+'</span>':'')}.${reachTxt}${it.sig&&(e.gift||e.weapon)&&!e.boss&&!c.stun?' <span class="dim">Win: it is yours.</span>':''}${e.boss?' <span class="dim">Stage '+c.phase+' of 4.</span>':''}</p>`}; // v0.1.02 (the director, 29 Dec): the next move, the states and the arena's rule live in the foe card (dev/foecard.js), not on the fight screen
+  if(c.card)return foeCard();
+  return `<div class="log" aria-live="polite">${c.log.filter(Boolean).slice(-2).map(l=>`<p>${l}</p>`).join('')}</div>
   <div class="grid${(()=>{if(c.bag)return '';const n=(acts.match(/<button data-a="(?!bag|retreat|name)/g)||[]).length,k=n>6?3:2;return ' fg'+(k>2?' many':'')+' r'+n%k;})()}">${acts}</div>`;},
  ending(){
   const how=S.stir<=30?'He was barely awake when you reached him. The valley will never know how close it came.':S.stir>=70?'He was almost awake when you reached him. The valley felt every blow.':'He was half awake when you reached him. Emberfall slept badly that night and did not know why.';

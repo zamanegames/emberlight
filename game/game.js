@@ -2129,7 +2129,7 @@ function groundTurn(){ // v0.15: what the ground does at the end of a round
 /* v0.15: first-time tips. Each shows once, the first time you meet the thing it explains: in a fight as a line in the panel, on the map as a toast. */
 const dreamNear=()=>{for(let r=S.pz-3;r<=S.pz+3;r++)for(let c=S.px-3;c<=S.px+3;c++)if(inMap(c,r)&&dreamAt(c,r))return true;return false;};
 const TIPS={
- step:{on:'combat',when:()=>true,text:()=>'Tap a <b>blue tile</b> to step. If you step away from a melee foe, it hits you once for free.'}, // v1.00: once, instead of a line on the picture all the time
+ step:{on:'combat',when:()=>true,text:()=>'Tap a <b>blue tile</b> to step. If you step away from a melee foe, it hits you once for free.'}, // v0.1.00: once, instead of a line on the picture all the time
  read:{on:'combat',when:()=>EN[S.c.key].mob&&!EN[S.c.key].champ,text:()=>'<b>Read it:</b> what hurts it goes in your <b>Bestiary</b>.'},
  swap:{on:'combat',when:()=>S.weapons.length>1,text:()=>'The weapon in your hand decides what you can do. Change it in your <b>Kit</b>, before a fight.'}, // v0.99
  arena:{on:'combat',when:()=>S.c.feat&&S.c.feat.length,text:()=>FEATKEY[S.c.key]?FEATKEY[S.c.key].all:'The ground fights: '+[...new Set(S.c.feat.map(f=>f.k))].map(k=>FEAT[k].tip).join(' ')},
@@ -3030,7 +3030,7 @@ function talkHtml(){
 }
 
 const V={
- // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 1.00.
+ // title screen 'Emberfall at Dusk' (art and layout by ChatGPT, v0.49). v0.56: the Mage's Spellburst, walnut menus. v0.75: a protect and a choice. v0.76: keepsakes. Prototype version 0.1.02.
  title(){const saved=!!loadSave();return `<section class="efStart"><img class="vale" alt="" src="px/title/emberfall.png"><h1><img src="px/title/oruun.svg" alt="Oruun Sleeps — Emberlight" style="display:block;width:100%;height:auto"></h1><i style="left:16%;top:64%;animation-delay:-0s"></i><i style="left:24%;top:60%;animation-delay:-0.63s"></i><i style="left:51%;top:56%;animation-delay:-1.26s"></i><i style="left:72%;top:52%;animation-delay:-1.8900000000000001s"></i><i style="left:80%;top:64%;animation-delay:-2.52s"></i><i style="left:31%;top:60%;animation-delay:-3.15s"></i><i style="left:55%;top:56%;animation-delay:-3.7800000000000002s"></i><i style="left:46%;top:52%;animation-delay:-4.41s"></i><nav aria-label="Main menu">${saved?btn('continue','','Continue','','go'):''}${btn('new','',saved?'New Game':'Begin','','')}${soundBtn()}</nav></section>`;},
  create(){ // v0.19: who you are: name, woman or man, skin and hair. Shown in all three paths' clothes
   const lk=S.look||{sex:'f',skin:1,hair:1},sw=(k,i,col,lab)=>`<button data-a="look" data-v="${k}:${i}" class="sw${lk[k]===i?' on':''}" aria-label="${lab}" aria-pressed="${lk[k]===i}" style="--sw:${col}"></button>`;
@@ -3173,10 +3173,9 @@ const r=rarOf(k);
    ${pw}
    ${btn('bag','','Satchel',S.potions+' potion'+(S.potions===1?'':'s')+(nb?', '+nb+' brew'+(nb===1?'':'s'):''),'',S.potions<1&&!nb,'i_potion')}
    ${e.boss?'':btn('retreat','','Retreat',foeCanHit(it.style,c.fx,c.fz)&&it.dmg?'One free hit':'You get clear','',false,'i_back')}`;
-  return `<div class="fi"><p class="intent ${it.sig?'sig':''}"><span class="${it.sig?'gold':'dim'}">${c.stun?'Stunned':it.sig?'Signature':'Next'}${c.stun?'':' ('+STYLE[fs].name.toLowerCase()+')'}:</span> ${c.stun?'it will lose this move':it.label+(thenMove()?'. <span class="dim">Then '+(THENN[thenMove()]||thenMove())+'</span>':'')}.${reachTxt}${it.sig&&(e.gift||e.weapon)&&!e.boss&&!c.stun?' <span class="dim">Win: it is yours.</span>':''}${e.boss?' <span class="dim">Stage '+c.phase+' of 4.</span>':''}</p>
-   ${(c.rounds||0)<1?`<p class="dim sm">${bodyLine(c.key,'-')}</p>`:''}</div>${chips.length?`<p class="fchips">${chips.map(([t,k])=>`<i class="fc ${k}">${t}</i>`).join('')}</p>`:''}
-  <div class="log" aria-live="polite">${c.log.filter(Boolean).slice(tip?-1:-2).map(l=>`<p>${l}</p>`).join('')}</div>
-  ${c.bag?'':tip}
+  FCARD={chips,akey,next:`<p class="intent ${it.sig?'sig':''}"><span class="${it.sig?'gold':'dim'}">${c.stun?'Stunned':it.sig?'Signature':'Next'}${c.stun?'':' ('+STYLE[fs].name.toLowerCase()+')'}:</span> ${c.stun?'it will lose this move':it.label+(thenMove()?'. <span class="dim">Then '+(THENN[thenMove()]||thenMove())+'</span>':'')}.${reachTxt}${it.sig&&(e.gift||e.weapon)&&!e.boss&&!c.stun?' <span class="dim">Win: it is yours.</span>':''}${e.boss?' <span class="dim">Stage '+c.phase+' of 4.</span>':''}</p>`}; // v0.1.02 (the director, 29 Dec): the next move, the states and the arena's rule live in the foe card (dev/foecard.js), not on the fight screen
+  if(c.card)return foeCard();
+  return `<div class="log" aria-live="polite">${c.log.filter(Boolean).slice(-2).map(l=>`<p>${l}</p>`).join('')}</div>
   <div class="grid${(()=>{if(c.bag)return '';const n=(acts.match(/<button data-a="(?!bag|retreat|name)/g)||[]).length,k=n>6?3:2;return ' fg'+(k>2?' many':'')+' r'+n%k;})()}">${acts}</div>`;},
  ending(){
   const how=S.stir<=30?'He was barely awake when you reached him. The valley will never know how close it came.':S.stir>=70?'He was almost awake when you reached him. The valley felt every blow.':'He was half awake when you reached him. Emberfall slept badly that night and did not know why.';
@@ -4552,7 +4551,9 @@ const hurtOf=m=>m&&m.hurt>0?m.hurt:0;
 function burstBtn(){const c=S.c;if(!c||moveNow()!=='arcana'||!S.wield[S.style])return '';const cd=c.cd.burst>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,n=burstHits().length;
   return btn('burst','',ap>=0?'Step in, burst':'Spellburst',silkHolds('burst')?'Bound by silk':cd?'Ready in '+c.cd.burst:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+burstEst()+(n?', and '+n+' more near it':'. Hits all near it'),'k bt',cd||(!!why&&ap<0)||silkHolds('burst'),window.ART&&ART.map.i_burst?'i_burst':'i_flame');}
 /* One hook for every class's special, so logic.js calls one function per place. */
-function specialBtn(){return heavyBtn()+pinBtn()+burstBtn()+treeBtn();}
+function specialBtn(){const c=S.c,back=!!c&&prismHits(S.style)&&!paneBy(); // O-21 (daily run, v0.1.01): Heavy, the pin and Spellburst go out with the weapon in hand, so her prism throws them back like a plain blow; the button says so instead of a damage it will not do
+  const m=(h,more)=>back?h.replace(/<small>(?!Ready in|Bound by|Out of reach)[^<]*<\/small>/,'<small><i class="bad">Thrown back at you</i>'+more+'</small>'):h;
+  return m(heavyBtn(),'')+m(pinBtn(),'. Still pins')+m(burstBtn(),'')+treeBtn();}
 /* v0.50: THE FIGHT PANEL ALWAYS FITS (hard rule: every fight button on a 390x800 screen). A class special, a demigod gift or two and
    Retreat can make a fourth row of buttons; then the fight picture gives way, just enough, never below 150 px, and stays that size
    for the rest of the fight so it does not jump from turn to turn. Called by render() before the view is sized. */
@@ -4560,12 +4561,38 @@ function fitFight(){const v=document.getElementById('view'),m=document.getElemen
   if(S.screen!=='combat'||v.className!=='arena'||!S.c){v.style.flexBasis='';v.style.minHeight='';return;}
   const c=S.c;if(c.fitH){v.style.flexBasis=v.style.minHeight=c.fitH+'px';}
   const bs=[...m.querySelectorAll('.grid button')];if(!bs.length)return;
-  const low=L=>Math.max(...L.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6,hard=low(bs),over=low([...bs,...m.querySelectorAll(':scope>.tip,:scope>.log p')]); // v1.00: the lines under the buttons count too, so nothing is cut off at the bottom
+  const low=L=>Math.max(...L.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6,hard=low(bs),over=low([...bs,...m.querySelectorAll(':scope>.tip,:scope>.log p')]); // v0.1.00: the lines under the buttons count too, so nothing is cut off at the bottom
   if(over<-20&&!c.fitH&&S.L==='A_oruun'&&(window.ART_LIST||[]).some(e=>e.slot==='arena/oruun/den')){const h=Math.round(v.getBoundingClientRect().height+Math.min(90,-over-10));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // the last fight has no Retreat: its picture takes the room
-  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(110,-over-24));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
+  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(240,-over-70)); /* v0.1.02: the foe card took the lines away, so the picture may grow further; 70 px stay for two log lines */c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
   if(over<=0)return;
   const h0=v.getBoundingClientRect().height,n=Math.round(Math.max(150,Math.min(h0-Math.max(0,hard),Math.max(225,h0-over)))); // the buttons must fit; the lines may take the picture down to 225 px
   if(n>=h0-1)return;c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}
+
+/* ---------- v0.1.02 (the director, 29 Dec 2026): THE FOE CARD ----------
+   The fight screen shows the picture, the health bars, the buttons and the last two lines of the log; nothing else.
+   Tap the foe's name bar (or the foe itself) and its card opens where the buttons were: its next move (and, for a Mage,
+   the one after, as before), how it fights, what its body is made of and what you have learned about it, the arena's
+   one rule, and the states on it and on you. "Back to the fight" closes it. Opening it costs no turn.
+   It shows only what the fight screen used to show: no new rule, no new knowledge. */
+var FCARD={};
+function foeCard(){
+  const c=S.c,e=EN[c.key],F=FCARD||{};
+  const seen=S.best&&S.best[c.key]?S.best[c.key]:{},wk=Object.keys(seen).filter(t=>seen[t]==='w'),rs=Object.keys(seen).filter(t=>seen[t]==='r');
+  const learnt=wk.length||rs.length?`${wk.length?' Weak spot: <i class="good">'+wk.join(', ')+'</i>.':''}${rs.length?' Resists: <i class="bad">'+rs.join(', ')+'</i>.':''}`:' <i>Strike it to learn what hurts it.</i>';
+  const chips=(F.chips||[]).length?`<p class="fcs">${F.chips.map(([t,k])=>`<i class="fc ${k}">${t}</i>`).join('')}</p>`:'';
+  return `<div class="panel fcard"><div class="fhead"><h3>${c.name} <small class="dim num">${c.hp}/${c.maxHp}</small></h3><button data-a="foecard" class="fback" aria-label="Back to the fight">Back</button></div>
+   <div class="fi">${F.next||''}</div>${chips}
+   ${F.akey?`<p class="tip key">${F.akey}</p>`:''}
+   ${e.tell?`<p>${e.tell}</p>`:''}
+   <p class="dim">${bodyLine(c.key)}${learnt}</p></div>`;}
+/* the name bar's small mark: gold when the next move is ordinary, red when it is a signature move */
+function foeMark(){const c=S.c;if(!c)return '';let sig=false;try{sig=!!intent().sig;}catch(err){}return `<i class="fmark${sig?' sig':''}" aria-label="Open its card">${sig?'!':'i'}</i>`;}
+{const oa=act;act=function(a,v){
+  if(S.screen==='combat'&&S.c){
+    if(a==='cmove'){const [x,z]=String(v).split(',').map(Number);if(x===S.c.fx&&z===S.c.fz)a='foecard';}
+    if(a==='foecard'){if(busy)return;S.c.card=!S.c.card;S.c.bag=false;sfx('ui');render();return;}
+    if(S.c.card)S.c.card=false;}
+  return oa(a,v);};}
 
 /* ---------- v0.94, v0.95, v0.96 (the director, 28 Dec 2026, answers 137, 138, 140): TOBIT, and taking talents back ----------
    He stands before the blue cottage in Emberfall and brews. His quest: bring him one item each from three ordinary monsters. They drop it every
@@ -4957,11 +4984,11 @@ function render(){
   let html=V[S.screen]();
   if(S.screen==='combat'){
     const c=S.c,e=EN[c.key];
-    if(world)$('foebar').innerHTML=`<div class="nm"><b>${c.name}</b><small class="num" id="fht">${c.hp}/${c.maxHp}</small></div><div class="bar e"><i id="fhb" style="width:${c.hp/c.maxHp*100}%"></i></div><div class="kd"><small>${e.kind}</small>${mateRow(c,e)}</div>`;
+    if(world)$('foebar').innerHTML=`<div class="nm" data-a="foecard"><b>${c.name}${foeMark()}</b><small class="num" id="fht">${c.hp}/${c.maxHp}</small></div><div class="bar e"><i id="fhb" style="width:${c.hp/c.maxHp*100}%"></i></div><div class="kd"><small data-a="foecard">${e.kind}</small>${mateRow(c,e)}</div>`;
     else html=`<div class="panel row"><img class="portrait" alt="" src="${portrait(e.spr)}"><div><h2>${c.name}</h2><span class="dim num">${e.kind}. <span id="fht">${c.hp}/${c.maxHp}</span></span><div class="bar e"><i id="fhb" style="width:${c.hp/c.maxHp*100}%"></i></div></div></div>`+html;
   }else $('foebar').innerHTML='';
   const keepTop=$('main').scrollTop;$('main').innerHTML=html;$('main').classList.toggle('fight',S.screen==='combat');
-  {const ch=fight?$('main').querySelector('.fchips'):null,fm=$('fmove');if(fm){fm.innerHTML='';if(ch)fm.appendChild(ch);}} // the states on the fight picture; since v1.00 without a box, and only when there are any
+  {const ch=fight?$('main').querySelector('.fchips'):null,fm=$('fmove');if(fm){fm.innerHTML='';if(ch)fm.appendChild(ch);}} // the states on the fight picture; since v0.1.00 without a box, and only when there are any
   {const k=menuKey();if(k!==lastMenu)$('main').scrollTop=0;else $('main').scrollTop=keepTop;lastMenu=k;}if(jumpTo){const el=document.getElementById(jumpTo);jumpTo='';if(el)el.scrollIntoView({block:'start'});} // v0.28: the Stir card
   $('snd').firstElementChild.textContent=audio.isOn()?'Sound':'Muted';if($('snd').classList)$('snd').classList.toggle('muted',!audio.isOn());{const hk=$('hkit');if(hk&&hk.classList)hk.classList.toggle('has',S.tp>0);}
   if(S.flags&&S.flags.lootfx&&S.screen==='notice'){sfx(S.flags.lootfx==='legendary'?'legend':'epic');S.flags.lootfx=null;} // v0.24: a loot moment rings

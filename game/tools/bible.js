@@ -7,7 +7,7 @@ global.window={NOFX:true,matchMedia:()=>({matches:false})};global.localStorage={
 const src=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
 const G=new Function(src+';return {UNP,SPELL,TALENT,TSMALL,THREAD,LANDWALK,STRIDE,HEAVY,BURST,PIN,WARDKIT,SPRINGWATER,CUPSAY,LISTENSAY,BOOTAT,BOATAT,SCARFEND,HURTAT,MARCHKEEP,JSEC,SHIELDAT,DRINK,WEAVE,GODEVERY,WAKEATK,SHIELDR,MINERKIT,SLINGSAY,GAP,CALLAT,CALLR,CALLT,CALLNEAR,FLEE,BARK,CHAIN,PEOPLE,LENDKILLS,STARTW,OPEN,MARK,MARKCOST,MARKHEARTH,HOMEAT,FAMILY,HOMECOST,GUARD,GTIER,GUARDN,GUARDW,SETS,WSMITH,DIFF,CLASS,PATHS,REGION,STEPS,STIRR,WPN,ITEM,SMITH,GEARDROP,RAR,rarOf,MAT,BREW,BREWMAX,BUILD,BLDAT,EN,CHAMPS,SPAWN,TEMPER,POW,BODY,BEATS,NODES,BEACONS,TSIDE,TNEED,FEAT,ARENATXT,DEEDTXT,TIPS,QUESTS,ARENAS,arenaKey,SECRETS,FLEE,LOOK,BODYLOOK,STANCE,BROODS,EVENTS,FRAGTXT,LOOT,CHESTS,FRAGS,PHASE,PHASENAME,MULT,RANGE,SKRANGE,regionName,WMARK,AMARK,MARKGOLD,SMITH3,SLOTS,VILLAGE_SAFE,BEACON_SAFE,START,GATE,SAVE}')();
 const L=[],P=s=>L.push(s),T=(h,rows)=>{P('| '+h.join(' | ')+' |');P('|'+h.map(()=>'---').join('|')+'|');rows.forEach(r=>P('| '+r.map(v=>String(v??'').replace(/\|/g,'/').replace(/\n/g,' ')).join(' | ')+' |'));P('');};
-const ver=(src.match(/Prototype version (\d+\.\d+)/)||[])[1];
+const ver=(src.match(/Prototype version (\d+(?:\.\d+)+)/)||[])[1];
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
 P('# Oruun Sleeps: Emberlight, game bible');P('');
 P(`Every rule, number and text the game uses, exported from the source data of prototype version ${ver} by dev/bible.js. Regenerate it whenever data changes; do not edit numbers by hand.`);P('');

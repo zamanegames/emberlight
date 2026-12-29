@@ -26,7 +26,8 @@ What holds today. A proposal is not a decision; only the director's answer to Cl
 ### Classes and talents
 
 - **Six sides:** Might (Warrior), Craft (Ranger), Arcana (Mage), Guile (Rogue), Wrath (Battlemage), Vigil (Sentinel). On each side **always one or the other** (27 Dec), at 5, 10 and 15 points (28 Dec, v0.98).
-- **No text over the fight picture;** only what is burning, soaked and so on, small and only while it lasts (28 Dec, v1.00).
+- **The fight screen shows only the picture, the health bars, the buttons and the last two log lines.** The rest stands on the foe card: tap the foe's name (29 Dec, v0.1.02).
+- **Versions are counted 0.1.xx;** the game is not at 1.0 (30 Dec).
 - **The weapon in your hand decides** which moves, spells and skills you see; it is changed in the inventory, never in a fight (28 Dec, v0.99; it replaces "a move belongs to the hero, not to the weapon"). They work on a waiting time, without a new bar. Every class can do elemental damage (22 Dec).
 - **Pinning shot:** double damage, a leap of 3 tiles, the next blow double (27 Dec). **Cutthroat** loses Guard only for the turn after its opening blow (28 Dec). **Spell shield** and **fire burns silk** (28 Dec). **The Warrior's Heavy keeps its price** (22 Dec).
 - **No Lamplighter build, no weapon wear-in.** Setting foes on fire is one item for every class now; later each class may get its own way (27 Dec).

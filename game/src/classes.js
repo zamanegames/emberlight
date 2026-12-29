@@ -81,7 +81,9 @@ const hurtOf=m=>m&&m.hurt>0?m.hurt:0;
 function burstBtn(){const c=S.c;if(!c||moveNow()!=='arcana'||!S.wield[S.style])return '';const cd=c.cd.burst>0,why=canHit('strike'),ap=why&&!cd?approachTile('strike'):-1,n=burstHits().length;
   return btn('burst','',ap>=0?'Step in, burst':'Spellburst',silkHolds('burst')?'Bound by silk':cd?'Ready in '+c.cd.burst:why&&ap<0?'Out of reach':(ap>=0?'Then a':'A')+'bout '+burstEst()+(n?', and '+n+' more near it':'. Hits all near it'),'k bt',cd||(!!why&&ap<0)||silkHolds('burst'),window.ART&&ART.map.i_burst?'i_burst':'i_flame');}
 /* One hook for every class's special, so logic.js calls one function per place. */
-function specialBtn(){return heavyBtn()+pinBtn()+burstBtn()+treeBtn();}
+function specialBtn(){const c=S.c,back=!!c&&prismHits(S.style)&&!paneBy(); // O-21 (daily run, v0.1.01): Heavy, the pin and Spellburst go out with the weapon in hand, so her prism throws them back like a plain blow; the button says so instead of a damage it will not do
+  const m=(h,more)=>back?h.replace(/<small>(?!Ready in|Bound by|Out of reach)[^<]*<\/small>/,'<small><i class="bad">Thrown back at you</i>'+more+'</small>'):h;
+  return m(heavyBtn(),'')+m(pinBtn(),'. Still pins')+m(burstBtn(),'')+treeBtn();}
 /* v0.50: THE FIGHT PANEL ALWAYS FITS (hard rule: every fight button on a 390x800 screen). A class special, a demigod gift or two and
    Retreat can make a fourth row of buttons; then the fight picture gives way, just enough, never below 150 px, and stays that size
    for the rest of the fight so it does not jump from turn to turn. Called by render() before the view is sized. */
@@ -89,9 +91,9 @@ function fitFight(){const v=document.getElementById('view'),m=document.getElemen
   if(S.screen!=='combat'||v.className!=='arena'||!S.c){v.style.flexBasis='';v.style.minHeight='';return;}
   const c=S.c;if(c.fitH){v.style.flexBasis=v.style.minHeight=c.fitH+'px';}
   const bs=[...m.querySelectorAll('.grid button')];if(!bs.length)return;
-  const low=L=>Math.max(...L.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6,hard=low(bs),over=low([...bs,...m.querySelectorAll(':scope>.tip,:scope>.log p')]); // v1.00: the lines under the buttons count too, so nothing is cut off at the bottom
+  const low=L=>Math.max(...L.map(b=>b.getBoundingClientRect().bottom))-window.innerHeight+6,hard=low(bs),over=low([...bs,...m.querySelectorAll(':scope>.tip,:scope>.log p')]); // v0.1.00: the lines under the buttons count too, so nothing is cut off at the bottom
   if(over<-20&&!c.fitH&&S.L==='A_oruun'&&(window.ART_LIST||[]).some(e=>e.slot==='arena/oruun/den')){const h=Math.round(v.getBoundingClientRect().height+Math.min(90,-over-10));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // the last fight has no Retreat: its picture takes the room
-  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(110,-over-24));c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
+  if(over<-64&&!c.fitH){const h=Math.round(v.getBoundingClientRect().height+Math.min(240,-over-70)); /* v0.1.02: the foe card took the lines away, so the picture may grow further; 70 px stay for two log lines */c.fitH=h;v.style.flexBasis=v.style.minHeight=h+'px';return;} // v0.63: the slim top line left room: the picture takes it, and gives it back if the text grows
   if(over<=0)return;
   const h0=v.getBoundingClientRect().height,n=Math.round(Math.max(150,Math.min(h0-Math.max(0,hard),Math.max(225,h0-over)))); // the buttons must fit; the lines may take the picture down to 225 px
   if(n>=h0-1)return;c.fitH=n;v.style.flexBasis=v.style.minHeight=n+'px';}

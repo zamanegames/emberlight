@@ -80,5 +80,5 @@ Bigger "crowned champions" exist for each (Old Greywing the giant moth, the Bloa
   2. A stats row: Health bar, level, gold, potions, Seals x/12.
   3. The world view (most of the screen), with a minimap in the top corner and a "Next goal" card.
   4. A bottom bar of buttons: End turn, Kit, Journal, Zoom, Sound.
-- **Fight screen:** the world view shrinks to the top half, showing the hero, the enemy and the grid. The enemy's name plate and health bar sit on top. Below are panels: what the enemy will do next, a log line, the buttons that go with the weapon in hand (Strike, Guard, the move, spells, skills), and a slim row with Satchel and Retreat. Big damage numbers pop over heads, with tags like "weak spot!" and "opening!".
+- **Fight screen:** the world view shrinks to the top half, showing the hero, the enemy and the grid. The enemy's name plate and health bar sit on top. Below are the buttons that go with the weapon in hand (Strike, Guard, the move, spells, skills), a slim row with Satchel and Retreat, and two log lines. What the enemy will do next stands on its card, opened by tapping its name. Big damage numbers pop over heads, with tags like "weak spot!" and "opening!".
 - **Boss entrances:** a full-screen card with the boss's name, title and one spoken line, Pokémon-style.

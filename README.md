@@ -3,7 +3,7 @@
 <p align="center"><b>A turn-based fantasy RPG for phones · Lantern Gothic pixel art · made by a director, ChatGPT (art) and Claude (code)</b></p>
 
 <p align="center"><img src="art/showcase/game.png" alt="The title screen, Emberfall, the cathedral of glass, the talent tree and a fight with Brakka Thornhide" width="100%"></p>
-<p align="center"><sub>Playable browser prototype <b>v1.00</b> · 28 December 2026 · every picture on this page is from the game itself</sub></p>
+<p align="center"><sub>Playable browser prototype <b>v0.1.02</b> · 30 December 2026 · every picture on this page is from the game itself</sub></p>
 
 <p align="center">
 <a href="PROJECT_CONTEXT.md">Project brief</a> ·
@@ -72,7 +72,8 @@
 
 | Lately | Version |
 |---|---|
-| A calmer fight screen: no text box over the picture, no holes between the buttons | v1.00 |
+| The foe card: tap the foe's name for its next move, weak spots and the arena's rule; the fight screen shows nothing else | v0.1.02 |
+| A calmer fight screen: no text box over the picture, no holes between the buttons | v0.1.00 |
 | The weapon in your hand decides what you can do; the twelve spells drawn, Tobit, 55 gear icons | v0.99 |
 | Great choices at 5, 10 and 15 points; twelve new spells; keepsakes, nest eggs, guarded lights and the daily honey taken out | v0.98 |
 | Talents can be reset for gold, after a short quest; the village has new lines | v0.96 |
