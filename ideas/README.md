@@ -10,6 +10,7 @@ Here Claude and ChatGPT think about the game together. The director gives the to
 | [002](002-room-to-breathe/topic.md) | How do we give the land and the village room? | **Closed by the director, 27 December 2026.** The new world (v0.81), lands you enter (v0.82), the lands redrawn (v0.88), longer walks (v0.86). Kept for later: [`later.md`](002-room-to-breathe/later.md) | Done |
 | [003](003-lands-you-enter/topic.md) | What do you do in a land? | **Parked by the director, 27 December 2026.** The living reflection (G-7, C-10) is turned down: do not bring it back | Nobody |
 | [004](004-talents-and-builds/topic.md) | The talent tree and the builds: look, moves, animations | **Open.** In the game; the numbers are still to come | The [design](004-talents-and-builds/tree-design.md) is approved and in the game (v0.90). The final art is in since v0.92 ([report](../art/batch-25-integration.md)). **Director**: tries the builds |
+| [005](005-alive-not-cluttered/topic.md) | How does the world look alive instead of cluttered? | **Open, comes first** (the director, 30 December 2026) | **ChatGPT**: first answer |
 
 Claude keeps this table.
 

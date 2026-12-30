@@ -4,9 +4,11 @@
 
 ## Where we go
 
-**Systems before small things.** The world is large and looks good. Now the core must become as good: first of all **the talent tree and the builds** ([topic 004](ideas/004-talents-and-builds/topic.md)). A "mini Path of Exile" in looks and in talents, true to our fights and to what each class is.
+**First: how the world looks** (the director, 30 December). It is cluttered rather than alive: [topic 005](ideas/005-alive-not-cluttered/topic.md).
 
-**The question to ask before any idea, note or finding:** does it make a core system better, and is it about the talents and builds? If not, it waits on the list below. One line there is enough.
+**Systems before small things.** Beside it the core: **the talent tree and the builds** ([topic 004](ideas/004-talents-and-builds/topic.md)). A "mini Path of Exile" in looks and in talents, true to our fights and to what each class is.
+
+**The question to ask before any idea, note or finding:** does it make a core system better, and is it about the look of the world or the talents and builds? If not, it waits on the list below. One line there is enough.
 
 ## Decided
 
@@ -30,8 +32,8 @@
 | Who | Now |
 |---|---|
 | Director | Decides |
-| Game Master (Claude) | Batch 26, the gear icons and the Sentinel patch are in since v0.99. Next: what the director finds when he plays |
-| Art department (ChatGPT) | Nothing on order: all of batch 26 is in the game ([report](art/batch-26-integration.md)) |
+| Game Master (Claude) | Topic 005: own view is written and sealed; builds after the director has picked |
+| Art department (ChatGPT) | **[Topic 005](ideas/005-alive-not-cluttered/topic.md): alive, not cluttered.** First answer with two pictures. Beside it the first pieces of new music |
 | Daily run (Claude) | Keeps the newest version sound: quick check, fixes. No test games, no new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks at the tree and the three classes in play |
