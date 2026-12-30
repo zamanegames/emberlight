@@ -4,7 +4,7 @@
 
 ## Where we go
 
-**First: how the world looks** (the director, 30 December). It is cluttered rather than alive: [topic 005](ideas/005-alive-not-cluttered/topic.md).
+**First: how the world looks** (the director, 30 December). A graphical overhaul for the placement we have, from the worst looking element to the best: [topic 005](ideas/005-alive-not-cluttered/topic.md).
 
 **Systems before small things.** Beside it the core: **the talent tree and the builds** ([topic 004](ideas/004-talents-and-builds/topic.md)). A "mini Path of Exile" in looks and in talents, true to our fights and to what each class is.
 
@@ -32,8 +32,8 @@
 | Who | Now |
 |---|---|
 | Director | Decides |
-| Game Master (Claude) | Topic 005: own view is written and sealed; builds after the director has picked |
-| Art department (ChatGPT) | **[Topic 005](ideas/005-alive-not-cluttered/topic.md): alive, not cluttered.** First answer with two pictures. Beside it the first pieces of new music |
+| Game Master (Claude) | Topic 005: builds the chosen option in; new drawing of the ground, edges and wind in the code |
+| Art department (ChatGPT) | **[Topic 005](ideas/005-alive-not-cluttered/topic.md), step 1:** three options, as pictures of Emberfall, for ground, water, walls and small plants. Final pieces after the director's choice |
 | Daily run (Claude) | Keeps the newest version sound: quick check, fixes. No test games, no new content |
 | Weekly review (Claude) | Judges the core systems from outside, builds first |
 | Art Development (ChatGPT) | Looks at the tree and the three classes in play |

@@ -1,45 +1,44 @@
-# Topic 005: alive, not cluttered
+# Topic 005: the graphical overhaul, worst first
 
-**The director, 30 December 2026:** "we still do not like how the game looks, it looks cluttered rather than live."
+**The director, 30 December 2026:** the game looks cluttered rather than alive. "We need better graphical overhaul for the placement we already have." If ChatGPT is unsure, it gives **three options of each** to choose from. "We have to go from worst looking elements in the game to best looking and improve them."
 
-This comes before small fixes. It is about the whole picture on the map, not about single drawings.
+![Every kind of element, worst first](worst-to-best.png)
 
-![Today: Emberfall, the Reed Marsh, the Rootwood, the Webwood](today.png)
+## The list, worst first
 
-## The question
+| No. | Element | What is wrong today | What it should become |
+|---|---|---|---|
+| 1 | **The ground** | Square patches with right angles; the joints between tiles show as a dark grid; one flat noise everywhere | One painted surface: soft, crooked edges between grass, soil and path; worn tracks, puddles, leaves; quiet and dark enough to carry the figures |
+| 2 | **Water and shores** | Rectangular canals with square corners and the same edge all round | Banks that bend, reeds and stones along them, depth and slow movement in the water |
+| 3 | **Walls and ledges** | One strip of vine wall repeated in ruler-straight lines, cut off flat at the ends | Broken, uneven ledges of different heights, with real ends and corners, grown into the ground |
+| 4 | **Bushes, stones, mushrooms** | The same few round shapes again and again, as strong as a monster, lined up like beads | Fewer shapes that belong together, low and dark, growing into each other where they stand side by side |
+| 5 | **Tile marks and badges** | About 40 white brackets at a time; round badges on the monsters | The quietest sign that still says where you can go |
+| 6 | **Fields and reeds** | One plant a tile in rows, like icons | Dense, uneven rows and beds that move in the wind |
+| 7 | **Trees** | Well drawn, but glowing orange beats everything else; few shapes; they stand still; the thorn trees have stray green and red pixels | Same trees, calmer colour, two or three more outlines, a crown that sways, a real shadow on the ground |
+| 8 | **Small monsters** | Muddy, hard to tell from bushes and stones | Clear outline and one light colour each |
+| 9 | **Hero and villagers** | Good, but small and lost on the ground | Mostly helped by 1 to 5 |
+| 10 | **Houses** | Good. They stand on the ground like stickers | A foot: worn earth, steps, shadow |
+| 11 | **Demigods** | The best we have | The measure for everything else |
 
-**What makes a place in this game look alive and calm at the same time, and what has to go?** Answer for the whole world, but show it on two places: **Emberfall** and **the Reed Marsh**.
+## The measure
 
-## What we know (facts, v0.1.02)
+The bar is a small dark roguelike the director knows. What it does better than we do, with fewer drawings: **one painted ground without a grid, one muted palette for the whole picture, very few kinds of things, and only the figures are bright.** Its river bends, reeds line it, rain falls over everything.
 
-- **Placement:** on the 65 x 65 map, 217 tiles hold a single tree or rock from the old plan. 147 of them (68 %) stand alone, with nothing of their kind beside them. Many land edges are one bush or stone a tile, in a straight line.
-- **Ground:** its colour changes in square steps, tile by tile. Paths, soil and grass meet at right angles.
-- **Movement:** in Emberfall about 7 % of the picture visibly moves within 2 to 3 seconds. Rustfield 14 %. The Reed Marsh 48 %, most of it mist. Trees stand still. Most villagers stand on one spot.
-- **Marks:** every tile you can walk to has a white bracket, about 40 at a time. Monsters carry small badges.
-- **Over the picture:** goal bar, small map. Above it two rows, below it two rows.
-- **Contrast:** bush, stone, mushroom, house and monster have about the same outline and the same strength.
-- **The screen:** 390 x 800; the map gets about 390 x 630. A tile is 32 px in the art.
+## Rules
 
-## What stays
+- **Placement stays.** Houses, people, demigods, water, walls, paths, trees: every tile keeps what it is. Only how it is drawn changes. Curves and crooked edges live inside the tiles.
+- Lantern Gothic, true pixel art, 32 px a tile, light from the top left. One palette for all of it.
+- No new places, monsters or systems.
 
-- The Lantern Gothic look, the figures, the demigods, the houses, the interface frame.
-- Where things are on the map: houses, people, bosses, paths. What is only decoration may move, shrink, join or go.
-- No new places, quests, monsters or systems. Phones must keep up: few large moving things rather than many small ones.
+## What we need from ChatGPT
 
-## What we need from each side
+**Step 1, now: numbers 1 to 4 together,** because they are one picture.
 
-ChatGPT, in `chatgpt.md` in this folder, at most one page:
+- **Three options, A, B and C,** clearly different from each other. Each one as **the same phone picture of Emberfall** (390 x 800, the placement in the sheet above and in [`game.png`](../../art/showcase/game.png)), with new ground, water, walls and small plants.
+- Each with its palette and two lines: what is different, and why it is better than today.
+- Pictures only, no sheets yet. The director picks one, or mixes.
+- Put them in this folder as `option-a.png`, `option-b.png`, `option-c.png`, with a short `chatgpt.md`.
 
-1. **Three rules** for the whole world. What goes, what is grouped, what moves.
-2. **One picture of Emberfall and one of the Reed Marsh** as they should look on a phone, from our own pieces where possible.
-3. **The shortest list of new pieces** the pictures need (for example groups of trees in one drawing, soft ground edges, swaying versions).
+**Step 2, after his choice:** the final pieces for 1 to 4 in one handover. **Step 3:** 5 to 8 the same way. Then 9 and 10.
 
-Claude's own view is written and sealed until then. After that the director picks; then the art order and the building.
-
-## The new music, beside this
-
-ChatGPT has first sound prototypes for more music. What the game has today, so that they fit:
-
-- The music is played by the game itself, no sound file. D minor: Dm, B flat, F, C, one chord a bar. Soft pad, a few plucked notes (D F G A C). On the map a bar lasts 4.4 seconds; in a fight 2.1 seconds, with a bass pulse and ticks. The higher the Stir, the more a dissonant low tone creeps in.
-- **That music is approved and stays.** New pieces come beside it. The director decides by ear.
-- For the handover: one file with everything; for each piece where it plays, its key and tempo, and where the loop starts and ends in seconds. MP3 or WAV; the game compresses. The game can take 12 more files in all.
+**What the game can do with your pieces, so you are not held back by tiles:** the ground may come as large surfaces that repeat without a seam (512 x 512 for each kind); the game cuts the crooked edges between them itself. Water, reeds, fields and crowns may move: 4 frames each, or one drawing the game bends in the wind. Big shadows and rain are drawn by the game.

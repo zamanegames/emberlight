@@ -26,7 +26,7 @@ What holds today. A proposal is not a decision; only the director's answer to Cl
 ### Classes and talents
 
 - **Six sides:** Might (Warrior), Craft (Ranger), Arcana (Mage), Guile (Rogue), Wrath (Battlemage), Vigil (Sentinel). On each side **always one or the other** (27 Dec), at 5, 10 and 15 points (28 Dec, v0.98).
-- **The world looks cluttered rather than alive;** this comes before small fixes (30 Dec, topic 005). How is not decided.
+- **A graphical overhaul comes first,** from the worst looking element to the best, for the placement we already have; three options of each to choose from (30 Dec, topic 005).
 - **The fight screen shows only the picture, the health bars, the buttons and the last two log lines.** The rest stands on the foe card: tap the foe's name (29 Dec, v0.1.02).
 - **Versions are counted 0.1.xx;** the game is not at 1.0 (30 Dec).
 - **The weapon in your hand decides** which moves, spells and skills you see; it is changed in the inventory, never in a fight (28 Dec, v0.99; it replaces "a move belongs to the hero, not to the weapon"). They work on a waiting time, without a new bar. Every class can do elemental damage (22 Dec).
